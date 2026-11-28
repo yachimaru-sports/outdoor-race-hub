@@ -17,6 +17,7 @@ import fs from 'node:fs';
 import {
   scrapeItem,
   scrapeShopifyProduct,
+  scrapeBaseProduct,
   findReplacement,
   syncDescriptionWithPrice,
 } from './refresh_gears.mjs';
@@ -83,8 +84,11 @@ async function main() {
   }
 
   // 1-B. 楽天市場および提携ショップのリンク・在庫・価格・画像検証（並列6実行）
+  const isShopifyGear = (g) => Boolean(g.officialSaleSource === 'shopify' || g.dealUrl?.includes('ledlenser.co.jp/products/'));
+  const shopifyCount = gears.filter((g) => isShopifyGear(g)).length;
   const rakutenTargets = gears.filter((g) => !removedIds.has(g.id) && g.dealUrl?.includes('item.rakuten.co.jp'));
-  console.log(`- 検査対象装備: 全 ${gears.length} 品（うち楽天市場 ${rakutenTargets.length} 品・環境: ${isCI ? 'CI' : 'Local'}）`);
+  const externalTargets = gears.filter((g) => !removedIds.has(g.id) && !isShopifyGear(g) && !g.dealUrl?.includes('item.rakuten.co.jp'));
+  console.log(`- 検査対象装備: 全 ${gears.length} 品（うち楽天 ${rakutenTargets.length} 品・Shopify ${shopifyCount} 品・外部提携 ${externalTargets.length} 品・環境: ${isCI ? 'CI' : 'Local'}）`);
   let idx = 0;
   await Promise.all(Array.from({ length: 6 }, async () => {
     while (idx < rakutenTargets.length) {
@@ -209,6 +213,71 @@ async function main() {
     }
   }));
 
+  // 1-C. 外部提携ショップ（RUNPLUS等 BASE/非楽天/非Shopify）のリンク・404・在庫・価格・画像実測検証
+  for (const g of externalTargets) {
+    if (removedIds.has(g.id)) continue;
+    const [s, imgRes] = await Promise.all([
+      scrapeBaseProduct(g.dealUrl),
+      fetchCheck(g.imageUrl, 'image/*'),
+    ]);
+    const imgOk = Boolean(imgRes && imgRes.status === 200 && (imgRes.headers.get('content-type') || '').startsWith('image/'));
+
+    if (!s.ok && !s.blocked) {
+      console.warn(`⚠️ ページ消滅検知 [外部提携 ${g.id}]: ${s.reason} -> 除外します`);
+      removedIds.add(g.id);
+      healedCount++;
+      continue;
+    }
+    if (s.ok && !s.inStock) {
+      console.warn(`⚠️ 売り切れ検知 [外部提携 ${g.id}]: ${s.soldOutReason || 'sold-out'} -> 除外します`);
+      removedIds.add(g.id);
+      healedCount++;
+      continue;
+    }
+    if (!s.ok && s.blocked) {
+      if (!imgOk) {
+        console.warn(`⚠️ 一時遮断かつ画像切れ検知 [外部提携 ${g.id}] -> 除外します`);
+        removedIds.add(g.id);
+        healedCount++;
+      }
+      continue;
+    }
+
+    if (s.ok && s.inStock && s.price > 0) {
+      if (!imgOk) {
+        let repImg = '';
+        for (const im of s.images) {
+          const r = await fetchCheck(im, 'image/*');
+          if (r && r.status === 200 && (r.headers.get('content-type') || '').startsWith('image/')) {
+            repImg = im;
+            break;
+          }
+        }
+        if (repImg) {
+          g.imageUrl = repImg;
+          healedCount++;
+          console.log(`✨ 画像修復 [外部提携 ${g.id}]: ${repImg}`);
+        } else {
+          console.warn(`⚠️ 画像取得不能 [外部提携 ${g.id}] -> 除外します`);
+          removedIds.add(g.id);
+          healedCount++;
+          continue;
+        }
+      }
+      const orig = s.listPrice > s.price ? s.listPrice : s.price;
+      const disc = orig > s.price ? Math.round((1 - s.price / orig) * 100) : 0;
+      if (g.price !== s.price || g.originalPrice !== orig || g.discountRate !== disc) {
+        console.log(`🔄 価格実測同期 [外部提携 ${g.id}]: ¥${g.price}(${g.discountRate}%) → ¥${s.price}(${disc}%)`);
+        g.price = s.price;
+        g.originalPrice = orig;
+        g.discountRate = disc;
+        g.standardTitle = syncDescriptionWithPrice(g, s.price, orig, disc);
+        g.priceVerifiedAt = new Date().toISOString();
+        healedCount++;
+      }
+    }
+  }
+
   if (removedIds.size > 0) {
     gears = gears.filter((g) => !removedIds.has(g.id));
   }
@@ -244,7 +313,7 @@ async function main() {
           price: g.price,
           original_price: g.originalPrice,
           discount_rate: g.discountRate,
-          point_rate: g.pointRate || old?.point_rate || 10,
+          point_rate: typeof g.pointRate === 'number' ? g.pointRate : (old?.point_rate ?? (g.dealUrl?.includes('item.rakuten.co.jp') ? 10 : 0)),
           image_url: g.imageUrl,
           affiliate_url: g.dealUrl,
           badge: g.badge,

@@ -201,6 +201,146 @@ export async function scrapeShopifyProduct(url) {
   return next;
 }
 
+/** 外部提携ショップ（BASEストア / JSON-LD汎用）から在庫・実売価格・定価・画像を厳格抽出 */
+export async function scrapeBaseProduct(url) {
+  const res = await fetchRetry(url);
+  if (!res) return { ok: false, blocked: true, reason: 'network' };
+  if (res.status === 403 || res.status === 429 || res.status >= 500) {
+    return { ok: false, blocked: true, reason: `HTTP ${res.status}` };
+  }
+  if (res.status === 404 || res.status === 410) {
+    return { ok: false, blocked: false, notFound: true, reason: `HTTP ${res.status} / 商品ページ消滅` };
+  }
+  if (res.status !== 200) {
+    return { ok: false, blocked: false, reason: `HTTP ${res.status}` };
+  }
+
+  const html = decodeHtml(Buffer.from(await res.arrayBuffer()), res.headers.get('content-type') || '');
+  const titleMatch = html.match(/<title[^>]*>([\s\S]*?)<\/title>/i);
+  const rawPageTitle = titleMatch ? titleMatch[1].trim() : '';
+  if (/商品が見つかりませんでした|ページが見つかりません|404\s*Not\s*Found/i.test(rawPageTitle)) {
+    return { ok: false, blocked: false, notFound: true, reason: `HTTP ${res.status} / 商品ページ消滅` };
+  }
+
+  // JSON-LD (Product) 抽出（単体・配列・@graph に対応）
+  let productLd = null;
+  const pickProduct = (node) => {
+    if (!node || typeof node !== 'object') return null;
+    if (Array.isArray(node)) {
+      for (const item of node) {
+        const found = pickProduct(item);
+        if (found) return found;
+      }
+      return null;
+    }
+    const t = node['@type'];
+    if (t === 'Product' || (Array.isArray(t) && t.includes('Product'))) return node;
+    if (Array.isArray(node['@graph'])) return pickProduct(node['@graph']);
+    return null;
+  };
+  for (const s of html.matchAll(/<script[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)) {
+    try {
+      const parsed = JSON.parse(s[1]);
+      const found = pickProduct(parsed);
+      if (found) {
+        productLd = found;
+        break;
+      }
+    } catch { /* skip */ }
+  }
+
+  // 価格・在庫オファー解析
+  const rawOffers = productLd?.offers;
+  const offerList = [];
+  const collectOffers = (o) => {
+    if (!o) return;
+    if (Array.isArray(o)) {
+      o.forEach(collectOffers);
+    } else if (typeof o === 'object') {
+      if (Array.isArray(o.offers)) collectOffers(o.offers);
+      else offerList.push(o);
+    }
+  };
+  collectOffers(rawOffers);
+
+  const parsePriceNum = (v) => {
+    const n = Number(String(v ?? '').replace(/[^0-9.]/g, ''));
+    return Number.isFinite(n) && n > 0 ? Math.round(n) : 0;
+  };
+  const validOffers = offerList
+    .map((o) => ({
+      price: parsePriceNum(o.price ?? o.lowPrice),
+      availability: String(o.availability || ''),
+    }))
+    .filter((o) => o.price > 0);
+  const inStockOffers = validOffers.filter((o) => !/OutOfStock|SoldOut|Discontinued/i.test(o.availability));
+  const bestOffer = (inStockOffers.length > 0 ? inStockOffers : validOffers).sort((a, b) => a.price - b.price)[0] || null;
+
+  let price = bestOffer?.price || 0;
+  if (!price) {
+    const moneyM = html.match(/class=["'][^"']*cot-money__amount[^"']*["'][^>]*>\s*([0-9,]+)/i);
+    if (moneyM) price = parsePriceNum(moneyM[1]);
+  }
+
+  // セール前定価（取り消し線価格）抽出
+  let listPrice = 0;
+  const lineThroughMatch =
+    html.match(/<[^>]*class=["'][^"']*lineThrough[^"']*["'][^>]*>[^0-9]*([0-9,]+)/i) ||
+    html.match(/properPriceWrapper[^>]*>[^<]*<[^>]*>[^0-9]*([0-9,]+)/i);
+  if (lineThroughMatch) {
+    const parsedList = parsePriceNum(lineThroughMatch[1]);
+    if (parsedList > price) listPrice = parsedList;
+  }
+  if (!listPrice || listPrice < price) listPrice = price;
+
+  // 厳格な在庫判定（ページ全体の文字列マッチによる一部サイズ欠品の誤検知を回避）
+  const hasAnyInStockSchema = offerList.some((o) => /InStock|LimitedAvailability|PreOrder/i.test(String(o.availability || '')));
+  const hasOnlyOutOfStockSchema = offerList.length > 0 && offerList.every((o) => /OutOfStock|SoldOut|Discontinued/i.test(String(o.availability || '')));
+  const addCartBtnMatch = html.match(/<button[^>]*class=["'][^"']*cot-itemOrder-submit[^"']*["'][^>]*>/i);
+  const hasEnabledAddCart = Boolean(
+    (addCartBtnMatch && !/\bdisabled\b/i.test(addCartBtnMatch[0])) ||
+    /<button[^>]*type=["']submit["'][^>]*>[\s\S]{0,80}カートに入れる/i.test(html)
+  );
+  const hasSoldOutIndicator = /SOLD\s*OUT|売り切れ|再入荷通知/i.test(html);
+
+  let inStock = true;
+  let soldOutReason = '';
+  if (hasOnlyOutOfStockSchema) {
+    inStock = false;
+    soldOutReason = 'schema_out_of_stock';
+  } else if (!hasEnabledAddCart && hasSoldOutIndicator && !hasAnyInStockSchema) {
+    inStock = false;
+    soldOutReason = 'no_add_to_cart_button';
+  } else if (hasAnyInStockSchema || hasEnabledAddCart) {
+    inStock = true;
+  }
+
+  // 画像候補（og:image 高画質版を最優先し、続けて JSON-LD 画像を収集）
+  const normImgUrl = (u) => {
+    let s = String(u || '').trim();
+    if (s.startsWith('//')) s = 'https:' + s;
+    return s.replace(/^http:/, 'https:');
+  };
+  const ogImg =
+    html.match(/<meta[^>]+property=["']og:image["'][^>]+content=["']([^"']+)["']/i) ||
+    html.match(/<meta[^>]+content=["']([^"']+)["'][^>]+property=["']og:image["']/i);
+  const ldImages = Array.isArray(productLd?.image) ? productLd.image : (productLd?.image ? [productLd.image] : []);
+  const images = [...new Set([ogImg?.[1], ...ldImages].map(normImgUrl).filter((u) => /^https:\/\//.test(u)))];
+
+  const title = cleanTitleText(String(productLd?.name || rawPageTitle.split('|')[0] || ''));
+  return {
+    ok: price > 0,
+    blocked: false,
+    inStock,
+    soldOutReason,
+    title,
+    price,
+    listPrice,
+    images,
+    reason: price > 0 ? undefined : 'price_missing',
+  };
+}
+
 /** 楽天商品ページから 在庫状態・在庫あり最安価格・公式定価・画像候補 を厳格抽出 */
 export async function scrapeItem(url) {
   const res = await fetchRetry(url);
@@ -770,25 +910,67 @@ async function refreshOne(g, usedUrls = new Set()) {
     return { gear: g, status: 'dead', log: [`公式ストア取得失敗(${s.reason || 'unknown'})かつ画像不通`] };
   }
 
-  // 2. 楽天以外の外部提携サイト（RUNPLUS等）：HTTP 200と画像生存を確認（特価枠には入れない）
+  // 2. 楽天以外の外部提携サイト（RUNPLUS等 BASE/汎用EC）：リンク・404・在庫・実売価格・定価・画像を厳格実測
   if (!g.dealUrl?.includes('item.rakuten.co.jp')) {
-    const res = await fetchRetry(g.dealUrl);
-    const pageOk = Boolean(res && res.status === 200);
-    const imgOk = await imageIsAlive(g.imageUrl);
-    if (!pageOk && !imgOk) {
-      return { gear: g, status: 'dead', log: [`外部ページ不通(${res ? 'HTTP ' + res.status : 'timeout'})かつ画像不通`] };
+    const s = await scrapeBaseProduct(g.dealUrl);
+    if (s.ok && !s.inStock) {
+      return { gear: g, status: 'sold_out', log: [`提携ショップ売り切れ(${s.soldOutReason || 'sold-out'})のため除外`] };
     }
+    if (!s.ok && !s.blocked) {
+      return { gear: g, status: 'dead', log: [`提携ショップページ消滅(${s.reason || '404'})のため除外`] };
+    }
+    if (!s.ok && s.blocked) {
+      const imgAlive = await imageIsAlive(g.imageUrl);
+      if (imgAlive) {
+        return {
+          gear: { ...g, priceVerifiedAt: g.priceVerifiedAt || nowIso, _verifiedToday: false },
+          status: 'ok',
+          verifiedToday: false,
+          log: [`提携ショップ一時応答制限(${s.reason || 'timeout'})のため既存値を保護(未検証)`],
+        };
+      }
+      return { gear: g, status: 'dead', log: [`提携ショップ取得失敗(${s.reason || 'unknown'})かつ画像不通`] };
+    }
+
+    // 正常取得: 画像生存確認＆自動補修
+    let image = '';
+    if (g.imageUrl && await imageIsAlive(g.imageUrl)) {
+      image = g.imageUrl;
+    } else {
+      for (const im of s.images) {
+        if (await imageIsAlive(im)) { image = im; break; }
+      }
+    }
+    if (!image) {
+      return { gear: g, status: 'noimage', log: ['提携ショップの商品画像を取得できず除外'] };
+    }
+
+    const originalPrice = s.listPrice > s.price ? s.listPrice : s.price;
+    const discountRate = originalPrice > s.price ? Math.round((1 - s.price / originalPrice) * 100) : 0;
+    const dropped = Boolean(g.price && s.price < g.price);
+    const priceChanged = Boolean(g.price !== s.price || g.originalPrice !== originalPrice || g.discountRate !== discountRate);
+    const prevPrice = g.price && g.price !== s.price ? g.price : g.prevPrice;
+    const syncedDesc = syncDescriptionWithPrice(g, s.price, originalPrice, discountRate);
+
     return {
       gear: {
         ...g,
-        discountRate: 0,
-        originalPrice: g.price || g.originalPrice || 0,
-        priceVerifiedAt: pageOk ? nowIso : (g.priceVerifiedAt || nowIso),
-        _verifiedToday: pageOk,
+        imageUrl: image,
+        price: s.price,
+        originalPrice,
+        discountRate,
+        standardTitle: syncedDesc,
+        ...(prevPrice ? { prevPrice } : {}),
+        lowest30d: Math.min(g.lowest30d || s.price, s.price),
+        priceVerifiedAt: nowIso,
+        _verifiedToday: true,
       },
       status: 'ok',
-      verifiedToday: pageOk,
-      log: [pageOk ? `提携ショップHTTP 200確認済み(画像${imgOk ? 'OK' : 'NG'})` : '提携ショップ一時不通のため画像確認で維持'],
+      dropped,
+      priceChanged,
+      verifiedToday: true,
+      oldPrice: g.price,
+      log: [`提携ショップ実測(在庫あり ¥${s.price.toLocaleString()} / 定価¥${originalPrice.toLocaleString()} / ${discountRate}%OFF)`],
     };
   }
 
@@ -1459,7 +1641,7 @@ async function main() {
       price: g.price,
       original_price: g.originalPrice,
       discount_rate: g.discountRate,
-      point_rate: g.pointRate || 10,
+      point_rate: typeof g.pointRate === 'number' ? g.pointRate : (g.dealUrl?.includes('item.rakuten.co.jp') ? 10 : 0),
       image_url: g.imageUrl,
       affiliate_url: g.dealUrl,
       badge: g.badge,
