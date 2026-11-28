@@ -46,6 +46,9 @@ function toLightweightThumbUrl(url: string): string {
     const sep = url.includes('?') ? '&' : '?';
     return `${url}${sep}width=128`;
   }
+  if (url.includes('baseec-img-mng.akamaized.net') && /width=\d+/.test(url)) {
+    return url.replace(/width=\d+/, 'width=128');
+  }
   return url;
 }
 
@@ -257,7 +260,7 @@ export const DealsTicker: React.FC<DealsTickerProps> = ({
           }
         }}
         className="group relative flex items-center gap-1.5 sm:gap-2 bg-slate-900 hover:bg-slate-850 border border-slate-750 hover:border-amber-400 rounded-xl p-1 sm:p-1.5 w-[240px] sm:w-[310px] shrink-0 transition-colors shadow-xs"
-        title={`楽天市場で見る: ${deal.title}`}
+        title={`${deal.shop_name || '楽天市場'}で見る: ${deal.title}`}
       >
         {/* 商品画像（128px軽量サムネ + 2段階フォールバック） */}
         <div className="relative shrink-0">
@@ -293,10 +296,12 @@ export const DealsTicker: React.FC<DealsTickerProps> = ({
             <span className="text-[10px] font-black px-1.5 py-0.2 rounded bg-red-600 text-white leading-none">
               🔥 ¥{savedYen.toLocaleString()}引
             </span>
-            <span className="text-[10px] font-bold px-1 py-0.2 rounded bg-amber-400 text-slate-950 flex items-center gap-0.5 leading-none">
-              <Flame className="w-2.5 h-2.5 fill-red-600 text-red-600 shrink-0" />
-              P{deal.point_rate}倍
-            </span>
+            {deal.point_rate > 1 && (
+              <span className="text-[10px] font-bold px-1 py-0.2 rounded bg-amber-400 text-slate-950 flex items-center gap-0.5 leading-none">
+                <Flame className="w-2.5 h-2.5 fill-red-600 text-red-600 shrink-0" />
+                P{deal.point_rate}倍
+              </span>
+            )}
           </div>
 
           <p className="text-xs text-white font-bold truncate group-hover:text-amber-300 transition-colors">
