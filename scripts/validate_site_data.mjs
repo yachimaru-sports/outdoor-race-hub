@@ -20,6 +20,11 @@ import {
   scrapeBaseProduct,
   findReplacement,
   syncDescriptionWithPrice,
+  MIN_RUNPLUS_GEARS,
+  MIN_INNERFACT_GEARS,
+  isRunplusGear,
+  isInnerFactRakutenGear,
+  ensurePartnerMinimums,
 } from './refresh_gears.mjs';
 
 const isCI = Boolean(process.env.CI || process.env.GITHUB_ACTIONS);
@@ -282,6 +287,14 @@ async function main() {
     gears = gears.filter((g) => !removedIds.has(g.id));
   }
 
+  // 1-D. 提携パートナー（RUNPLUS 2品以上・INNER FACT楽天 2品以上）不足時の自動補充
+  const usedUrls = new Set(gears.map((g) => (g.dealUrl || '').split('?')[0].replace(/\/+$/, '')).filter(Boolean));
+  const ensured = await ensurePartnerMinimums(gears, usedUrls);
+  if (ensured.addedRunplus > 0 || ensured.addedInnerFact > 0) {
+    healedCount += ensured.addedRunplus + ensured.addedInnerFact;
+  }
+  for (const g of gears) delete g._verifiedToday;
+
   // 修復・同期が行われた場合は isBestDeal / badge / deals.json を完全再同期して保存
   if (healedCount > 0) {
     const byCat = new Map();
@@ -381,13 +394,22 @@ async function main() {
     if (list.length < 3) errors.push(`カテゴリ品数不足: ${t} (${list.length}品 / 最低3品必要)`);
   }
 
+  const runplusCount = gears.filter(isRunplusGear).length;
+  const innerFactCount = gears.filter(isInnerFactRakutenGear).length;
+  if (runplusCount < MIN_RUNPLUS_GEARS) {
+    errors.push(`RUNPLUSおすすめ商品不足: ${runplusCount}品（最低${MIN_RUNPLUS_GEARS}品必要）`);
+  }
+  if (innerFactCount < MIN_INNERFACT_GEARS) {
+    errors.push(`INNER FACT(楽天)おすすめ商品不足: ${innerFactCount}品（最低${MIN_INNERFACT_GEARS}品必要）`);
+  }
+
   if (errors.length) {
     console.error(`❌ 最終検証 失敗 (${errors.length}件):\n - ` + errors.join('\n - '));
     console.error('前日の正常なHPを保護するため、今回の更新を中止します。');
     process.exit(1);
   }
 
-  console.log(`✅ 公開前検証 合格: 装備 ${gears.length} 品 / ${byType.size} カテゴリ / 特価 ${deals.length} 品`);
+  console.log(`✅ 公開前検証 合格: 装備 ${gears.length} 品 / ${byType.size} カテゴリ / 特価 ${deals.length} 品（RUNPLUS ${runplusCount}品 / INNER FACT楽天 ${innerFactCount}品）`);
   console.log(`   (リンク・画像・価格・割引率整合性すべて確認済み、自動修復: ${healedCount} 件)`);
 }
 

@@ -240,7 +240,18 @@ async function runPreflightGate() {
     }
   }
 
-  console.log(`✅ 合格: 装備品 ${gears.length}品 / 特価品 ${deals.length}品の完全性を確認しました。`);
+  const runplusCount = gears.filter((g) => g.id?.startsWith('gear-runplus-') || g.dealUrl?.includes('runplus.shopselect.net/items/')).length;
+  const innerFactRakutenCount = gears.filter((g) => (g.id?.startsWith('gear-innerfact-') || /inner\s*fact|インナーファクト/i.test(`${g.brand || ''} ${g.title || ''}`)) && /^https:\/\/item\.rakuten\.co\.jp\//.test(g.dealUrl || '')).length;
+  if (runplusCount < 2) {
+    console.error(`❌ 提携ショップ必須数不足: RUNPLUSおすすめ商品が ${runplusCount} 品です（最低2品必要）`);
+    hasError = true;
+  }
+  if (innerFactRakutenCount < 2) {
+    console.error(`❌ 提携ブランド必須数不足: INNER FACT(楽天)おすすめ商品が ${innerFactRakutenCount} 品です（最低2品必要）`);
+    hasError = true;
+  }
+
+  console.log(`✅ 合格: 装備品 ${gears.length}品 / 特価品 ${deals.length}品（RUNPLUS ${runplusCount}品 / INNER FACT楽天 ${innerFactRakutenCount}品）の完全性を確認しました。`);
 
   // -------------------------------------------------------------
   // 5. [背景画像] 本日のヒーロー背景の安全審査・権利・実在検証
