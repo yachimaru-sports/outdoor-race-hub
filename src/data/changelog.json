@@ -1,5 +1,32 @@
 [
   {
+    "id": "fix-off-trjp-murakuni-100-2026-2026-11-29",
+    "date": "2026-11-29",
+    "time": "06:30",
+    "type": "link_fixed",
+    "title": "公式リンク修正: ムラクニ100 2026（福井県）",
+    "detail": "誤/切れ/旧年度リンクを正規最新ページへ差し替え",
+    "eventId": "trjp-murakuni-100-2026"
+  },
+  {
+    "id": "fix-ent-trjp-nagatoro-alps-trail-race-2026-2026-11-29",
+    "date": "2026-11-29",
+    "time": "06:30",
+    "type": "link_fixed",
+    "title": "申込リンク修正: 長瀞アルプストレイルレース 2026（埼玉県）",
+    "detail": "トップページ/過去ページを最新申込ページへ修正",
+    "eventId": "trjp-nagatoro-alps-trail-race-2026"
+  },
+  {
+    "id": "portal-add-trjp-nagatoro-alps-trail-race-2026-2026-11-29",
+    "date": "2026-11-29",
+    "time": "06:30",
+    "type": "event_added",
+    "title": "新着大会追加: 長瀞アルプストレイルレース 2026（埼玉県）",
+    "detail": "埼玉県 / 2026-12-20（トレイルランナー.JP）",
+    "eventId": "trjp-nagatoro-alps-trail-race-2026"
+  },
+  {
     "id": "deal-add-gear-deal-mwzj26h3-rcn3-2026-11-28",
     "date": "2026-11-28",
     "time": "07:03",

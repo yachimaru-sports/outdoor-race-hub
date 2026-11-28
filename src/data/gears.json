@@ -25,7 +25,7 @@
     "imageUrl": "https://shop.r10s.jp/yamaotoko/cabinet/hijklmnop-26/1162710-bhlt-1.jpg",
     "badge": "🔥 30%OFF 最安特価",
     "isBestDeal": true,
-    "priceVerifiedAt": "2026-11-27T22:00:06.019Z",
+    "priceVerifiedAt": "2026-11-28T21:29:54.810Z",
     "lowest30d": 19250,
     "prevPrice": 27500
   },
@@ -55,7 +55,7 @@
     "dealUrl": "https://item.rakuten.co.jp/beacle/523-1162710-dcbk",
     "imageUrl": "https://shop.r10s.jp/beacle/cabinet/image0054/523-1162710-dcbk-000.jpg",
     "badge": "30%OFF 特価",
-    "priceVerifiedAt": "2026-11-27T22:00:06.069Z",
+    "priceVerifiedAt": "2026-11-28T21:29:54.853Z",
     "isBestDeal": false,
     "lowest30d": 19250
   },
@@ -85,7 +85,7 @@
     "imageUrl": "https://shop.r10s.jp/beacle/cabinet/image0056/523-1162710-cgrs-000.jpg",
     "badge": "30%OFF 特価",
     "isBestDeal": false,
-    "priceVerifiedAt": "2026-11-27T22:00:06.070Z",
+    "priceVerifiedAt": "2026-11-28T21:29:54.854Z",
     "lowest30d": 19250
   },
   {
@@ -116,7 +116,7 @@
     "imageUrl": "https://shop.r10s.jp/apworld/cabinet/cm/2605a/actskn4set_01.jpg",
     "badge": "定番おすすめ",
     "isBestDeal": false,
-    "priceVerifiedAt": "2026-11-27T22:00:06.070Z",
+    "priceVerifiedAt": "2026-11-28T21:29:54.854Z",
     "lowest30d": 13200
   },
   {
@@ -145,7 +145,7 @@
     "dealUrl": "https://item.rakuten.co.jp/apworld/actskin12setw",
     "imageUrl": "https://shop.r10s.jp/apworld/cabinet/cm/2605b/actskin12setw_01.jpg",
     "badge": "定番おすすめ",
-    "priceVerifiedAt": "2026-11-27T22:00:06.591Z",
+    "priceVerifiedAt": "2026-11-28T21:30:08.803Z",
     "isBestDeal": false,
     "lowest30d": 15400
   },
@@ -524,7 +524,7 @@
     ],
     "title": "Black Diamond スポット400 (IPX8完全防水 / 光学レンズ搭載)",
     "brand": "Black Diamond",
-    "standardTitle": "水深1.1mに30分耐える完全防水規格IPX8。豪雨や夜間渡渉でも一切トラブルを起こさない堅牢機。",
+    "standardTitle": "【カテゴリ最安10%OFF】水深1.1mに30分耐える完全防水規格IPX8。豪雨や夜間渡渉でも一切トラブルを起こさない堅牢機。",
     "standardUrl": "https://item.rakuten.co.jp/canpanera/b17001-1",
     "dealKeyword": "ブラックダイヤモンド スポット400",
     "price": 7620,
@@ -533,9 +533,9 @@
     "pointRate": 10,
     "dealUrl": "https://item.rakuten.co.jp/canpanera/b17001-1",
     "imageUrl": "https://shop.r10s.jp/canpanera/cabinet/item243/item_b17001_0.jpg",
-    "badge": "定番おすすめ",
+    "badge": "🔥 10%OFF 最安特価",
     "priceVerifiedAt": "2026-11-27T22:00:07.427Z",
-    "isBestDeal": false,
+    "isBestDeal": true,
     "lowest30d": 7620
   },
   {
@@ -1711,7 +1711,7 @@
     "imageUrl": "https://baseec-img-mng.akamaized.net/images/item/origin/d5b062779eb5a1adcdfccd0d9eb70338.jpg?imformat=generic&q=90&im=Resize,width=1200,type=normal",
     "badge": "定番おすすめ",
     "isBestDeal": false,
-    "priceVerifiedAt": "2026-11-27T22:00:10.234Z"
+    "priceVerifiedAt": "2026-11-28T21:30:15.862Z"
   },
   {
     "id": "gear-runplus-omm-sonic-vest",
@@ -1900,39 +1900,6 @@
     "lowest30d": 5490
   },
   {
-    "id": "gear-ledlenser-h8r_se",
-    "sports": [
-      "trail",
-      "adventure"
-    ],
-    "gearType": "ヘッドライト",
-    "matchKeywords": [
-      "LEDLENSER",
-      "レッドレンザー",
-      "ヘッドライト",
-      "セール",
-      "Black Friday"
-    ],
-    "title": "LEDLENSER H8R SE｜158g・交換式18650充電池の公式限定ヘッドランプ",
-    "brand": "LEDLENSER",
-    "standardTitle": "【カテゴリ最安25%OFF】【公式Webshopセール】定価より25%OFF（¥3,300引き）。レッドレンザー公式限定特価モデル。",
-    "standardUrl": "https://ledlenser.co.jp/products/h8r_se",
-    "officialUrl": "https://ledlenser.co.jp/products/h8r_se",
-    "shopName": "LEDLENSER 公式Webshop",
-    "officialSaleSource": "shopify",
-    "dealKeyword": "レッドレンザー ヘッドライト セール",
-    "price": 9900,
-    "originalPrice": 13200,
-    "discountRate": 25,
-    "pointRate": 0,
-    "dealUrl": "https://ledlenser.co.jp/products/h8r_se",
-    "imageUrl": "https://cdn.shopify.com/s/files/1/0527/0434/6269/products/H8R-SE_standard_laying_700.jpg?v=1655874689",
-    "badge": "🔥 25%OFF 最安特価",
-    "isBestDeal": true,
-    "priceVerifiedAt": "2026-11-27T21:42:05.969Z",
-    "lowest30d": 9900
-  },
-  {
     "id": "gear-ledlenser-hf6r-signature",
     "sports": [
       "trail",
@@ -1962,7 +1929,7 @@
     "imageUrl": "https://cdn.shopify.com/s/files/1/0527/0434/6269/files/HF6R_SIGNATURE_black_502799_standard_laying_700.jpg?v=1771291615",
     "badge": "定番おすすめ",
     "isBestDeal": false,
-    "priceVerifiedAt": "2026-11-27T21:42:07.183Z",
+    "priceVerifiedAt": "2026-11-28T21:30:19.107Z",
     "lowest30d": 6050,
     "prevPrice": 6050
   },
