@@ -22,6 +22,21 @@ const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML,
 const isCI = Boolean(process.env.CI || process.env.GITHUB_ACTIONS);
 const HEADERS = { 'User-Agent': UA, 'Accept-Language': 'ja,en-US;q=0.9,en;q=0.8', Accept: 'text/html,application/xhtml+xml,*/*;q=0.8' };
 const MIN_PER_CATEGORY = 3;
+export const MIN_RUNPLUS_GEARS = 2;
+export const MIN_INNERFACT_GEARS = 2;
+
+export function isRunplusGear(g) {
+  return Boolean(g && (g.id?.startsWith('gear-runplus-') || g.dealUrl?.includes('runplus.shopselect.net/items/')));
+}
+
+export function isInnerFactRakutenGear(g) {
+  return Boolean(
+    g &&
+    (g.id?.startsWith('gear-innerfact-') || /inner\s*fact|インナーファクト/i.test(`${g.brand || ''} ${g.title || ''}`)) &&
+    /^https:\/\/item\.rakuten\.co\.jp\//.test(g.dealUrl || '')
+  );
+}
+
 const DEAL_THRESHOLD = 20;
 const MIN_GEAR_PRICE = 3001; // ツール・ギア類は3,000円以下の安価品を不採用（靴下・補給食等の小物は除外）
 const SMALL_EXEMPT_CATEGORIES = new Set([
@@ -1349,6 +1364,175 @@ async function discoverOfficialStoreSales(gears, existingUrls, existingKeys) {
   return added;
 }
 
+/** 提携パートナー（RUNPLUS 2品以上・INNER FACT楽天 2品以上）の最低掲載数を保証する自動補充エンジン */
+export async function ensurePartnerMinimums(gears, usedUrls = new Set()) {
+  const normU = (u) => (u || '').split('?')[0].replace(/\/+$/, '');
+  const seen = new Set([...usedUrls].map(normU).filter(Boolean));
+  for (const g of gears) {
+    if (g?.dealUrl) seen.add(normU(g.dealUrl));
+  }
+  const nowIso = new Date().toISOString();
+  let addedRunplus = 0;
+  let addedInnerFact = 0;
+
+  // A. RUNPLUS（公式通販）最低2品補充
+  let runplusCount = gears.filter(isRunplusGear).length;
+  if (runplusCount < MIN_RUNPLUS_GEARS) {
+    console.log(`\n🤝 RUNPLUSおすすめ商品が不足(${runplusCount}/${MIN_RUNPLUS_GEARS}品)のため自動補充します...`);
+    try {
+      const topRes = await fetchRetry('https://runplus.shopselect.net/');
+      if (topRes && topRes.status === 200) {
+        const topHtml = decodeHtml(Buffer.from(await topRes.arrayBuffer()), topRes.headers.get('content-type') || '');
+        const itemUrls = [...new Set([...topHtml.matchAll(/https:\/\/runplus\.shopselect\.net\/items\/\d+/g)].map((m) => m[0]))];
+        const detectRunplusCategory = (title) => {
+          if (/Wind|Hoody|Jacket|Rain|Shell|シェル|レイン|ジャケット/i.test(title)) return 'レインウェア';
+          if (/Boxer|Under|Inner|Base|Brief|インナー|ボクサー/i.test(title)) return 'アンダーウェア';
+          if (/Shoe|Trail|Minimus|Altra|Hoka|シューズ/i.test(title)) return 'トレランシューズ';
+          if (/Sock|ソックス|靴下/i.test(title)) return 'ランニングソックス';
+          if (/Vest|Pack|ザック|バックパック/i.test(title)) return 'トレランザック';
+          return 'ランニングウェア';
+        };
+        const knownBrands = ['Teton Bros.', 'OMM', 'STATIC', 'HOUDINI', 'new balance', 'ALTRA', 'Salomon', 'Patagonia', 'THE NORTH FACE'];
+        const detectRunplusBrand = (title) => {
+          const lower = (title || '').toLowerCase();
+          return knownBrands.find((b) => lower.includes(b.toLowerCase().replace('.', ''))) || 'RUNPLUS厳選';
+        };
+
+        for (const rawUrl of itemUrls.slice(0, 12)) {
+          if (runplusCount >= MIN_RUNPLUS_GEARS) break;
+          const cleanUrl = normU(rawUrl);
+          if (seen.has(cleanUrl)) continue;
+          const s = await scrapeBaseProduct(cleanUrl);
+          if (!s.ok || !s.inStock || !(s.price > 0)) continue;
+
+          let validImg = '';
+          for (const im of s.images) {
+            if (await imageIsAlive(im)) { validImg = im; break; }
+          }
+          if (!validImg) continue;
+
+          const gearType = detectRunplusCategory(s.title);
+          const brand = detectRunplusBrand(s.title);
+          const originalPrice = s.listPrice > s.price ? s.listPrice : s.price;
+          const discountRate = originalPrice > s.price ? Math.round((1 - s.price / originalPrice) * 100) : 0;
+          const itemId = (cleanUrl.match(/\/items\/(\d+)/) || [])[1] || Date.now().toString(36);
+          const newGear = {
+            id: `gear-runplus-auto-${itemId}`,
+            sports: ['trail', 'cycling', 'adventure', 'marathon'],
+            gearType,
+            matchKeywords: ['ランプラス', 'RUNPLUS', brand, gearType],
+            title: s.title || `RUNPLUS厳選 ${gearType}`,
+            brand,
+            standardTitle: '【広島の専門店RUNPLUS厳選】実店舗プロスタッフが選んだ大会必携ギア。',
+            standardUrl: cleanUrl,
+            officialUrl: cleanUrl,
+            shopName: '提携専門店 RUNPLUS（広島実店舗＆公式通販）',
+            dealKeyword: s.title || brand,
+            price: s.price,
+            originalPrice,
+            discountRate,
+            pointRate: 0,
+            dealUrl: cleanUrl,
+            imageUrl: validImg,
+            badge: discountRate >= 15 ? `${discountRate}%OFF 特価` : '定番おすすめ',
+            isBestDeal: false,
+            priceVerifiedAt: nowIso,
+            _verifiedToday: true,
+          };
+          gears.push(newGear);
+          seen.add(cleanUrl);
+          usedUrls.add(cleanUrl);
+          runplusCount++;
+          addedRunplus++;
+          console.log(` ➕ RUNPLUS自動補充: [${gearType}] ${newGear.title} (¥${s.price.toLocaleString()})`);
+        }
+      }
+    } catch { /* ignore */ }
+  }
+
+  // B. INNER FACT（楽天市場）最低2品補充
+  let innerFactCount = gears.filter(isInnerFactRakutenGear).length;
+  if (innerFactCount < MIN_INNERFACT_GEARS) {
+    console.log(`\n🤝 INNER FACT(楽天)おすすめ商品が不足(${innerFactCount}/${MIN_INNERFACT_GEARS}品)のため自動補充します...`);
+    const queries = [
+      'INNER FACT 五本指 ソックス',
+      'INNER FACT 足袋 ソックス',
+      'INNER FACT シームレス インナーパンツ',
+      'インナーファクト ソックス',
+    ];
+    const detectInnerFactCategory = (title) => {
+      if (/ソックス|靴下|五本指|足袋/i.test(title)) return 'ランニングソックス';
+      if (/シームレス|インナーパンツ|ブリーフ|ボクサー|ショーツ|インナー(?!ファクト)/i.test(title)) return 'アンダーウェア';
+      if (/ザック|ボトル|フラスク/i.test(title)) return 'トレランザック';
+      return 'ランニングウェア';
+    };
+    const checkedUrls = new Set();
+
+    for (const kw of queries) {
+      if (innerFactCount >= MIN_INNERFACT_GEARS) break;
+      try {
+        const candSet = new Set();
+        for (const u of await searchRakutenDirect(kw)) candSet.add(normU(u));
+        if (RAKUTEN_APP_ID && RAKUTEN_ACCESS_KEY) {
+          for (const it of await searchRakutenApiItems(kw, 500)) {
+            if (it?.itemUrl?.includes('item.rakuten.co.jp')) candSet.add(normU(it.itemUrl));
+          }
+        }
+        for (const cleanU of candSet) {
+          if (innerFactCount >= MIN_INNERFACT_GEARS) break;
+          if (!cleanU || seen.has(cleanU) || checkedUrls.has(cleanU)) continue;
+          checkedUrls.add(cleanU);
+
+          const s = await scrapeItem(cleanU);
+          if (!s.ok || !s.inStock || !(s.price > 0)) continue;
+          if (!/inner\s*fact|インナーファクト/i.test(s.title)) continue;
+
+          let validImg = '';
+          for (const im of s.images) {
+            if (await imageIsAlive(im)) { validImg = im; break; }
+          }
+          if (!validImg) continue;
+
+          const gearType = detectInnerFactCategory(s.title);
+          const originalPrice = s.listPrice > s.price ? s.listPrice : s.price;
+          const discountRate = originalPrice > s.price ? Math.round((1 - s.price / originalPrice) * 100) : 0;
+          const newGear = {
+            id: `gear-innerfact-auto-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 5)}`,
+            sports: ['trail', 'marathon', 'adventure'],
+            gearType,
+            matchKeywords: ['INNER FACT', 'インナーファクト', gearType],
+            title: s.title,
+            brand: 'INNER FACT',
+            standardTitle: '【おすすめブランド INNER FACT】トレラン・ウルトラマラソンランナー定番の高機能ギア。',
+            standardUrl: 'https://inner-fact.co.jp/',
+            officialUrl: 'https://inner-fact.co.jp/',
+            shopName: 'INNER FACT 公式ストア / 楽天市場',
+            dealKeyword: kw,
+            price: s.price,
+            originalPrice,
+            discountRate,
+            pointRate: 10,
+            dealUrl: cleanU,
+            imageUrl: validImg,
+            badge: discountRate >= 15 ? `${discountRate}%OFF 特価` : '定番おすすめ',
+            isBestDeal: false,
+            priceVerifiedAt: nowIso,
+            _verifiedToday: true,
+          };
+          gears.push(newGear);
+          seen.add(cleanU);
+          usedUrls.add(cleanU);
+          innerFactCount++;
+          addedInnerFact++;
+          console.log(` ➕ INNER FACT(楽天)自動補充: [${gearType}] ${newGear.title} (¥${s.price.toLocaleString()})`);
+        }
+      } catch { /* ignore */ }
+    }
+  }
+
+  return { addedRunplus, addedInnerFact };
+}
+
 /** 毎朝の新規特価品自動探索 ＆ ローテーション入れ替えエンジン */
 async function discoverAndRotateDeals(currentGears) {
   console.log('\n🔍 [毎朝自動実行] 全ジャンルの新着・在庫あり特価品を探索＆入れ替えします...');
@@ -1591,6 +1775,9 @@ async function main() {
   const disc = await discoverAndRotateDeals(aliveBasic);
   const alive = disc.gears;
 
+  // ★【必須提携パートナー補充】RUNPLUS 2品以上・INNER FACT(楽天) 2品以上を自動保証★
+  await ensurePartnerMinimums(alive, usedUrls);
+
   // カテゴリごとに isBestDeal を再計算（最大割引。同率は安い方）
   const byType = new Map();
   for (const g of alive) { g.isBestDeal = false; (byType.get(g.gearType) || byType.set(g.gearType, []).get(g.gearType)).push(g); }
@@ -1602,6 +1789,15 @@ async function main() {
     if (best && best.discountRate > 0) best.isBestDeal = true;
   }
   for (const t of origTypes) if (!byType.has(t)) problems.push(`${t}: 0品`);
+
+  const runplusCount = alive.filter(isRunplusGear).length;
+  const innerFactCount = alive.filter(isInnerFactRakutenGear).length;
+  if (runplusCount < MIN_RUNPLUS_GEARS) {
+    problems.push(`RUNPLUSおすすめ商品不足: ${runplusCount}品（最低${MIN_RUNPLUS_GEARS}品必要）`);
+  }
+  if (innerFactCount < MIN_INNERFACT_GEARS) {
+    problems.push(`INNER FACT(楽天)おすすめ商品不足: ${innerFactCount}品（最低${MIN_INNERFACT_GEARS}品必要）`);
+  }
 
   for (const g of alive) {
     const syncedBody = syncDescriptionWithPrice(g, g.price, g.originalPrice, g.discountRate);
