@@ -334,6 +334,19 @@ export const EventDetailModal: React.FC<EventDetailModalProps> = ({ event, deals
                 </a>
               )}
 
+              {/* TRAVEL ROUTE HUB 交通・宿泊ルート比較ボタン */}
+              <a
+                href={getTravelRouteHubUrl(event)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="py-2.5 sm:py-3 px-3.5 sm:px-4 rounded-xl bg-gradient-to-r from-sky-600 to-blue-600 hover:from-sky-700 hover:to-blue-700 text-white border border-sky-400/40 text-xs sm:text-sm font-black flex items-center justify-center gap-1.5 transition-all shadow-sm hover:shadow-md hover:scale-[1.02]"
+                title={`TRAVEL ROUTE HUBで「${event.venue?.name || event.prefecture}」への交通・宿泊ルート（飛行機・新幹線・バス・車）を比較`}
+              >
+                <Navigation className="w-4 h-4 shrink-0" />
+                <span>交通・宿泊ルートを比較</span>
+                <ExternalLink className="w-3 h-3 text-sky-200 shrink-0" />
+              </a>
+
               {event.links.review && (
                 <a
                   href={event.links.review}
