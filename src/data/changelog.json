@@ -1,5 +1,14 @@
 [
   {
+    "id": "deal-add-gear-ledlenser-h8r_se-2026-11-30",
+    "date": "2026-11-30",
+    "time": "07:01",
+    "type": "deal_added",
+    "title": "新着特価ギア発掘: LEDLENSER H8R SE｜158g・交換式18650充電池の公式限定ヘッ",
+    "detail": "実測 25%OFF の特価品を追加・入替しました",
+    "gearId": "gear-ledlenser-h8r_se"
+  },
+  {
     "id": "ev-sync-2026-11-30",
     "date": "2026-11-30",
     "time": "06:32",
@@ -875,14 +884,5 @@
     "title": "申込リンク修正: 第1回 備中とと道トレイルラン 2027（岡山・笠岡〜高梁吹屋 57km）",
     "detail": "トップページ/過去ページを最新申込ページへ修正",
     "eventId": "bitchu-totomichi-trail-2027"
-  },
-  {
-    "id": "fix-ent-taiki-seaside-trail-2027-2026-11-13",
-    "date": "2026-11-13",
-    "time": "21:45",
-    "type": "link_fixed",
-    "title": "申込リンク修正: 大紀町シーサイドトレイル 2027（三重・熊野灘オーシャントレイル 23km/14km）",
-    "detail": "トップページ/過去ページを最新申込ページへ修正",
-    "eventId": "taiki-seaside-trail-2027"
   }
 ]
