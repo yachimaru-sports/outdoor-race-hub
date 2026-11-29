@@ -10,6 +10,7 @@ import {
   formatDeadlineSlash,
   formatPeriodSlash,
   getGoogleMapsUrl,
+  getTravelRouteHubUrl,
   getEventFreshnessBadge,
 } from '../utils/helpers';
 import { LinkButton } from './LinkButton';
@@ -18,6 +19,7 @@ import {
   Calendar,
   Clock,
   MapPin,
+  Navigation,
   TrendingUp,
   Globe,
   FileEdit,
@@ -231,8 +233,8 @@ export const EventCardView: React.FC<EventCardViewProps> = ({
                   })}
               </div>
 
-              {/* エリア表示（クリックでGoogleマップの集合場所へ直行） */}
-              <div className="mt-2 text-xs sm:text-sm">
+              {/* エリア表示（クリックでGoogleマップの集合場所へ直行） ＆ TRAVEL ROUTE HUBリンク */}
+              <div className="mt-2 flex flex-wrap items-center gap-2 text-xs sm:text-sm">
                 <a
                   href={getGoogleMapsUrl(event)}
                   target="_blank"
@@ -253,6 +255,19 @@ export const EventCardView: React.FC<EventCardViewProps> = ({
                     ({event.region}地方)
                   </span>
                   <ExternalLink className="w-3 h-3 text-slate-400 group-hover/map:text-teal-600 shrink-0" />
+                </a>
+
+                <a
+                  href={getTravelRouteHubUrl(event)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={(e) => e.stopPropagation()}
+                  className="inline-flex items-center gap-1 text-[11px] font-black text-sky-800 dark:text-sky-200 bg-sky-50 dark:bg-sky-950/60 hover:bg-sky-100 dark:hover:bg-sky-900/60 px-2 py-0.5 rounded-md border border-sky-300 dark:border-sky-700 shrink-0 transition-all hover:scale-105 shadow-2xs group/travel cursor-pointer"
+                  title={`TRAVEL ROUTE HUBで「${event.venue?.name || event.prefecture}」への交通・宿泊ルート（飛行機・新幹線・バス・車）を比較`}
+                >
+                  <Navigation className="w-3 h-3 text-sky-600 dark:text-sky-400 group-hover/travel:rotate-45 transition-transform shrink-0" />
+                  <span>交通・宿ルート</span>
+                  <ExternalLink className="w-2.5 h-2.5 text-sky-500/70 group-hover/travel:text-sky-600 shrink-0" />
                 </a>
               </div>
 

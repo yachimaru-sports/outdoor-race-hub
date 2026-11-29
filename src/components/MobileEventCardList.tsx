@@ -10,12 +10,14 @@ import {
   formatEventDateSlash,
   formatPeriodSlash,
   getGoogleMapsUrl,
+  getTravelRouteHubUrl,
   getEventFreshnessBadge,
 } from '../utils/helpers';
 import {
   Calendar,
   Clock,
   MapPin,
+  Navigation,
   Bookmark,
   Backpack,
   ChevronDown,
@@ -224,18 +226,32 @@ export const MobileEventCardList: React.FC<MobileEventCardListProps> = ({
                 </div>
               </div>
 
-              {/* エリア＆マップリンク ＋ 特徴タグ */}
+              {/* エリア＆マップリンク ＋ 交通・宿 ＋ 特徴タグ */}
               <div className="flex flex-wrap items-center justify-between gap-1.5 pt-0.5">
-                <a
-                  href={getGoogleMapsUrl(event)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-xs font-black text-slate-800 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 px-2.5 py-1 rounded-lg border border-slate-300 dark:border-slate-700"
-                >
-                  <MapPin className="w-3.5 h-3.5 text-teal-700 dark:text-teal-400" />
-                  <span>{event.prefecture} ({event.region})</span>
-                  <ExternalLink className="w-2.5 h-2.5 opacity-60" />
-                </a>
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <a
+                    href={getGoogleMapsUrl(event)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 text-xs font-black text-slate-800 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 px-2 py-1 rounded-lg border border-slate-300 dark:border-slate-700"
+                  >
+                    <MapPin className="w-3.5 h-3.5 text-teal-700 dark:text-teal-400" />
+                    <span>{event.prefecture} ({event.region})</span>
+                    <ExternalLink className="w-2.5 h-2.5 opacity-60" />
+                  </a>
+
+                  <a
+                    href={getTravelRouteHubUrl(event)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 text-[11px] font-black text-sky-800 dark:text-sky-200 bg-sky-50 dark:bg-sky-950/60 hover:bg-sky-100 dark:hover:bg-sky-900/60 px-2 py-1 rounded-lg border border-sky-300 dark:border-sky-700 shrink-0"
+                    title={`TRAVEL ROUTE HUBで「${event.venue?.name || event.prefecture}」への交通・宿泊ルートを比較`}
+                  >
+                    <Navigation className="w-3 h-3 text-sky-600 dark:text-sky-400" />
+                    <span>交通・宿</span>
+                    <ExternalLink className="w-2.5 h-2.5 opacity-60" />
+                  </a>
+                </div>
 
                 <div className="flex flex-wrap items-center gap-1">
                   {event.elements?.slice(0, 3).map((el) => {
