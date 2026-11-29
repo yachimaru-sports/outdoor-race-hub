@@ -9,6 +9,7 @@ import {
   ENTRY_STATUS_CONFIG,
   buildRakutenSearchAffiliateUrl,
   getGoogleMapsUrl,
+  getTravelRouteHubUrl,
   formatPrice,
   formatTableDateRange,
   formatEventDateRange,
@@ -24,6 +25,7 @@ import {
   FileEdit,
   TrendingUp,
   MapPin,
+  Navigation,
   Bookmark,
   Calendar,
   Clock,
@@ -387,6 +389,18 @@ export const EventTableView: React.FC<EventTableViewProps> = ({
                           <MapPin className="w-3 h-3 text-teal-600 dark:text-teal-400 group-hover/map:text-red-500 transition-colors shrink-0" />
                           <span>{event.prefecture}</span>
                           <ExternalLink className="w-2.5 h-2.5 text-teal-500/70 group-hover/map:text-teal-600 shrink-0" />
+                        </a>
+
+                        <a
+                          href={getTravelRouteHubUrl(event)}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 text-[11px] font-black text-sky-800 dark:text-sky-200 bg-sky-50 dark:bg-sky-950/60 hover:bg-sky-100 dark:hover:bg-sky-900/60 px-2 py-0.5 rounded-md border border-sky-300 dark:border-sky-700 shrink-0 transition-all hover:scale-105 shadow-2xs group/travel cursor-pointer"
+                          title={`TRAVEL ROUTE HUBで「${event.venue?.name || event.prefecture}」への交通・宿泊ルート（飛行機・新幹線・バス・車）を比較`}
+                        >
+                          <Navigation className="w-3 h-3 text-sky-600 dark:text-sky-400 group-hover/travel:rotate-45 transition-transform shrink-0" />
+                          <span>交通・宿ルート</span>
+                          <ExternalLink className="w-2.5 h-2.5 text-sky-500/70 group-hover/travel:text-sky-600 shrink-0" />
                         </a>
 
                         {/* 短縮された競技特徴バッジ（読図、MTB、山岳、ロゲ、1日等） */}

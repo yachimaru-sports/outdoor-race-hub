@@ -516,6 +516,55 @@ export function getEventFreshnessBadge(event: { added_at?: string; updated_at?: 
   return null;
 }
 
+/**
+ * 大会情報からTRAVEL ROUTE HUB（交通・宿泊ルート比較）URLを生成
+ * - 目的地（to / toPref / toLat / toLng）
+ * - 開催日（date）
+ * - 大会名（event）
+ * を自動セットして一発で遠征計画画面を開く
+ */
+export function getTravelRouteHubUrl(event: {
+  title: string;
+  date?: string;
+  prefecture: string;
+  venue?: { name?: string; address?: string; lat?: number; lng?: number; mapQuery?: string };
+}): string {
+  const baseUrl = 'https://yachimaru-sports.github.io/travel-route-hub/';
+  const params = new URLSearchParams();
+
+  // 1. 目的地名（会場名があれば会場名、なければ都道府県名）
+  const destName = event.venue?.name?.trim() || event.prefecture;
+  params.set('to', destName);
+  if (event.prefecture) {
+    params.set('toPref', event.prefecture);
+  }
+  if (event.venue?.lat && event.venue?.lng) {
+    params.set('toLat', event.venue.lat.toFixed(4));
+    params.set('toLng', event.venue.lng.toFixed(4));
+  }
+
+  // 2. 開催日（YYYY-MM-DDに正規化）
+  if (event.date) {
+    const raw = event.date.split(/[(（~～]/)[0].trim().replace(/\//g, '-');
+    const parts = raw.split('-');
+    if (parts.length === 3) {
+      const y = parts[0];
+      const m = parts[1].padStart(2, '0');
+      const d = parts[2].padStart(2, '0');
+      if (y.length === 4) {
+        params.set('date', `${y}-${m}-${d}`);
+      }
+    }
+  }
+
+  // 3. 大会名
+  if (event.title) {
+    params.set('event', event.title.slice(0, 80));
+  }
+
+  return `${baseUrl}?${params.toString()}`;
+}
+
 export interface CalendarEventInput {
   id?: string;
   title: string;
