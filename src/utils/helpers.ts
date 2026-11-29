@@ -565,6 +565,75 @@ export function getTravelRouteHubUrl(event: {
   return `${baseUrl}?${params.toString()}`;
 }
 
+/**
+ * TRAVEL ROUTE HUBを開く、または既に開いている場合は既存タブを同期更新してフォーカス
+ * - 同一オリジン（yachimaru-sports.github.io）のBroadcastChannelおよびlocalStorageで即時通信
+ * - 名前付きウィンドウ（travel_route_hub_window）で開き、既存タブへフォーカスを遷移
+ */
+export function openOrSyncTravelRouteHub(
+  event: {
+    title: string;
+    date?: string;
+    prefecture: string;
+    venue?: { name?: string; address?: string; lat?: number; lng?: number; mapQuery?: string };
+  },
+  e?: React.MouseEvent
+): void {
+  if (e) {
+    e.preventDefault();
+    e.stopPropagation();
+  }
+
+  const url = getTravelRouteHubUrl(event);
+  const destName = event.venue?.name?.trim() || event.prefecture;
+  const rawDate = event.date ? event.date.split(/[(（~～]/)[0].trim().replace(/\//g, '-') : '';
+  const parts = rawDate.split('-');
+  const normDate =
+    parts.length === 3 && parts[0].length === 4
+      ? `${parts[0]}-${parts[1].padStart(2, '0')}-${parts[2].padStart(2, '0')}`
+      : '';
+
+  const payload = {
+    type: 'TRAVEL_ROUTE_SYNC',
+    url,
+    to: destName,
+    toPref: event.prefecture,
+    toLat: event.venue?.lat,
+    toLng: event.venue?.lng,
+    date: normDate,
+    event: event.title,
+    timestamp: Date.now(),
+  };
+
+  // 1. BroadcastChannel（開いている同一オリジンのタブへ即時通信）
+  try {
+    if (typeof BroadcastChannel !== 'undefined') {
+      const bc = new BroadcastChannel('travel_route_sync_channel');
+      bc.postMessage(payload);
+      setTimeout(() => bc.close(), 100);
+    }
+  } catch (err) {
+    console.warn('BroadcastChannel sync failed:', err);
+  }
+
+  // 2. localStorage（ストレージイベントによる同一オリジンバックアップ同期）
+  try {
+    localStorage.setItem('travel_route_sync_payload', JSON.stringify(payload));
+  } catch (err) {
+    console.warn('localStorage sync failed:', err);
+  }
+
+  // 3. window.open で名前付きウィンドウ（travel_route_hub_window）を開く／フォーカス
+  try {
+    const win = window.open(url, 'travel_route_hub_window');
+    if (win) {
+      win.focus();
+    }
+  } catch {
+    window.location.href = url;
+  }
+}
+
 export interface CalendarEventInput {
   id?: string;
   title: string;
