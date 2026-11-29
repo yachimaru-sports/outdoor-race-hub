@@ -14,6 +14,7 @@ import {
   formatPrice,
   getGoogleMapsUrl,
   getTravelRouteHubUrl,
+  openOrSyncTravelRouteHub,
 } from '../utils/helpers';
 import { CalendarAddButton } from './CalendarAddButton';
 import {
@@ -211,7 +212,7 @@ export const EventDetailModal: React.FC<EventDetailModalProps> = ({ event, deals
               <a
                 href={getTravelRouteHubUrl(event)}
                 target="travel_route_hub_window"
-                rel="noopener noreferrer"
+                onClick={(e) => openOrSyncTravelRouteHub(event, e)}
                 className="inline-flex items-center gap-1 text-xs font-black text-sky-800 dark:text-sky-200 bg-sky-50 dark:bg-sky-950/60 hover:bg-sky-100 dark:hover:bg-sky-900/60 px-2.5 py-1 rounded-lg border border-sky-300 dark:border-sky-700 shrink-0 transition-all hover:scale-105 shadow-2xs group/travel cursor-pointer"
                 title={`TRAVEL ROUTE HUBで「${event.venue?.name || event.prefecture}」への交通・宿泊ルート（飛行機・新幹線・バス・車）を比較`}
               >
@@ -338,7 +339,7 @@ export const EventDetailModal: React.FC<EventDetailModalProps> = ({ event, deals
               <a
                 href={getTravelRouteHubUrl(event)}
                 target="travel_route_hub_window"
-                rel="noopener noreferrer"
+                onClick={(e) => openOrSyncTravelRouteHub(event, e)}
                 className="py-2.5 sm:py-3 px-3.5 sm:px-4 rounded-xl bg-gradient-to-r from-sky-600 to-blue-600 hover:from-sky-700 hover:to-blue-700 text-white border border-sky-400/40 text-xs sm:text-sm font-black flex items-center justify-center gap-1.5 transition-all shadow-sm hover:shadow-md hover:scale-[1.02]"
                 title={`TRAVEL ROUTE HUBで「${event.venue?.name || event.prefecture}」への交通・宿泊ルート（飛行機・新幹線・バス・車）を比較`}
               >
