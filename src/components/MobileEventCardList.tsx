@@ -242,7 +242,7 @@ export const MobileEventCardList: React.FC<MobileEventCardListProps> = ({
 
                   <a
                     href={getTravelRouteHubUrl(event)}
-                    target="_blank"
+                    target="travel_route_hub_window"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1 text-[11px] font-black text-sky-800 dark:text-sky-200 bg-sky-50 dark:bg-sky-950/60 hover:bg-sky-100 dark:hover:bg-sky-900/60 px-2 py-1 rounded-lg border border-sky-300 dark:border-sky-700 shrink-0"
                     title={`TRAVEL ROUTE HUBで「${event.venue?.name || event.prefecture}」への交通・宿泊ルートを比較`}

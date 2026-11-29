@@ -259,7 +259,7 @@ export const EventCardView: React.FC<EventCardViewProps> = ({
 
                 <a
                   href={getTravelRouteHubUrl(event)}
-                  target="_blank"
+                  target="travel_route_hub_window"
                   rel="noopener noreferrer"
                   onClick={(e) => e.stopPropagation()}
                   className="inline-flex items-center gap-1 text-[11px] font-black text-sky-800 dark:text-sky-200 bg-sky-50 dark:bg-sky-950/60 hover:bg-sky-100 dark:hover:bg-sky-900/60 px-2 py-0.5 rounded-md border border-sky-300 dark:border-sky-700 shrink-0 transition-all hover:scale-105 shadow-2xs group/travel cursor-pointer"
