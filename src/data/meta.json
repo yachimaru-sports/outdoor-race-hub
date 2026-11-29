@@ -1,6 +1,6 @@
 {
-  "last_updated_at": "2026-11-29T22:01:28.081Z",
-  "events_count": 202,
+  "last_updated_at": "2026-11-29T22:28:10.117Z",
+  "events_count": 203,
   "deals_count": 37,
   "gears_count": 71,
   "sync_source": "Google Sheets & Rakuten API Automated Sync",
@@ -8,40 +8,48 @@
   "gear_removed": [],
   "run_summary": {
     "updated_date": "2026-11-30",
-    "updated_time": "07:01",
-    "events_added": 0,
-    "events_updated": 7,
-    "event_changes": [],
+    "updated_time": "07:26",
+    "events_added": 1,
+    "events_updated": 13,
+    "event_changes": [
+      "新着: 荒滝SAMURAIトレイル 2027（山口県） (2027-02-27)"
+    ],
     "events_date_fixed": 0,
     "events_archived": 11,
     "links_fixed": 0,
     "links_removed": 2,
-    "deals_added": 1,
+    "deals_added": 0,
     "price_drops": 0,
-    "gears_checked": 70,
-    "gears_verified_today": 70,
+    "gears_checked": 71,
+    "gears_verified_today": 7,
     "gears_sold_out_removed": 0,
-    "gears_price_updated": 1,
-    "gears_unverified_waf": 0,
-    "gear_changes": [
-      "追加/入替: LEDLENSER H8R SE｜158g・交換式18650充電 (25%OFF)"
-    ]
+    "gears_price_updated": 0,
+    "gears_unverified_waf": 64,
+    "gear_changes": []
   },
   "daily_hero": {
     "date": "2026-11-30",
-    "event_id": "trjp-ushimatsuyama-skyrace-winter-2026",
-    "event_title": "牛松山スカイレース冬 2026（京都府）",
-    "event_date": "2026-12-13",
-    "place_label": "京都府・保津川",
+    "event_id": "trjp-imuta-trail-2026",
+    "event_title": "藺牟田池外輪山トレイル 2026（鹿児島県）",
+    "event_date": "2026-12-19",
+    "place_label": "鹿児島県・藺牟田池",
     "image": "hero-bg/daily-featured.jpg",
     "source_type": "wikimedia_commons",
-    "license": "CC BY 2.0",
-    "author": "GanMed64",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Hozukyo_(6364410167).jpg",
+    "license": "CC BY 4.0",
+    "author": "Σ64",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Shiratani_Unsui_Gorge_18.jpg",
     "ai_verified": true,
-    "ai_reason": "保津川の美しい渓谷美が大会の雰囲気に合致",
-    "updated_at": "2026-11-29T21:35:10.216Z",
+    "ai_reason": "鹿児島らしい美しい苔むした森の景色でトレランに最適",
+    "updated_at": "2026-11-29T22:28:26.976Z",
     "recent_history": [
+      {
+        "date": "2026-11-30",
+        "event_id": "trjp-imuta-trail-2026",
+        "place_label": "鹿児島県・藺牟田池",
+        "prefecture": "鹿児島県",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Shiratani_Unsui_Gorge_18.jpg",
+        "image": "hero-bg/daily-featured.jpg"
+      },
       {
         "date": "2026-11-30",
         "event_id": "trjp-ushimatsuyama-skyrace-winter-2026",
