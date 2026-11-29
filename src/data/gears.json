@@ -25,7 +25,7 @@
     "imageUrl": "https://shop.r10s.jp/yamaotoko/cabinet/hijklmnop-26/1162710-bhlt-1.jpg",
     "badge": "30%OFF 特価",
     "isBestDeal": false,
-    "priceVerifiedAt": "2026-11-29T22:00:05.694Z",
+    "priceVerifiedAt": "2026-11-29T22:26:01.893Z",
     "lowest30d": 19250,
     "prevPrice": 27500
   },
@@ -55,7 +55,7 @@
     "dealUrl": "https://item.rakuten.co.jp/beacle/523-1162710-dcbk",
     "imageUrl": "https://shop.r10s.jp/beacle/cabinet/image0054/523-1162710-dcbk-000.jpg",
     "badge": "30%OFF 特価",
-    "priceVerifiedAt": "2026-11-29T22:00:05.737Z",
+    "priceVerifiedAt": "2026-11-29T22:26:01.940Z",
     "isBestDeal": false,
     "lowest30d": 19250
   },
@@ -116,7 +116,7 @@
     "imageUrl": "https://shop.r10s.jp/apworld/cabinet/cm/2605a/actskn4set_01.jpg",
     "badge": "定番おすすめ",
     "isBestDeal": false,
-    "priceVerifiedAt": "2026-11-29T22:00:05.738Z",
+    "priceVerifiedAt": "2026-11-29T22:26:01.942Z",
     "lowest30d": 13200
   },
   {
@@ -1713,7 +1713,7 @@
     "imageUrl": "https://baseec-img-mng.akamaized.net/images/item/origin/d5b062779eb5a1adcdfccd0d9eb70338.jpg?imformat=generic&q=90&im=Resize,width=1200,type=normal",
     "badge": "20%OFF 特価",
     "isBestDeal": false,
-    "priceVerifiedAt": "2026-11-29T22:00:10.555Z",
+    "priceVerifiedAt": "2026-11-29T22:26:14.294Z",
     "prevPrice": 18700,
     "lowest30d": 14960
   },
@@ -1750,7 +1750,7 @@
     "imageUrl": "https://baseec-img-mng.akamaized.net/images/item/origin/3e511246cb2a80d3fd29db87fb8941d8.jpg?imformat=generic&q=90&im=Resize,width=1200,type=normal",
     "badge": "20%OFF 特価",
     "isBestDeal": false,
-    "priceVerifiedAt": "2026-11-29T22:00:10.572Z",
+    "priceVerifiedAt": "2026-11-29T22:26:14.404Z",
     "lowest30d": 6336
   },
   {
@@ -1936,7 +1936,7 @@
     "imageUrl": "https://cdn.shopify.com/s/files/1/0527/0434/6269/files/HF6R_SIGNATURE_black_502799_standard_laying_700.jpg?v=1771291615",
     "badge": "定番おすすめ",
     "isBestDeal": false,
-    "priceVerifiedAt": "2026-11-29T22:00:11.412Z",
+    "priceVerifiedAt": "2026-11-29T22:26:15.837Z",
     "lowest30d": 6050,
     "prevPrice": 6050
   },
@@ -2149,6 +2149,7 @@
     "imageUrl": "https://cdn.shopify.com/s/files/1/0527/0434/6269/products/H8R-SE_standard_laying_700.jpg?v=1655874689",
     "badge": "🔥 25%OFF 最安特価",
     "isBestDeal": true,
-    "priceVerifiedAt": "2026-11-29T22:00:27.011Z"
+    "priceVerifiedAt": "2026-11-29T22:26:18.107Z",
+    "lowest30d": 9900
   }
 ]
