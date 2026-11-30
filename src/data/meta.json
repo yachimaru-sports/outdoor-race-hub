@@ -1,28 +1,32 @@
 {
-  "last_updated_at": "2026-11-30T21:41:58.791Z",
+  "last_updated_at": "2026-11-30T22:01:36.411Z",
   "events_count": 206,
-  "deals_count": 36,
-  "gears_count": 70,
+  "deals_count": 37,
+  "gears_count": 69,
   "sync_source": "Google Sheets & Rakuten API Automated Sync",
   "gear_sync_source": "refresh_gears.mjs (自己修復・在庫/実売価格実測・公式定価厳格照合・画像HTTP200検証済)",
   "gear_removed": [
     {
-      "id": "gear-trail-shoes-speedgoat2",
+      "id": "gear-cycle-light-cateye-ampp500",
       "status": "sold_out",
-      "reason": "Gemini検索で売り切れ検知 / 代替在庫あり商品が見つからず除外"
+      "reason": "売り切れ検知(item_status=sold-out) / 代替在庫あり商品が見つからず除外"
     }
   ],
   "run_summary": {
     "updated_date": "2026-12-01",
-    "updated_time": "06:41",
-    "deals_added": 0,
-    "price_drops": 0,
-    "gears_checked": 71,
-    "gears_verified_today": 9,
+    "updated_time": "07:01",
+    "deals_added": 1,
+    "price_drops": 2,
+    "gears_checked": 70,
+    "gears_verified_today": 69,
     "gears_sold_out_removed": 1,
     "gears_price_updated": 2,
-    "gears_unverified_waf": 61,
-    "gear_changes": [],
+    "gears_unverified_waf": 0,
+    "gear_changes": [
+      "追加/入替: セールsale 最大30％OFF ザ・ノース・フェイス メンズ  (30%OFF)",
+      "値下げ: EXPED クラウドバースト9 (完全防水ロールトップ・ (¥9,900→¥7,590)",
+      "値下げ: Black Diamond ディスタンスZ ピューター  (¥17,050→¥14,322)"
+    ],
     "events_added": 5,
     "events_updated": 14,
     "event_changes": [
