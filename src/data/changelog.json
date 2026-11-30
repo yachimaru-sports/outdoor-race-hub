@@ -1,5 +1,58 @@
 [
   {
+    "id": "ev-sync-2026-12-01",
+    "date": "2026-12-01",
+    "time": "06:41",
+    "type": "event_updated",
+    "title": "大会データ定期検証完了（掲載 206 件）",
+    "detail": "開催日修正 0 件 / 終了大会アーカイブ 2 件 / リンク修正 0 件 / ステータス更新 9 件"
+  },
+  {
+    "id": "portal-add-trjp-shioya-sanzan-100mile-2027-2026-12-01",
+    "date": "2026-12-01",
+    "time": "06:41",
+    "type": "event_added",
+    "title": "新着大会追加: 塩屋三山100mile by NOT12 2027（兵庫県）",
+    "detail": "兵庫県 / 2027-01-16（トレイルランナー.JP）",
+    "eventId": "trjp-shioya-sanzan-100mile-2027"
+  },
+  {
+    "id": "portal-add-trjp-super-ashidajo-2027-2026-12-01",
+    "date": "2026-12-01",
+    "time": "06:41",
+    "type": "event_added",
+    "title": "新着大会追加: 超芦田城 2027（兵庫県）",
+    "detail": "兵庫県 / 2027-01-09（トレイルランナー.JP）",
+    "eventId": "trjp-super-ashidajo-2027"
+  },
+  {
+    "id": "portal-add-trjp-winter-tamba-no-marking-race-2027-2026-12-01",
+    "date": "2026-12-01",
+    "time": "06:41",
+    "type": "event_added",
+    "title": "新着大会追加: WINTER TAMBA NO MARKING RACE 2027（兵庫県）",
+    "detail": "兵庫県 / 2027-02-27（トレイルランナー.JP）",
+    "eventId": "trjp-winter-tamba-no-marking-race-2027"
+  },
+  {
+    "id": "portal-add-trjp-kouzanji-round-traverse-2027-2026-12-01",
+    "date": "2026-12-01",
+    "time": "06:41",
+    "type": "event_added",
+    "title": "新着大会追加: 高山寺ラウンドトラバース 2027（兵庫県）",
+    "detail": "兵庫県 / 2027-03-20（トレイルランナー.JP）",
+    "eventId": "trjp-kouzanji-round-traverse-2027"
+  },
+  {
+    "id": "portal-add-trjp-setouchi-island-trail-2027-2026-12-01",
+    "date": "2026-12-01",
+    "time": "06:41",
+    "type": "event_added",
+    "title": "新着大会追加: 瀬戸内アイランドトレイル in 呉・とびしま 2027（広島県）",
+    "detail": "広島県 / 2027-04-18（トレイルランナー.JP）",
+    "eventId": "trjp-setouchi-island-trail-2027"
+  },
+  {
     "id": "ev-sync-2026-11-30",
     "date": "2026-11-30",
     "time": "07:26",
@@ -830,59 +883,5 @@
     "title": "新着特価ギア発掘: セールsale 最大65％OFF ザ・ノース・フェイス メンズ レディース エン",
     "detail": "実測 56%OFF の特価品を追加・入替しました",
     "gearId": "gear-deal-mwez80xm-us59"
-  },
-  {
-    "id": "price-drop-gear-trail-bivvy-sol-escape-2026-11-13",
-    "date": "2026-11-13",
-    "time": "21:52",
-    "type": "price_drop",
-    "title": "値下げ検知: SOL エスケープヴィヴィ (12416 / 成人男性対応サイズ)",
-    "detail": "¥11,440 → ¥10,010",
-    "gearId": "gear-trail-bivvy-sol-escape"
-  },
-  {
-    "id": "ev-next-2027-b8mw9c-2027-2026-11-13",
-    "date": "2026-11-13",
-    "time": "21:45",
-    "type": "event_updated",
-    "title": "次回開催決定: 周防大島ウルトラマラニック2027",
-    "detail": "開催日 2027-04-18（公式/申込ページで日程・リンク確認済み）",
-    "eventId": "2027-b8mw9c-2027"
-  },
-  {
-    "id": "fix-ent-kakamigahara-alps-panorama-trail-2027-2026-11-13",
-    "date": "2026-11-13",
-    "time": "21:45",
-    "type": "link_fixed",
-    "title": "申込リンク修正: 第10回 各務原アルプスパノラマトレイルラン 2027（岐阜・36km/15km）",
-    "detail": "トップページ/過去ページを最新申込ページへ修正",
-    "eventId": "kakamigahara-alps-panorama-trail-2027"
-  },
-  {
-    "id": "fix-ent-chase-the-sun-japan-2027-2026-11-13",
-    "date": "2026-11-13",
-    "time": "21:45",
-    "type": "link_fixed",
-    "title": "申込リンク修正: CHASE THE SUN JAPAN 2027（東京湾〜静岡沼津 250km/225km）",
-    "detail": "トップページ/過去ページを最新申込ページへ修正",
-    "eventId": "chase-the-sun-japan-2027"
-  },
-  {
-    "id": "fix-ent-the-peaks-r20-myoko2-2027-2026-11-13",
-    "date": "2026-11-13",
-    "time": "21:45",
-    "type": "link_fixed",
-    "title": "申込リンク修正: The PEAKS ラウンド20 妙高2 2027（新潟・長野 228km/209km）",
-    "detail": "トップページ/過去ページを最新申込ページへ修正",
-    "eventId": "the-peaks-r20-myoko2-2027"
-  },
-  {
-    "id": "fix-ent-ise-toba-shima-cycle-2027-2026-11-13",
-    "date": "2026-11-13",
-    "time": "21:45",
-    "type": "link_fixed",
-    "title": "申込リンク修正: 第2回 伊勢鳥羽志摩リアス式チャリフェス 2027（三重・92km/62km）",
-    "detail": "トップページ/過去ページを最新申込ページへ修正",
-    "eventId": "ise-toba-shima-cycle-2027"
   }
 ]

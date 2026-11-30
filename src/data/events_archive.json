@@ -7300,5 +7300,126 @@
     "added_at": "2026-11-20",
     "date_verified_at": "2026-11-26",
     "archived_at": "2026-11-30"
+  },
+  {
+    "id": "spoen-cycle-106144",
+    "category": "cycling",
+    "subCategory": "ロングライド (50km以上)",
+    "elements": [
+      "ロングライド"
+    ],
+    "title": "白神山地一周シライチ一周キャンペーン2026",
+    "date": "2026-11-26",
+    "end_date": "2026-11-30",
+    "month": 11,
+    "region": "東北",
+    "prefecture": "青森県",
+    "distance_km": 300,
+    "elevation_m": 0,
+    "entry_status": "closed",
+    "entry_fee": "詳細はエントリーページを確認",
+    "links": {
+      "official": "https://www.sportsentry.ne.jp/event/t/106144",
+      "entry": "https://www.sportsentry.ne.jp/event/t/106144",
+      "review": null,
+      "sns": null,
+      "verified": true,
+      "verified_at": "2026-11-30"
+    },
+    "mandatory_gear": [
+      {
+        "name": "JCF公認ヘルメット＆グローブ",
+        "category": "ギア"
+      },
+      {
+        "name": "前後ライト（フロント・テール）・リフレクター",
+        "category": "ライト"
+      },
+      {
+        "name": "携帯工具・パンク修理キット・ボトル",
+        "category": "ギア"
+      },
+      {
+        "name": "防寒ウインドブレーカー・レインウェア",
+        "category": "ウェア"
+      }
+    ],
+    "venue": {
+      "name": "青森県 【青森県・秋田県】白神山地",
+      "address": "青森県",
+      "mapQuery": "青森県 白神山地一周シライチ一周キャンペーン2026",
+      "lat": 40.517,
+      "lng": 140.15,
+      "coordPrecision": "exact"
+    },
+    "source": {
+      "portalName": "スポエンCYCLE",
+      "portalUrl": "https://cycle.spoen.jp/"
+    },
+    "added_at": "2026-11-20",
+    "date_verified_at": "2026-11-26",
+    "archived_at": "2026-12-01"
+  },
+  {
+    "id": "spoen-cycle-102706",
+    "category": "cycling",
+    "subCategory": "ブルベ (BRM/AJ)",
+    "elements": [
+      "ブルベ",
+      "ロングライド"
+    ],
+    "title": "2026BRM（AJ千葉）",
+    "date": "2026-11-26",
+    "end_date": "2026-11-30",
+    "month": 11,
+    "region": "関東",
+    "prefecture": "千葉県",
+    "distance_km": 600,
+    "elevation_m": 0,
+    "entry_status": "closed",
+    "entry_start_date": "2025-10-15",
+    "entry_deadline": "2026-11-07",
+    "entry_fee": "詳細はエントリーページを確認",
+    "links": {
+      "official": "https://www.sportsentry.ne.jp/event/t/102706",
+      "entry": "https://www.sportsentry.ne.jp/event/t/102706",
+      "review": null,
+      "sns": null,
+      "verified": true,
+      "verified_at": "2026-11-30"
+    },
+    "mandatory_gear": [
+      {
+        "name": "JCF公認ヘルメット＆グローブ",
+        "category": "ギア"
+      },
+      {
+        "name": "前後ライト（フロント・テール）・リフレクター",
+        "category": "ライト"
+      },
+      {
+        "name": "携帯工具・パンク修理キット・ボトル",
+        "category": "ギア"
+      },
+      {
+        "name": "防寒ウインドブレーカー・レインウェア",
+        "category": "ウェア"
+      }
+    ],
+    "venue": {
+      "name": "千葉県",
+      "address": "千葉県",
+      "mapQuery": "千葉県 2026BRM（AJ千葉）",
+      "lat": 35.60456,
+      "lng": 140.12315,
+      "coordPrecision": "city"
+    },
+    "source": {
+      "portalName": "スポエンCYCLE",
+      "portalUrl": "https://cycle.spoen.jp/"
+    },
+    "added_at": "2026-11-26",
+    "date_verified_at": "2026-11-26",
+    "archived_at": "2026-12-01"
   }
 ]
