@@ -25,39 +25,9 @@
     "imageUrl": "https://shop.r10s.jp/yamaotoko/cabinet/hijklmnop-26/1162710-bhlt-1.jpg",
     "badge": "30%OFF 特価",
     "isBestDeal": false,
-    "priceVerifiedAt": "2026-11-29T22:26:01.893Z",
+    "priceVerifiedAt": "2026-11-30T21:40:26.848Z",
     "lowest30d": 19250,
     "prevPrice": 27500
-  },
-  {
-    "id": "gear-trail-shoes-speedgoat2",
-    "sports": [
-      "trail"
-    ],
-    "gearType": "トレランシューズ",
-    "matchKeywords": [
-      "トレランシューズ",
-      "シューズ",
-      "ホカ",
-      "HOKA",
-      "スピードゴート",
-      "厚底"
-    ],
-    "title": "HOKA ONE ONE SPEEDGOAT 2 (スピードゴート2 / 厚底クッション)",
-    "brand": "HOKA",
-    "standardTitle": "HOKAの代名詞・メガグリップ採用。100マイルやロングトレイルの疲労を大幅に軽減するクッションモデル。",
-    "standardUrl": "https://item.rakuten.co.jp/beacle/523-1162710-dcbk",
-    "dealKeyword": "HOKA スピードゴート",
-    "price": 19250,
-    "originalPrice": 27500,
-    "discountRate": 30,
-    "pointRate": 10,
-    "dealUrl": "https://item.rakuten.co.jp/beacle/523-1162710-dcbk",
-    "imageUrl": "https://shop.r10s.jp/beacle/cabinet/image0054/523-1162710-dcbk-000.jpg",
-    "badge": "30%OFF 特価",
-    "priceVerifiedAt": "2026-11-29T22:26:01.940Z",
-    "isBestDeal": false,
-    "lowest30d": 19250
   },
   {
     "id": "gear-deal-mwotkj1y-7hfi",
@@ -116,7 +86,7 @@
     "imageUrl": "https://shop.r10s.jp/apworld/cabinet/cm/2605a/actskn4set_01.jpg",
     "badge": "定番おすすめ",
     "isBestDeal": false,
-    "priceVerifiedAt": "2026-11-29T22:26:01.942Z",
+    "priceVerifiedAt": "2026-11-30T21:40:26.893Z",
     "lowest30d": 13200
   },
   {
@@ -145,7 +115,7 @@
     "dealUrl": "https://item.rakuten.co.jp/apworld/actskin12setw",
     "imageUrl": "https://shop.r10s.jp/apworld/cabinet/cm/2605b/actskin12setw_01.jpg",
     "badge": "定番おすすめ",
-    "priceVerifiedAt": "2026-11-29T22:00:06.355Z",
+    "priceVerifiedAt": "2026-11-30T21:40:40.224Z",
     "isBestDeal": false,
     "lowest30d": 15400
   },
@@ -166,20 +136,20 @@
     ],
     "title": "EXPED クラウドバースト9 (完全防水ロールトップ・小型超軽量ザック)",
     "brand": "EXPED",
-    "standardTitle": "【カテゴリ最安40%OFF】耐水圧10,000mm。突然の豪雨や渡渉があるアドベンチャーレースでも荷物をドライに保つ防水アタックパック。",
+    "standardTitle": "耐水圧10,000mm。突然の豪雨や渡渉があるアドベンチャーレースでも荷物をドライに保つ防水アタックパック。",
     "standardUrl": "https://item.rakuten.co.jp/sundaymountain/e05371-1",
     "dealKeyword": "EXPED クラウドバースト9",
-    "price": 7590,
+    "price": 9900,
     "originalPrice": 12650,
-    "discountRate": 40,
+    "discountRate": 22,
     "pointRate": 10,
     "dealUrl": "https://item.rakuten.co.jp/sundaymountain/e05371-1",
     "imageUrl": "https://shop.r10s.jp/sundaymountain/cabinet/item220/item_e05371_0.jpg",
-    "badge": "🔥 40%OFF 最安特価",
-    "priceVerifiedAt": "2026-11-29T22:00:06.357Z",
-    "isBestDeal": true,
+    "badge": "22%OFF 特価",
+    "priceVerifiedAt": "2026-11-30T21:40:40.226Z",
+    "isBestDeal": false,
     "lowest30d": 7590,
-    "prevPrice": 9900
+    "prevPrice": 7590
   },
   {
     "id": "gear-trail-poles-bd-distance-z",
@@ -197,20 +167,20 @@
     ],
     "title": "Black Diamond ディスタンスZ ピューター (高剛性アルミ折畳みポール)",
     "brand": "Black Diamond",
-    "standardTitle": "【カテゴリ最安40%OFF】岩場での突き刺しに強い高強度アルミ製3セクションZポール。耐久性重視の山岳アドベンチャーに最適。",
+    "standardTitle": "岩場での突き刺しに強い高強度アルミ製3セクションZポール。耐久性重視の山岳アドベンチャーに最適。",
     "standardUrl": "https://item.rakuten.co.jp/canpanera/b17227-1",
     "dealKeyword": "ブラックダイヤモンド ディスタンスZ",
-    "price": 14322,
+    "price": 17050,
     "originalPrice": 23870,
-    "discountRate": 40,
+    "discountRate": 29,
     "pointRate": 10,
     "dealUrl": "https://item.rakuten.co.jp/canpanera/b17227-1",
     "imageUrl": "https://shop.r10s.jp/canpanera/cabinet/item257/item_b17227-1_0.jpg",
-    "badge": "🔥 40%OFF 最安特価",
-    "isBestDeal": true,
-    "priceVerifiedAt": "2026-11-29T22:00:06.375Z",
+    "badge": "29%OFF 特価",
+    "isBestDeal": false,
+    "priceVerifiedAt": "2026-11-30T21:40:47.106Z",
     "lowest30d": 14322,
-    "prevPrice": 23870
+    "prevPrice": 14322
   },
   {
     "id": "gear-deal-mw92miiy-j7ad",
@@ -226,7 +196,7 @@
     ],
     "title": "ブラックダイヤモンド ディスタンス15 Black Diamond DISTANCE 15 BD56614 メンズ バッグ バックパック リュック トレランザック ランニング ファストハイク トレイルランニング 登山 通勤ラン トラベル おしゃれ キャンプ アウトドア",
     "brand": "Black Diamond",
-    "standardTitle": "【最新セール発掘】定価より30%OFF（¥9,207引き）。楽天市場の本日更新目玉特価品。",
+    "standardTitle": "【カテゴリ最安30%OFF】【最新セール発掘】定価より30%OFF（¥9,207引き）。楽天市場の本日更新目玉特価品。",
     "standardUrl": "https://item.rakuten.co.jp/canpanera/b17263-1/",
     "dealKeyword": "ブラックダイヤモンド ディスタンス セール",
     "price": 21483,
@@ -235,8 +205,8 @@
     "pointRate": 10,
     "dealUrl": "https://item.rakuten.co.jp/canpanera/b17263-1/",
     "imageUrl": "https://shop.r10s.jp/canpanera/cabinet/item215/item_b17263_0.jpg",
-    "badge": "30%OFF 特価",
-    "isBestDeal": false,
+    "badge": "🔥 30%OFF 最安特価",
+    "isBestDeal": true,
     "priceVerifiedAt": "2026-11-29T22:00:06.449Z",
     "lowest30d": 13602,
     "prevPrice": 13602
@@ -257,7 +227,7 @@
     ],
     "title": "Black Diamond パーシュートカーボンFLZ (長さ調節機能付カーボン)",
     "brand": "Black Diamond",
-    "standardTitle": "フリックロックプロ搭載で登り・下りに応じて瞬時に長さ調節が可能。コルクグリップで汗を吸い快適。",
+    "standardTitle": "【カテゴリ最安30%OFF】フリックロックプロ搭載で登り・下りに応じて瞬時に長さ調節が可能。コルクグリップで汗を吸い快適。",
     "standardUrl": "https://item.rakuten.co.jp/canpanera/b17689",
     "dealKeyword": "ブラックダイヤモンド パーシュートカーボンFLZ",
     "price": 23485,
@@ -266,9 +236,9 @@
     "pointRate": 10,
     "dealUrl": "https://item.rakuten.co.jp/canpanera/b17689",
     "imageUrl": "https://shop.r10s.jp/canpanera/cabinet/item253/item_b17689_0.jpg",
-    "badge": "30%OFF 特価",
+    "badge": "🔥 30%OFF 最安特価",
     "priceVerifiedAt": "2026-11-29T22:00:06.661Z",
-    "isBestDeal": false,
+    "isBestDeal": true,
     "lowest30d": 21820,
     "prevPrice": 21820
   },
@@ -1713,7 +1683,7 @@
     "imageUrl": "https://baseec-img-mng.akamaized.net/images/item/origin/d5b062779eb5a1adcdfccd0d9eb70338.jpg?imformat=generic&q=90&im=Resize,width=1200,type=normal",
     "badge": "20%OFF 特価",
     "isBestDeal": false,
-    "priceVerifiedAt": "2026-11-29T22:26:14.294Z",
+    "priceVerifiedAt": "2026-11-30T21:40:54.366Z",
     "prevPrice": 18700,
     "lowest30d": 14960
   },
@@ -1750,7 +1720,7 @@
     "imageUrl": "https://baseec-img-mng.akamaized.net/images/item/origin/3e511246cb2a80d3fd29db87fb8941d8.jpg?imformat=generic&q=90&im=Resize,width=1200,type=normal",
     "badge": "20%OFF 特価",
     "isBestDeal": false,
-    "priceVerifiedAt": "2026-11-29T22:26:14.404Z",
+    "priceVerifiedAt": "2026-11-30T21:40:54.406Z",
     "lowest30d": 6336
   },
   {
@@ -1936,7 +1906,7 @@
     "imageUrl": "https://cdn.shopify.com/s/files/1/0527/0434/6269/files/HF6R_SIGNATURE_black_502799_standard_laying_700.jpg?v=1771291615",
     "badge": "定番おすすめ",
     "isBestDeal": false,
-    "priceVerifiedAt": "2026-11-29T22:26:15.837Z",
+    "priceVerifiedAt": "2026-11-30T21:40:56.138Z",
     "lowest30d": 6050,
     "prevPrice": 6050
   },
@@ -2149,7 +2119,7 @@
     "imageUrl": "https://cdn.shopify.com/s/files/1/0527/0434/6269/products/H8R-SE_standard_laying_700.jpg?v=1655874689",
     "badge": "🔥 25%OFF 最安特価",
     "isBestDeal": true,
-    "priceVerifiedAt": "2026-11-29T22:26:18.107Z",
+    "priceVerifiedAt": "2026-11-30T21:40:57.988Z",
     "lowest30d": 9900
   }
 ]
