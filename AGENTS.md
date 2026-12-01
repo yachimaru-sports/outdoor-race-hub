@@ -29,5 +29,6 @@
 
 ## 3. デプロイ・作業保護ルール
 
+- コード・データ修正後、公開前検証（`node scripts/validate_site_data.mjs`）と本番ビルド（`npm run build`）に合格したら、ユーザーへの事前確認を待たずにそのまま即座に `git commit` ＆ `git push origin main` まで完了させて本番（GitHub Pages）へ反映すること。
 - `.github/workflows/deploy.yml` による GitHub Pages 自動デプロイを起動させる通常変更は、コミットメッセージを `chore(auto):` で**始めない**こと（`chore(auto):` は自動同期用でありデプロイワークフローから除外される）。
 - ワークスペース直下の未追跡動画・SNSプロモ生成スクリプト（`outdoor_race_hub_tiktok.mp4`、`scripts/build_sns_promo_from_images.py` 等）は作業保護対象とし、明示的な指示がない限りコミットや削除を行わないこと。

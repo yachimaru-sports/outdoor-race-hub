@@ -1,4 +1,5 @@
 import React, { useState, useMemo, useEffect } from 'react';
+import metaData from '../data/meta.json';
 import { GearItem, DealItem } from '../types';
 import { formatPrice } from '../utils/helpers';
 import { handleImageError } from '../utils/imageFallback';
@@ -8,28 +9,21 @@ import {
   Flame,
   Search,
   ExternalLink,
-  SlidersHorizontal,
   Mountain,
   Bike,
   Footprints,
   Compass,
-  Tag,
   Sparkles,
   Award,
-  CheckCircle2,
   TrendingDown,
   RotateCcw,
   Sun,
   Moon,
   Zap,
   LayoutGrid,
-  ChevronDown,
-  ChevronUp,
-  ShieldCheck,
   Store,
   Globe,
-  HandHeart,
-  BadgePercent,
+  Clock,
 } from 'lucide-react';
 
 interface GearCatalogPageProps {
@@ -63,13 +57,13 @@ const POPULAR_SEARCH_TAGS = [
   'トレランシューズ',
 ];
 
-// 競技区分タブ定義
+// 競技区分タブ定義（超スリム表示用）
 const SPORT_TABS = [
-  { id: 'all', label: 'すべて表示', icon: Sparkles, count: 0 },
-  { id: 'trail', label: 'トレイルランニング', icon: Mountain, count: 0 },
-  { id: 'cycling', label: 'サイクリング / ロード', icon: Bike, count: 0 },
-  { id: 'marathon', label: 'マラソン / ウルトラ', icon: Footprints, count: 0 },
-  { id: 'adventure', label: 'アドベンチャー / 読図', icon: Compass, count: 0 },
+  { id: 'all', label: 'すべて', icon: Sparkles, count: 0 },
+  { id: 'trail', label: 'トレラン', icon: Mountain, count: 0 },
+  { id: 'cycling', label: 'サイクル', icon: Bike, count: 0 },
+  { id: 'marathon', label: 'マラソン', icon: Footprints, count: 0 },
+  { id: 'adventure', label: 'アドベンチャー', icon: Compass, count: 0 },
 ];
 
 // ソート順定義
@@ -98,14 +92,14 @@ export const GearCatalogPage: React.FC<GearCatalogPageProps> = ({
   // 特価品（40%OFF以上）のみ絞り込み
   const [onlySuperDeals, setOnlySuperDeals] = useState<boolean>(false);
 
-  // ソート順
-  const [sortBy, setSortBy] = useState<SortOption>('discount_desc');
+  // 本日新着・値下げのみ絞り込み
+  const [onlyFreshUpdates, setOnlyFreshUpdates] = useState<boolean>(false);
+
+  // ソート順（デフォルト：新着・値下げを最優先するおすすめ順）
+  const [sortBy, setSortBy] = useState<SortOption>('recommended');
 
   // スマホでの表示形式（'rich': じっくり詳細紹介モード / 'compact': 2列コンパクト比較モード）
   const [mobileViewMode, setMobileViewMode] = useState<'rich' | 'compact'>('rich');
-
-  // スマホでの装備種別折りたたみ状態
-  const [isFilterExpandedMobile, setIsFilterExpandedMobile] = useState<boolean>(false);
 
   // deals データを id をキーとしたマップに変換
   const dealsMap = useMemo(() => {
@@ -114,8 +108,53 @@ export const GearCatalogPage: React.FC<GearCatalogPageProps> = ({
     return map;
   }, [deals]);
 
+  // meta.json から最終更新日時・本日実測件数を算出
+  const updateMetaInfo = useMemo(() => {
+    const meta = metaData as {
+      last_updated_at?: string;
+      run_summary?: {
+        updated_date?: string;
+        updated_time?: string;
+        gears_verified_today?: number;
+        deals_added?: number;
+        price_drops?: number;
+      };
+    };
+    const rs = meta.run_summary || {};
+    const jstNow = new Date(Date.now() + 9 * 3600 * 1000);
+    const todayIso = jstNow.toISOString().slice(0, 10);
+
+    let timeLabel = '毎朝7時 自動実測';
+    let isToday = false;
+    if (meta.last_updated_at) {
+      const dt = new Date(meta.last_updated_at);
+      if (!isNaN(dt.getTime())) {
+        const jstDt = new Date(dt.getTime() + 9 * 3600 * 1000);
+        const dtIso = jstDt.toISOString().slice(0, 10);
+        const hhmm = jstDt.toISOString().slice(11, 16);
+        isToday = dtIso === todayIso;
+        timeLabel = isToday
+          ? `本日 ${hhmm} 更新`
+          : `${jstDt.getUTCMonth() + 1}/${jstDt.getUTCDate()} ${hhmm} 更新`;
+      }
+    } else if (rs.updated_date && rs.updated_time) {
+      isToday = rs.updated_date === todayIso;
+      timeLabel = isToday
+        ? `本日 ${rs.updated_time} 更新`
+        : `${rs.updated_date.slice(5).replace('-', '/')} ${rs.updated_time} 更新`;
+    }
+
+    return {
+      todayIso,
+      timeLabel,
+      isToday,
+      verifiedCount: rs.gears_verified_today || gears.length,
+    };
+  }, [gears.length]);
+
   // gears と deals を統合したリッチなアイテム配列
   const combinedGears = useMemo(() => {
+    const nowMs = Date.now();
     return gears.map((gear) => {
       const deal = dealsMap.get(gear.id);
       const originalPrice = deal?.original_price || gear.originalPrice || 0;
@@ -125,7 +164,12 @@ export const GearCatalogPage: React.FC<GearCatalogPageProps> = ({
       const affiliateUrl = deal?.affiliate_url || gear.dealUrl || gear.standardUrl;
       const imageUrl = gear.imageUrl || deal?.image_url || '';
       const savedAmount = originalPrice > price ? originalPrice - price : 0;
-      const isNew = Boolean(deal?.registered_at && (Date.now() - new Date(deal.registered_at).getTime()) < 7 * 24 * 60 * 60 * 1000);
+      const regMs = deal?.registered_at ? new Date(deal.registered_at).getTime() : 0;
+      const isNew = Boolean(regMs && nowMs - regMs < 7 * 24 * 60 * 60 * 1000);
+      const isRecentNew = Boolean(regMs && nowMs - regMs < 48 * 60 * 60 * 1000);
+      const isPriceDropped = Boolean(gear.prevPrice && gear.prevPrice > price);
+      const dropAmount = isPriceDropped && gear.prevPrice ? gear.prevPrice - price : 0;
+      const isFreshUpdate = isRecentNew || isPriceDropped;
 
       return {
         ...gear,
@@ -138,6 +182,10 @@ export const GearCatalogPage: React.FC<GearCatalogPageProps> = ({
         imageUrl,
         savedAmount,
         isNew,
+        isRecentNew,
+        isPriceDropped,
+        dropAmount,
+        isFreshUpdate,
         isBestDeal: Boolean(gear.isBestDeal || deal?.isBestDeal),
       };
     });
@@ -146,6 +194,11 @@ export const GearCatalogPage: React.FC<GearCatalogPageProps> = ({
   // 40%OFF以上の商品数
   const superDealsCount = useMemo(() => {
     return combinedGears.filter((g) => g.discountRate >= 40).length;
+  }, [combinedGears]);
+
+  // 本日新着・値下げの商品数
+  const freshUpdatesCount = useMemo(() => {
+    return combinedGears.filter((g) => g.isFreshUpdate).length;
   }, [combinedGears]);
 
   // 利用可能なギア種別一覧とその件数
@@ -210,7 +263,12 @@ export const GearCatalogPage: React.FC<GearCatalogPageProps> = ({
         return false;
       }
 
-      // 4. 検索キーワード
+      // 4. 本日新着・値下げのみ
+      if (onlyFreshUpdates && !item.isFreshUpdate) {
+        return false;
+      }
+
+      // 5. 検索キーワード
       if (searchQuery.trim()) {
         const q = searchQuery.toLowerCase().trim();
         const inTitle = item.title.toLowerCase().includes(q);
@@ -225,7 +283,7 @@ export const GearCatalogPage: React.FC<GearCatalogPageProps> = ({
 
       return true;
     });
-  }, [combinedGears, selectedSport, selectedGearType, onlySuperDeals, searchQuery]);
+  }, [combinedGears, selectedSport, selectedGearType, onlySuperDeals, onlyFreshUpdates, searchQuery]);
 
   // ソート処理
   const sortedGears = useMemo(() => {
@@ -242,7 +300,14 @@ export const GearCatalogPage: React.FC<GearCatalogPageProps> = ({
         break;
       case 'recommended':
       default:
-        list.sort((a, b) => (b.isBestDeal ? 1 : 0) - (a.isBestDeal ? 1 : 0) || (b.isNew ? 1 : 0) - (a.isNew ? 1 : 0) || b.discountRate - a.discountRate);
+        list.sort(
+          (a, b) =>
+            (b.isFreshUpdate ? 1 : 0) - (a.isFreshUpdate ? 1 : 0) ||
+            (b.isRecentNew ? 1 : 0) - (a.isRecentNew ? 1 : 0) ||
+            b.dropAmount - a.dropAmount ||
+            (b.isBestDeal ? 1 : 0) - (a.isBestDeal ? 1 : 0) ||
+            b.discountRate - a.discountRate
+        );
         break;
     }
     return list;
@@ -254,7 +319,8 @@ export const GearCatalogPage: React.FC<GearCatalogPageProps> = ({
     setSelectedGearType('all');
     setSearchQuery('');
     setOnlySuperDeals(false);
-    setSortBy('discount_desc');
+    setOnlyFreshUpdates(false);
+    setSortBy('recommended');
   };
 
   // 楽天市場ダイレクト検索の実行（別タブでアフィリエイト付きURLを開く）
@@ -321,11 +387,13 @@ export const GearCatalogPage: React.FC<GearCatalogPageProps> = ({
             </div>
           </div>
 
-          {/* 右側：テーマ切り替え ＆ カタログ統計 */}
-          <div className="flex items-center gap-2">
-            <div className="hidden md:flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-900 border border-slate-800 text-xs font-bold text-slate-300">
-              <Award className="w-3.5 h-3.5 text-amber-400" />
-              <span>厳選 {combinedGears.length} 品目掲載</span>
+          {/* 右側：更新鮮度バッジ ＆ テーマ切り替え */}
+          <div className="flex items-center gap-1.5 sm:gap-2">
+            <div className="flex items-center gap-1.5 px-2 sm:px-3 py-1 rounded-full bg-emerald-950/80 border border-emerald-500/40 text-[10px] sm:text-xs font-bold text-emerald-200 whitespace-nowrap">
+              <Clock className="w-3 h-3 text-emerald-400 shrink-0" />
+              <span>{updateMetaInfo.timeLabel}</span>
+              <span className="hidden md:inline text-slate-400">・</span>
+              <span className="hidden md:inline text-amber-300">{updateMetaInfo.verifiedCount}品実測済</span>
             </div>
 
             <button
@@ -345,424 +413,229 @@ export const GearCatalogPage: React.FC<GearCatalogPageProps> = ({
       </header>
 
       {/* メインコンテンツ */}
-      <main className="relative z-10 flex-1 max-w-7xl w-full mx-auto px-3 sm:px-4 py-3 sm:py-6 space-y-4 sm:space-y-6">
-        {/* 2. 魅力的なヒーローバナーセクション（左右2カラム分割・右側ミニバナー配置・スマホ最適化） */}
-        <section className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-slate-900 via-slate-850 to-indigo-950 border border-amber-500/40 p-4 sm:p-6 lg:p-7 text-white shadow-xl">
-          <div className="absolute top-0 right-0 w-80 h-80 bg-amber-500/10 rounded-full blur-3xl pointer-events-none" />
-          <div className="absolute bottom-0 left-1/3 w-60 h-60 bg-teal-500/10 rounded-full blur-3xl pointer-events-none" />
-
-          <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-center">
-            {/* 左側：キャッチコピー ＆ 概要 ＆ メリットバッジ */}
-            <div className="lg:col-span-7 space-y-2.5 sm:space-y-3">
-              <div className="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-0.8 rounded-full bg-gradient-to-r from-amber-500/20 to-orange-500/20 border border-amber-400/50 text-amber-300 text-[11px] sm:text-xs font-black">
-                <Flame className="w-3.5 h-3.5 text-red-500 animate-pulse fill-red-500 shrink-0" />
-                <span>全レース実戦検証 ＆ レギュレーション完全準拠</span>
-              </div>
-
-              <h2 className="text-xl sm:text-2xl lg:text-3xl font-black tracking-tight leading-tight">
-                大会完走を勝ち取る、<br className="hidden sm:inline" />
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-orange-300 to-yellow-200">
-                  プロ厳選ギア ＆ リアルタイム最安値
-                </span>
-              </h2>
-
-              <p className="text-xs sm:text-sm text-slate-300 font-medium leading-relaxed">
-                100マイル、過酷なアドベンチャーレース、ロングライド、ウルトラマラソンで実際に必携品として指定される定番装備を網羅。
-                提携プロショップ・公式ストアおよび楽天市場の最新セール価格でお得に揃えられます。
-              </p>
-
-              {/* 3大メリットバッジ */}
-              <div className="flex flex-wrap gap-1.5 sm:gap-2 pt-0.5 text-[10px] sm:text-xs font-bold">
-                <span className="flex items-center gap-1 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-lg bg-slate-800/90 border border-slate-700 text-slate-200 shadow-2xs">
-                  <CheckCircle2 className="w-3 h-3 text-emerald-400 shrink-0" />
-                  必携品チェックリスト直結
-                </span>
-                <span className="flex items-center gap-1 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-lg bg-slate-800/90 border border-slate-700 text-slate-200 shadow-2xs">
-                  <CheckCircle2 className="w-3 h-3 text-emerald-400 shrink-0" />
-                  実戦仕様ギア＆公式通販
-                </span>
-                <span className="flex items-center gap-1 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-lg bg-slate-800/90 border border-slate-700 text-slate-200 shadow-2xs">
-                  <CheckCircle2 className="w-3 h-3 text-emerald-400 shrink-0" />
-                  楽天ポイント還元＆セール連動
-                </span>
-              </div>
+      <main className="relative z-10 flex-1 max-w-7xl w-full mx-auto px-3 sm:px-4 py-3 sm:py-4 space-y-3 sm:space-y-4">
+        {/* 2. スリム統合コントロールパネル（巨大黒枠を廃止し、1画面目からすぐ商品が見える構成） */}
+        <section className="bg-white/95 dark:bg-slate-900/95 backdrop-blur-sm rounded-2xl border border-slate-200 dark:border-slate-800 p-2.5 sm:p-3.5 shadow-sm space-y-2.5">
+          {/* 1行目：更新鮮度＆件数 ＋ 提携ショップへのコンパクト導線 */}
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex flex-wrap items-center gap-1.5 min-w-0">
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-100 text-[11px] font-black">
+                <Award className="w-3.5 h-3.5 text-amber-500 shrink-0" />
+                <span>厳選 {filteredGears.length}品</span>
+              </span>
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300 text-[10px] sm:text-[11px] font-bold">
+                <Clock className="w-3 h-3 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                <span>{updateMetaInfo.timeLabel}（{updateMetaInfo.verifiedCount}品実測）</span>
+              </span>
+              {freshUpdatesCount > 0 && (
+                <button
+                  type="button"
+                  onClick={() => setOnlyFreshUpdates((prev) => !prev)}
+                  className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full border text-[10px] sm:text-[11px] font-black transition-all cursor-pointer ${
+                    onlyFreshUpdates
+                      ? 'bg-emerald-600 text-white border-emerald-700 shadow-xs ring-2 ring-emerald-400/40'
+                      : 'bg-amber-50 dark:bg-amber-950/50 text-amber-900 dark:text-amber-200 border-amber-300 dark:border-amber-700 hover:bg-amber-100'
+                  }`}
+                  title="本日新着・値下げされた商品のみを表示"
+                >
+                  <span>🆕 本日新着・値下げ {freshUpdatesCount}件</span>
+                </button>
+              )}
             </div>
 
-            {/* 右側：おすすめストア＆ブランドのコンパクトミニバナー（PCでは右側を贅沢に有効活用、スマホでは2列/並列でスッキリ） */}
-            <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2.5 w-full">
-              {/* ミニバナー1: INNER FACT */}
+            {/* 提携プロショップ・ブランド 1行チップ */}
+            <div className="flex items-center gap-1.5 shrink-0">
               <a
                 href="https://inner-fact.co.jp/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group relative overflow-hidden rounded-xl bg-gradient-to-r from-slate-900/95 to-amber-950/60 border border-amber-500/40 hover:border-amber-400 p-2.5 sm:p-3 transition-all hover:scale-[1.01] shadow-md flex items-center justify-between text-left cursor-pointer"
-                title="インナーファクト 公式サイトへ"
+                className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 dark:bg-amber-950/50 dark:hover:bg-amber-900/60 border border-amber-300 dark:border-amber-700 text-amber-900 dark:text-amber-200 text-[10px] sm:text-[11px] font-black transition-colors whitespace-nowrap"
+                title="天然ラミー（麻）靴下・無縫製パンツ INNER FACT 公式サイトへ"
               >
-                <div className="min-w-0 pr-2">
-                  <div className="flex items-center gap-1.5 mb-0.5">
-                    <span className="text-[10px] font-black px-1.5 py-0.2 rounded bg-amber-400 text-slate-950 leading-tight">
-                      BRAND
-                    </span>
-                    <span className="text-[11px] font-bold text-amber-200 truncate">
-                      天然ラミー（麻）・マメ防止
-                    </span>
-                  </div>
-                  <div className="text-xs sm:text-sm font-black text-white group-hover:text-amber-300 transition-colors truncate">
-                    INNER FACT（インナーファクト）
-                  </div>
-                  <div className="text-[10px] sm:text-[11px] text-slate-300 truncate mt-0.5">
-                    五本指・足袋型ソックス / 無縫製パンツ
-                  </div>
-                </div>
-                <div className="shrink-0 flex items-center gap-1 text-[11px] font-black text-amber-300 bg-amber-500/20 px-2 py-1.5 rounded-lg border border-amber-400/40 group-hover:bg-amber-400 group-hover:text-slate-950 transition-all shadow-2xs">
-                  <span>公式HP</span>
-                  <ExternalLink className="w-3 h-3" />
-                </div>
+                <Globe className="w-3 h-3 text-amber-600 dark:text-amber-400 shrink-0" />
+                <span>INNER FACT 公式</span>
+                <ExternalLink className="w-2.5 h-2.5 shrink-0" />
               </a>
-
-              {/* ミニバナー2: RUNPLUS */}
               <a
                 href="https://runplus.shopselect.net/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group relative overflow-hidden rounded-xl bg-gradient-to-r from-slate-900/95 to-teal-950/60 border border-teal-500/40 hover:border-teal-400 p-2.5 sm:p-3 transition-all hover:scale-[1.01] shadow-md flex items-center justify-between text-left cursor-pointer"
-                title="ランプラス 公式通販ストアへ"
+                className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-teal-50 hover:bg-teal-100 dark:bg-teal-950/50 dark:hover:bg-teal-900/60 border border-teal-300 dark:border-teal-700 text-teal-900 dark:text-teal-200 text-[10px] sm:text-[11px] font-black transition-colors whitespace-nowrap"
+                title="広島・山岳ランニング専門店 RUNPLUS 公式通販へ"
               >
-                <div className="min-w-0 pr-2">
-                  <div className="flex items-center gap-1.5 mb-0.5">
-                    <span className="text-[10px] font-black px-1.5 py-0.2 rounded bg-teal-400 text-slate-950 leading-tight">
-                      PRO SHOP
-                    </span>
-                    <span className="text-[11px] font-bold text-teal-200 truncate">
-                      広島・山岳ランニング専門店
-                    </span>
-                  </div>
-                  <div className="text-xs sm:text-sm font-black text-white group-hover:text-teal-300 transition-colors truncate">
-                    RUNPLUS（ランプラス）
-                  </div>
-                  <div className="text-[10px] sm:text-[11px] text-slate-300 truncate mt-0.5">
-                    Teton Bros. / OMM 厳選実戦ギア通販
-                  </div>
-                </div>
-                <div className="shrink-0 flex items-center gap-1 text-[11px] font-black text-teal-300 bg-teal-500/20 px-2 py-1.5 rounded-lg border border-teal-400/40 group-hover:bg-teal-400 group-hover:text-slate-950 transition-all shadow-2xs">
-                  <span>公式通販</span>
-                  <ExternalLink className="w-3 h-3" />
-                </div>
+                <Store className="w-3 h-3 text-teal-600 dark:text-teal-400 shrink-0" />
+                <span>RUNPLUS 公式通販</span>
+                <ExternalLink className="w-2.5 h-2.5 shrink-0" />
               </a>
             </div>
           </div>
-        </section>
 
-        
-
-        {/* ======================================================== */}
-        {/* ★楽天市場 公式ギア＆補給食 最安値検索バナー★ */}
-        {/* ======================================================== */}
-        <section className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-red-950 via-slate-900 to-slate-950 border-2 border-red-600/70 p-3.5 sm:p-5 text-white shadow-xl">
-          <div className="absolute top-0 right-0 w-48 h-48 bg-red-600/15 rounded-full blur-2xl pointer-events-none" />
-          
-          <div className="relative z-10 space-y-3">
-            {/* バナーヘッダー */}
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-              <div className="flex items-center gap-2">
-                <span className="bg-gradient-to-r from-red-600 to-rose-600 text-white font-black text-xs px-2.5 py-1 rounded-md shadow-md tracking-wider flex items-center gap-1">
-                  <span>Rakuten</span>
-                  <span className="text-[10px] bg-white text-red-700 px-1 rounded font-black">楽天市場</span>
-                </span>
-                <h3 className="text-sm sm:text-base font-black text-white flex items-center gap-1.5">
-                  <span>ギア・補給食・消耗品 最安値サーチ</span>
-                </h3>
-              </div>
-              <div className="flex items-center gap-1.5 text-[11px] text-amber-300 font-bold bg-slate-900/80 border border-amber-500/30 px-2 py-1 rounded-lg w-fit">
-                <ShieldCheck className="w-3.5 h-3.5 text-amber-400 shrink-0" />
-                <span>楽天ポイント付与＆セール価格対応</span>
-              </div>
-            </div>
-
-            <p className="text-xs text-slate-300 leading-relaxed">
-              当カタログ掲載外の<strong className="text-amber-300">「他メーカー品」「別サイズ・カラー」「ジェルなどの補給食・消耗品」</strong>も、こちらから楽天市場を一括検索できます。
-            </p>
-
-            {/* 検索フォーム */}
-            <form onSubmit={handleRakutenSearch} className="flex flex-col sm:flex-row gap-2">
-              <div className="relative flex-1">
-                <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
-                <input
-                  type="text"
-                  value={rakutenKeyword}
-                  onChange={(e) => setRakutenKeyword(e.target.value)}
-                  placeholder="楽天市場で探す（例: インナーファクト, ノースフェイス ザック, モルテン...）"
-                  className="w-full pl-9 pr-8 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 text-xs sm:text-sm text-white placeholder-slate-400 focus:outline-hidden focus:ring-2 focus:ring-red-500 transition-all"
-                />
-                {rakutenKeyword && (
-                  <button
-                    type="button"
-                    onClick={() => setRakutenKeyword('')}
-                    className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white text-xs font-bold p-1 cursor-pointer"
-                  >
-                    ✕
-                  </button>
-                )}
-              </div>
-              <button
-                type="submit"
-                className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-red-600 via-rose-600 to-amber-600 hover:from-red-500 hover:to-amber-500 text-white text-xs sm:text-sm font-black shadow-lg hover:shadow-xl transition-all cursor-pointer flex items-center justify-center gap-1.5 shrink-0"
-              >
-                <Search className="w-4 h-4" />
-                <span>楽天市場で最安値を検索</span>
-                <ExternalLink className="w-3.5 h-3.5" />
-              </button>
-            </form>
-
-            {/* ワンタップ検索タグ */}
-            <div className="pt-1">
-              <div className="text-[11px] font-bold text-slate-400 mb-1.5 flex items-center gap-1">
-                <span>🔥 人気キーワードをワンタップで楽天検索：</span>
-              </div>
-              <div className="flex flex-wrap gap-1.5">
-                {POPULAR_SEARCH_TAGS.map((tag) => (
-                  <button
-                    key={tag}
-                    type="button"
-                    onClick={() => handleRakutenSearch(undefined, tag)}
-                    className="text-[11px] font-bold px-2 py-1 rounded-lg bg-slate-800/90 hover:bg-red-950/80 hover:text-amber-300 text-slate-200 border border-slate-700 hover:border-red-500 transition-all cursor-pointer flex items-center gap-1"
-                  >
-                    <span>{tag}</span>
-                    <ExternalLink className="w-2.5 h-2.5 text-slate-400" />
-                  </button>
-                ))}
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* 3. 区分・カテゴリー選択セクション（スマホ最適化UI） */}
-        <section className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-3 sm:p-5 shadow-sm space-y-3 sm:space-y-4">
-          {/* ① 競技区分タブ（スマホでは横スクロールで省スペース化） */}
-          <div>
-            <div className="flex items-center justify-between mb-2">
-              <h3 className="text-xs sm:text-sm font-black text-slate-900 dark:text-slate-100 flex items-center gap-1.5">
-                <Tag className="w-4 h-4 text-teal-600 dark:text-teal-400" />
-                <span>1. 参戦競技から選ぶ</span>
-              </h3>
-              <span className="text-[11px] text-slate-500 dark:text-slate-400 font-bold">
-                該当: {filteredGears.length} 件
-              </span>
-            </div>
-
-            {/* PC向けグリッド / スマホ向け横スクロール */}
-            <div className="flex sm:grid sm:grid-cols-3 lg:grid-cols-5 gap-2 overflow-x-auto pb-1 sm:pb-0 scrollbar-none">
-              {sportTabsWithCount.map((tab) => {
-                const isSelected = selectedSport === tab.id;
-                const Icon = tab.icon;
-                return (
-                  <button
-                    key={tab.id}
-                    onClick={() => {
-                      if (isSelected) {
-                        setSelectedSport('all');
-                      } else {
-                        setSelectedSport(tab.id);
-                      }
-                      setSelectedGearType('all');
-                    }}
-                    className={`flex items-center gap-2 p-2 sm:p-2.5 rounded-xl border text-left transition-all cursor-pointer shrink-0 sm:shrink ${
-                      isSelected
-                        ? 'bg-teal-700 text-white border-teal-800 dark:bg-teal-600 dark:border-teal-500 shadow-md ring-2 ring-teal-500/30'
-                        : 'bg-slate-50 dark:bg-slate-800/60 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-750 hover:bg-slate-100 dark:hover:bg-slate-800'
-                    }`}
-                  >
-                    <Icon className={`w-4 h-4 sm:w-4.5 sm:h-4.5 shrink-0 ${isSelected ? 'text-white' : 'text-teal-600 dark:text-teal-400'}`} />
-                    <div className="min-w-0">
-                      <div className="text-xs font-black whitespace-nowrap">{tab.label}</div>
-                      <div className={`text-[10px] font-bold ${isSelected ? 'text-teal-100' : 'text-slate-400 dark:text-slate-500'}`}>
-                        {tab.count} 品目
-                      </div>
-                    </div>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          {/* ② 装備種別（gearType）フィルター（スマホ向け折りたたみ対応） */}
-          <div className="pt-2 border-t border-slate-150 dark:border-slate-800">
-            <div className="flex items-center justify-between mb-2">
-              <h3 className="text-xs sm:text-sm font-black text-slate-900 dark:text-slate-100 flex items-center gap-1.5">
-                <SlidersHorizontal className="w-4 h-4 text-amber-500" />
-                <span>2. 装備の種類で絞り込む</span>
-              </h3>
-              <div className="flex items-center gap-2">
-                {selectedGearType !== 'all' && (
-                  <button
-                    onClick={() => setSelectedGearType('all')}
-                    className="text-xs font-bold text-teal-600 dark:text-teal-400 hover:underline flex items-center gap-1 cursor-pointer"
-                  >
-                    <RotateCcw className="w-3 h-3" />
-                    種別解除
-                  </button>
-                )}
+          {/* 2行目：参戦競技タブ（横スクロール可能な1行スリムピル群） */}
+          <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5 no-scrollbar">
+            {sportTabsWithCount.map((tab) => {
+              const isSelected = selectedSport === tab.id;
+              const Icon = tab.icon;
+              return (
                 <button
-                  onClick={() => setIsFilterExpandedMobile(!isFilterExpandedMobile)}
-                  className="sm:hidden text-xs font-bold text-slate-600 dark:text-slate-300 flex items-center gap-0.5 bg-slate-100 dark:bg-slate-800 px-2 py-1 rounded-lg border border-slate-200 dark:border-slate-700 cursor-pointer"
+                  key={tab.id}
+                  onClick={() => {
+                    setSelectedSport(isSelected ? 'all' : tab.id);
+                    setSelectedGearType('all');
+                  }}
+                  className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border text-xs font-black transition-all cursor-pointer shrink-0 ${
+                    isSelected
+                      ? 'bg-teal-700 text-white border-teal-800 dark:bg-teal-600 dark:border-teal-500 shadow-xs'
+                      : 'bg-slate-50 dark:bg-slate-800/70 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800'
+                  }`}
                 >
-                  <span>{isFilterExpandedMobile ? '閉じる' : 'すべて見る'}</span>
-                  {isFilterExpandedMobile ? <ChevronUp className="w-3 h-3" /> : <ChevronDown className="w-3 h-3" />}
+                  <Icon className={`w-3.5 h-3.5 shrink-0 ${isSelected ? 'text-white' : 'text-teal-600 dark:text-teal-400'}`} />
+                  <span className="whitespace-nowrap">{tab.label}</span>
+                  <span className={`text-[10px] px-1.5 py-0.2 rounded-full font-bold ${
+                    isSelected ? 'bg-white/20 text-white' : 'bg-slate-200/80 dark:bg-slate-700 text-slate-600 dark:text-slate-300'
+                  }`}>
+                    {tab.count}
+                  </span>
                 </button>
-              </div>
-            </div>
-
-            {/* 種別ピル一覧 */}
-            <div className={`flex flex-wrap gap-1.5 sm:gap-2 ${!isFilterExpandedMobile ? 'max-h-16 overflow-hidden sm:max-h-none' : ''}`}>
-              <button
-                onClick={() => setSelectedGearType('all')}
-                className={`px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer border ${
-                  selectedGearType === 'all'
-                    ? 'bg-slate-900 text-white border-slate-950 dark:bg-amber-500 dark:text-slate-950 dark:border-amber-400 shadow-xs'
-                    : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-250 dark:border-slate-700 hover:bg-slate-200'
-                }`}
-              >
-                すべての種別 ({filteredGears.length})
-              </button>
-
-              {gearTypeOptions.map((opt) => {
-                const isSelected = selectedGearType === opt.type;
-                return (
-                  <button
-                    key={opt.type}
-                    onClick={() => setSelectedGearType(isSelected ? 'all' : opt.type)}
-                    className={`px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer border flex items-center gap-1.5 ${
-                      isSelected
-                        ? 'bg-amber-500 text-slate-950 border-amber-600 font-black shadow-xs ring-2 ring-amber-400/40'
-                        : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-250 dark:border-slate-700 hover:bg-slate-200'
-                    }`}
-                  >
-                    <span>{opt.type}</span>
-                    <span className={`text-[10px] px-1.5 py-0.2 rounded-full ${isSelected ? 'bg-amber-600 text-white' : 'bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300'}`}>
-                      {opt.count}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
+              );
+            })}
           </div>
 
-          {/* ③ サイト内検索バー ＆ ソート ＆ 特価フィルター */}
-          <div className="pt-2 border-t border-slate-150 dark:border-slate-800 flex flex-col md:flex-row md:items-center justify-between gap-2.5 sm:gap-3">
+          {/* 3行目：種別ドロップダウン ＋ キーワード検索 ＋ 40%OFF ＋ 並び替え */}
+          <div className="pt-2 border-t border-slate-150 dark:border-slate-800 flex flex-wrap items-center gap-2">
+            {/* 装備種別セレクト */}
+            <select
+              value={selectedGearType}
+              onChange={(e) => setSelectedGearType(e.target.value)}
+              aria-label="装備の種類で絞り込む"
+              className="py-1.5 px-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-xs font-bold text-slate-800 dark:text-slate-200 focus:ring-2 focus:ring-teal-500 cursor-pointer max-w-[180px]"
+            >
+              <option value="all">種別: すべて ({filteredGears.length})</option>
+              {gearTypeOptions.map((opt) => (
+                <option key={opt.type} value={opt.type}>
+                  {opt.type} ({opt.count})
+                </option>
+              ))}
+            </select>
+
             {/* キーワード検索 */}
-            <div className="relative flex-1 max-w-md">
-              <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+            <div className="relative flex-1 min-w-[180px]">
+              <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="カタログ内をキーワード検索（インナーファクト, ティートンブロス...）"
-                className="w-full pl-9 pr-8 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-xs sm:text-sm text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-hidden focus:ring-2 focus:ring-teal-500 transition-all"
+                placeholder="キーワード検索（ザック, インナーファクト...）"
+                className="w-full pl-8 pr-14 py-1.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-xs text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-hidden focus:ring-2 focus:ring-teal-500 transition-all"
               />
               {searchQuery && (
-                <button
-                  onClick={() => setSearchQuery('')}
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 text-xs font-bold p-1 cursor-pointer"
-                >
-                  ✕
-                </button>
+                <div className="absolute right-1.5 top-1/2 -translate-y-1/2 flex items-center gap-1">
+                  <button
+                    type="button"
+                    onClick={() => handleRakutenSearch(undefined, searchQuery)}
+                    className="px-1.5 py-0.5 rounded bg-red-600 hover:bg-red-500 text-white text-[10px] font-black inline-flex items-center gap-0.5 cursor-pointer"
+                    title="このキーワードを楽天市場で探す"
+                  >
+                    <span>楽天</span>
+                    <ExternalLink className="w-2.5 h-2.5" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setSearchQuery('')}
+                    className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 text-xs font-bold px-1 cursor-pointer"
+                    aria-label="検索をクリア"
+                  >
+                    ✕
+                  </button>
+                </div>
               )}
             </div>
 
-            {/* フィルター＆ソートコントロール群 */}
-            <div className="flex items-center gap-2 sm:gap-3 flex-wrap justify-between sm:justify-start">
-              {/* 40%OFF以上超目玉特価チェック */}
-              <label className={`flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl border text-xs font-black cursor-pointer transition-all select-none shadow-xs ${
-                onlySuperDeals
-                  ? 'border-red-500 bg-red-600 text-white shadow-md ring-2 ring-red-400/40'
-                  : 'border-red-300 dark:border-red-900/60 bg-red-50/90 dark:bg-red-950/40 text-red-900 dark:text-red-200 hover:bg-red-100'
+            {/* 40%OFF以上超目玉特価チェック */}
+            <label className={`flex items-center gap-1 px-2.5 py-1.5 rounded-xl border text-xs font-black cursor-pointer transition-all select-none ${
+              onlySuperDeals
+                ? 'border-red-500 bg-red-600 text-white shadow-xs'
+                : 'border-red-300 dark:border-red-900/60 bg-red-50/90 dark:bg-red-950/40 text-red-900 dark:text-red-200 hover:bg-red-100'
+            }`}>
+              <input
+                type="checkbox"
+                checked={onlySuperDeals}
+                onChange={(e) => {
+                  const checked = e.target.checked;
+                  setOnlySuperDeals(checked);
+                  if (checked) {
+                    setSortBy('discount_desc');
+                  }
+                }}
+                className="rounded text-red-600 focus:ring-red-500 w-3.5 h-3.5 cursor-pointer"
+              />
+              <Flame className={`w-3.5 h-3.5 ${onlySuperDeals ? 'text-amber-300 fill-amber-300' : 'text-red-600 fill-red-600'}`} />
+              <span className="whitespace-nowrap">40%OFF特価</span>
+              <span className={`text-[10px] px-1.5 py-0.2 rounded-full font-bold ${
+                onlySuperDeals ? 'bg-white/25 text-white' : 'bg-red-200 dark:bg-red-900/80 text-red-900 dark:text-red-200'
               }`}>
-                <input
-                  type="checkbox"
-                  checked={onlySuperDeals}
-                  onChange={(e) => {
-                    const checked = e.target.checked;
-                    setOnlySuperDeals(checked);
-                    if (checked) {
-                      setSortBy('discount_desc');
-                    }
-                  }}
-                  className="rounded text-red-600 focus:ring-red-500 w-3.5 h-3.5 cursor-pointer"
-                />
-                <Flame className={`w-3.5 h-3.5 ${onlySuperDeals ? 'text-amber-300 fill-amber-300 animate-bounce' : 'text-red-600 fill-red-600'}`} />
-                <span>40%OFF超特価のみ</span>
-                <span className={`text-[10px] px-1.5 py-0.2 rounded-full font-bold ${
-                  onlySuperDeals ? 'bg-white/25 text-white' : 'bg-red-200 dark:bg-red-900/80 text-red-900 dark:text-red-200'
-                }`}>
-                  {superDealsCount}件
-                </span>
-              </label>
+                {superDealsCount}
+              </span>
+            </label>
 
-              {/* ソート順セレクタ */}
-              <div className="flex items-center gap-1.5">
-                <span className="text-xs text-slate-500 dark:text-slate-400 font-bold whitespace-nowrap">並び替え:</span>
-                <select
-                  value={sortBy}
-                  onChange={(e) => setSortBy(e.target.value as SortOption)}
-                  className="py-1.5 px-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-xs font-bold text-slate-800 dark:text-slate-200 focus:ring-2 focus:ring-teal-500 cursor-pointer"
-                >
-                  <option value="discount_desc">割引率順（おすすめ）</option>
-                  <option value="recommended">新着順</option>
-                  <option value="price_asc">価格が安い順</option>
-                  <option value="price_desc">価格が高い順</option>
-                </select>
-              </div>
+            {/* ソート順セレクタ */}
+            <select
+              value={sortBy}
+              onChange={(e) => setSortBy(e.target.value as SortOption)}
+              aria-label="並び替え"
+              className="py-1.5 px-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-xs font-bold text-slate-800 dark:text-slate-200 focus:ring-2 focus:ring-teal-500 cursor-pointer"
+            >
+              <option value="recommended">おすすめ（新着・値下げ優先）</option>
+              <option value="discount_desc">割引率が高い順</option>
+              <option value="price_asc">価格が安い順</option>
+              <option value="price_desc">価格が高い順</option>
+            </select>
 
-              {/* リセットボタン */}
-              {(selectedSport !== 'all' || selectedGearType !== 'all' || searchQuery || onlySuperDeals) && (
-                <button
-                  onClick={handleResetFilters}
-                  className="px-2 py-1.5 rounded-xl border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs text-slate-600 dark:text-slate-400 font-bold transition-all flex items-center gap-1 cursor-pointer"
-                  title="すべての検索条件をリセット"
-                >
-                  <RotateCcw className="w-3 h-3" />
-                  解除
-                </button>
-              )}
+            {/* リセットボタン */}
+            {(selectedSport !== 'all' || selectedGearType !== 'all' || searchQuery || onlySuperDeals || onlyFreshUpdates) && (
+              <button
+                onClick={handleResetFilters}
+                className="px-2 py-1.5 rounded-xl border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs text-slate-600 dark:text-slate-400 font-bold transition-all flex items-center gap-1 cursor-pointer"
+                title="すべての検索条件をリセット"
+              >
+                <RotateCcw className="w-3 h-3" />
+                解除
+              </button>
+            )}
+          </div>
+
+          {/* スマホ専用：表示モード切り替え（統合パネル末尾のスリム1行） */}
+          <div className="sm:hidden pt-2 border-t border-slate-150 dark:border-slate-800 flex items-center justify-between text-xs">
+            <span className="font-bold text-slate-600 dark:text-slate-300">
+              表示：
+              <span className="text-teal-700 dark:text-teal-400 font-black">
+                {mobileViewMode === 'rich' ? '詳細カード' : '2列コンパクト'}
+              </span>
+            </span>
+            <div className="flex items-center gap-1 bg-slate-100 dark:bg-slate-800 p-0.5 rounded-lg border border-slate-200 dark:border-slate-700">
+              <button
+                onClick={() => setMobileViewMode('rich')}
+                className={`px-2 py-0.5 rounded-md text-[11px] font-black transition-all cursor-pointer ${
+                  mobileViewMode === 'rich'
+                    ? 'bg-amber-500 text-slate-950 shadow-xs'
+                    : 'text-slate-600 dark:text-slate-400'
+                }`}
+              >
+                詳細
+              </button>
+              <button
+                onClick={() => setMobileViewMode('compact')}
+                className={`flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-black transition-all cursor-pointer ${
+                  mobileViewMode === 'compact'
+                    ? 'bg-amber-500 text-slate-950 shadow-xs'
+                    : 'text-slate-600 dark:text-slate-400'
+                }`}
+              >
+                <LayoutGrid className="w-3 h-3" />
+                <span>2列</span>
+              </button>
             </div>
           </div>
         </section>
-
-        {/* ======================================================== */}
-        {/* スマホ専用：表示モード切り替え（詳細紹介 vs 2列コンパクト） */}
-        {/* ======================================================== */}
-        <div className="sm:hidden flex items-center justify-between bg-white dark:bg-slate-900 px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 shadow-xs">
-          <div className="flex items-center gap-1.5 text-xs font-black text-slate-700 dark:text-slate-300">
-            <span>表示形式：</span>
-            <span className="text-teal-600 dark:text-teal-400">
-              {mobileViewMode === 'rich' ? '📖 詳細紹介モード' : '⚡ 2列コンパクトモード'}
-            </span>
-          </div>
-
-          <div className="flex items-center gap-1 bg-slate-100 dark:bg-slate-800 p-1 rounded-lg border border-slate-250 dark:border-slate-700">
-            <button
-              onClick={() => setMobileViewMode('rich')}
-              className={`flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-black transition-all cursor-pointer ${
-                mobileViewMode === 'rich'
-                  ? 'bg-amber-500 text-slate-950 shadow-xs'
-                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900'
-              }`}
-            >
-              <span>詳細重視</span>
-            </button>
-            <button
-              onClick={() => setMobileViewMode('compact')}
-              className={`flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-black transition-all cursor-pointer ${
-                mobileViewMode === 'compact'
-                  ? 'bg-amber-500 text-slate-950 shadow-xs'
-                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900'
-              }`}
-            >
-              <LayoutGrid className="w-3.5 h-3.5" />
-              <span>2列一覧</span>
-            </button>
-          </div>
-        </div>
 
         {/* 4. おすすめ商品カードグリッド一覧 */}
         {sortedGears.length === 0 ? (
@@ -873,6 +746,11 @@ export const GearCatalogPage: React.FC<GearCatalogPageProps> = ({
                       {item.isNew && (
                         <span className="bg-gradient-to-r from-emerald-500 to-teal-400 text-slate-950 font-black text-[9px] sm:text-[10px] px-1.5 sm:px-2 py-0.5 rounded shadow border border-white/90 leading-tight">
                           🆕 新着
+                        </span>
+                      )}
+                      {item.isPriceDropped && (
+                        <span className="bg-rose-600 text-white font-black text-[9px] sm:text-[10px] px-1.5 sm:px-2 py-0.5 rounded shadow border border-white/80 leading-tight">
+                          📉 本日値下げ
                         </span>
                       )}
                     </div>
@@ -1049,30 +927,66 @@ export const GearCatalogPage: React.FC<GearCatalogPageProps> = ({
         )}
 
         {/* ======================================================== */}
-        {/* 5. ページ下部：楽天市場全品サーチ案内バナー（離脱防止） */}
+        {/* 5. ページ下部：楽天市場全品サーチ案内バナー（フォーム＆人気タグ統合） */}
         {/* ======================================================== */}
-        <section className="bg-gradient-to-r from-slate-900 via-red-950 to-slate-900 rounded-2xl border border-red-500/40 p-5 sm:p-6 text-white text-center space-y-3 shadow-lg">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-600/30 border border-red-400 text-red-300 text-xs font-black">
-            <Search className="w-3.5 h-3.5" />
-            <span>お探しのギアが見つからないときは？</span>
+        <section className="bg-gradient-to-r from-slate-900 via-red-950 to-slate-900 rounded-2xl border border-red-500/40 p-4 sm:p-6 text-white space-y-3 shadow-lg">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div className="flex items-center gap-2">
+              <span className="bg-gradient-to-r from-red-600 to-rose-600 text-white font-black text-xs px-2 py-0.5 rounded-md shadow-xs tracking-wider">
+                楽天市場
+              </span>
+              <h3 className="text-sm sm:text-lg font-black">
+                お探しのギア・補給食・別サイズを楽天市場で一括検索
+              </h3>
+            </div>
+            <span className="text-[11px] text-amber-300 font-bold">
+              楽天ポイント付与＆セール価格対応
+            </span>
           </div>
-          <h3 className="text-base sm:text-xl font-black">
-            楽天市場でアウトドア・トレラン用品をまとめて探す
-          </h3>
-          <p className="text-xs text-slate-300 max-w-xl mx-auto">
-            他ブランドの最新シューズや消耗品（ジェル・電解質パウダー・テーピング）も、楽天市場のセール価格でお得に購入できます。
-          </p>
-          <div className="pt-1">
-            <a
-              href={buildRakutenSearchAffiliateUrl('トレイルランニング ギア 必携品')}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-gradient-to-r from-red-600 to-amber-600 hover:from-red-500 hover:to-amber-500 text-white font-black text-xs sm:text-sm shadow-xl hover:scale-105 transition-all cursor-pointer"
+
+          <form onSubmit={handleRakutenSearch} className="flex flex-col sm:flex-row gap-2">
+            <div className="relative flex-1">
+              <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+              <input
+                type="text"
+                value={rakutenKeyword}
+                onChange={(e) => setRakutenKeyword(e.target.value)}
+                placeholder="楽天市場で探す（例: インナーファクト, ノースフェイス ザック, モルテン...）"
+                className="w-full pl-9 pr-8 py-2 rounded-xl bg-slate-900/90 border border-slate-700 text-xs sm:text-sm text-white placeholder-slate-400 focus:outline-hidden focus:ring-2 focus:ring-red-500 transition-all"
+              />
+              {rakutenKeyword && (
+                <button
+                  type="button"
+                  onClick={() => setRakutenKeyword('')}
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white text-xs font-bold p-1 cursor-pointer"
+                >
+                  ✕
+                </button>
+              )}
+            </div>
+            <button
+              type="submit"
+              className="px-5 py-2 rounded-xl bg-gradient-to-r from-red-600 via-rose-600 to-amber-600 hover:from-red-500 hover:to-amber-500 text-white text-xs sm:text-sm font-black shadow-md transition-all cursor-pointer flex items-center justify-center gap-1.5 shrink-0"
             >
-              <ShoppingBag className="w-4 h-4" />
-              <span>楽天市場のアウトドアギア特設を検索</span>
+              <Search className="w-4 h-4" />
+              <span>楽天市場で最安値を検索</span>
               <ExternalLink className="w-3.5 h-3.5" />
-            </a>
+            </button>
+          </form>
+
+          <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
+            <span className="text-[11px] font-bold text-slate-400 mr-1">🔥 人気検索：</span>
+            {POPULAR_SEARCH_TAGS.map((tag) => (
+              <button
+                key={tag}
+                type="button"
+                onClick={() => handleRakutenSearch(undefined, tag)}
+                className="text-[11px] font-bold px-2 py-1 rounded-lg bg-slate-800/90 hover:bg-red-950/80 hover:text-amber-300 text-slate-200 border border-slate-700 hover:border-red-500 transition-all cursor-pointer inline-flex items-center gap-1"
+              >
+                <span>{tag}</span>
+                <ExternalLink className="w-2.5 h-2.5 text-slate-400" />
+              </button>
+            ))}
           </div>
         </section>
 

@@ -482,7 +482,7 @@ async function collectSafeCandidates(queries, prefecture) {
 
     // 1. Wikimedia Commons 直接検索（主経路）
     try {
-      const cmUrl = `https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrsearch=${encodeURIComponent(`${q} filetype:bitmap`)}&gsrlimit=10&prop=imageinfo&iiprop=url|size|mime|extmetadata&iiurlwidth=1600&format=json&origin=*`;
+      const cmUrl = `https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrsearch=${encodeURIComponent(`${q} filetype:bitmap`)}&gsrlimit=10&prop=imageinfo&iiprop=url|size|mime|extmetadata&iiurlwidth=1280&format=json&origin=*`;
       const res = await fetch(cmUrl, { headers: { 'User-Agent': UA }, signal: AbortSignal.timeout(10000) });
       if (res.ok) {
         const j = await res.json();
@@ -517,7 +517,7 @@ async function collectSafeCandidates(queries, prefecture) {
           }
         }
         if (fileNames.length > 0) {
-          const fileInfoUrl = `https://commons.wikimedia.org/w/api.php?action=query&titles=${encodeURIComponent(fileNames.slice(0, 4).join('|'))}&prop=imageinfo&iiprop=url|size|mime|extmetadata&iiurlwidth=1600&format=json&origin=*`;
+          const fileInfoUrl = `https://commons.wikimedia.org/w/api.php?action=query&titles=${encodeURIComponent(fileNames.slice(0, 4).join('|'))}&prop=imageinfo&iiprop=url|size|mime|extmetadata&iiurlwidth=1280&format=json&origin=*`;
           const fRes = await fetch(fileInfoUrl, { headers: { 'User-Agent': UA }, signal: AbortSignal.timeout(10000) });
           if (fRes.ok) {
             const fj = await fRes.json();
