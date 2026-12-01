@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo, Suspense } from 'react';
 import eventsData from './data/events.json';
 import dealsData from './data/deals.json';
 import gearsData from './data/gears.json';
@@ -16,14 +16,30 @@ import { MobileEventCardList } from './components/MobileEventCardList';
 import { EventDetailModal } from './components/EventDetailModal';
 import { UpdateTicker, UPDATE_NEWS_DATA } from './components/UpdateTicker';
 import { Footer } from './components/Footer';
-import { GearCatalogPage } from './components/GearCatalogPage';
-import { RaceMapPage } from './components/RaceMapPage';
 import { ScrollToTopButton } from './components/ScrollToTopButton';
 import { MyRaceCountdownBanner } from './components/MyRaceCountdownBanner';
-import { HowToUseModal } from './components/HowToUseModal';
 import { DailyIntroSplash } from './components/DailyIntroSplash';
 import { trackEvent, trackPageView } from './utils/analytics';
 import { ShoppingBag, ChevronRight, HelpCircle, X, Map as MapIcon, Play } from 'lucide-react';
+
+const GearCatalogPage = React.lazy(() =>
+  import('./components/GearCatalogPage').then((m) => ({ default: m.GearCatalogPage }))
+);
+const RaceMapPage = React.lazy(() =>
+  import('./components/RaceMapPage').then((m) => ({ default: m.RaceMapPage }))
+);
+const HowToUseModal = React.lazy(() =>
+  import('./components/HowToUseModal').then((m) => ({ default: m.HowToUseModal }))
+);
+
+const RouteLoadingFallback: React.FC = () => (
+  <div className="min-h-screen flex items-center justify-center bg-slate-100 dark:bg-[#0b0f19] text-slate-600 dark:text-slate-300">
+    <div className="flex flex-col items-center gap-2.5">
+      <div className="w-7 h-7 rounded-full border-2 border-teal-500/30 border-t-teal-500 animate-spin" />
+      <span className="text-xs font-bold tracking-wider">読み込み中...</span>
+    </div>
+  </div>
+);
 
 export const App: React.FC = () => {
   // 現在日付を基準に、開催日や申込締切日が過ぎている大会は自動的に「closed（終了）」へリアルタイム補正
@@ -889,24 +905,26 @@ export const App: React.FC = () => {
     if (currentRoute === 'map') {
       return (
         <>
-          <RaceMapPage
-            events={events}
-            deals={deals}
-            gears={gears}
-            favoriteIds={favoriteIds}
-            theme={theme}
-            isPcView={isPcView}
-            showDisplayModeToggle={isNarrowScreen || displayMode !== 'auto'}
-            onToggleTheme={toggleTheme}
-            onToggleDisplayMode={toggleDisplayMode}
-            onToggleFavorite={handleToggleFavorite}
-            onSelectEvent={setSelectedEvent}
-            onBackToEvents={() => navigateTo('events')}
-            onOpenCatalog={() => navigateTo('gears')}
-            onOpenGuide={() => handleOpenGuide('header')}
-            onApplyAreaToEventsPage={handleApplyAreaFromMap}
-            dailyBgUrl={dailyBg.url}
-          />
+          <Suspense fallback={<RouteLoadingFallback />}>
+            <RaceMapPage
+              events={events}
+              deals={deals}
+              gears={gears}
+              favoriteIds={favoriteIds}
+              theme={theme}
+              isPcView={isPcView}
+              showDisplayModeToggle={isNarrowScreen || displayMode !== 'auto'}
+              onToggleTheme={toggleTheme}
+              onToggleDisplayMode={toggleDisplayMode}
+              onToggleFavorite={handleToggleFavorite}
+              onSelectEvent={setSelectedEvent}
+              onBackToEvents={() => navigateTo('events')}
+              onOpenCatalog={() => navigateTo('gears')}
+              onOpenGuide={() => handleOpenGuide('header')}
+              onApplyAreaToEventsPage={handleApplyAreaFromMap}
+              dailyBgUrl={dailyBg.url}
+            />
+          </Suspense>
           <Footer
             onOpenCatalog={() => navigateTo('gears')}
             onOpenMap={() => navigateTo('map')}
@@ -926,7 +944,11 @@ export const App: React.FC = () => {
               }}
             />
           )}
-          <HowToUseModal isOpen={isGuideOpen} onClose={handleCloseGuide} />
+          {isGuideOpen && (
+            <Suspense fallback={null}>
+              <HowToUseModal isOpen={isGuideOpen} onClose={handleCloseGuide} />
+            </Suspense>
+          )}
           <ScrollToTopButton />
         </>
       );
@@ -935,14 +957,16 @@ export const App: React.FC = () => {
   if (currentRoute === 'gears') {
     return (
       <>
-        <GearCatalogPage
-          gears={gears}
-          deals={deals}
-          theme={theme}
-          onToggleTheme={toggleTheme}
-          onBackToEvents={() => navigateTo('events')}
-          dailyBgUrl={dailyBg.url}
-        />
+        <Suspense fallback={<RouteLoadingFallback />}>
+          <GearCatalogPage
+            gears={gears}
+            deals={deals}
+            theme={theme}
+            onToggleTheme={toggleTheme}
+            onBackToEvents={() => navigateTo('events')}
+            dailyBgUrl={dailyBg.url}
+          />
+        </Suspense>
         <ScrollToTopButton />
       </>
     );
@@ -1299,7 +1323,11 @@ export const App: React.FC = () => {
       )}
 
       {/* 使い方ガイドモーダル */}
-      <HowToUseModal isOpen={isGuideOpen} onClose={handleCloseGuide} />
+      {isGuideOpen && (
+        <Suspense fallback={null}>
+          <HowToUseModal isOpen={isGuideOpen} onClose={handleCloseGuide} />
+        </Suspense>
+      )}
 
       {/* フッター */}
       <Footer
