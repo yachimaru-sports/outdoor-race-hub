@@ -18,6 +18,9 @@ import {
   Map as MapIcon,
   Play,
   BookOpen,
+  Navigation,
+  ExternalLink,
+  Plane,
 } from 'lucide-react';
 
 interface HowToUseModalProps {
@@ -83,7 +86,7 @@ export const HowToUseModal: React.FC<HowToUseModalProps> = ({ isOpen, onClose })
                 かんたん使い方マニュアル
               </h2>
               <p className="text-[11px] sm:text-xs text-teal-100 font-medium truncate">
-                「日本地図から探す → 条件絞り込み → 会場確認 → カレンダー登録」まで1分で完結！
+                「日本地図から探す → 条件絞り込み → 交通・宿ルート比較 → カレンダー登録」まで1分で完結！
               </p>
             </div>
           </div>
@@ -250,6 +253,82 @@ export const HowToUseModal: React.FC<HowToUseModalProps> = ({ isOpen, onClose })
             </div>
           </section>
 
+          {/* 特集セクション：遠征・交通比較（TRAVEL ROUTE HUB連携）の使い方 */}
+          <section className="rounded-2xl bg-gradient-to-br from-sky-50 via-blue-50/70 to-indigo-50/70 dark:from-sky-950/50 dark:via-blue-950/40 dark:to-slate-900 border-2 border-sky-300 dark:border-sky-700 p-4 space-y-3 shadow-2xs">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h3 className="text-sm sm:text-base font-black text-sky-950 dark:text-sky-100 flex items-center gap-2">
+                <span className="p-1.5 rounded-lg bg-sky-600 text-white shrink-0">
+                  <Navigation className="w-4 h-4" />
+                </span>
+                <span>遠征・交通比較（TRAVEL ROUTE HUB連携）の使い方</span>
+              </h3>
+              <span className="px-2 py-0.5 rounded-full bg-sky-700 text-white text-[10px] font-black tracking-wide">
+                ワンクリック自動連携
+              </span>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-[11px] sm:text-xs text-slate-700 dark:text-slate-200">
+              <div className="p-3 rounded-xl bg-white/85 dark:bg-slate-900/75 border border-sky-200/80 dark:border-sky-800/70">
+                <p className="font-black text-slate-950 dark:text-white mb-1">
+                  ① 大会からワンクリックで交通・宿を比較
+                </p>
+                <p className="leading-relaxed">
+                  大会詳細画面の<strong>「交通・宿泊ルートを比較」</strong>（または<strong>「交通・宿ルート」</strong>）ボタンを押すと、会場名・緯度経度・開催日・大会名が自動入力された状態で姉妹サイト <strong>TRAVEL ROUTE HUB</strong> が開きます。
+                </p>
+              </div>
+
+              <div className="p-3 rounded-xl bg-white/85 dark:bg-slate-900/75 border border-sky-200/80 dark:border-sky-800/70">
+                <p className="font-black text-slate-950 dark:text-white mb-1">
+                  ② 飛行機・新幹線・高速バス・マイカーを一括比較
+                </p>
+                <p className="leading-relaxed">
+                  自宅・マイカー情報（車種・燃費・ETC割引）を1度保存するだけで、最寄り駅や空港の特定と4手段の料金・所要時間・割り勘目安を10秒で比較できます。
+                </p>
+              </div>
+
+              <div className="p-3 rounded-xl bg-white/85 dark:bg-slate-900/75 border border-sky-200/80 dark:border-sky-800/70">
+                <p className="font-black text-slate-950 dark:text-white mb-1">
+                  ③ 予約開始日（1ヶ月前10時）＆早期割引セール確認
+                </p>
+                <p className="leading-relaxed">
+                  新幹線・高速バスの<strong>1ヶ月前10:00発売リマインド</strong>のカレンダー登録や、国内航空10社・新幹線早特・高速バスのタイムセール自動通知（<code>.ics</code> 購読）も利用できます。
+                </p>
+              </div>
+
+              <div className="p-3 rounded-xl bg-white/85 dark:bg-slate-900/75 border border-sky-200/80 dark:border-sky-800/70">
+                <p className="font-black text-slate-950 dark:text-white mb-1">
+                  ④ タブが増えないリアルタイム同期
+                </p>
+                <p className="leading-relaxed">
+                  すでに <strong>TRAVEL ROUTE HUB</strong> を開いていれば、別の大会を選んでも新しいタブを乱立させず、既存タブが最新大会の遠征ルートへ自動で切り替わります。
+                </p>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2 pt-1">
+              <a
+                href="https://yachimaru-sports.github.io/travel-route-hub/"
+                target="travel_route_hub_window"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gradient-to-r from-sky-600 to-blue-600 hover:from-sky-700 hover:to-blue-700 text-white text-xs font-black shadow-xs transition-all"
+              >
+                <Navigation className="w-3.5 h-3.5 shrink-0" />
+                <span>TRAVEL ROUTE HUB（移動・宿泊比較）を開く</span>
+                <ExternalLink className="w-3 h-3 shrink-0" />
+              </a>
+              <a
+                href="https://yachimaru-sports.github.io/travel-route-hub/?tab=sales"
+                target="travel_route_hub_window"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 hover:bg-sky-50 dark:hover:bg-slate-800 text-sky-800 dark:text-sky-200 border border-sky-300 dark:border-sky-700 text-xs font-black shadow-2xs transition-colors"
+              >
+                <Plane className="w-3.5 h-3.5 text-sky-600 dark:text-sky-400 shrink-0" />
+                <span>早期割引セール・自動通知ボードを見る</span>
+                <ExternalLink className="w-3 h-3 shrink-0" />
+              </a>
+            </div>
+          </section>
+
           {/* セクション2：便利な機能ボタン早見表 */}
           <section>
             <h3 className="text-sm sm:text-base font-black text-slate-950 dark:text-white mb-3 flex items-center gap-1.5">
@@ -382,6 +461,12 @@ export const HowToUseModal: React.FC<HowToUseModalProps> = ({ isOpen, onClose })
                 <CheckCircle2 className="w-4 h-4 text-teal-600 dark:text-teal-400 shrink-0 mt-0.5" />
                 <span>
                   <strong>大会をクリックで詳細＆必携品チェック：</strong>各大会を押すと詳細画面が開き、必携装備のチェックリスト管理や該当ギアの楽天特価確認ができます。
+                </span>
+              </li>
+              <li className="flex items-start gap-2">
+                <CheckCircle2 className="w-4 h-4 text-sky-600 dark:text-sky-400 shrink-0 mt-0.5" />
+                <span>
+                  <strong>大会詳細のコース攻略・遠征ポイント＆ギア目利きコメント：</strong>大会詳細画面のコース難易度・攻略メモ・前泊推奨の目安や、特価ギアの1行おすすめコメントで大会準備と遠征計画をまとめて効率化できます。
                 </span>
               </li>
               <li className="flex items-start gap-2">
