@@ -18,6 +18,7 @@ const EVENTS_PATH = 'src/data/events.json';
 const DEALS_PATH = 'src/data/deals.json';
 const GEARS_PATH = 'src/data/gears.json';
 const META_PATH = 'src/data/meta.json';
+const SEO_GUIDE_PATH = 'src/data/seo_guide.json';
 
 const CAT_INFO = {
   trail: { label: 'トレイルランニング大会一覧', short: 'トレラン' },
@@ -140,9 +141,15 @@ function main() {
   let deals = [];
   let gears = [];
   let meta = {};
+  let seoGuide = null;
   try { deals = JSON.parse(fs.readFileSync(DEALS_PATH, 'utf-8')); } catch { /* ignore */ }
   try { gears = JSON.parse(fs.readFileSync(GEARS_PATH, 'utf-8')); } catch { /* ignore */ }
   try { meta = JSON.parse(fs.readFileSync(META_PATH, 'utf-8')); } catch { /* ignore */ }
+  try {
+    if (fs.existsSync(SEO_GUIDE_PATH)) {
+      seoGuide = JSON.parse(fs.readFileSync(SEO_GUIDE_PATH, 'utf-8'));
+    }
+  } catch { seoGuide = null; }
   const lastmod = (meta.last_updated_at || new Date().toISOString()).slice(0, 10);
 
   const urls = [`${SITE_URL}/`];
@@ -154,6 +161,9 @@ function main() {
     const list = events.filter((e) => e.category === cat);
     const canonical = `${SITE_URL}/events/${cat}/`;
     urls.push(canonical);
+    const catTipHtml = seoGuide?.categoryTips?.[cat]
+      ? `<div class="card" style="margin:14px 0;"><h2>今週の${esc(info.short)}注目トレンド（${esc(seoGuide.weekLabel || '週次')}更新）</h2><p><strong>${esc(seoGuide.weeklyHeadline || '')}</strong></p><p>${esc(seoGuide.categoryTips[cat])}</p></div>`
+      : '';
     const html = layoutHtml({
       title: `${info.label}｜アウトドアレースハブ（OUTDOOR RACE HUB）`,
       description: `${info.label}（${list.length}件）。毎朝6時に公式・申込リンクと開催日程を自動検証・更新。`,
@@ -174,6 +184,7 @@ function main() {
         <nav><a href="${SITE_URL}/">トップ</a> &gt; ${esc(info.label)}</nav>
         <h1>${esc(info.label)}（${list.length}件）</h1>
         <p><a class="btn btn-main" href="${SITE_URL}/">検索・絞り込みアプリを開く</a></p>
+        ${catTipHtml}
         <ul class="list">
           ${list.map((e) => `<li><a href="${SITE_URL}/events/${esc(e.id)}/">${esc(e.title)}<span>${esc(e.date)} ／ ${esc(e.prefecture)} ／ ${esc(STATUS_LABEL[e.entry_status] || e.entry_status)}</span></a></li>`).join('\n')}
         </ul>`,
@@ -273,6 +284,23 @@ function main() {
               )
               .join('\n')}
           </ul>
+          ${
+            seoGuide?.weeklyHeadline
+              ? `<h2>今週の締切間近ピックアップ＆季節ガイド（${esc(seoGuide.weekLabel || '週次')}更新）</h2>
+                 <p><strong>${esc(seoGuide.weeklyHeadline)}</strong></p>
+                 <p>${esc(seoGuide.weeklySummary || '')}</p>
+                 ${
+                   Array.isArray(seoGuide.closingHighlights) && seoGuide.closingHighlights.length > 0
+                     ? `<ul class="list">${seoGuide.closingHighlights
+                         .map(
+                           (h) =>
+                             `<li><a href="${SITE_URL}/">${esc(h.title)}<span>締切: ${esc(h.deadline || '公式確認')} ／ ${esc(h.tip)}</span></a></li>`
+                         )
+                         .join('\n')}</ul>`
+                     : ''
+                 }`
+              : ''
+          }
         </div>`,
     });
     fs.writeFileSync(path.join(mapDir, 'index.html'), html);
@@ -285,6 +313,10 @@ function main() {
     const canonical = `${SITE_URL}/areas/${slug}/`;
     urls.push(canonical);
     const areaTitle = `${regionName}のトレラン・マラソン・サイクル大会一覧`;
+    const regionTipKey = Object.keys(seoGuide?.regionTips || {}).find((k) => regionName.includes(k));
+    const regionTipHtml = regionTipKey
+      ? `<div class="card" style="margin:14px 0;"><h2>${esc(regionName)}の今週の攻略ポイント（${esc(seoGuide.weekLabel || '週次')}更新）</h2><p>${esc(seoGuide.regionTips[regionTipKey])}</p></div>`
+      : '';
     const html = layoutHtml({
       title: `${areaTitle}｜アウトドアレースハブ（OUTDOOR RACE HUB）`,
       description: `${regionName}で開催されるトレイルランニング・マラソン・サイクリング・アドベンチャーレース（${list.length}件）の最新開催日程とエントリー情報。`,
@@ -305,6 +337,7 @@ function main() {
         <nav><a href="${SITE_URL}/">トップ</a> &gt; ${esc(regionName)}の大会一覧</nav>
         <h1>${esc(areaTitle)}（${list.length}件）</h1>
         <p><a class="btn btn-main" href="${SITE_URL}/">条件を絞り込んでアプリで探す</a></p>
+        ${regionTipHtml}
         <ul class="list">
           ${list.map((e) => `<li><a href="${SITE_URL}/events/${esc(e.id)}/">${esc(e.title)}<span>${esc(e.date)} ／ ${esc(e.prefecture)} ／ ${esc(STATUS_LABEL[e.entry_status] || e.entry_status)}</span></a></li>`).join('\n')}
         </ul>`,
@@ -420,6 +453,15 @@ function main() {
          <p style="font-size:13px;margin-top:10px;"><a href="${SITE_URL}/#/gears">▶ 必携装備に使える特価ギア・おすすめ商品を探す</a></p>`
       : '';
 
+    const aiGuideHtml = ev.ai_guide
+      ? `<h2>コース攻略＆遠征ポイント</h2>
+         <div style="background:#f0fdfa;border:1px solid #99f6e4;border-radius:10px;padding:12px 14px;font-size:14px;">
+           ${ev.ai_guide.difficulty ? `<p style="margin:0 0 6px;"><strong>難易度:</strong> ${esc(ev.ai_guide.difficulty)}${ev.ai_guide.time_limit ? ` ／ <strong>制限時間:</strong> ${esc(ev.ai_guide.time_limit)}` : ''}${ev.ai_guide.stay_recommended ? ' ／ <strong>前泊推奨</strong>' : ''}</p>` : ''}
+           ${ev.ai_guide.course_tip ? `<p style="margin:0 0 6px;">${esc(ev.ai_guide.course_tip)}</p>` : ''}
+           ${ev.ai_guide.travel_tip ? `<p style="margin:0;color:#0f766e;"><strong>アクセス・遠征目安:</strong> ${esc(ev.ai_guide.travel_tip)}</p>` : ''}
+         </div>`
+      : '';
+
     const html = layoutHtml({
       title: `${ev.title}｜開催日・エントリー・必携装備｜アウトドアレースハブ（OUTDOOR RACE HUB）`,
       description: desc,
@@ -441,6 +483,7 @@ function main() {
             <dt>申込期間</dt><dd>${esc(ev.entry_start_date || '—')} 〜 ${esc(ev.entry_deadline || '公式サイト確認')}</dd>
             <dt>リンク確認日</dt><dd>${esc(ev.links?.verified_at || lastmod)}</dd>
           </dl>
+          ${aiGuideHtml}
           ${gearHtml}
           <div class="btns">
             <a class="btn btn-main" href="${SITE_URL}/?event=${encodeURIComponent(ev.id)}">アプリで必携品チェック・詳細を見る</a>

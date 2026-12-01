@@ -265,6 +265,59 @@ export const EventDetailModal: React.FC<EventDetailModalProps> = ({ event, deals
             </div>
           </div>
 
+          {/* AI 大会攻略＆遠征アドバイス（データ存在時のみ表示） */}
+          {event.ai_guide && (
+            <div className="bg-gradient-to-br from-teal-50/90 via-white to-sky-50/80 dark:from-slate-800/90 dark:via-slate-900 dark:to-sky-950/40 border border-teal-200 dark:border-teal-800/70 rounded-xl p-3 sm:p-4 space-y-2 shadow-2xs">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <span className="inline-flex items-center gap-1 text-xs sm:text-sm font-black text-teal-900 dark:text-teal-200">
+                    <Sparkles className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-teal-600 dark:text-teal-400 shrink-0" />
+                    コース攻略＆遠征ポイント
+                  </span>
+                  {event.ai_guide.difficulty && (
+                    <span className="text-[10px] sm:text-xs font-black px-2 py-0.5 rounded-full bg-teal-700 text-white">
+                      難易度: {event.ai_guide.difficulty}
+                    </span>
+                  )}
+                  {event.ai_guide.time_limit && (
+                    <span className="text-[10px] sm:text-xs font-bold px-2 py-0.5 rounded-full bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700">
+                      制限時間: {event.ai_guide.time_limit}
+                    </span>
+                  )}
+                  {event.ai_guide.stay_recommended && (
+                    <span className="text-[10px] sm:text-xs font-bold px-2 py-0.5 rounded-full bg-amber-100 dark:bg-amber-900/50 text-amber-900 dark:text-amber-200 border border-amber-300 dark:border-amber-700">
+                      前泊推奨
+                    </span>
+                  )}
+                </div>
+              </div>
+
+              {event.ai_guide.course_tip && (
+                <p className="text-xs sm:text-sm text-slate-800 dark:text-slate-200 leading-relaxed font-medium">
+                  {event.ai_guide.course_tip}
+                </p>
+              )}
+
+              {event.ai_guide.travel_tip && (
+                <div className="pt-2 border-t border-teal-200/70 dark:border-slate-700/70 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <p className="text-[11px] sm:text-xs text-slate-700 dark:text-slate-300 font-semibold flex items-start gap-1.5">
+                    <Navigation className="w-3.5 h-3.5 text-sky-600 dark:text-sky-400 shrink-0 mt-0.5" />
+                    <span>{event.ai_guide.travel_tip}</span>
+                  </p>
+                  <a
+                    href={getTravelRouteHubUrl(event)}
+                    target="travel_route_hub_window"
+                    onClick={(e) => openOrSyncTravelRouteHub(event, e)}
+                    className="inline-flex items-center justify-center gap-1 px-2.5 py-1 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-[11px] font-black shrink-0 transition-colors"
+                  >
+                    <span>TRAVEL ROUTE HUBで遠征費を比較</span>
+                    <ExternalLink className="w-3 h-3" />
+                  </a>
+                </div>
+              )}
+            </div>
+          )}
+
           {/* スマホ専用：情報集約タブバー */}
           <div className="sm:hidden grid grid-cols-3 gap-1 p-1 bg-slate-100 dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700">
             <button
@@ -622,6 +675,11 @@ export const EventDetailModal: React.FC<EventDetailModalProps> = ({ event, deals
                         <p className="text-xs sm:text-sm font-bold text-white line-clamp-2 group-hover:text-amber-300 transition-colors leading-snug">
                           {deal.title}
                         </p>
+                        {deal.ai_comment && (
+                          <p className="text-[10px] sm:text-[11px] text-teal-300 font-semibold mt-0.5 line-clamp-1">
+                            💡 {deal.ai_comment}
+                          </p>
+                        )}
                       </div>
 
                       <div className="flex items-baseline justify-between mt-1.5 pt-1 border-t border-slate-700">

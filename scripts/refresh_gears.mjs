@@ -16,6 +16,13 @@
  *  7. 修復後もカテゴリが3品未満になる場合は終了コード1で失敗 → デプロイを止め、前日の正常なサイトを維持
  */
 import fs from 'node:fs';
+import {
+  askGeminiSearch,
+  canCallGemini,
+  extractJson,
+  extractUrls,
+  formatUsageLog,
+} from './lib/gemini.mjs';
 import { appendChangelog, nowJstParts } from './lib/changelog.mjs';
 
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36';
@@ -57,7 +64,6 @@ const RAKUTEN_APP_ID = (process.env.RAKUTEN_APP_ID || '').trim();
 const RAKUTEN_ACCESS_KEY = (process.env.RAKUTEN_ACCESS_KEY || '').trim();
 const RAKUTEN_ORIGIN = (process.env.RAKUTEN_ORIGIN || 'https://yachimaru-sports.github.io').trim();
 const AFFILIATE_ID = (process.env.RAKUTEN_AFFILIATE_ID || '').trim();
-const GEMINI_API_KEY = (process.env.GEMINI_API_KEY || '').trim();
 
 let ciRakutenBlockedCount = 0;
 
@@ -542,125 +548,68 @@ export async function searchRakutenDirect(keyword) {
   }
 }
 
-let geminiQuotaExhausted = false;
-
 /** 2. Gemini AI による Google Search Grounding での楽天市場商品URL探索 */
 export async function searchWithGemini(keyword) {
-  if (!GEMINI_API_KEY || geminiQuotaExhausted) return null;
+  if (!canCallGemini()) return null;
   const prompt = `楽天市場（rakuten.co.jp）で現在販売中（在庫あり）の「${keyword}」の個別商品ページURL（https://item.rakuten.co.jp/...）を1つGoogle検索で特定し、URLのみを出力してください。見つからなければ空文字。`;
-  try {
-    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${GEMINI_API_KEY}`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        contents: [{ parts: [{ text: prompt }] }],
-        tools: [{ google_search: {} }],
-        generationConfig: { temperature: 0.1 }
-      }),
-      signal: AbortSignal.timeout(15000)
-    });
-    if (res.status === 429) {
-      const body = await res.text().catch(() => '');
-      if (/per day|free_tier_requests|limit:\s*20/i.test(body)) geminiQuotaExhausted = true;
-      return null;
-    }
-    if (!res.ok) return null;
-    const data = await res.json();
-    const text = (data.candidates?.[0]?.content?.parts || []).map((p) => p.text || '').join('');
-    const m = text.match(/https:\/\/item\.rakuten\.co\.jp\/[a-zA-Z0-9_\-]+\/[a-zA-Z0-9_\-]+(?:\/)?/);
-    return m ? m[0] : null;
-  } catch {
-    return null;
-  }
+  const text = await askGeminiSearch(prompt, {
+    timeoutMs: 15000,
+    thinkingBudget: 0,
+    maxOutputTokens: 256,
+    purpose: 'gear_url_search',
+  });
+  const m = text.match(/https:\/\/item\.rakuten\.co\.jp\/[a-zA-Z0-9_\-]+\/[a-zA-Z0-9_\-]+(?:\/)?/);
+  return m ? m[0] : (extractUrls(text).find((u) => u.includes('item.rakuten.co.jp')) || null);
 }
 
 /** 2-A. Gemini AI (Google Search Grounding) によるセール商品候補一括探索（楽天API不要・CI WAF遮断時も利用可能） */
 async function discoverDealsWithGemini(target) {
-  if (!GEMINI_API_KEY || geminiQuotaExhausted) return [];
+  if (!canCallGemini()) return [];
   const prompt = [
     `Google検索を使い、楽天市場（item.rakuten.co.jp）で現在販売中かつ在庫あり・セール割引中の「${target.brand} ${target.category}」（キーワード: ${target.keyword}）の商品を最大3件探してください。`,
     '必ず実在する商品ページのURL（https://item.rakuten.co.jp/...）、商品名、現在の税込販売価格（円）、定価またはメーカー希望小売価格（円）、可能なら商品画像URL（r10s.jp 等）をJSON配列のみで出力してください。',
     '例: [{"title":"商品名","url":"https://item.rakuten.co.jp/shop/item/","price":12800,"originalPrice":19800,"imageUrl":"https://thumbnail.image.rakuten.co.jp/..."}]',
     '見つからない場合は [] のみ出力してください。推測や架空のURL・価格は絶対に出力しないでください。',
   ].join('\n');
-  try {
-    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${GEMINI_API_KEY}`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        contents: [{ parts: [{ text: prompt }] }],
-        tools: [{ google_search: {} }],
-        generationConfig: { temperature: 0.1 }
-      }),
-      signal: AbortSignal.timeout(20000)
-    });
-    if (res.status === 429) {
-      const body = await res.text().catch(() => '');
-      if (/per day|free_tier_requests|limit:\s*20/i.test(body)) {
-        geminiQuotaExhausted = true;
-        console.warn(' ⚠️ Gemini API 1日上限に達したため、以降は他ソースのみで継続します。');
-      }
-      return [];
-    }
-    if (!res.ok) return [];
-    const data = await res.json();
-    const text = (data.candidates?.[0]?.content?.parts || []).map((p) => p.text || '').join('');
-    const cleaned = text.replace(/```json\s*/gi, '').replace(/```\s*/g, '').trim();
-    const m = cleaned.match(/\[[\s\S]*\]/);
-    if (!m) return [];
-    const arr = JSON.parse(m[1] || m[0]);
-    if (!Array.isArray(arr)) return [];
-    return arr
-      .filter((x) => x && typeof x.url === 'string' && /^https:\/\/item\.rakuten\.co\.jp\/[a-zA-Z0-9_\-]+\/[a-zA-Z0-9_\-]+/.test(x.url))
-      .map((x) => ({
-        url: x.url.split('?')[0].replace(/\/+$/, ''),
-        title: String(x.title || '').trim(),
-        price: Number(x.price) || 0,
-        originalPrice: Number(x.originalPrice) || 0,
-        imageUrl: cleanImage(String(x.imageUrl || '')),
-      }));
-  } catch {
-    return [];
-  }
+  const text = await askGeminiSearch(prompt, {
+    timeoutMs: 20000,
+    thinkingBudget: 0,
+    maxOutputTokens: 1200,
+    purpose: 'gear_deal_discovery',
+  });
+  const arr = extractJson(text);
+  if (!Array.isArray(arr)) return [];
+  return arr
+    .filter((x) => x && typeof x.url === 'string' && /^https:\/\/item\.rakuten\.co\.jp\/[a-zA-Z0-9_\-]+\/[a-zA-Z0-9_\-]+/.test(x.url))
+    .map((x) => ({
+      url: x.url.split('?')[0].replace(/\/+$/, ''),
+      title: String(x.title || '').trim(),
+      price: Number(x.price) || 0,
+      originalPrice: Number(x.originalPrice) || 0,
+      imageUrl: cleanImage(String(x.imageUrl || '')),
+    }));
 }
 
 /** 2-B. Gemini AI (Google Search Grounding) による最新価格取得（楽天APIなし・WAF遮断時のフォールバック） */
 let geminiPriceQuota = 15;
 async function fetchPriceWithGemini(gear) {
-  if (!GEMINI_API_KEY || geminiQuotaExhausted || geminiPriceQuota <= 0) return null;
+  if (!canCallGemini() || geminiPriceQuota <= 0) return null;
   geminiPriceQuota--;
   const prompt = `次の楽天市場商品の現在の在庫状況・税込販売価格（円）・定価/メーカー希望小売価格（円）をGoogle検索で調べて、JSONのみ（例: {"inStock": true, "price": 12800, "originalPrice": 16000}）で出力してください。売り切れ・販売終了の場合は {"inStock": false, "price": 0}。不明な場合は {"price": 0}。\n商品名: ${gear.title}\nURL: ${gear.dealUrl}`;
-  try {
-    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${GEMINI_API_KEY}`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        contents: [{ parts: [{ text: prompt }] }],
-        tools: [{ google_search: {} }],
-        generationConfig: { temperature: 0.1 }
-      }),
-      signal: AbortSignal.timeout(15000)
-    });
-    if (res.status === 429) {
-      const body = await res.text().catch(() => '');
-      if (/per day|free_tier_requests|limit:\s*20/i.test(body)) geminiQuotaExhausted = true;
-      return null;
-    }
-    if (!res.ok) return null;
-    const data = await res.json();
-    const text = (data.candidates?.[0]?.content?.parts || []).map((p) => p.text || '').join('');
-    const jsonMatch = text.match(/\{[\s\S]*?\}/);
-    if (!jsonMatch) return null;
-    const parsed = JSON.parse(jsonMatch[0]);
-    if (parsed.inStock === false) return { inStock: false, price: 0, originalPrice: 0 };
-    const price = Number(parsed.price) || 0;
-    const originalPrice = Number(parsed.originalPrice) || 0;
-    if (price < 500 || price > 300000) return null;
-    if (gear.price && (price < gear.price * 0.3 || price > gear.price * 3)) return null;
-    return { inStock: true, price, originalPrice: originalPrice > price ? originalPrice : 0 };
-  } catch {
-    return null;
-  }
+  const text = await askGeminiSearch(prompt, {
+    timeoutMs: 15000,
+    thinkingBudget: 0,
+    maxOutputTokens: 256,
+    purpose: 'gear_price_check',
+  });
+  const parsed = extractJson(text);
+  if (!parsed || typeof parsed !== 'object') return null;
+  if (parsed.inStock === false) return { inStock: false, price: 0, originalPrice: 0 };
+  const price = Number(parsed.price) || 0;
+  const originalPrice = Number(parsed.originalPrice) || 0;
+  if (price < 500 || price > 300000) return null;
+  if (gear.price && (price < gear.price * 0.3 || price > gear.price * 3)) return null;
+  return { inStock: true, price, originalPrice: originalPrice > price ? originalPrice : 0 };
 }
 
 /** 楽天キャプション等から公式定価（メーカー希望小売価格）を抽出 */
@@ -845,7 +794,7 @@ export async function findReplacement(gear, excludeUrls = new Set()) {
   }
 
   // 第3層: Gemini AI (Google Search Grounding)
-  if (GEMINI_API_KEY) {
+  if (canCallGemini()) {
     const geminiUrl = await searchWithGemini(query);
     if (geminiUrl && !isExcluded(geminiUrl)) {
       const s = await scrapeItem(geminiUrl);
@@ -1068,7 +1017,7 @@ async function refreshOne(g, usedUrls = new Set()) {
       }
 
       // 楽天APIでも未解決かつWAF遮断時のみ Gemini フォールバック
-      if (!scraped.ok && GEMINI_API_KEY && geminiPriceQuota > 0) {
+      if (!scraped.ok && canCallGemini() && geminiPriceQuota > 0) {
         const gRes = await fetchPriceWithGemini(g);
         if (gRes && gRes.inStock === false) {
           log.push('Gemini検索で売り切れ検知');
@@ -1557,7 +1506,7 @@ async function discoverAndRotateDeals(currentGears) {
     const catOps = perCategoryOps.get(target.category) || 0;
     if (catOps >= 2) continue;
 
-    const canUseGemini = Boolean(GEMINI_API_KEY && !geminiQuotaExhausted && geminiCalls < 8);
+    const canUseGemini = Boolean(canCallGemini() && geminiCalls < 8);
     if (consecutiveBlocked >= 6 && !canUseGemini) {
       console.log(' ⏭️ 楽天スクレイピングが連続制限中かつGemini枠上限のため、新規ディスカバリーを早期完了します。');
       break;
@@ -1619,7 +1568,7 @@ async function discoverAndRotateDeals(currentGears) {
               const apiTitle = cleanTitleText(apiIt.itemName || '');
               // タイトルからのXX%OFF逆算は禁止。キャプション明示定価またはGeminiのみ
               let listPrice = extractListPriceFromCaption(apiIt.itemCaption, Number(apiIt.itemPrice));
-              if (!listPrice && GEMINI_API_KEY && !geminiQuotaExhausted && geminiPriceQuota > 0) {
+              if (!listPrice && canCallGemini() && geminiPriceQuota > 0) {
                 const gRes = await fetchPriceWithGemini({ title: apiTitle, dealUrl: cleanU, price: Number(apiIt.itemPrice) });
                 if (gRes && gRes.inStock !== false && gRes.originalPrice > Number(apiIt.itemPrice)) listPrice = gRes.originalPrice;
               }
@@ -1905,6 +1854,7 @@ async function main() {
   appendChangelog(cLogs);
   console.log(`\n🎉 完了: 掲載 ${alive.length} 品 / 特価(${DEAL_THRESHOLD}%以上) ${deals.length} 品 / 本日実測 ${verifiedTodayCount} 品 / 価格更新 ${priceUpdatedCount} 品 / 除外 ${removed.length} 品`);
   for (const r of removed) console.log(` 除外: ${r.id} [${r.status}] ${r.reason}`);
+  console.log(formatUsageLog());
 }
 
 // CLI直接実行時

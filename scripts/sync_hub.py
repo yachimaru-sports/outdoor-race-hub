@@ -69,9 +69,13 @@ RAKUTEN_ORIGIN = os.environ.get("RAKUTEN_ORIGIN", "https://yachimaru-sports.gith
 RAKUTEN_AFFILIATE_ID = os.environ.get("RAKUTEN_AFFILIATE_ID", "58fb598b.0ed2da59.58fb598c.27018da5").strip()
 RAKUTEN_API_ENDPOINT = "https://openapi.rakuten.co.jp/ichibams/api/IchibaItem/Search/20260701"
 
-# Google Cloud サービスアカウントJSON
+# Google Cloud サービスアカウントJSON & Gemini API（無料枠優先 + 有料自動フォールバック）
 GCP_SA_KEY = os.environ.get("GCP_SA_KEY", "").strip()
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
+_RAW_FREE_KEY = os.environ.get("GEMINI_FREE_API_KEY", "").strip()
+GEMINI_FREE_API_KEY = _RAW_FREE_KEY if (_RAW_FREE_KEY and _RAW_FREE_KEY != GEMINI_API_KEY) else ""
+GEMINI_USAGE_PATH = os.path.join(BASE_DIR, "src", "data", "gemini_usage.json")
+_FREE_QUOTA_EXHAUSTED = False
 
 # HTTPリクエスト用共通ヘッダー（ボット遮断防止のための実ブラウザUser-Agent）
 HTTP_HEADERS = {
@@ -546,9 +550,27 @@ def compute_entry_status(date_str: str, deadline_str: str, start_str: str, curre
 # ---------------------------------------------------------------------------
 # Gemini AI (Google Search Grounding) による大会公式URL自動リサーチ
 # ---------------------------------------------------------------------------
+def _is_paid_budget_available() -> bool:
+    if not GEMINI_API_KEY:
+        return False
+    try:
+        if os.path.exists(GEMINI_USAGE_PATH):
+            with open(GEMINI_USAGE_PATH, "r", encoding="utf-8") as f:
+                usage = json.load(f)
+            limit = float(usage.get("budgetLimitYen", 800))
+            spent = float(usage.get("estimatedCostYen", 0))
+            if spent >= limit:
+                logger.warning(f"🛑 月間予算上限到達のため有料Gemini呼び出しをスキップしました (¥{spent:.2f} / ¥{limit:.0f})")
+                return False
+    except Exception:
+        pass
+    return True
+
+
 def search_official_url_with_gemini(title: str, prefecture: str = "", region: str = "") -> dict:
     """Gemini API (Google Search Grounding) を使用して大会の公式サイト・申込URLを自動検索・特定"""
-    if not GEMINI_API_KEY:
+    global _FREE_QUOTA_EXHAUSTED
+    if not GEMINI_FREE_API_KEY and not GEMINI_API_KEY:
         return {}
 
     json_sample = '{"official_url": "https://...", "entry_url": "https://..."}'
@@ -561,32 +583,51 @@ def search_official_url_with_gemini(title: str, prefecture: str = "", region: st
         "どうしても見つからない項目は空文字 \"\" にしてください。"
     )
 
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={GEMINI_API_KEY}"
+    url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent"
     payload = {
         "contents": [{"parts": [{"text": prompt}]}],
         "tools": [{"google_search": {}}],
         "generationConfig": {
-            "temperature": 0.1
-        }
+            "temperature": 0.1,
+            "maxOutputTokens": 400,
+            "thinkingConfig": {"thinkingBudget": 0},
+        },
     }
 
-    try:
-        res = requests.post(url, json=payload, headers={"Content-Type": "application/json"}, timeout=20)
-        if res.status_code == 200:
-            data = res.json()
-            candidates = data.get("candidates", [])
-            if candidates:
-                parts = candidates[0].get("content", {}).get("parts", [])
-                raw_text = "".join(p.get("text", "") for p in parts)
-                match = re.search(r"\{[\s\S]*?\}", raw_text)
-                if match:
-                    parsed = json.loads(match.group(0))
-                    return {
-                        "official_url": (parsed.get("official_url") or "").strip(),
-                        "entry_url": (parsed.get("entry_url") or "").strip(),
-                    }
-    except Exception as e:
-        logger.warning(f"⚠️ Gemini公式URL検索失敗 ({title}): {e}")
+    candidates_keys = []
+    if GEMINI_FREE_API_KEY and not _FREE_QUOTA_EXHAUSTED:
+        candidates_keys.append(("free", GEMINI_FREE_API_KEY))
+    if _is_paid_budget_available():
+        candidates_keys.append(("paid", GEMINI_API_KEY))
+
+    for tier, key in candidates_keys:
+        try:
+            res = requests.post(
+                url,
+                json=payload,
+                headers={"Content-Type": "application/json", "x-goog-api-key": key},
+                timeout=20,
+            )
+            if res.status_code == 200:
+                data = res.json()
+                candidates = data.get("candidates", [])
+                if candidates:
+                    parts = candidates[0].get("content", {}).get("parts", [])
+                    raw_text = "".join(p.get("text", "") for p in parts)
+                    match = re.search(r"\{[\s\S]*?\}", raw_text)
+                    if match:
+                        parsed = json.loads(match.group(0))
+                        return {
+                            "official_url": (parsed.get("official_url") or "").strip(),
+                            "entry_url": (parsed.get("entry_url") or "").strip(),
+                        }
+                return {}
+            if tier == "free" and res.status_code in (400, 401, 403, 429):
+                _FREE_QUOTA_EXHAUSTED = True
+                logger.warning(f"🔄 無料枠キー上限/利用不可 ({res.status_code}) のため有料枠へ切替します")
+                continue
+        except Exception as e:
+            logger.warning(f"⚠️ Gemini公式URL検索失敗 ({title}): {e}")
     return {}
 
 
@@ -661,8 +702,8 @@ def process_events() -> tuple[list[dict], list[list[str]]]:
         raw_official = links.get("official")
         raw_entry = links.get("entry")
 
-        # 公式URLが空でGEMINI_API_KEYが設定されている場合、AIがWeb検索して自動特定
-        if (not raw_official or raw_official.strip() == "") and GEMINI_API_KEY:
+        # 公式URLが空でGeminiキーが設定されている場合、AIがWeb検索して自動特定
+        if (not raw_official or raw_official.strip() == "") and (GEMINI_FREE_API_KEY or GEMINI_API_KEY):
             logger.info(f"🤖 Gemini AI が未登録公式URLを自動検索中: {title}")
             ai_links = search_official_url_with_gemini(title, prefecture, region)
             if ai_links.get("official_url"):

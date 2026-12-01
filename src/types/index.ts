@@ -35,6 +35,15 @@ export interface EventSource {
   portalUrl?: string;   // 大会情報を入手・検証した元サイトのURL
 }
 
+export interface EventAiGuide {
+  course_tip?: string;
+  difficulty?: '初級' | '中級' | '上級' | '超上級';
+  time_limit?: string;
+  travel_tip?: string;
+  stay_recommended?: boolean;
+  enriched_at: string;
+}
+
 export interface RaceEvent {
   id: string;
   category: EventCategory;
@@ -56,7 +65,8 @@ export interface RaceEvent {
   review?: EventReview | null;
   mandatory_gear: MandatoryGear[];
   venue?: EventVenue;   // 集合場所・受付場所データ（Googleマップ高精度連携用）
-  source?: EventSource; // 大会情報の入手元ポータルデータ
+  source?: EventSource;
+  ai_guide?: EventAiGuide; // 大会情報の入手元ポータルデータ
   added_at?: string;    // 新規発見日（YYYY-MM-DD）
   updated_at?: string;  // 内容更新日（YYYY-MM-DD）
 }
@@ -103,6 +113,7 @@ export interface DealItem {
   isBestDeal?: boolean;
     gear_id?: string;
     description?: string;
+    ai_comment?: string;
     official_url?: string;
     shop_name?: string;
 }

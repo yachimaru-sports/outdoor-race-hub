@@ -15,6 +15,10 @@
     "check:links": "node scripts/verify-links.mjs",
     "heal:links": "node scripts/heal-links.mjs",
     "geocode:events": "node scripts/geocode_events.mjs",
+    "enrich:events": "node scripts/enrich_events_ai.mjs",
+    "enrich:deals": "node scripts/enrich_deals_ai.mjs",
+    "sync:seo-guide": "node scripts/update_seo_guide.mjs",
+    "x:draft": "node scripts/post_to_x.mjs --dry-run",
     "promo:video": "node scripts/generate_promo_video.mjs"
   },
   "dependencies": {

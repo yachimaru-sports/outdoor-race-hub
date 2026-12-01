@@ -12,6 +12,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
+import { askGeminiText, canCallGemini, formatUsageLog } from './lib/gemini.mjs';
 
 const SITE_URL = 'https://yachimaru-sports.github.io/outdoor-race-hub/';
 const OGP_IMAGE_URL = 'https://yachimaru-sports.github.io/outdoor-race-hub/og-image.jpg';
@@ -22,6 +23,7 @@ const DEALS_PATH = 'src/data/deals.json';
 
 const isDryRun = process.argv.includes('--dry-run');
 const shouldPostApi = process.argv.includes('--post-api');
+const noAi = process.argv.includes('--no-ai');
 const draftFileArg = process.argv.find((a) => a.startsWith('--draft-file='));
 const draftFilePath = draftFileArg ? draftFileArg.slice('--draft-file='.length) : null;
 
@@ -292,13 +294,69 @@ function createOAuthHeader(method, url, { apiKey, apiSecret, accessToken, access
   return `OAuth ${headerString}`;
 }
 
+/** AIでX投稿文をより自然で反応されやすい文面へブラッシュアップ（失敗時は従来文面へ安全フォールバック） */
+async function enhanceTweetWithAi(payload) {
+  if (noAi || !canCallGemini()) return payload;
+
+  const { today, eventsCount, dealsCount, featuredDeal, priceDrop, dealAdded, eventAdded, closingSoon } = payload;
+  const facts = [
+    `日付: ${today}`,
+    `掲載大会数: ${eventsCount}件 / 特価ギア数: ${dealsCount}件`,
+    eventAdded ? `新着大会: ${eventAdded.title} (${eventAdded.detail || ''})` : '',
+    closingSoon ? `締切間近大会: ${closingSoon.title} (締切 ${closingSoon.entry_deadline})` : '',
+    priceDrop ? `値下げギア: ${priceDrop.title} (${priceDrop.detail || ''})` : '',
+    !priceDrop && dealAdded ? `新着特価ギア: ${dealAdded.title} (${dealAdded.detail || ''})` : '',
+    featuredDeal ? `注目ギア: ${featuredDeal.title} (${featuredDeal.discount_rate}%OFF ¥${featuredDeal.price})` : '',
+    `必須URL: ${SITE_URL}`,
+  ]
+    .filter(Boolean)
+    .join('\n');
+
+  const prompt = [
+    'あなたはアウトドア・トレラン・マラソン情報アカウント（@yachimaru000）の運用担当です。',
+    '以下の本日の更新データをもとに、X（Twitter）に投稿する日本語ポスト本文を1つだけ作成してください。',
+    '厳守ルール:',
+    `1. 本文の中に必ず「${SITE_URL}」をそのまま含めること。`,
+    '2. 全角換算で120文字以内（URL除く）に収め、合計280ウェイト未満にすること。',
+    '3. 末尾に「#トレラン #マラソン #アウトドア」などのハッシュタグを2〜3個だけ付けること。',
+    '4. 誇張やデータにない価格・日付は絶対に書かない。前置きや囲み記号（```）不要で本文のみ出力。',
+    `更新データ:\n${facts}`,
+  ].join('\n\n');
+
+  const aiRaw = await askGeminiText(prompt, {
+    temperature: 0.4,
+    timeoutMs: 20000,
+    thinkingBudget: 0,
+    maxOutputTokens: 350,
+    purpose: 'x_post',
+  });
+
+  const candidate = aiRaw.replace(/^```[\s\S]*?\n|```$/g, '').trim();
+  const weight = calcTweetWeight(candidate);
+  if (candidate.length >= 50 && candidate.includes(SITE_URL) && weight <= 280) {
+    console.log('✨ AIによるX投稿文ブラッシュアップを適用しました');
+    return {
+      ...payload,
+      tweetText: candidate,
+      intentUrl: `https://x.com/intent/tweet?text=${encodeURIComponent(candidate)}`,
+    };
+  }
+
+  console.warn(`⚠️ AI生成文が規定外のため標準テンプレートを使用します (weight=${weight})`);
+  return payload;
+}
+
 async function main() {
-  const payload = buildTweetPayload();
+  const basePayload = buildTweetPayload();
+  const payload = await enhanceTweetWithAi(basePayload);
   const weight = calcTweetWeight(payload.tweetText);
 
   console.log('--- 生成されたX投稿内容 ---');
   console.log(payload.tweetText);
   console.log(`--- 文字数ウェイト: ${weight} / 280 ---`);
+  if (!noAi) {
+    console.log(formatUsageLog());
+  }
 
   if (draftFilePath) {
     fs.mkdirSync(path.dirname(draftFilePath), { recursive: true });

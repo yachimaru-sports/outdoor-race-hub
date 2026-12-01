@@ -92,6 +92,7 @@ jobs:
           RAKUTEN_APP_ID: ${{ secrets.RAKUTEN_APP_ID }}
           RAKUTEN_ACCESS_KEY: ${{ secrets.RAKUTEN_ACCESS_KEY }}
           RAKUTEN_AFFILIATE_ID: ${{ secrets.RAKUTEN_AFFILIATE_ID }}
+          GEMINI_FREE_API_KEY: ${{ secrets.GEMINI_FREE_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: node scripts/refresh_gears.mjs
 
@@ -108,12 +109,31 @@ jobs:
         id: events
         continue-on-error: true
         env:
+          GEMINI_FREE_API_KEY: ${{ secrets.GEMINI_FREE_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: node scripts/update_events.mjs
 
       - name: "Step 2.5-R: 大会更新失敗時は前日の正常データに戻す"
         if: ${{ steps.events.outcome == 'failure' }}
         run: git checkout -- src/data/events.json src/data/events_archive.json src/data/changelog.json
+
+      - name: "Step 2.55: AI大会攻略メモ＆特価ギア1行コメント自動補完（未補完分のみ）"
+        id: enrich_ai
+        continue-on-error: true
+        env:
+          GEMINI_FREE_API_KEY: ${{ secrets.GEMINI_FREE_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          node scripts/enrich_events_ai.mjs
+          node scripts/enrich_deals_ai.mjs
+
+      - name: "Step 2.58: 週次SEO・おすすめ大会特集を更新（週1回のみAPI実行）"
+        id: seo_guide
+        continue-on-error: true
+        env:
+          GEMINI_FREE_API_KEY: ${{ secrets.GEMINI_FREE_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: node scripts/update_seo_guide.mjs
 
       - name: "Step 2.6: 新着大会の全国マップ座標を自動付与"
         continue-on-error: true
@@ -122,6 +142,7 @@ jobs:
       - name: "Step 2.8: 本日のピックアップ大会・開催地風景背景を更新"
         continue-on-error: true
         env:
+          GEMINI_FREE_API_KEY: ${{ secrets.GEMINI_FREE_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: node scripts/update_daily_hero.mjs
 
@@ -131,11 +152,13 @@ jobs:
         env:
           RAKUTEN_AFFILIATE_ID: ${{ secrets.RAKUTEN_AFFILIATE_ID }}
           GCP_SA_KEY: ${{ secrets.GCP_SA_KEY }}
+          GEMINI_FREE_API_KEY: ${{ secrets.GEMINI_FREE_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python scripts/sync_hub.py
 
       - name: "Step 4: 公開前ゲート＆自己修復（重複ゼロ・装備の全リンク/画像/割引率の検証＆AI自動修復）"
         env:
+          GEMINI_FREE_API_KEY: ${{ secrets.GEMINI_FREE_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
           npm run check:duplicates
@@ -152,7 +175,7 @@ jobs:
         run: |
           git config user.name "outdoor-race-hub-bot"
           git config user.email "bot@outdoor-race-hub.local"
-          DATA_FILES="src/data/events.json src/data/events_archive.json src/data/deals.json src/data/gears.json src/data/meta.json src/data/changelog.json public/hero-bg/daily-featured.jpg"
+          DATA_FILES="src/data/events.json src/data/events_archive.json src/data/deals.json src/data/gears.json src/data/meta.json src/data/changelog.json src/data/seo_guide.json src/data/gemini_usage.json public/hero-bg/daily-featured.jpg"
           TMP_DIR=$(mktemp -d)
           HAS_CHANGES=0
           for f in $DATA_FILES; do
@@ -228,15 +251,21 @@ jobs:
         if: steps.deployment.outcome == 'failure' && steps.deployment_retry1_exec.outcome == 'failure'
         uses: actions/deploy-pages@v5
 
-      - name: "Step 9.5: 毎朝のX投稿用テキスト＆画像リンクを生成"
+      - name: "Step 9.5: 毎朝のX投稿用テキスト生成＆X自動投稿"
         id: x_draft
         if: ${{ success() && (steps.deployment.outcome == 'success' || steps.deployment_retry1_exec.outcome == 'success' || steps.deployment_retry2.outcome == 'success') }}
         continue-on-error: true
         env:
+          GEMINI_FREE_API_KEY: ${{ secrets.GEMINI_FREE_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          X_API_KEY: ${{ secrets.X_API_KEY }}
+          X_API_SECRET: ${{ secrets.X_API_SECRET }}
+          X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
+          X_ACCESS_TOKEN_SECRET: ${{ secrets.X_ACCESS_TOKEN_SECRET }}
           MAIL_USERNAME: ${{ secrets.MAIL_USERNAME }}
           MAIL_PASSWORD: ${{ secrets.MAIL_PASSWORD }}
         run: |
-          node scripts/post_to_x.mjs --draft-file=/tmp/x_mail_draft.txt
+          node scripts/post_to_x.mjs --post-api --draft-file=/tmp/x_mail_draft.txt
           if [ -n "$MAIL_USERNAME" ] && [ -n "$MAIL_PASSWORD" ] && [ -f /tmp/x_mail_draft.txt ]; then
             echo "mail_ready=true" >> "$GITHUB_OUTPUT"
           else

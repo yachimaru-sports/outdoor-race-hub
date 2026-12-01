@@ -260,7 +260,7 @@ export const DealsTicker: React.FC<DealsTickerProps> = ({
           }
         }}
         className="group relative flex items-center gap-1.5 sm:gap-2 bg-slate-900 hover:bg-slate-850 border border-slate-750 hover:border-amber-400 rounded-xl p-1 sm:p-1.5 w-[240px] sm:w-[310px] shrink-0 transition-colors shadow-xs"
-        title={`${deal.shop_name || '楽天市場'}で見る: ${deal.title}`}
+        title={`${deal.shop_name || '楽天市場'}で見る: ${deal.title}${deal.ai_comment ? `（${deal.ai_comment}）` : ''}`}
       >
         {/* 商品画像（128px軽量サムネ + 2段階フォールバック） */}
         <div className="relative shrink-0">
@@ -307,6 +307,11 @@ export const DealsTicker: React.FC<DealsTickerProps> = ({
           <p className="text-xs text-white font-bold truncate group-hover:text-amber-300 transition-colors">
             {deal.title}
           </p>
+          {deal.ai_comment && (
+            <p className="text-[10px] text-teal-300/95 font-semibold truncate leading-tight">
+              💡 {deal.ai_comment}
+            </p>
+          )}
 
           <div className="flex items-baseline gap-1 mt-0.5 whitespace-nowrap">
             <span className="text-sm font-black font-mono text-amber-300 tracking-tight leading-none">
