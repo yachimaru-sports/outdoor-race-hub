@@ -389,6 +389,14 @@ async function sendSingleTierRaw({
       } else if (!includeThinking && payload.generationConfig.thinkingConfig) {
         delete payload.generationConfig.thinkingConfig;
       }
+      if (
+        typeof payload.generationConfig.maxOutputTokens === 'number' &&
+        payload.generationConfig.maxOutputTokens > 0 &&
+        includeThinking &&
+        /^gemini-3/i.test(activeModel)
+      ) {
+        payload.generationConfig.maxOutputTokens += 1024;
+      }
       if (useSearch && !payload.tools) {
         payload.tools = [{ google_search: {} }];
       }
