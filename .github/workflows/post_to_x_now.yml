@@ -1,4 +1,4 @@
-name: "Post to X Now (AI最適化テキストで今すぐX投稿)"
+name: "Post to X Now (AI最適化テキスト生成＆メール送信)"
 
 on:
   workflow_dispatch:
@@ -15,12 +15,40 @@ jobs:
         with:
           node-version: 20
 
-      - name: "AI最適化ポスト生成＆X自動投稿 (@yachimaru000)"
+      - name: "AI最適化ポスト生成＆メール本文作成"
+        id: draft
         env:
           GEMINI_FREE_API_KEY: ${{ secrets.GEMINI_FREE_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          X_API_KEY: ${{ secrets.X_API_KEY }}
-          X_API_SECRET: ${{ secrets.X_API_SECRET }}
-          X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
-          X_ACCESS_TOKEN_SECRET: ${{ secrets.X_ACCESS_TOKEN_SECRET }}
-        run: node scripts/post_to_x.mjs --post-api
+          MAIL_USERNAME: ${{ secrets.MAIL_USERNAME }}
+          MAIL_PASSWORD: ${{ secrets.MAIL_PASSWORD }}
+        run: |
+          node scripts/post_to_x.mjs --draft-file=/tmp/x_mail_draft.txt
+          if [ -f /tmp/x_mail_draft.txt ]; then
+            {
+              echo "## 📱 AI最適化 X投稿テキスト＆ワンタップ投稿リンク"
+              echo ""
+              echo '```text'
+              cat /tmp/x_mail_draft.txt
+              echo '```'
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi
+          if [ -n "$MAIL_USERNAME" ] && [ -n "$MAIL_PASSWORD" ] && [ -f /tmp/x_mail_draft.txt ]; then
+            echo "mail_ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "mail_ready=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: "AI最適化X投稿テキストをメール送信（Gmail SMTP）"
+        if: ${{ steps.draft.outputs.mail_ready == 'true' }}
+        uses: dawidd6/action-send-mail@v3
+        with:
+          server_address: smtp.gmail.com
+          server_port: 465
+          secure: true
+          username: ${{ secrets.MAIL_USERNAME }}
+          password: ${{ secrets.MAIL_PASSWORD }}
+          subject: "⚡【即時生成】AI最適化X投稿テキスト（OUTDOOR RACE HUB）"
+          to: ${{ secrets.MAIL_TO || secrets.MAIL_USERNAME }}
+          from: "OUTDOOR RACE HUB Bot"
+          body: file:///tmp/x_mail_draft.txt

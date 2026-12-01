@@ -583,7 +583,6 @@ def search_official_url_with_gemini(title: str, prefecture: str = "", region: st
         "どうしても見つからない項目は空文字 \"\" にしてください。"
     )
 
-    url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent"
     payload = {
         "contents": [{"parts": [{"text": prompt}]}],
         "tools": [{"google_search": {}}],
@@ -600,34 +599,42 @@ def search_official_url_with_gemini(title: str, prefecture: str = "", region: st
     if _is_paid_budget_available():
         candidates_keys.append(("paid", GEMINI_API_KEY))
 
+    model_candidates = ["gemini-3.8-flash", "gemini-3.5-flash", "gemini-2.5-flash"]
+
     for tier, key in candidates_keys:
-        try:
-            res = requests.post(
-                url,
-                json=payload,
-                headers={"Content-Type": "application/json", "x-goog-api-key": key},
-                timeout=20,
-            )
-            if res.status_code == 200:
-                data = res.json()
-                candidates = data.get("candidates", [])
-                if candidates:
-                    parts = candidates[0].get("content", {}).get("parts", [])
-                    raw_text = "".join(p.get("text", "") for p in parts)
-                    match = re.search(r"\{[\s\S]*?\}", raw_text)
-                    if match:
-                        parsed = json.loads(match.group(0))
-                        return {
-                            "official_url": (parsed.get("official_url") or "").strip(),
-                            "entry_url": (parsed.get("entry_url") or "").strip(),
-                        }
-                return {}
-            if tier == "free" and res.status_code in (400, 401, 403, 429):
-                _FREE_QUOTA_EXHAUSTED = True
-                logger.warning(f"🔄 無料枠キー上限/利用不可 ({res.status_code}) のため有料枠へ切替します")
-                continue
-        except Exception as e:
-            logger.warning(f"⚠️ Gemini公式URL検索失敗 ({title}): {e}")
+        for model_name in model_candidates:
+            url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_name}:generateContent"
+            try:
+                res = requests.post(
+                    url,
+                    json=payload,
+                    headers={"Content-Type": "application/json", "x-goog-api-key": key},
+                    timeout=20,
+                )
+                if res.status_code == 200:
+                    data = res.json()
+                    candidates = data.get("candidates", [])
+                    if candidates:
+                        parts = candidates[0].get("content", {}).get("parts", [])
+                        raw_text = "".join(p.get("text", "") for p in parts)
+                        match = re.search(r"\{[\s\S]*?\}", raw_text)
+                        if match:
+                            parsed = json.loads(match.group(0))
+                            return {
+                                "official_url": (parsed.get("official_url") or "").strip(),
+                                "entry_url": (parsed.get("entry_url") or "").strip(),
+                            }
+                    return {}
+                if res.status_code == 404:
+                    continue
+                if tier == "free" and res.status_code in (400, 401, 403, 429):
+                    _FREE_QUOTA_EXHAUSTED = True
+                    logger.warning(f"🔄 無料枠キー上限/利用不可 ({res.status_code}) のため有料枠へ切替します")
+                    break
+                break
+            except Exception as e:
+                logger.warning(f"⚠️ Gemini公式URL検索失敗 ({title}): {e}")
+                break
     return {}
 
 
