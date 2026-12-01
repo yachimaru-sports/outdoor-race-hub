@@ -1,45 +1,25 @@
 {
-  "last_updated_at": "2026-11-30T22:01:36.411Z",
+  "last_updated_at": "2026-12-01T22:00:51.725Z",
   "events_count": 206,
-  "deals_count": 37,
-  "gears_count": 69,
+  "deals_count": 39,
+  "gears_count": 70,
   "sync_source": "Google Sheets & Rakuten API Automated Sync",
   "gear_sync_source": "refresh_gears.mjs (自己修復・在庫/実売価格実測・公式定価厳格照合・画像HTTP200検証済)",
-  "gear_removed": [
-    {
-      "id": "gear-cycle-light-cateye-ampp500",
-      "status": "sold_out",
-      "reason": "売り切れ検知(item_status=sold-out) / 代替在庫あり商品が見つからず除外"
-    }
-  ],
+  "gear_removed": [],
   "run_summary": {
-    "updated_date": "2026-12-01",
-    "updated_time": "07:01",
-    "deals_added": 1,
-    "price_drops": 2,
-    "gears_checked": 70,
+    "updated_date": "2026-12-02",
+    "updated_time": "07:00",
+    "deals_added": 2,
+    "price_drops": 0,
+    "gears_checked": 69,
     "gears_verified_today": 69,
-    "gears_sold_out_removed": 1,
-    "gears_price_updated": 2,
+    "gears_sold_out_removed": 0,
+    "gears_price_updated": 0,
     "gears_unverified_waf": 0,
     "gear_changes": [
-      "追加/入替: セールsale 最大30％OFF ザ・ノース・フェイス メンズ  (30%OFF)",
-      "値下げ: EXPED クラウドバースト9 (完全防水ロールトップ・ (¥9,900→¥7,590)",
-      "値下げ: Black Diamond ディスタンスZ ピューター  (¥17,050→¥14,322)"
-    ],
-    "events_added": 5,
-    "events_updated": 14,
-    "event_changes": [
-      "新着: 塩屋三山100mile by NOT12 2027（兵庫県） (2027-01-16)",
-      "新着: 超芦田城 2027（兵庫県） (2027-01-09)",
-      "新着: WINTER TAMBA NO MARKING RACE 2027（兵庫県） (2027-02-27)",
-      "新着: 高山寺ラウンドトラバース 2027（兵庫県） (2027-03-20)",
-      "新着: 瀬戸内アイランドトレイル in 呉・とびしま 2027（広島県） (2027-04-18)"
-    ],
-    "events_date_fixed": 0,
-    "events_archived": 2,
-    "links_fixed": 0,
-    "links_removed": 0
+      "追加/入替: 25％OFF ワコール レディース CW-X スポーツタイツ 保 (25%OFF)",
+      "追加/入替: LEDLENSER HF8R Signature RGB｜最大2 (50%OFF)"
+    ]
   },
   "daily_hero": {
     "date": "2026-12-01",
