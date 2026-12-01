@@ -352,6 +352,14 @@ function buildModelQueue(initialModel, useSearch) {
   return [...new Set(list)];
 }
 
+/** モデル世代に応じた thinkingConfig を構築（3系は thinkingLevel、2.5系は thinkingBudget） */
+function buildThinkingConfig(model, thinkingBudget) {
+  if (/^gemini-3/i.test(model)) {
+    return { thinkingLevel: 'low' };
+  }
+  return { thinkingBudget };
+}
+
 async function sendSingleTierRaw({
   tier,
   apiKey,
@@ -377,7 +385,7 @@ async function sendSingleTierRaw({
         generationConfig: { ...(rawBody.generationConfig || {}) },
       };
       if (includeThinking && !payload.generationConfig.thinkingConfig) {
-        payload.generationConfig.thinkingConfig = { thinkingBudget };
+        payload.generationConfig.thinkingConfig = buildThinkingConfig(activeModel, thinkingBudget);
       } else if (!includeThinking && payload.generationConfig.thinkingConfig) {
         delete payload.generationConfig.thinkingConfig;
       }
@@ -398,15 +406,17 @@ async function sendSingleTierRaw({
 
         if (res.status === 400) {
           const errBody = await res.text().catch(() => '');
-          if (includeThinking && /thinking/i.test(errBody)) {
+          const authOrInvalid = /API_KEY_INVALID|API key not valid/i.test(errBody);
+          if (includeThinking && !authOrInvalid) {
             includeThinking = false;
-            console.warn(`⚠️ ${activeModel} が thinkingConfig 未対応のため通常設定で再試行します`);
+            console.warn(`⚠️ ${activeModel} の thinkingConfig を外して再試行します`);
+            i = Math.max(-1, i - 1);
             continue;
           }
           return {
             ok: false,
             status: res.status,
-            authOrInvalid: /API_KEY_INVALID|API key not valid/i.test(errBody),
+            authOrInvalid,
             message: errBody.slice(0, 180),
           };
         }
