@@ -583,16 +583,6 @@ def search_official_url_with_gemini(title: str, prefecture: str = "", region: st
         "どうしても見つからない項目は空文字 \"\" にしてください。"
     )
 
-    payload = {
-        "contents": [{"parts": [{"text": prompt}]}],
-        "tools": [{"google_search": {}}],
-        "generationConfig": {
-            "temperature": 0.1,
-            "maxOutputTokens": 400,
-            "thinkingConfig": {"thinkingBudget": 0},
-        },
-    }
-
     candidates_keys = []
     if GEMINI_FREE_API_KEY and not _FREE_QUOTA_EXHAUSTED:
         candidates_keys.append(("free", GEMINI_FREE_API_KEY))
@@ -604,36 +594,54 @@ def search_official_url_with_gemini(title: str, prefecture: str = "", region: st
     for tier, key in candidates_keys:
         for model_name in model_candidates:
             url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_name}:generateContent"
-            try:
-                res = requests.post(
-                    url,
-                    json=payload,
-                    headers={"Content-Type": "application/json", "x-goog-api-key": key},
-                    timeout=20,
-                )
-                if res.status_code == 200:
-                    data = res.json()
-                    candidates = data.get("candidates", [])
-                    if candidates:
-                        parts = candidates[0].get("content", {}).get("parts", [])
-                        raw_text = "".join(p.get("text", "") for p in parts)
-                        match = re.search(r"\{[\s\S]*?\}", raw_text)
-                        if match:
-                            parsed = json.loads(match.group(0))
-                            return {
-                                "official_url": (parsed.get("official_url") or "").strip(),
-                                "entry_url": (parsed.get("entry_url") or "").strip(),
-                            }
-                    return {}
-                if res.status_code == 404:
-                    continue
-                if tier == "free" and res.status_code in (400, 401, 403, 429):
-                    _FREE_QUOTA_EXHAUSTED = True
-                    logger.warning(f"🔄 無料枠キー上限/利用不可 ({res.status_code}) のため有料枠へ切替します")
+            thinking_cfg = (
+                {"thinkingLevel": "low"}
+                if model_name.startswith("gemini-3")
+                else {"thinkingBudget": 0}
+            )
+            for use_thinking in (True, False):
+                gen_cfg = {"temperature": 0.1, "maxOutputTokens": 400}
+                if use_thinking:
+                    gen_cfg["thinkingConfig"] = thinking_cfg
+                payload = {
+                    "contents": [{"parts": [{"text": prompt}]}],
+                    "tools": [{"google_search": {}}],
+                    "generationConfig": gen_cfg,
+                }
+                try:
+                    res = requests.post(
+                        url,
+                        json=payload,
+                        headers={"Content-Type": "application/json", "x-goog-api-key": key},
+                        timeout=20,
+                    )
+                    if res.status_code == 200:
+                        data = res.json()
+                        candidates = data.get("candidates", [])
+                        if candidates:
+                            parts = candidates[0].get("content", {}).get("parts", [])
+                            raw_text = "".join(p.get("text", "") for p in parts)
+                            match = re.search(r"\{[\s\S]*?\}", raw_text)
+                            if match:
+                                parsed = json.loads(match.group(0))
+                                return {
+                                    "official_url": (parsed.get("official_url") or "").strip(),
+                                    "entry_url": (parsed.get("entry_url") or "").strip(),
+                                }
+                        return {}
+                    if res.status_code == 400 and use_thinking:
+                        continue
+                    if res.status_code == 404:
+                        break
+                    if tier == "free" and res.status_code in (400, 401, 403, 429):
+                        _FREE_QUOTA_EXHAUSTED = True
+                        logger.warning(f"🔄 無料枠キー上限/利用不可 ({res.status_code}) のため有料枠へ切替します")
+                        break
                     break
-                break
-            except Exception as e:
-                logger.warning(f"⚠️ Gemini公式URL検索失敗 ({title}): {e}")
+                except Exception as e:
+                    logger.warning(f"⚠️ Gemini公式URL検索失敗 ({title}): {e}")
+                    break
+            if tier == "free" and _FREE_QUOTA_EXHAUSTED:
                 break
     return {}
 
