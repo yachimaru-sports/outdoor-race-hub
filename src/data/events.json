@@ -1261,7 +1261,15 @@
     },
     "added_at": "2026-11-16",
     "updated_at": "2026-11-16",
-    "date_verified_at": "2026-12-01"
+    "date_verified_at": "2026-12-01",
+    "ai_guide": {
+      "difficulty": "中級",
+      "time_limit": "6時間",
+      "course_tip": "猿投山の魅力を凝縮した約23kmの周回コース。林道とロードも含まれ、初心者でも挑戦しやすい。登り区間は2回。",
+      "travel_tip": "名古屋市街から車で約30分。前泊は猿投温泉金泉閣（車で約10分）や豊田市駅周辺のホテルが便利。",
+      "stay_recommended": true,
+      "enriched_at": "2026-12-01"
+    }
   },
   {
     "id": "spoen-cycle-107527",

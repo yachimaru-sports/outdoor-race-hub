@@ -9,9 +9,9 @@
  */
 import fs from 'node:fs';
 import { checkUrlLive } from './verify-links.mjs';
+import { askGeminiSearch, canCallGemini, extractUrls, formatUsageLog } from './lib/gemini.mjs';
 
 const EVENTS_PATH = 'src/data/events.json';
-const GEMINI_API_KEY = (process.env.GEMINI_API_KEY || '').trim();
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 function isDefinitelyDead(r) {
@@ -32,21 +32,17 @@ async function confirmDead(url) {
 }
 
 async function askGemini(ev, type) {
-  if (!GEMINI_API_KEY) return '';
+  if (!canCallGemini()) return '';
   const label = type === 'entry' ? '申込・エントリーページ' : '公式サイト';
   const prompt = `次の大会の【${label}】の現在有効なURLをGoogle検索で特定し、URLのみを1行で出力してください。説明は不要。見つからなければ空文字。\n大会名: ${ev.title}\n開催日: ${ev.date}\n開催地: ${ev.prefecture || ''} ${ev.region || ''}`;
-  try {
-    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${GEMINI_API_KEY}`, {
-      method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], tools: [{ google_search: {} }], generationConfig: { temperature: 0.1 } }),
-      signal: AbortSignal.timeout(30000),
-    });
-    if (!res.ok) { console.warn(`  Gemini HTTP ${res.status}`); return ''; }
-    const data = await res.json();
-    const text = (data.candidates?.[0]?.content?.parts || []).map((p) => p.text || '').join('');
-    const m = text.match(/https?:\/\/[^\s"'<>)\]]+/);
-    return m ? m[0] : '';
-  } catch (e) { console.warn(`  Gemini例外: ${e.message}`); return ''; }
+  const text = await askGeminiSearch(prompt, {
+    timeoutMs: 30000,
+    thinkingBudget: 0,
+    maxOutputTokens: 256,
+    purpose: 'heal_event_link',
+  });
+  const urls = extractUrls(text);
+  return urls[0] || '';
 }
 
 async function main() {
@@ -97,6 +93,7 @@ async function main() {
 
   if (healed.length || removed.length) fs.writeFileSync(EVENTS_PATH, JSON.stringify(events, null, 2) + '\n');
   console.log(`\n大会リンク検証 ${queue.length} 件 / 死リンク ${deadUrls.size} 件 / AI修復 ${healed.length} / 非表示 ${removed.length}`);
+  console.log(formatUsageLog());
 }
 
 main().catch((e) => { console.error(e); process.exit(1); });

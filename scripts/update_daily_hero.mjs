@@ -17,11 +17,16 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import {
+  askGeminiRaw,
+  canCallGemini,
+  extractJson,
+  formatUsageLog,
+} from './lib/gemini.mjs';
 
 const EVENTS_PATH = 'src/data/events.json';
 const META_PATH = 'src/data/meta.json';
 const OUT_IMG_PATH = path.join('public', 'hero-bg', 'daily-featured.jpg');
-const GEMINI_API_KEY = (process.env.GEMINI_API_KEY || '').trim();
 const UA = 'OutdoorRaceHub/2.0 (https://yachimaru-sports.github.io/outdoor-race-hub/)';
 
 // 許可するフリーライセンス（NC/ND/Fair use/Copyright はすべて拒否）
@@ -268,87 +273,27 @@ function sanitizePlaceTerm(term) {
   return t;
 }
 
-const GEMINI_MODELS = ['gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemini-3.5-flash', 'gemini-2.5-flash'];
-const exhaustedModels = new Set();
-let lastGeminiCallAt = 0;
+/** Gemini API呼び出し共通ラッパー（scripts/lib/gemini.mjs 経由：無料優先・ヘッダー認証・コスト計測） */
+async function callGeminiJson(body, timeoutMs = 20000, purpose = 'daily_hero') {
+  if (!canCallGemini()) return { ok: false, status: 0, error: 'Gemini API利用不可（キー未設定または予算上限）' };
 
-/** Gemini API呼び出し共通ラッパー（モデルフォールバック＆RPD枯渇即時スキップ対応） */
-async function callGeminiJson(body, timeoutMs = 20000) {
-  if (!GEMINI_API_KEY) return { ok: false, status: 0, error: 'GEMINI_API_KEY未設定' };
+  const res = await askGeminiRaw(body, {
+    model: 'gemini-2.5-flash',
+    timeoutMs,
+    tries: 2,
+    thinkingBudget: 0,
+    useSearch: false,
+    purpose,
+  });
 
-  for (const model of GEMINI_MODELS) {
-    if (exhaustedModels.has(model)) continue;
-
-    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${GEMINI_API_KEY}`;
-    for (let attempt = 0; attempt < 2; attempt++) {
-      const elapsed = Date.now() - lastGeminiCallAt;
-      if (elapsed < 1500) {
-        await new Promise((r) => setTimeout(r, 1500 - elapsed));
-      }
-      lastGeminiCallAt = Date.now();
-
-      try {
-        const res = await fetch(endpoint, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(body),
-          signal: AbortSignal.timeout(timeoutMs),
-        });
-
-        if (res.ok) {
-          const data = await res.json();
-          const rawText = (data.candidates?.[0]?.content?.parts || []).map((p) => p.text || '').join('');
-          const m = rawText.match(/\{[\s\S]*\}/);
-          if (!m) {
-            break; // JSON解析失敗時は次のモデルへ
-          }
-          return { ok: true, parsed: JSON.parse(m[0]), model };
-        }
-
-        const errText = await res.text().catch(() => '');
-        if (res.status === 404 || res.status === 403) {
-          exhaustedModels.add(model);
-          console.log(`   ⏭️ モデル利用不可 (${model}: HTTP ${res.status}) -> 次モデルへ切替`);
-          break;
-        }
-
-        if (res.status === 429) {
-          const retryMatch = errText.match(/"retryDelay"\s*:\s*"(\d+(?:\.\d+)?)s"/i);
-          const retrySec = retryMatch ? Number(retryMatch[1]) : 0;
-          const isDailyQuota = /PerDay|GenerateRequestsPerDay/i.test(errText) || retrySec > 60;
-          if (isDailyQuota) {
-            exhaustedModels.add(model);
-            console.log(`   ⏭️ 日次クォータ枯渇 (${model}) -> 待機せず次モデルへ切替`);
-            break;
-          }
-          if (attempt === 0 && retrySec <= 30) {
-            const waitMs = Math.min(15000, Math.max(2000, Math.ceil(retrySec * 1000) + 1000));
-            console.log(`   ⏳ 一時制限 (${model}: HTTP 429) のため ${Math.round(waitMs / 1000)}秒待機して再試行...`);
-            await new Promise((r) => setTimeout(r, waitMs));
-            continue;
-          }
-          break;
-        }
-
-        if (res.status === 503 && attempt === 0) {
-          console.log(`   ⏳ 一時混雑 (${model}: HTTP 503) のため 5秒待機して再試行...`);
-          await new Promise((r) => setTimeout(r, 5000));
-          continue;
-        }
-
-        break;
-      } catch (err) {
-        if (attempt === 0) {
-          await new Promise((r) => setTimeout(r, 2000));
-          continue;
-        }
-        console.log(`   ⏭️ 通信エラー (${model}: ${err.message}) -> 次モデルへ切替`);
-        break;
-      }
-    }
+  if (!res.ok) {
+    return { ok: false, status: res.status || 0, error: 'Gemini APIエラー' };
   }
-
-  return { ok: false, status: 429, error: '利用可能な全Geminiモデルが上限またはエラー' };
+  const parsed = extractJson(res.text);
+  if (!parsed || typeof parsed !== 'object') {
+    return { ok: false, status: 200, error: 'JSON解析失敗' };
+  }
+  return { ok: true, parsed, model: res.model || 'gemini-2.5-flash' };
 }
 
 /** 大会情報から風景検索に最適な日本の自然景勝地ラベルとクエリ群を抽出 */
@@ -357,7 +302,7 @@ async function extractScenicPlaces(ev) {
   let placeLabel = '';
   const queries = [];
 
-  if (GEMINI_API_KEY) {
+  if (canCallGemini()) {
     try {
       const prompt = [
         '次の日本のアウトドアスポーツ大会の開催地にちなんだ、Wikimedia Commonsで「人物・施設が写らない美しい日本の自然風景写真」を検索するための情報をJSONで返してください。',
@@ -538,8 +483,8 @@ async function collectSafeCandidates(queries, prefecture) {
 
 /** Gemini 2.5 Flash Vision API による実画像目視審査ゲート */
 async function verifyImageWithGeminiVision(imageBuffer, mimeType, context) {
-  if (!GEMINI_API_KEY) {
-    return { ok: false, reason: 'GEMINI_API_KEY未設定のため外部画像は不採用' };
+  if (!canCallGemini()) {
+    return { ok: false, reason: 'Gemini API利用不可のため外部画像は不採用' };
   }
 
   try {
@@ -704,7 +649,7 @@ async function main() {
   console.log(`🛡️ 本日の背景更新を開始 (${dateStr} JST / mode: ${isDryRun ? 'DRY-RUN' : '本番'} / 履歴: ${recentHistory.length}件)`);
 
   for (const target of candidateEvents) {
-    if (exhaustedModels.size >= GEMINI_MODELS.length) break;
+    if (!canCallGemini()) break;
     const { placeLabel, queries } = await extractScenicPlaces(target);
     console.log(`🏔️ 候補大会: ${target.title} (${target.prefecture} / ${target.date})`);
     console.log(`   変換景勝地: 「${placeLabel}」 / 検索クエリ: ${queries.join(' | ')}`);
@@ -713,7 +658,7 @@ async function main() {
     console.log(`   ライセンス＆メタデータ通過候補数: ${candidates.length}件`);
 
     for (const cand of candidates.slice(0, 4)) {
-      if (exhaustedModels.size >= GEMINI_MODELS.length) break;
+      if (!canCallGemini()) break;
       if (cand.sourceUrl && recentSourceUrls.has(cand.sourceUrl)) {
         console.log(`   ⏭️ 直近14日以内に使用済み画像のためスキップ: ${cand.title}`);
         continue;
@@ -801,6 +746,7 @@ async function main() {
     saveMetaDailyHero(fallbackEntry, recentHistory);
     console.log(`🛡️ 安全な自前自然ギャラリーへフォールバックしました: ${fb.image} (${fb.label})`);
   }
+  console.log(formatUsageLog());
 }
 
 main().catch((e) => {
