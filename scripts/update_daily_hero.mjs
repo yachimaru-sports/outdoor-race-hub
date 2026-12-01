@@ -278,7 +278,7 @@ async function callGeminiJson(body, timeoutMs = 20000, purpose = 'daily_hero') {
   if (!canCallGemini()) return { ok: false, status: 0, error: 'Gemini API利用不可（キー未設定または予算上限）' };
 
   const res = await askGeminiRaw(body, {
-    model: 'gemini-2.5-flash',
+    model: 'gemini-3.8-flash',
     timeoutMs,
     tries: 2,
     thinkingBudget: 0,

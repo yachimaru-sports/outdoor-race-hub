@@ -3,8 +3,8 @@
  * OUTDOOR RACE HUB 共通 Gemini API ヘルパー
  * - x-goog-api-key ヘッダー認証（URLにキーを露出しない）
  * - 無料枠優先（GEMINI_FREE_API_KEY）→ 上限時のみ有料枠（GEMINI_API_KEY）へ自動フォールバック
+ * - Gemini 3.8 Flash / 3.5 Flash-Lite 優先 ＋ 404時のモデル自動フォールバック
  * - 2サイト合算安全上限 ¥1,200（絶対上限 ¥1,500）のうち Outdoor 配分 ¥800 でハードストップ
- * - 思考トークン0抑制（thinkingBudget: 0）＆ maxOutputTokens 制御
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -20,21 +20,8 @@ const DEFAULT_DAILY_LIMIT = 40;
 const DEFAULT_USD_TO_JPY = 158.3;
 const RETENTION_DAYS = 35;
 
-/** モデル別料金表（USD / 100万トークン、Google Search Grounding料金・無料枠） */
-const MODEL_PRICING = {
-  'gemini-2.5-flash': {
-    inputPer1M: 0.30,
-    outputPer1M: 2.50,
-    groundingPer1k: 35.0,
-    freeGroundingRpd: 1500,
-  },
-  'gemini-2.5-flash-lite': {
-    inputPer1M: 0.10,
-    outputPer1M: 0.40,
-    groundingPer1k: 35.0,
-    freeGroundingRpd: 1500,
-  },
-};
+const SEARCH_MODEL_FALLBACKS = ['gemini-3.8-flash', 'gemini-3.5-flash', 'gemini-2.5-flash'];
+const TEXT_MODEL_FALLBACKS = ['gemini-3.5-flash-lite', 'gemini-3.8-flash', 'gemini-2.5-flash'];
 
 let freeQuotaExhausted = false;
 let paidQuotaExhausted = false;
@@ -158,8 +145,21 @@ function saveUsage(usage) {
   fs.writeFileSync(USAGE_PATH, JSON.stringify(usage, null, 2) + '\n', 'utf-8');
 }
 
-function getPricing(model) {
-  return MODEL_PRICING[model] || MODEL_PRICING['gemini-2.5-flash'];
+/** 日付・モデル別料金表（2026年内特別価格 / 2027年〜標準価格を自動切替） */
+function getPricing(model, dateStr) {
+  const is2027OrLater = String(dateStr || '') >= '2027-01-01';
+  if (model === 'gemini-3.8-flash') {
+    return is2027OrLater
+      ? { inputPer1M: 1.50, outputPer1M: 7.50, groundingPer1k: 14.0, freeGroundingMonthly: 5000 }
+      : { inputPer1M: 0.75, outputPer1M: 3.75, groundingPer1k: 14.0, freeGroundingMonthly: 5000 };
+  }
+  if (model === 'gemini-3.5-flash-lite') {
+    return { inputPer1M: 0.30, outputPer1M: 2.50, groundingPer1k: 14.0, freeGroundingMonthly: 5000 };
+  }
+  if (model === 'gemini-3.5-flash') {
+    return { inputPer1M: 0.75, outputPer1M: 3.75, groundingPer1k: 14.0, freeGroundingMonthly: 5000 };
+  }
+  return { inputPer1M: 0.30, outputPer1M: 2.50, groundingPer1k: 35.0, freeGroundingRpd: 1500 };
 }
 
 function extractTokenCounts(usageMetadata) {
@@ -178,7 +178,7 @@ function recordUsage({ model, purpose, grounded, tier, usageMetadata }) {
   const now = new Date();
   const { date, isoJst } = getJstNowParts(now);
   const usage = loadUsage(now);
-  const pricing = getPricing(model);
+  const pricing = getPricing(model, date);
   const { inputTokens, billableOutputTokens, thinkingTokens } = extractTokenCounts(usageMetadata);
 
   const dayEntry = usage.dailyRequests[date] || {
@@ -199,11 +199,20 @@ function recordUsage({ model, purpose, grounded, tier, usageMetadata }) {
       (inputTokens / 1_000_000) * pricing.inputPer1M +
       (billableOutputTokens / 1_000_000) * pricing.outputPer1M;
 
-    const nextPaidGroundedToday = (dayEntry.grounded || 0) + (grounded ? 1 : 0);
-    const groundingUsd =
-      grounded && nextPaidGroundedToday > pricing.freeGroundingRpd
-        ? pricing.groundingPer1k / 1000
-        : 0;
+    let groundingUsd = 0;
+    if (grounded) {
+      if (pricing.freeGroundingMonthly) {
+        const nextMonthlyGrounded = (usage.totalGroundedRequests || 0) + 1;
+        if (nextMonthlyGrounded > pricing.freeGroundingMonthly) {
+          groundingUsd = pricing.groundingPer1k / 1000;
+        }
+      } else {
+        const nextPaidGroundedToday = (dayEntry.grounded || 0) + 1;
+        if (nextPaidGroundedToday > (pricing.freeGroundingRpd || 1500)) {
+          groundingUsd = pricing.groundingPer1k / 1000;
+        }
+      }
+    }
     const worstGroundingUsd = grounded ? pricing.groundingPer1k / 1000 : 0;
 
     requestCostYen = (tokenUsd + groundingUsd) * usage.usdToJpy;
@@ -337,6 +346,12 @@ export function hasGeminiKey() {
   return canCallGemini({ silent: false });
 }
 
+function buildModelQueue(initialModel, useSearch) {
+  const base = useSearch ? SEARCH_MODEL_FALLBACKS : TEXT_MODEL_FALLBACKS;
+  const list = initialModel ? [initialModel, ...base] : [...base];
+  return [...new Set(list)];
+}
+
 async function sendSingleTierRaw({
   tier,
   apiKey,
@@ -348,122 +363,129 @@ async function sendSingleTierRaw({
   useSearch,
   purpose,
 }) {
-  let activeModel = initialModel;
-  let includeThinking = thinkingBudget !== null && thinkingBudget !== undefined;
+  const models = buildModelQueue(initialModel, useSearch);
 
-  for (let i = 0; i < tries; i++) {
-    const url = `https://generativelanguage.googleapis.com/v1beta/models/${activeModel}:generateContent`;
+  for (let mIdx = 0; mIdx < models.length; mIdx++) {
+    const activeModel = models[mIdx];
+    let includeThinking = thinkingBudget !== null && thinkingBudget !== undefined;
 
-    const payload = {
-      ...rawBody,
-      generationConfig: { ...(rawBody.generationConfig || {}) },
-    };
-    if (includeThinking && !payload.generationConfig.thinkingConfig) {
-      payload.generationConfig.thinkingConfig = { thinkingBudget };
-    } else if (!includeThinking && payload.generationConfig.thinkingConfig) {
-      delete payload.generationConfig.thinkingConfig;
-    }
-    if (useSearch && !payload.tools) {
-      payload.tools = [{ google_search: {} }];
-    }
+    for (let i = 0; i < tries; i++) {
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/${activeModel}:generateContent`;
 
-    try {
-      const res = await fetch(url, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'x-goog-api-key': apiKey,
-        },
-        body: JSON.stringify(payload),
-        signal: AbortSignal.timeout(timeoutMs),
-      });
-
-      if (res.status === 400) {
-        const errBody = await res.text().catch(() => '');
-        if (includeThinking && /thinking/i.test(errBody)) {
-          includeThinking = false;
-          console.warn(`⚠️ ${activeModel} が thinkingConfig 未対応のため通常設定で再試行します`);
-          continue;
-        }
-        return {
-          ok: false,
-          status: res.status,
-          authOrInvalid: /API_KEY_INVALID|API key not valid/i.test(errBody),
-          message: errBody.slice(0, 180),
-        };
-      }
-
-      if (res.status === 404 && activeModel !== 'gemini-2.5-flash') {
-        console.warn(`⚠️ ${activeModel} が利用不可のため gemini-2.5-flash へ切り替えます`);
-        activeModel = 'gemini-2.5-flash';
-        continue;
-      }
-
-      if (res.status === 401 || res.status === 403) {
-        const errBody = await res.text().catch(() => '');
-        return { ok: false, status: res.status, authOrInvalid: true, message: errBody.slice(0, 180) };
-      }
-
-      if (res.status === 429) {
-        const body = await res.text().catch(() => '');
-        const dailyExhausted = /per day|free_tier|limit:\s*20|quota|PerDay|GenerateRequestsPerDay/i.test(
-          body
-        );
-        if (!dailyExhausted && i + 1 < tries) {
-          await sleep(3000 * (i + 1));
-          continue;
-        }
-        return { ok: false, status: 429, dailyExhausted: true, message: body.slice(0, 180) };
-      }
-
-      if (res.status >= 500) {
-        if (i + 1 < tries) {
-          await sleep(2000 * (i + 1));
-          continue;
-        }
-        return { ok: false, status: res.status, message: `Server Error ${res.status}` };
-      }
-
-      if (!res.ok) {
-        const errBody = await res.text().catch(() => '');
-        return { ok: false, status: res.status, message: errBody.slice(0, 180) };
-      }
-
-      const data = await res.json();
-      const grounded = Boolean(
-        useSearch || (Array.isArray(payload.tools) && payload.tools.some((t) => t.google_search))
-      );
-      recordUsage({
-        model: activeModel,
-        purpose,
-        grounded,
-        tier,
-        usageMetadata: data.usageMetadata,
-      });
-
-      const parts = data.candidates?.[0]?.content?.parts || [];
-      return {
-        ok: true,
-        text: parts.map((p) => p.text || '').join('\n').trim(),
-        status: 200,
-        model: activeModel,
+      const payload = {
+        ...rawBody,
+        generationConfig: { ...(rawBody.generationConfig || {}) },
       };
-    } catch (err) {
-      if (i + 1 < tries) {
-        await sleep(1500);
-      } else {
-        return { ok: false, status: 0, message: err?.message || 'タイムアウト' };
+      if (includeThinking && !payload.generationConfig.thinkingConfig) {
+        payload.generationConfig.thinkingConfig = { thinkingBudget };
+      } else if (!includeThinking && payload.generationConfig.thinkingConfig) {
+        delete payload.generationConfig.thinkingConfig;
+      }
+      if (useSearch && !payload.tools) {
+        payload.tools = [{ google_search: {} }];
+      }
+
+      try {
+        const res = await fetch(url, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'x-goog-api-key': apiKey,
+          },
+          body: JSON.stringify(payload),
+          signal: AbortSignal.timeout(timeoutMs),
+        });
+
+        if (res.status === 400) {
+          const errBody = await res.text().catch(() => '');
+          if (includeThinking && /thinking/i.test(errBody)) {
+            includeThinking = false;
+            console.warn(`⚠️ ${activeModel} が thinkingConfig 未対応のため通常設定で再試行します`);
+            continue;
+          }
+          return {
+            ok: false,
+            status: res.status,
+            authOrInvalid: /API_KEY_INVALID|API key not valid/i.test(errBody),
+            message: errBody.slice(0, 180),
+          };
+        }
+
+        if (res.status === 404) {
+          if (mIdx + 1 < models.length) {
+            console.warn(`⚠️ ${activeModel} が利用不可(404)のため ${models[mIdx + 1]} へ切り替えます`);
+            break;
+          }
+          const errBody = await res.text().catch(() => '');
+          return { ok: false, status: 404, message: errBody.slice(0, 180) };
+        }
+
+        if (res.status === 401 || res.status === 403) {
+          const errBody = await res.text().catch(() => '');
+          return { ok: false, status: res.status, authOrInvalid: true, message: errBody.slice(0, 180) };
+        }
+
+        if (res.status === 429) {
+          const body = await res.text().catch(() => '');
+          const dailyExhausted = /per day|free_tier|limit:\s*20|quota|PerDay|GenerateRequestsPerDay/i.test(
+            body
+          );
+          if (!dailyExhausted && i + 1 < tries) {
+            await sleep(3000 * (i + 1));
+            continue;
+          }
+          return { ok: false, status: 429, dailyExhausted: true, message: body.slice(0, 180) };
+        }
+
+        if (res.status >= 500) {
+          if (i + 1 < tries) {
+            await sleep(2000 * (i + 1));
+            continue;
+          }
+          return { ok: false, status: res.status, message: `Server Error ${res.status}` };
+        }
+
+        if (!res.ok) {
+          const errBody = await res.text().catch(() => '');
+          return { ok: false, status: res.status, message: errBody.slice(0, 180) };
+        }
+
+        const data = await res.json();
+        const grounded = Boolean(
+          useSearch || (Array.isArray(payload.tools) && payload.tools.some((t) => t.google_search))
+        );
+        recordUsage({
+          model: activeModel,
+          purpose,
+          grounded,
+          tier,
+          usageMetadata: data.usageMetadata,
+        });
+
+        const parts = data.candidates?.[0]?.content?.parts || [];
+        return {
+          ok: true,
+          text: parts.map((p) => p.text || '').join('\n').trim(),
+          status: 200,
+          model: activeModel,
+        };
+      } catch (err) {
+        if (i + 1 < tries) {
+          await sleep(1500);
+        } else {
+          return { ok: false, status: 0, message: err?.message || 'タイムアウト' };
+        }
       }
     }
   }
-  return { ok: false, status: 0, message: 'リトライ上限' };
+  return { ok: false, status: 404, message: '利用可能なモデルが見つかりません' };
 }
 
 /** 自由形式リクエスト（マルチモーダル画像判定等にも利用可能） */
 export async function askGeminiRaw(
   rawBody,
   {
-    model = 'gemini-2.5-flash',
+    model = 'gemini-3.8-flash',
     timeoutMs = 25000,
     tries = 2,
     thinkingBudget = 0,
@@ -533,7 +555,7 @@ export async function askGeminiRaw(
 export async function askGeminiSearch(
   prompt,
   {
-    model = 'gemini-2.5-flash',
+    model = 'gemini-3.8-flash',
     temperature = 0.1,
     timeoutMs = 30000,
     tries = 2,
@@ -557,11 +579,11 @@ export async function askGeminiSearch(
   return res.ok ? res.text : '';
 }
 
-/** 検索なしのテキスト・JSON生成 */
+/** 検索なしのテキスト・JSON生成（デフォルト: gemini-3.5-flash-lite / 自動フォールバック） */
 export async function askGeminiText(
   prompt,
   {
-    model = 'gemini-2.5-flash',
+    model = 'gemini-3.5-flash-lite',
     temperature = 0.2,
     timeoutMs = 25000,
     tries = 2,
