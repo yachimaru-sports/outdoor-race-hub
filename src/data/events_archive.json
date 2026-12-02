@@ -7421,5 +7421,131 @@
     "added_at": "2026-11-26",
     "date_verified_at": "2026-11-26",
     "archived_at": "2026-12-01"
+  },
+  {
+    "id": "spoen-cycle-107410",
+    "category": "cycling",
+    "subCategory": "ロングライド (50km以上)",
+    "elements": [
+      "ロングライド"
+    ],
+    "title": "箱根椿ライン大観山ヒルクライムと芦ノ湖ポタリング110km",
+    "date": "2026-12-02",
+    "month": 12,
+    "region": "関東",
+    "prefecture": "神奈川県",
+    "distance_km": 110,
+    "elevation_m": 0,
+    "entry_status": "closed",
+    "entry_fee": "詳細はエントリーページを確認",
+    "links": {
+      "official": "https://www.sportsentry.ne.jp/event/t/107410",
+      "entry": "https://www.sportsentry.ne.jp/event/t/107410",
+      "review": null,
+      "sns": null,
+      "verified": true,
+      "verified_at": "2026-12-01"
+    },
+    "mandatory_gear": [
+      {
+        "name": "JCF公認ヘルメット＆グローブ",
+        "category": "ギア"
+      },
+      {
+        "name": "前後ライト（フロント・テール）・リフレクター",
+        "category": "ライト"
+      },
+      {
+        "name": "携帯工具・パンク修理キット・ボトル",
+        "category": "ギア"
+      },
+      {
+        "name": "防寒ウインドブレーカー・レインウェア",
+        "category": "ウェア"
+      }
+    ],
+    "venue": {
+      "name": "神奈川県 神奈川県茅ヶ崎市柳島1300",
+      "address": "神奈川県",
+      "mapQuery": "神奈川県 箱根椿ライン大観山ヒルクライムと芦ノ湖ポタリング110km",
+      "lat": 35.33387,
+      "lng": 139.40369,
+      "coordPrecision": "city"
+    },
+    "source": {
+      "portalName": "スポエンCYCLE",
+      "portalUrl": "https://cycle.spoen.jp/"
+    },
+    "added_at": "2026-11-24",
+    "date_verified_at": "2026-11-26",
+    "archived_at": "2026-12-03"
+  },
+  {
+    "id": "arws-magnificent-2027",
+    "category": "adventure",
+    "subCategory": "ARWS世界選手権予選",
+    "elements": [
+      "ARWS",
+      "世界選手権予選",
+      "アドベンチャー",
+      "読図",
+      "MTB",
+      "パドル",
+      "トレック",
+      "4日以上"
+    ],
+    "title": "The MAGNIficent 2027（ニュージーランド ARWS Qualifier 500km・6日間）",
+    "date": "2027-02-20",
+    "month": 2,
+    "region": "海外",
+    "prefecture": "ニュージーランド",
+    "distance_km": 500,
+    "elevation_m": 12000,
+    "entry_status": "closed",
+    "entry_start_date": "2026-06-01",
+    "entry_deadline": "2026-12-31",
+    "entry_fee": "750,000円",
+    "links": {
+      "official": "https://www.themagnificentnz.com/",
+      "entry": "https://www.themagnificentnz.com/",
+      "review": null,
+      "sns": null,
+      "verified": true,
+      "verified_at": "2026-12-01"
+    },
+    "mandatory_gear": [
+      {
+        "name": "マウンテンバイク＆ヘルメット",
+        "category": "ギア"
+      },
+      {
+        "name": "パックラフト＆PFD",
+        "category": "ギア"
+      },
+      {
+        "name": "2.5万分の1地形図＆コンパス",
+        "category": "ナビゲーション"
+      },
+      {
+        "name": "完全防水レインウェア",
+        "category": "ウェア"
+      },
+      {
+        "name": "エマージェンシーキット",
+        "category": "ギア"
+      }
+    ],
+    "venue": {
+      "name": "Fiordland, South Island",
+      "mapQuery": "Fiordland New Zealand",
+      "lat": -44.6961,
+      "lng": 169.1321,
+      "coordPrecision": "prefecture"
+    },
+    "source": {
+      "portalName": "ARWS公式"
+    },
+    "archived_at": "2026-12-03",
+    "archive_reason": "開催日不一致・公式確認不可のため一時退避"
   }
 ]
