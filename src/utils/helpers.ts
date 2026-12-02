@@ -523,6 +523,13 @@ export function getEventFreshnessBadge(event: { added_at?: string; updated_at?: 
  * - 大会名（event）
  * を自動セットして一発で遠征計画画面を開く
  */
+export function isOverseasEvent(event: {
+  region?: string;
+  prefecture?: string;
+}): boolean {
+  return event.region === '海外' || event.prefecture === '海外';
+}
+
 export function getTravelRouteHubUrl(event: {
   title: string;
   date?: string;

@@ -487,7 +487,7 @@ function main() {
           ${gearHtml}
           <div class="btns">
             <a class="btn btn-main" href="${SITE_URL}/?event=${encodeURIComponent(ev.id)}">アプリで必携品チェック・詳細を見る</a>
-            <a class="btn btn-sub" href="https://yachimaru-sports.github.io/travel-route-hub/?to=${encodeURIComponent(ev.venue?.name?.trim() || ev.prefecture)}&toPref=${encodeURIComponent(ev.prefecture)}&date=${encodeURIComponent((ev.date || '').slice(0, 10).replace(/\//g, '-'))}&event=${encodeURIComponent(ev.title)}" target="travel_route_hub_window" rel="noopener">交通・宿泊ルートを比較</a>
+            ${ev.region !== '海外' && ev.prefecture !== '海外' ? `<a class="btn btn-sub" href="https://yachimaru-sports.github.io/travel-route-hub/?to=${encodeURIComponent(ev.venue?.name?.trim() || ev.prefecture)}&toPref=${encodeURIComponent(ev.prefecture)}&date=${encodeURIComponent((ev.date || '').slice(0, 10).replace(/\//g, '-'))}&event=${encodeURIComponent(ev.title)}" target="travel_route_hub_window" rel="noopener">交通・宿泊ルートを比較</a>` : ''}
             ${ev.links?.entry ? `<a class="btn btn-sub" href="${esc(ev.links.entry)}" target="_blank" rel="noopener nofollow">申込ページへ</a>` : ''}
             ${ev.links?.official ? `<a class="btn btn-sub" href="${esc(ev.links.official)}" target="_blank" rel="noopener nofollow">大会公式サイトへ</a>` : ''}
           </div>
