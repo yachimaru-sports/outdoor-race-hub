@@ -1,5 +1,13 @@
 [
   {
+    "id": "ev-sync-2026-12-03",
+    "date": "2026-12-03",
+    "time": "02:01",
+    "type": "event_updated",
+    "title": "大会データ定期検証完了（掲載 215 件）",
+    "detail": "開催日修正 0 件 / 終了大会アーカイブ 0 件 / リンク修正 0 件 / ステータス更新 1 件"
+  },
+  {
     "id": "ev-add-47-abc-cr74gq-2027-2026-12-03",
     "date": "2026-12-03",
     "time": "01:34",
@@ -877,14 +885,5 @@
     "title": "終了済み大会を修正＆アーカイブ: FunTrails Round 秩父＆奥武蔵 100mile (FTR100) 2026",
     "detail": "誤登録日 2026-11-21 → 実開催日 2026-11-14（終了済み）",
     "eventId": "ftr-chichibu-okumusashi-100mile-2026"
-  },
-  {
-    "id": "ev-endfix-shimanto-dragon-ride-2026-2026-11-17",
-    "date": "2026-11-17",
-    "time": "21:16",
-    "type": "event_updated",
-    "title": "終了済み大会を修正＆アーカイブ: 幡多・四万十エリア どっぷりライド（清流四万十川＆足摺岬ロングライド 135km）2026",
-    "detail": "誤登録日 2026-11-22 → 実開催日 2026-03-07（終了済み）",
-    "eventId": "shimanto-dragon-ride-2026"
   }
 ]

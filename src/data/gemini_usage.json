@@ -4,23 +4,23 @@
   "hardMaxYen": 1500,
   "dailyRequestLimit": 40,
   "usdToJpy": 158.3,
-  "totalRequests": 41,
-  "freeRequests": 1,
+  "totalRequests": 42,
+  "freeRequests": 2,
   "paidRequests": 40,
   "totalGroundedRequests": 40,
-  "totalInputTokens": 10777,
-  "totalOutputTokens": 7782,
+  "totalInputTokens": 11772,
+  "totalOutputTokens": 8277,
   "totalThinkingTokens": 0,
   "estimatedCostYen": 5.5279,
   "estimatedWorstCaseYen": 94.1759,
   "dailyRequests": {
     "2026-12-03": {
-      "requests": 41,
-      "freeRequests": 1,
+      "requests": 42,
+      "freeRequests": 2,
       "paidRequests": 40,
       "grounded": 40,
-      "inputTokens": 10777,
-      "outputTokens": 7782,
+      "inputTokens": 11772,
+      "outputTokens": 8277,
       "costYen": 5.5279
     }
   },
@@ -66,15 +66,15 @@
       "costYen": 4.6466
     },
     "deal_comment": {
-      "requests": 1,
-      "freeRequests": 1,
+      "requests": 2,
+      "freeRequests": 2,
       "paidRequests": 0,
       "grounded": 0,
-      "inputTokens": 996,
-      "outputTokens": 426,
+      "inputTokens": 1991,
+      "outputTokens": 921,
       "thinkingTokens": 0,
       "costYen": 0
     }
   },
-  "lastUpdatedAt": "2026-12-03T01:41:55+09:00"
+  "lastUpdatedAt": "2026-12-03T02:01:53+09:00"
 }
