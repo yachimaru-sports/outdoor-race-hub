@@ -4,16 +4,77 @@
   "hardMaxYen": 1500,
   "dailyRequestLimit": 40,
   "usdToJpy": 158.3,
-  "totalRequests": 0,
-  "freeRequests": 0,
-  "paidRequests": 0,
-  "totalGroundedRequests": 0,
-  "totalInputTokens": 0,
-  "totalOutputTokens": 0,
+  "totalRequests": 41,
+  "freeRequests": 1,
+  "paidRequests": 40,
+  "totalGroundedRequests": 40,
+  "totalInputTokens": 10777,
+  "totalOutputTokens": 7782,
   "totalThinkingTokens": 0,
-  "estimatedCostYen": 0,
-  "estimatedWorstCaseYen": 0,
-  "dailyRequests": {},
-  "byPurpose": {},
-  "lastUpdatedAt": "2026-12-01T22:24:00+09:00"
+  "estimatedCostYen": 5.5279,
+  "estimatedWorstCaseYen": 94.1759,
+  "dailyRequests": {
+    "2026-12-03": {
+      "requests": 41,
+      "freeRequests": 1,
+      "paidRequests": 40,
+      "grounded": 40,
+      "inputTokens": 10777,
+      "outputTokens": 7782,
+      "costYen": 5.5279
+    }
+  },
+  "byPurpose": {
+    "gear_price_check": {
+      "requests": 14,
+      "freeRequests": 0,
+      "paidRequests": 14,
+      "grounded": 14,
+      "inputTokens": 2158,
+      "outputTokens": 436,
+      "thinkingTokens": 0,
+      "costYen": 0.5149
+    },
+    "gear_url_search": {
+      "requests": 1,
+      "freeRequests": 0,
+      "paidRequests": 1,
+      "grounded": 1,
+      "inputTokens": 71,
+      "outputTokens": 30,
+      "thinkingTokens": 0,
+      "costYen": 0.0262
+    },
+    "gear_deal_discovery": {
+      "requests": 3,
+      "freeRequests": 0,
+      "paidRequests": 3,
+      "grounded": 3,
+      "inputTokens": 625,
+      "outputTokens": 448,
+      "thinkingTokens": 0,
+      "costYen": 0.3402
+    },
+    "search": {
+      "requests": 22,
+      "freeRequests": 0,
+      "paidRequests": 22,
+      "grounded": 22,
+      "inputTokens": 6927,
+      "outputTokens": 6442,
+      "thinkingTokens": 0,
+      "costYen": 4.6466
+    },
+    "deal_comment": {
+      "requests": 1,
+      "freeRequests": 1,
+      "paidRequests": 0,
+      "grounded": 0,
+      "inputTokens": 996,
+      "outputTokens": 426,
+      "thinkingTokens": 0,
+      "costYen": 0
+    }
+  },
+  "lastUpdatedAt": "2026-12-03T01:41:55+09:00"
 }
