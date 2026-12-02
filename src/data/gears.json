@@ -1682,7 +1682,7 @@
     "imageUrl": "https://baseec-img-mng.akamaized.net/images/item/origin/d5b062779eb5a1adcdfccd0d9eb70338.jpg?imformat=generic&q=90&im=Resize,width=1200,type=normal",
     "badge": "20%OFF 特価",
     "isBestDeal": false,
-    "priceVerifiedAt": "2026-12-01T22:00:07.625Z",
+    "priceVerifiedAt": "2026-12-02T17:00:34.119Z",
     "prevPrice": 18700,
     "lowest30d": 14960
   },
@@ -1719,7 +1719,7 @@
     "imageUrl": "https://baseec-img-mng.akamaized.net/images/item/origin/3e511246cb2a80d3fd29db87fb8941d8.jpg?imformat=generic&q=90&im=Resize,width=1200,type=normal",
     "badge": "20%OFF 特価",
     "isBestDeal": false,
-    "priceVerifiedAt": "2026-12-01T22:00:07.627Z",
+    "priceVerifiedAt": "2026-12-02T17:00:34.140Z",
     "lowest30d": 6336
   },
   {
@@ -1874,7 +1874,7 @@
     "imageUrl": "https://cdn.shopify.com/s/files/1/0527/0434/6269/files/HF6R_SIGNATURE_black_502799_standard_laying_700.jpg?v=1771291615",
     "badge": "🔥 50%OFF 最安特価",
     "isBestDeal": true,
-    "priceVerifiedAt": "2026-12-01T22:00:08.309Z",
+    "priceVerifiedAt": "2026-12-02T17:00:34.425Z",
     "lowest30d": 6050,
     "prevPrice": 6050
   },
@@ -2088,39 +2088,7 @@
     "imageUrl": "https://cdn.shopify.com/s/files/1/0527/0434/6269/products/H8R-SE_standard_laying_700.jpg?v=1655874689",
     "badge": "25%OFF 特価",
     "isBestDeal": false,
-    "priceVerifiedAt": "2026-12-01T22:00:08.902Z",
+    "priceVerifiedAt": "2026-12-02T17:00:35.230Z",
     "lowest30d": 9900
-  },
-  {
-    "id": "gear-ledlenser-hf8r-signature",
-    "sports": [
-      "trail",
-      "adventure"
-    ],
-    "gearType": "ヘッドライト",
-    "matchKeywords": [
-      "LEDLENSER",
-      "レッドレンザー",
-      "ヘッドライト",
-      "セール",
-      "Black Friday"
-    ],
-    "title": "LEDLENSER HF8R Signature RGB｜最大2,000lm・アプリ連携 公式限定モデル",
-    "brand": "LEDLENSER",
-    "standardTitle": "【公式Webshopセール】定価より50%OFF（¥11,000引き）。レッドレンザー公式限定特価モデル。",
-    "standardUrl": "https://ledlenser.co.jp/products/hf8r-signature",
-    "officialUrl": "https://ledlenser.co.jp/products/hf8r-signature",
-    "shopName": "LEDLENSER 公式Webshop",
-    "officialSaleSource": "shopify",
-    "dealKeyword": "レッドレンザー ヘッドライト セール",
-    "price": 11000,
-    "originalPrice": 22000,
-    "discountRate": 50,
-    "pointRate": 0,
-    "dealUrl": "https://ledlenser.co.jp/products/hf8r-signature",
-    "imageUrl": "https://cdn.shopify.com/s/files/1/0527/0434/6269/files/HF8R_SIGNATURE_502803_standard_laying_700.jpg?v=1692344600",
-    "badge": "50%OFF 特価",
-    "isBestDeal": false,
-    "priceVerifiedAt": "2026-12-01T22:00:21.826Z"
   }
 ]
