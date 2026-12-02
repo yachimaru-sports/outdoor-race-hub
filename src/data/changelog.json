@@ -1,5 +1,32 @@
 [
   {
+    "id": "deal-add-gear-deal-mx6o6pwt-k04e-2026-12-03",
+    "date": "2026-12-03",
+    "time": "07:00",
+    "type": "deal_added",
+    "title": "新着特価ギア発掘: (PEARL IZUMI パールイズミ 2026年 春夏モデル) 600-B フ",
+    "detail": "実測 20%OFF の特価品を追加・入替しました",
+    "gearId": "gear-deal-mx6o6pwt-k04e"
+  },
+  {
+    "id": "deal-add-gear-deal-mx6o6kn5-xedw-2026-12-03",
+    "date": "2026-12-03",
+    "time": "07:00",
+    "type": "deal_added",
+    "title": "新着特価ギア発掘: ワコール CW-X スポーツタイツ メンズ ジェネレーターモデル ロング S/M",
+    "detail": "実測 20%OFF の特価品を追加・入替しました",
+    "gearId": "gear-deal-mx6o6kn5-xedw"
+  },
+  {
+    "id": "price-drop-gear-trail-rain-pants-millet-dry-2026-12-03",
+    "date": "2026-12-03",
+    "time": "07:00",
+    "type": "price_drop",
+    "title": "値下げ検知: MILLET ドライナイロン トレッキングパンツ (撥水速乾 / MIV0320",
+    "detail": "¥7,920 → ¥4,950",
+    "gearId": "gear-trail-rain-pants-millet-dry"
+  },
+  {
     "id": "ev-sync-2026-12-03",
     "date": "2026-12-03",
     "time": "03:15",
@@ -858,32 +885,5 @@
     "title": "新着特価ギア発掘: セールsale 最大26％OFF アシックス asics ハイパースピード 6 ",
     "detail": "実測 26%OFF の特価品を追加・入替しました",
     "gearId": "gear-deal-mwknsccn-u4px"
-  },
-  {
-    "id": "price-drop-gear-deal-mwez80xm-us59-2026-11-17",
-    "date": "2026-11-17",
-    "time": "21:18",
-    "type": "price_drop",
-    "title": "値下げ検知: セールsale 最大65％OFF ザ・ノース・フェイス メンズ レディース エン",
-    "detail": "¥20,812 → ¥20,361",
-    "gearId": "gear-deal-mwez80xm-us59"
-  },
-  {
-    "id": "ev-endfix-arws-vulcania-2026-2026-11-17",
-    "date": "2026-11-17",
-    "time": "21:16",
-    "type": "event_updated",
-    "title": "終了済み大会を修正＆アーカイブ: Vulcania Expedition Race 2026（チリ ARWS Qualifier 500km・5日間）",
-    "detail": "誤登録日 2026-11-20 → 実開催日 2026-03-07（終了済み）",
-    "eventId": "arws-vulcania-2026"
-  },
-  {
-    "id": "ev-endfix-ftr-chichibu-okumusashi-100mile-2026-2026-11-17",
-    "date": "2026-11-17",
-    "time": "21:16",
-    "type": "event_updated",
-    "title": "終了済み大会を修正＆アーカイブ: FunTrails Round 秩父＆奥武蔵 100mile (FTR100) 2026",
-    "detail": "誤登録日 2026-11-21 → 実開催日 2026-11-14（終了済み）",
-    "eventId": "ftr-chichibu-okumusashi-100mile-2026"
   }
 ]

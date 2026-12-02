@@ -1,5 +1,5 @@
 {
-  "last_updated_at": "2026-12-02T18:16:36.850Z",
+  "last_updated_at": "2026-12-02T22:00:51.789Z",
   "events_count": 215,
   "deals_count": 38,
   "gears_count": 69,
@@ -8,7 +8,7 @@
   "gear_removed": [],
   "run_summary": {
     "updated_date": "2026-12-03",
-    "updated_time": "03:15",
+    "updated_time": "07:00",
     "events_added": 11,
     "events_updated": 50,
     "event_changes": [
@@ -27,14 +27,18 @@
     "events_archived": 2,
     "links_fixed": 11,
     "links_removed": 0,
-    "deals_added": 0,
-    "price_drops": 0,
+    "deals_added": 2,
+    "price_drops": 1,
     "gears_checked": 69,
-    "gears_verified_today": 4,
+    "gears_verified_today": 69,
     "gears_sold_out_removed": 0,
-    "gears_price_updated": 0,
-    "gears_unverified_waf": 65,
-    "gear_changes": []
+    "gears_price_updated": 1,
+    "gears_unverified_waf": 0,
+    "gear_changes": [
+      "追加/入替: (PEARL IZUMI パールイズミ 2026年 春夏モデル) (20%OFF)",
+      "追加/入替: ワコール CW-X スポーツタイツ メンズ ジェネレーターモデル (20%OFF)",
+      "値下げ: MILLET ドライナイロン トレッキングパンツ (撥水 (¥7,920→¥4,950)"
+    ]
   },
   "daily_hero": {
     "date": "2026-12-03",
