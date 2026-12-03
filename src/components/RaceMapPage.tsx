@@ -93,13 +93,22 @@ const SEASON_OPTIONS = [
   { id: '12', label: '12月' },
 ];
 
+const DISTANCE_OPTIONS = [
+  { id: 'all', label: 'すべての距離' },
+  { id: 'short', label: '〜20km（ショート）' },
+  { id: 'full', label: '21〜42.2km（ハーフ・フル）' },
+  { id: 'full_plus', label: '42km以上（フル・ウルトラ）' },
+  { id: 'middle', label: '43〜99km（ミドル・ロング）' },
+  { id: 'ultra', label: '100km以上（ウルトラ・100M）' },
+];
+
 const SORT_OPTIONS: { id: SortOption; label: string }[] = [
-  { id: 'date-asc', label: '開催日が近い順' },
-  { id: 'date-desc', label: '開催日が遠い順' },
-  { id: 'category-asc', label: '種別順（トレイル・マラソン・サイクル・AR）' },
-  { id: 'distance-asc', label: '距離が短い順' },
-  { id: 'distance-desc', label: '距離が長い順（100マイル・ロング）' },
-  { id: 'elevation-desc', label: '獲得標高が高い順（ハード）' },
+  { id: 'date-asc', label: '時期：開催日が近い順' },
+  { id: 'date-desc', label: '時期：開催日が遠い順' },
+  { id: 'category-asc', label: '種別：スポーツ種類順' },
+  { id: 'distance-asc', label: '距離：短い順' },
+  { id: 'distance-desc', label: '距離：長い順' },
+  { id: 'elevation-desc', label: '標高：獲得標高が高い順' },
 ];
 
 export const RaceMapPage: React.FC<RaceMapPageProps> = ({
@@ -132,15 +141,22 @@ export const RaceMapPage: React.FC<RaceMapPageProps> = ({
   const [pinOnlyFilter, setPinOnlyFilter] = useState<boolean>(false);
 
   // マップ上のクイック絞り込み＆下部リストソート状態
-  const [categoryFilter, setCategoryFilter] = useState<'all' | EventCategory>('all');
+  const [selectedCategories, setSelectedCategories] = useState<EventCategory[]>([]);
   const [onlyOpen, setOnlyOpen] = useState<boolean>(false);
   const [onlyClosingSoon, setOnlyClosingSoon] = useState<boolean>(false);
   const [onlyFavorites, setOnlyFavorites] = useState<boolean>(false);
   const [monthFilter, setMonthFilter] = useState<string>('all');
+  const [distanceRange, setDistanceRange] = useState<string>('all');
   const [keyword, setKeyword] = useState<string>('');
   const [sortBy, setSortBy] = useState<SortOption>('date-asc');
   const [viewMode, setViewMode] = useState<ViewMode>('table');
   const [isMobileFilterOpen, setIsMobileFilterOpen] = useState<boolean>(false);
+
+  const toggleCategory = (cat: EventCategory) => {
+    setSelectedCategories((prev) =>
+      prev.includes(cat) ? prev.filter((c) => c !== cat) : [...prev, cat]
+    );
+  };
 
   // 1. 属性フィルター適用後の全大会（日本地図のカウントにも反映）
   const attributeFilteredEvents = useMemo(() => {
@@ -157,14 +173,22 @@ export const RaceMapPage: React.FC<RaceMapPageProps> = ({
         return false;
       }
 
-      if (categoryFilter !== 'all') {
+      if (selectedCategories.length > 0) {
         const isAdventureLike =
           ev.category === 'adventure' || Boolean(ev.elements?.includes('ロゲイニング'));
-        if (categoryFilter === 'adventure') {
-          if (!isAdventureLike) return false;
-        } else if (ev.category !== categoryFilter) {
-          return false;
-        }
+        const matched = selectedCategories.some((cat) =>
+          cat === 'adventure' ? isAdventureLike : ev.category === cat
+        );
+        if (!matched) return false;
+      }
+
+      if (distanceRange !== 'all') {
+        const d = ev.distance_km || 0;
+        if (distanceRange === 'short' && d > 20) return false;
+        if (distanceRange === 'full' && (d < 21 || d > 42.5)) return false;
+        if (distanceRange === 'full_plus' && d < 42) return false;
+        if (distanceRange === 'middle' && (d <= 42.5 || d >= 100)) return false;
+        if (distanceRange === 'ultra' && d < 100) return false;
       }
 
       if (monthFilter !== 'all') {
@@ -196,7 +220,8 @@ export const RaceMapPage: React.FC<RaceMapPageProps> = ({
     favoriteIds,
     onlyClosingSoon,
     onlyOpen,
-    categoryFilter,
+    selectedCategories,
+    distanceRange,
     monthFilter,
     keyword,
   ]);
@@ -368,21 +393,25 @@ export const RaceMapPage: React.FC<RaceMapPageProps> = ({
   };
 
   const handleResetFilters = () => {
-    setCategoryFilter('all');
+    setSelectedCategories([]);
     setOnlyOpen(false);
     setOnlyClosingSoon(false);
     setOnlyFavorites(false);
     setMonthFilter('all');
+    setDistanceRange('all');
     setKeyword('');
+    setSortBy('date-asc');
   };
 
   const hasActiveFilters =
-    categoryFilter !== 'all' ||
+    selectedCategories.length > 0 ||
     onlyOpen ||
     onlyClosingSoon ||
     onlyFavorites ||
     monthFilter !== 'all' ||
-    keyword.trim().length > 0;
+    distanceRange !== 'all' ||
+    keyword.trim().length > 0 ||
+    sortBy !== 'date-asc';
 
   const isPinMapStage = Boolean(selectedPrefecture || isOverseas);
   const activeRegionConfig = selectedRegionId ? MAP_REGION_BY_ID[selectedRegionId] : null;
@@ -600,27 +629,39 @@ export const RaceMapPage: React.FC<RaceMapPageProps> = ({
               <span>地図を絞込:</span>
             </span>
 
+            <button
+              type="button"
+              onClick={() => setSelectedCategories([])}
+              className={`inline-flex items-center gap-1 px-2.5 py-1.5 sm:py-1 rounded-xl text-xs font-black border transition-all cursor-pointer shrink-0 ${
+                selectedCategories.length === 0
+                  ? 'bg-teal-700 text-white border-teal-700 shadow-2xs'
+                  : 'bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border-slate-300 dark:border-slate-700 hover:bg-slate-100'
+              }`}
+            >
+              <span>すべて</span>
+            </button>
+
             {[
-              { id: 'all', label: 'すべて', icon: null },
-              { id: 'trail', label: 'トレイル', icon: Mountain },
-              { id: 'cycling', label: 'サイクル', icon: Bike },
-              { id: 'marathon', label: 'マラソン', icon: Footprints },
-              { id: 'adventure', label: 'AR', icon: Compass },
+              { id: 'trail' as EventCategory, label: 'トレイル', icon: Mountain },
+              { id: 'cycling' as EventCategory, label: 'サイクル', icon: Bike },
+              { id: 'marathon' as EventCategory, label: 'マラソン', icon: Footprints },
+              { id: 'adventure' as EventCategory, label: 'AR', icon: Compass },
             ].map((item) => {
               const Icon = item.icon;
-              const active = categoryFilter === item.id;
+              const active = selectedCategories.includes(item.id);
               return (
                 <button
                   key={item.id}
                   type="button"
-                  onClick={() => setCategoryFilter(item.id as 'all' | EventCategory)}
+                  onClick={() => toggleCategory(item.id)}
                   className={`inline-flex items-center gap-1 px-2.5 py-1.5 sm:py-1 rounded-xl text-xs font-black border transition-all cursor-pointer shrink-0 ${
                     active
                       ? 'bg-teal-700 text-white border-teal-700 shadow-2xs'
                       : 'bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border-slate-300 dark:border-slate-700 hover:bg-slate-100'
                   }`}
+                  title="複数選択可能（クリックでON/OFF切替）"
                 >
-                  {Icon && <Icon className="w-3.5 h-3.5" />}
+                  <Icon className="w-3.5 h-3.5" />
                   <span>{item.label}</span>
                 </button>
               );
@@ -643,17 +684,17 @@ export const RaceMapPage: React.FC<RaceMapPageProps> = ({
               type="button"
               onClick={() => setIsMobileFilterOpen((v) => !v)}
               className={`md:hidden inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-black border transition-all cursor-pointer shrink-0 ml-auto ${
-                isMobileFilterOpen || onlyClosingSoon || onlyFavorites || monthFilter !== 'all' || keyword.trim()
+                isMobileFilterOpen || onlyClosingSoon || onlyFavorites || monthFilter !== 'all' || distanceRange !== 'all' || sortBy !== 'date-asc' || keyword.trim()
                   ? 'bg-slate-900 text-white border-slate-900 dark:bg-white dark:text-slate-950'
                   : 'bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border-slate-300 dark:border-slate-700'
               }`}
             >
               <SlidersHorizontal className="w-3.5 h-3.5" />
-              <span>詳細</span>
+              <span>詳細・並び替え</span>
             </button>
           </div>
 
-          {/* 2段目（PCでは常時表示、スマホでは「詳細」開閉で展開） */}
+          {/* 2段目（PCでは常時表示、スマホでは「詳細・並び替え」開閉で展開） */}
           <div className={`${isMobileFilterOpen ? 'flex' : 'hidden'} md:flex flex-wrap items-center gap-1.5 sm:gap-2`}>
             <button
               type="button"
@@ -693,6 +734,35 @@ export const RaceMapPage: React.FC<RaceMapPageProps> = ({
                 </option>
               ))}
             </select>
+
+            <select
+              value={distanceRange}
+              onChange={(e) => setDistanceRange(e.target.value)}
+              className="bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-2.5 py-1 text-xs font-black text-slate-900 dark:text-white cursor-pointer"
+              aria-label="距離で絞り込み"
+            >
+              {DISTANCE_OPTIONS.map((opt) => (
+                <option key={opt.id} value={opt.id}>
+                  {opt.label}
+                </option>
+              ))}
+            </select>
+
+            <div className="relative">
+              <ArrowUpDown className="w-3.5 h-3.5 text-teal-600 dark:text-teal-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <select
+                value={sortBy}
+                onChange={(e) => setSortBy(e.target.value as SortOption)}
+                className="bg-teal-50/70 dark:bg-teal-950/40 border border-teal-300 dark:border-teal-700 rounded-xl pl-8 pr-3 py-1 text-xs font-black text-teal-950 dark:text-teal-100 cursor-pointer"
+                aria-label="時期・スポーツ種類などで並び替え"
+              >
+                {SORT_OPTIONS.map((opt) => (
+                  <option key={opt.id} value={opt.id}>
+                    {opt.label}
+                  </option>
+                ))}
+              </select>
+            </div>
 
             <div className="relative flex-1 min-w-[160px] max-w-[240px]">
               <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2" />
