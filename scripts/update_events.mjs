@@ -226,14 +226,16 @@ async function discoverNewEvents(existingEvents, today, maxAdd = 8) {
   if (!hasGeminiKey()) return [];
   const endWindow = addDays(today, 300);
   const queries = [
-    { cat: 'trail', sub: 'トレイルランニング', label: 'トレイルランニング大会（日本国内・15km以上）' },
-    { cat: 'marathon', sub: 'ウルトラ・マラソン', label: 'ウルトラマラソン・フルマラソン大会（日本国内）' },
-    { cat: 'cycling', sub: 'ロングライド・ヒルクライム', label: 'サイクルイベント・ヒルクライム・グランフォンド（日本国内）' },
-    { cat: 'adventure', sub: 'ロゲイニング・アドベンチャー', label: 'アドベンチャーレース・ロゲイニング大会（日本国内）' },
+    { cat: 'marathon', sub: 'フル・ウルトラマラソン', label: 'フルマラソン・ウルトラマラソン大会（日本国内・42.195km以上）', minDist: 42 },
+    { cat: 'trail', sub: 'トレイルランニング', label: 'トレイルランニング大会（日本国内・15km以上）', minDist: 15 },
+    { cat: 'cycling', sub: 'ロングライド・ヒルクライム', label: 'サイクルイベント・ヒルクライム・グランフォンド（日本国内）', minDist: 0 },
+    { cat: 'adventure', sub: 'ロゲイニング・アドベンチャー', label: 'アドベンチャーレース・ロゲイニング大会（日本国内）', minDist: 0 },
   ];
   const added = [];
+  const maxPerCat = Math.max(2, Math.ceil(maxAdd / queries.length));
   for (const q of queries) {
     if (added.length >= maxAdd) break;
+    let catAdded = 0;
     const prompt = [
       `本日(${today})から${endWindow}の間に日本国内で開催される最新の「${q.label}」で、現在公式サイトやエントリーページが公開されている大会を5件、Google検索で見つけてJSON配列で出力してください。`,
       `架空の大会や過去日程は禁止。モシコム（moshicom.com）のみに掲載されている小規模・練習会・草レースも除外。URLは必ず各大会の個別公式ページまたはRUNNET/スポーツエントリーの個別ページ（トップページ禁止）。`,
@@ -244,8 +246,9 @@ async function discoverNewEvents(existingEvents, today, maxAdd = 8) {
     if (!Array.isArray(list)) continue;
 
     for (const item of list) {
-      if (added.length >= maxAdd) break;
+      if (added.length >= maxAdd || catAdded >= maxPerCat) break;
       if (!item?.title || !/^\d{4}-\d{2}-\d{2}$/.test(item.date || '') || item.date <= today) continue;
+      if (q.minDist > 0 && Number(item.distance_km) > 0 && Number(item.distance_km) < q.minDist) continue;
       const pref = item.prefecture || '';
       const cand = {
         id: slugifyId(item.title, item.date),
@@ -283,6 +286,7 @@ async function discoverNewEvents(existingEvents, today, maxAdd = 8) {
       cand.links.entry = ent?.url || null;
       if (off?.stale) cand.links.official_stale = true;
       added.push(cand);
+      catAdded++;
       console.log(`✨ 新規大会追加: ${cand.title} (${cand.date}) -> ${cand.links.official || cand.links.entry}`);
     }
     await sleep(1000);
