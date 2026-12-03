@@ -150,7 +150,6 @@ export const RaceMapPage: React.FC<RaceMapPageProps> = ({
   const [keyword, setKeyword] = useState<string>('');
   const [sortBy, setSortBy] = useState<SortOption>('date-asc');
   const [viewMode, setViewMode] = useState<ViewMode>('table');
-  const [isMobileFilterOpen, setIsMobileFilterOpen] = useState<boolean>(false);
 
   const toggleCategory = (cat: EventCategory) => {
     setSelectedCategories((prev) =>
@@ -620,13 +619,14 @@ export const RaceMapPage: React.FC<RaceMapPageProps> = ({
           </div>
         </div>
 
-        {/* 2. マップ連動クイック絞り込みバー（スマホは1行コンパクト＋詳細折りたたみ、PCは全表示） */}
-        <div className="bg-white/90 dark:bg-slate-900/90 backdrop-blur-[2px] border border-slate-300 dark:border-slate-800 rounded-2xl p-2 sm:p-4 shadow-2xs space-y-2">
-          {/* 1段目：種目ボタン横スクロール ＋ 受付中 ＋ スマホ用詳細トグル */}
-          <div className="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar">
-            <span className="hidden sm:inline-flex items-center gap-1 text-xs font-black text-slate-700 dark:text-slate-300 mr-1 shrink-0">
+        {/* 2. マップ連動クイック絞り込みバー（上段：競技 / 下段：状態・時期・距離・並び替え・検索、横スライド不要の折り返しレイアウト） */}
+        <div className="bg-white/90 dark:bg-slate-900/90 backdrop-blur-[2px] border border-slate-300 dark:border-slate-800 rounded-2xl p-2.5 sm:p-4 shadow-2xs space-y-2.5">
+          {/* 上段：競技（スポーツ種類・複数選択可） */}
+          <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+            <span className="inline-flex items-center gap-1 text-xs font-black text-slate-700 dark:text-slate-300 mr-0.5 shrink-0">
               <SlidersHorizontal className="w-3.5 h-3.5 text-teal-600 dark:text-teal-400" />
-              <span>地図を絞込:</span>
+              <span className="hidden sm:inline">競技で絞込:</span>
+              <span className="sm:hidden">競技:</span>
             </span>
 
             <button
@@ -666,125 +666,121 @@ export const RaceMapPage: React.FC<RaceMapPageProps> = ({
                 </button>
               );
             })}
-
-            <button
-              type="button"
-              onClick={() => setOnlyOpen((v) => !v)}
-              className={`inline-flex items-center gap-1 px-2.5 py-1.5 sm:py-1 rounded-xl text-xs font-black border transition-all cursor-pointer shrink-0 ${
-                onlyOpen
-                  ? 'bg-emerald-700 text-white border-emerald-700'
-                  : 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-900 dark:text-emerald-200 border-emerald-300 dark:border-emerald-700'
-              }`}
-            >
-              {onlyOpen ? <CheckSquare className="w-3.5 h-3.5" /> : <Square className="w-3.5 h-3.5" />}
-              <span>受付中のみ</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setIsMobileFilterOpen((v) => !v)}
-              className={`md:hidden inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-black border transition-all cursor-pointer shrink-0 ml-auto ${
-                isMobileFilterOpen || onlyClosingSoon || onlyFavorites || monthFilter !== 'all' || distanceRange !== 'all' || sortBy !== 'date-asc' || keyword.trim()
-                  ? 'bg-slate-900 text-white border-slate-900 dark:bg-white dark:text-slate-950'
-                  : 'bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border-slate-300 dark:border-slate-700'
-              }`}
-            >
-              <SlidersHorizontal className="w-3.5 h-3.5" />
-              <span>詳細・並び替え</span>
-            </button>
           </div>
 
-          {/* 2段目（PCでは常時表示、スマホでは「詳細・並び替え」開閉で展開） */}
-          <div className={`${isMobileFilterOpen ? 'flex' : 'hidden'} md:flex flex-wrap items-center gap-1.5 sm:gap-2`}>
-            <button
-              type="button"
-              onClick={() => setOnlyClosingSoon((v) => !v)}
-              className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-xl text-xs font-black border transition-all cursor-pointer ${
-                onlyClosingSoon
-                  ? 'bg-orange-600 text-white border-orange-600'
-                  : 'bg-orange-50 dark:bg-orange-950/40 text-orange-900 dark:text-orange-200 border-orange-300 dark:border-orange-700'
-              }`}
-            >
-              <Flame className="w-3.5 h-3.5" />
-              <span>締切まじか</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setOnlyFavorites((v) => !v)}
-              className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-xl text-xs font-black border transition-all cursor-pointer ${
-                onlyFavorites
-                  ? 'bg-rose-600 text-white border-rose-600'
-                  : 'bg-rose-50 dark:bg-rose-950/40 text-rose-900 dark:text-rose-200 border-rose-300 dark:border-rose-700'
-              }`}
-            >
-              <BookmarkCheck className="w-3.5 h-3.5" />
-              <span>予定 ({favoriteIds.length})</span>
-            </button>
-
-            <select
-              value={monthFilter}
-              onChange={(e) => setMonthFilter(e.target.value)}
-              className="bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-2.5 py-1 text-xs font-black text-slate-900 dark:text-white cursor-pointer"
-              aria-label="開催時期で絞り込み"
-            >
-              {SEASON_OPTIONS.map((opt) => (
-                <option key={opt.id} value={opt.id}>
-                  {opt.label}
-                </option>
-              ))}
-            </select>
-
-            <select
-              value={distanceRange}
-              onChange={(e) => setDistanceRange(e.target.value)}
-              className="bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-2.5 py-1 text-xs font-black text-slate-900 dark:text-white cursor-pointer"
-              aria-label="距離で絞り込み"
-            >
-              {DISTANCE_OPTIONS.map((opt) => (
-                <option key={opt.id} value={opt.id}>
-                  {opt.label}
-                </option>
-              ))}
-            </select>
-
-            <div className="relative">
-              <ArrowUpDown className="w-3.5 h-3.5 text-teal-600 dark:text-teal-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-              <select
-                value={sortBy}
-                onChange={(e) => setSortBy(e.target.value as SortOption)}
-                className="bg-teal-50/70 dark:bg-teal-950/40 border border-teal-300 dark:border-teal-700 rounded-xl pl-8 pr-3 py-1 text-xs font-black text-teal-950 dark:text-teal-100 cursor-pointer"
-                aria-label="時期・スポーツ種類などで並び替え"
+          {/* 下段：その他の条件（受付状況・時期・距離・並び替え・キーワード検索） */}
+          <div className="pt-2 border-t border-slate-200/80 dark:border-slate-800/80 space-y-2 sm:space-y-0 sm:flex sm:flex-wrap sm:items-center sm:gap-2">
+            {/* 状態チップ */}
+            <div className="flex flex-wrap items-center gap-1.5">
+              <button
+                type="button"
+                onClick={() => setOnlyOpen((v) => !v)}
+                className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-xl text-xs font-black border transition-all cursor-pointer ${
+                  onlyOpen
+                    ? 'bg-emerald-700 text-white border-emerald-700'
+                    : 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-900 dark:text-emerald-200 border-emerald-300 dark:border-emerald-700'
+                }`}
               >
-                {SORT_OPTIONS.map((opt) => (
+                {onlyOpen ? <CheckSquare className="w-3.5 h-3.5" /> : <Square className="w-3.5 h-3.5" />}
+                <span>受付中のみ</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setOnlyClosingSoon((v) => !v)}
+                className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-xl text-xs font-black border transition-all cursor-pointer ${
+                  onlyClosingSoon
+                    ? 'bg-orange-600 text-white border-orange-600'
+                    : 'bg-orange-50 dark:bg-orange-950/40 text-orange-900 dark:text-orange-200 border-orange-300 dark:border-orange-700'
+                }`}
+              >
+                <Flame className="w-3.5 h-3.5" />
+                <span>締切まじか</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setOnlyFavorites((v) => !v)}
+                className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-xl text-xs font-black border transition-all cursor-pointer ${
+                  onlyFavorites
+                    ? 'bg-rose-600 text-white border-rose-600'
+                    : 'bg-rose-50 dark:bg-rose-950/40 text-rose-900 dark:text-rose-200 border-rose-300 dark:border-rose-700'
+                }`}
+              >
+                <BookmarkCheck className="w-3.5 h-3.5" />
+                <span>予定 ({favoriteIds.length})</span>
+              </button>
+            </div>
+
+            {/* 時期・距離・並び替え（スマホでは2列グリッド、PCでは横並び） */}
+            <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-1.5 sm:gap-2">
+              <select
+                value={monthFilter}
+                onChange={(e) => setMonthFilter(e.target.value)}
+                className="w-full sm:w-auto bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-2.5 py-1.5 sm:py-1 text-xs font-black text-slate-900 dark:text-white cursor-pointer"
+                aria-label="開催時期で絞り込み"
+              >
+                {SEASON_OPTIONS.map((opt) => (
                   <option key={opt.id} value={opt.id}>
                     {opt.label}
                   </option>
                 ))}
               </select>
-            </div>
 
-            <div className="relative flex-1 min-w-[160px] max-w-[240px]">
-              <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2" />
-              <input
-                type="text"
-                value={keyword}
-                onChange={(e) => setKeyword(e.target.value)}
-                placeholder="大会名・会場で絞込..."
-                className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl pl-8 pr-2.5 py-1 text-xs font-bold text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:border-teal-600"
-              />
-            </div>
-
-            {hasActiveFilters && (
-              <button
-                type="button"
-                onClick={handleResetFilters}
-                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-black cursor-pointer ml-auto"
+              <select
+                value={distanceRange}
+                onChange={(e) => setDistanceRange(e.target.value)}
+                className="w-full sm:w-auto bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-2.5 py-1.5 sm:py-1 text-xs font-black text-slate-900 dark:text-white cursor-pointer"
+                aria-label="距離で絞り込み"
               >
-                <RotateCcw className="w-3 h-3" />
-                <span>条件クリア</span>
-              </button>
-            )}
+                {DISTANCE_OPTIONS.map((opt) => (
+                  <option key={opt.id} value={opt.id}>
+                    {opt.label}
+                  </option>
+                ))}
+              </select>
+
+              <div className="relative col-span-2 sm:col-span-1">
+                <ArrowUpDown className="w-3.5 h-3.5 text-teal-600 dark:text-teal-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <select
+                  value={sortBy}
+                  onChange={(e) => setSortBy(e.target.value as SortOption)}
+                  className="w-full sm:w-auto bg-teal-50/70 dark:bg-teal-950/40 border border-teal-300 dark:border-teal-700 rounded-xl pl-8 pr-3 py-1.5 sm:py-1 text-xs font-black text-teal-950 dark:text-teal-100 cursor-pointer"
+                  aria-label="時期・スポーツ種類などで並び替え"
+                >
+                  {SORT_OPTIONS.map((opt) => (
+                    <option key={opt.id} value={opt.id}>
+                      {opt.label}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            </div>
+
+            {/* キーワード検索 ＋ 条件クリア */}
+            <div className="flex items-center gap-1.5 flex-1 min-w-[180px] sm:max-w-[260px]">
+              <div className="relative flex-1">
+                <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2" />
+                <input
+                  type="text"
+                  value={keyword}
+                  onChange={(e) => setKeyword(e.target.value)}
+                  placeholder="大会名・会場で絞込..."
+                  className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl pl-8 pr-2.5 py-1.5 sm:py-1 text-xs font-bold text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:border-teal-600"
+                />
+              </div>
+
+              {hasActiveFilters && (
+                <button
+                  type="button"
+                  onClick={handleResetFilters}
+                  className="inline-flex items-center gap-1 px-2.5 py-1.5 sm:py-1 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-black cursor-pointer shrink-0"
+                >
+                  <RotateCcw className="w-3 h-3" />
+                  <span>クリア</span>
+                </button>
+              )}
+            </div>
           </div>
         </div>
 
