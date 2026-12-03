@@ -1,5 +1,5 @@
 {
-  "last_updated_at": "2026-12-03T21:25:07.879Z",
+  "last_updated_at": "2026-12-03T22:00:54.351Z",
   "events_count": 247,
   "deals_count": 38,
   "gears_count": 69,
@@ -8,7 +8,7 @@
   "gear_removed": [],
   "run_summary": {
     "updated_date": "2026-12-04",
-    "updated_time": "06:16",
+    "updated_time": "07:00",
     "events_added": 1,
     "events_updated": 10,
     "event_changes": [
@@ -23,7 +23,18 @@
     "events_date_fixed": 2,
     "events_archived": 3,
     "links_fixed": 11,
-    "links_removed": 1
+    "links_removed": 1,
+    "deals_added": 2,
+    "price_drops": 0,
+    "gears_checked": 69,
+    "gears_verified_today": 69,
+    "gears_sold_out_removed": 0,
+    "gears_price_updated": 0,
+    "gears_unverified_waf": 0,
+    "gear_changes": [
+      "追加/入替: パールイズミ 3455-BL プリント ジャージ 2025年モデ (20%OFF)",
+      "追加/入替: ミレー (Millet) カメット ライト ゴアテックス ジャケ (50%OFF)"
+    ]
   },
   "daily_hero": {
     "date": "2026-12-04",
