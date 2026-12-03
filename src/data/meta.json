@@ -1,6 +1,6 @@
 {
-  "last_updated_at": "2026-12-03T22:00:54.351Z",
-  "events_count": 247,
+  "last_updated_at": "2026-12-03T22:09:40.382Z",
+  "events_count": 249,
   "deals_count": 38,
   "gears_count": 69,
   "sync_source": "Google Sheets & Rakuten API Automated Sync",
@@ -8,10 +8,11 @@
   "gear_removed": [],
   "run_summary": {
     "updated_date": "2026-12-04",
-    "updated_time": "07:00",
-    "events_added": 1,
-    "events_updated": 10,
+    "updated_time": "07:08",
+    "events_added": 2,
+    "events_updated": 16,
     "event_changes": [
+      "新着: 阿蘇トレイル女学院 2027（熊本県） (2027-04-17)",
       "公式リンク修正: 第44回 いぶすき菜の花マラソン 2027（鹿児島・指宿市 フルマラソン）",
       "申込リンク修正: 第44回 いぶすき菜の花マラソン 2027（鹿児島・指宿市 フルマラソン）",
       "公式リンク修正: 第75回 別府大分毎日マラソン大会 2027（大分・大分市〜別府市）",
@@ -23,34 +24,39 @@
     "events_date_fixed": 2,
     "events_archived": 3,
     "links_fixed": 11,
-    "links_removed": 1,
-    "deals_added": 2,
+    "links_removed": 3,
+    "deals_added": 0,
     "price_drops": 0,
     "gears_checked": 69,
-    "gears_verified_today": 69,
+    "gears_verified_today": 4,
     "gears_sold_out_removed": 0,
     "gears_price_updated": 0,
-    "gears_unverified_waf": 0,
-    "gear_changes": [
-      "追加/入替: パールイズミ 3455-BL プリント ジャージ 2025年モデ (20%OFF)",
-      "追加/入替: ミレー (Millet) カメット ライト ゴアテックス ジャケ (50%OFF)"
-    ]
+    "gears_unverified_waf": 65,
+    "gear_changes": []
   },
   "daily_hero": {
     "date": "2026-12-04",
-    "event_id": "trjp-mitake-mountain-race-2026",
-    "event_title": "みたけ山登山競走 2026（東京都）",
+    "event_id": "trjp-takeda-no-mori-trail-running-2026",
+    "event_title": "武田の杜トレイルランニングレース 2026（山梨県）",
     "event_date": "2026-12-13",
-    "place_label": "東京都（新緑の山岳トレイル（春））",
-    "image": "hero-bg/spring-trail.webp",
+    "place_label": "山梨県（冬の朝焼けと雪山稜線（冬））",
+    "image": "hero-bg/winter-trail.webp",
     "source_type": "curated_local",
     "license": "Original",
     "author": "OUTDOOR RACE HUB",
     "source_url": "",
     "ai_verified": true,
     "ai_reason": "事前審査済みの安全な自前自然ギャラリーを使用",
-    "updated_at": "2026-12-03T21:25:28.627Z",
+    "updated_at": "2026-12-03T22:09:51.195Z",
     "recent_history": [
+      {
+        "date": "2026-12-04",
+        "event_id": "trjp-takeda-no-mori-trail-running-2026",
+        "place_label": "山梨県（冬の朝焼けと雪山稜線（冬））",
+        "prefecture": "山梨県",
+        "source_url": "",
+        "image": "hero-bg/winter-trail.webp"
+      },
       {
         "date": "2026-12-04",
         "event_id": "trjp-mitake-mountain-race-2026",

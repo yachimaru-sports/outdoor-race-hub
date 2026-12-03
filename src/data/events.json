@@ -3512,7 +3512,7 @@
       "portalName": "大会公式"
     },
     "added_at": "2026-12-03",
-    "date_verified_at": "2026-12-03"
+    "date_verified_at": "2026-12-04"
   },
   {
     "id": "trjp-mitake-kodo-hatsumode-race-2027",
@@ -7046,7 +7046,7 @@
     "entry_status": "open",
     "entry_deadline": "2027-02-27",
     "links": {
-      "official": "https://www.instagram.com/arataki.samurai.trail/",
+      "official": null,
       "entry": "https://moshicom.com/157038",
       "review": null,
       "sns": null,
@@ -7372,7 +7372,7 @@
       "portalName": "大会公式"
     },
     "added_at": "2026-12-03",
-    "date_verified_at": "2026-12-03"
+    "date_verified_at": "2026-12-04"
   },
   {
     "id": "iwaki-sunshine-marathon-2027",
@@ -10356,6 +10356,64 @@
     "added_at": "2026-11-16",
     "updated_at": "2026-11-16",
     "date_verified_at": "2026-12-04"
+  },
+  {
+    "id": "trjp-aso-trail-jogakuin-2027",
+    "category": "trail",
+    "subCategory": "トレイルランニング",
+    "elements": [
+      "トレック"
+    ],
+    "title": "阿蘇トレイル女学院 2027（熊本県）",
+    "date": "2027-04-17",
+    "month": 4,
+    "region": "九州",
+    "prefecture": "熊本県",
+    "distance_km": 17,
+    "elevation_m": 0,
+    "entry_fee": "公式サイト参照",
+    "entry_status": "open",
+    "entry_deadline": "2027-04-17",
+    "links": {
+      "official": "https://local-gain.com/asotrail-girls-school/",
+      "entry": null,
+      "review": null,
+      "sns": null,
+      "verified": true,
+      "verified_at": "2026-12-04",
+      "official_stale": true
+    },
+    "mandatory_gear": [
+      {
+        "name": "トレイルランニングシューズ・ザック",
+        "category": "ギア"
+      },
+      {
+        "name": "レインジャケット（防風・防水シェル）",
+        "category": "ウェア"
+      },
+      {
+        "name": "水分・行動食・マイカップ",
+        "category": "補給"
+      },
+      {
+        "name": "ファーストエイドキット・携帯電話・保険証",
+        "category": "エイド"
+      }
+    ],
+    "venue": {
+      "name": "熊本NOK株式会社 本社工場（受付・スタート・フィニッシュ、※前回実績）",
+      "mapQuery": "熊本県 熊本NOK株式会社 本社工場（受付・スタート・フィニッシュ、※前回実績）",
+      "lat": 32.80333,
+      "lng": 130.70805,
+      "coordPrecision": "exact"
+    },
+    "source": {
+      "portalName": "トレイルランナー.JP",
+      "portalUrl": "https://trailrunner.jp/race-detail-aso-trail-jogakuin.html"
+    },
+    "added_at": "2026-12-04",
+    "updated_at": "2026-12-04"
   },
   {
     "id": "challenger-fuji-5lakes-ultra-2027",
