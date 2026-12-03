@@ -1,5 +1,22 @@
 [
   {
+    "id": "ev-sync-2026-12-04",
+    "date": "2026-12-04",
+    "time": "07:08",
+    "type": "event_updated",
+    "title": "大会データ定期検証完了（掲載 249 件）",
+    "detail": "開催日修正 0 件 / 終了大会アーカイブ 0 件 / リンク修正 0 件 / ステータス更新 1 件"
+  },
+  {
+    "id": "portal-add-trjp-aso-trail-jogakuin-2027-2026-12-04",
+    "date": "2026-12-04",
+    "time": "07:08",
+    "type": "event_added",
+    "title": "新着大会追加: 阿蘇トレイル女学院 2027（熊本県）",
+    "detail": "熊本県 / 2027-04-17（トレイルランナー.JP）",
+    "eventId": "trjp-aso-trail-jogakuin-2027"
+  },
+  {
     "id": "deal-add-gear-deal-mx83ml5j-ka3f-2026-12-04",
     "date": "2026-12-04",
     "time": "07:00",
@@ -868,23 +885,5 @@
     "type": "event_added",
     "title": "スポエンCYCLE（ロングライド50km以上・ブルベ）40大会を新規登録",
     "detail": "サイクリングカテゴリーにロングライド・BRMブルベ大会を一括同期しました"
-  },
-  {
-    "id": "ev-endfix-nanki-shirahama-adventure-ride-2026-2026-11-20",
-    "date": "2026-11-20",
-    "time": "19:13",
-    "type": "event_updated",
-    "title": "終了済み大会を修正＆アーカイブ: 南紀白浜＆すさみアドベンチャーコーストライド 2026（和歌山）",
-    "detail": "誤登録日 2026-12-06 → 実開催日 2026-10-17（終了済み）",
-    "eventId": "nanki-shirahama-adventure-ride-2026"
-  },
-  {
-    "id": "deal-add-gear-deal-mwotkj1y-7hfi-2026-11-20",
-    "date": "2026-11-20",
-    "time": "19:12",
-    "type": "deal_added",
-    "title": "新着特価ギア発掘: HOKA ONE ONE U SPEEDGOAT 2 スピードゴート２/ CGR",
-    "detail": "実測 30%OFF の特価品を追加・入替しました",
-    "gearId": "gear-deal-mwotkj1y-7hfi"
   }
 ]
