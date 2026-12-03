@@ -9241,6 +9241,64 @@
     "date_verified_at": "2026-12-04"
   },
   {
+    "id": "kagawa-marathon-2027",
+    "category": "marathon",
+    "subCategory": "都市型公認フル（香川マラソン）",
+    "elements": [
+      "ロード"
+    ],
+    "title": "かがわマラソン 2027（香川・高松市〜綾川町 日本陸連公認フルマラソン）",
+    "date": "2027-03-21",
+    "month": 3,
+    "region": "四国",
+    "prefecture": "香川県",
+    "distance_km": 42.195,
+    "elevation_m": 214,
+    "entry_status": "closed",
+    "entry_start_date": "2026-10-15",
+    "entry_deadline": "2026-11-23",
+    "entry_fee": "14,000円",
+    "links": {
+      "official": "https://kagawa-marathon.com/",
+      "entry": "https://kagawa-marathon.com/runner/entry/",
+      "review": null,
+      "sns": null,
+      "verified": true,
+      "verified_at": "2026-12-04"
+    },
+    "mandatory_gear": [
+      {
+        "name": "ランニングシューズ（レース用）",
+        "category": "シューズ"
+      },
+      {
+        "name": "補給食・エネルギージェル（10km毎補給用）",
+        "category": "補給"
+      },
+      {
+        "name": "高機能ランニングウェア・吸汗速乾インナー",
+        "category": "ウェア"
+      },
+      {
+        "name": "GPSランニングウォッチ",
+        "category": "ナビゲーション"
+      }
+    ],
+    "venue": {
+      "name": "あなぶきアリーナ香川（香川県高松市サンポート6-11）",
+      "mapQuery": "香川県高松市 あなぶきアリーナ香川",
+      "lat": 34.35364,
+      "lng": 134.04614,
+      "coordPrecision": "exact"
+    },
+    "source": {
+      "portalName": "大会公式"
+    },
+    "added_at": "2026-12-04",
+    "date_verified_at": "2026-12-04",
+    "updated_at": "2026-12-04"
+  },
+  {
     "id": "wake-alps-trail-2027",
     "category": "trail",
     "subCategory": "和気アルプス一周・鏑木毅アドバイザー",
