@@ -28,7 +28,7 @@ const REGIONS = {
   滋賀県: '関西', 京都府: '関西', 大阪府: '関西', 兵庫県: '関西', 奈良県: '関西', 和歌山県: '関西',
   鳥取県: '中国', 島根県: '中国', 岡山県: '中国', 広島県: '中国', 山口県: '中国',
   徳島県: '四国', 香川県: '四国', 愛媛県: '四国', 高知県: '四国',
-  福岡県: '九州・沖縄', 佐賀県: '九州・沖縄', 長崎県: '九州・沖縄', 熊本県: '九州・沖縄', 大分県: '九州・沖縄', 宮崎県: '九州・沖縄', 鹿児島県: '九州・沖縄', 沖縄県: '九州・沖縄',
+  福岡県: '九州', 佐賀県: '九州', 長崎県: '九州', 熊本県: '九州', 大分県: '九州', 宮崎県: '九州', 鹿児島県: '九州', 沖縄県: '九州',
 };
 
 const DEFAULT_GEAR = {
@@ -221,26 +221,64 @@ async function findNextEdition(ev, today) {
   return nextEv;
 }
 
-/** カテゴリ別に最新の大会をWebから新規発掘 */
-async function discoverNewEvents(existingEvents, today, maxAdd = 8) {
+const DISCOVER_AREA_ROTATION = [
+  { key: 'hokkaido-tohoku', label: '北海道・東北地方', prefs: ['北海道', '青森県', '岩手県', '宮城県', '秋田県', '山形県', '福島県'] },
+  { key: 'kanto', label: '関東地方', prefs: ['茨城県', '栃木県', '群馬県', '埼玉県', '千葉県', '東京都', '神奈川県'] },
+  { key: 'koshinetsu-hokuriku', label: '甲信越・北陸地方', prefs: ['新潟県', '富山県', '石川県', '福井県', '山梨県', '長野県'] },
+  { key: 'tokai', label: '東海地方', prefs: ['岐阜県', '静岡県', '愛知県', '三重県'] },
+  { key: 'kansai', label: '関西地方', prefs: ['滋賀県', '京都府', '大阪府', '兵庫県', '奈良県', '和歌山県'] },
+  { key: 'chugoku-shikoku', label: '中国・四国地方', prefs: ['鳥取県', '島根県', '岡山県', '広島県', '山口県', '徳島県', '香川県', '愛媛県', '高知県'] },
+  { key: 'kyushu-okinawa', label: '九州・沖縄地方', prefs: ['福岡県', '佐賀県', '長崎県', '熊本県', '大分県', '宮崎県', '鹿児島県', '沖縄県'] },
+];
+
+function selectDiscoverArea(today, areaArg = null) {
+  if (areaArg !== null && areaArg !== undefined && areaArg !== '') {
+    const idx = Number(areaArg);
+    if (!Number.isNaN(idx) && idx >= 0 && idx < DISCOVER_AREA_ROTATION.length) {
+      return DISCOVER_AREA_ROTATION[idx];
+    }
+    const byKey = DISCOVER_AREA_ROTATION.find((a) => a.key === areaArg || a.label.includes(areaArg));
+    if (byKey) return byKey;
+  }
+  const dow = new Date(`${today}T00:00:00Z`).getUTCDay();
+  return DISCOVER_AREA_ROTATION[dow % DISCOVER_AREA_ROTATION.length];
+}
+
+/** カテゴリ別に最新の大会を地方ローテーションでWebから新規発掘 */
+async function discoverNewEvents(existingEvents, today, maxAdd = 8, areaOverride = null) {
   if (!hasGeminiKey()) return [];
   const endWindow = addDays(today, 300);
+  const area = selectDiscoverArea(today, areaOverride);
+  console.log(`🗺️ 新規大会発掘エリア（曜日ローテーション）: ${area.label}（${area.prefs.join('・')}）`);
+  const areaPrefSet = new Set(area.prefs);
   const queries = [
-    { cat: 'marathon', sub: 'フル・ウルトラマラソン', label: 'フルマラソン・ウルトラマラソン大会（日本国内・42.195km以上）', minDist: 42 },
-    { cat: 'trail', sub: 'トレイルランニング', label: 'トレイルランニング大会（日本国内・15km以上）', minDist: 15 },
-    { cat: 'cycling', sub: 'ロングライド・ヒルクライム', label: 'サイクルイベント・ヒルクライム・グランフォンド（日本国内）', minDist: 0 },
-    { cat: 'adventure', sub: 'ロゲイニング・アドベンチャー', label: 'アドベンチャーレース・ロゲイニング大会（日本国内）', minDist: 0 },
+    { cat: 'marathon', sub: 'フル・ウルトラマラソン', label: 'フルマラソン・ウルトラマラソン大会（42.195km以上）', minDist: 42 },
+    { cat: 'trail', sub: 'トレイルランニング', label: 'トレイルランニング大会（15km以上）', minDist: 15 },
+    { cat: 'cycling', sub: 'ロングライド・ヒルクライム', label: 'サイクルイベント・ヒルクライム・グランフォンド', minDist: 0 },
+    { cat: 'adventure', sub: 'ロゲイニング・アドベンチャー', label: 'アドベンチャーレース・ロゲイニング大会', minDist: 0 },
   ];
   const added = [];
   const maxPerCat = Math.max(2, Math.ceil(maxAdd / queries.length));
   for (const q of queries) {
     if (added.length >= maxAdd) break;
     let catAdded = 0;
+    const registeredInArea = existingEvents
+      .filter((e) => e.category === q.cat && areaPrefSet.has(e.prefecture))
+      .map((e) => coreTitle(e.title))
+      .slice(0, 25);
+    const excludeLine = registeredInArea.length > 0
+      ? `※以下はすでに登録済みのため重複出力しないでください: ${registeredInArea.join('、')}`
+      : '';
+    const statusLine = q.cat === 'marathon'
+      ? `エントリー受付中だけでなく、受付前・定員到達済みでも今後の開催日が公式確定している人気・新設フルマラソン／ウルトラマラソンも対象に含めてください。`
+      : `現在公式サイトやエントリーページが公開されている大会を対象にしてください。`;
     const prompt = [
-      `本日(${today})から${endWindow}の間に日本国内で開催される最新の「${q.label}」で、現在公式サイトやエントリーページが公開されている大会を5件、Google検索で見つけてJSON配列で出力してください。`,
+      `本日(${today})から${endWindow}の間に、日本の「${area.label}（${area.prefs.join('・')}）」で開催される「${q.label}」で、登録漏れの主要大会・新設大会を5件、Google検索で見つけてJSON配列で出力してください。`,
+      statusLine,
+      excludeLine,
       `架空の大会や過去日程は禁止。モシコム（moshicom.com）のみに掲載されている小規模・練習会・草レースも除外。URLは必ず各大会の個別公式ページまたはRUNNET/スポーツエントリーの個別ページ（トップページ禁止）。`,
       `フォーマット: [{"title":"","date":"YYYY-MM-DD","prefecture":"都道府県名","distance_km":数値,"elevation_m":数値,"entry_fee":"例: 10,000円","entry_start_date":"YYYY-MM-DDまたは空","entry_deadline":"YYYY-MM-DDまたは空","venue_name":"会場名","official_url":"https://...","entry_url":"https://..."}]`,
-    ].join('\n');
+    ].filter(Boolean).join('\n');
     const text = await askGeminiSearch(prompt);
     const list = extractJson(text);
     if (!Array.isArray(list)) continue;
@@ -297,6 +335,7 @@ async function discoverNewEvents(existingEvents, today, maxAdd = 8) {
 async function main() {
   const fixAllDates = process.argv.includes('--fix-dates') || process.argv.includes('--all');
   const skipDiscover = process.argv.includes('--skip-discover');
+  const areaArg = process.argv.find((a) => a.startsWith('--area='))?.split('=')[1] ?? null;
   const today = todayJst();
   const { time } = nowJstParts();
   const events = JSON.parse(fs.readFileSync(EVENTS_PATH, 'utf-8'));
@@ -325,8 +364,8 @@ async function main() {
     }
   }
 
-  // 1.5 新規大会の発見を最優先で実行（Gemini 検索のみ。モシコム小規模イベントは除外）
-  const newEvents = skipDiscover ? [] : await discoverNewEvents(active, today, 6);
+  // 1.5 新規大会の発見を地方ローテーションで最優先実行（Gemini 検索のみ。モシコム小規模イベントは除外）
+  const newEvents = skipDiscover ? [] : await discoverNewEvents(active, today, 8, areaArg);
   for (const ne of newEvents) {
     active.push(ne);
     stats.events_added++;
