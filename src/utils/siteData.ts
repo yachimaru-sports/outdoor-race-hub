@@ -116,8 +116,8 @@ export const buildGoogleCalendarUrl = (ev: RaceEvent, detailUrl: string): string
   }
   const location = [ev.venue?.name, ev.venue?.address || ev.prefecture].filter(Boolean).join(' ');
   const details = [
-    `距離: ${ev.distance_km}km`,
-    ev.entry_fee ? `参加費: ${ev.entry_fee}` : '',
+    ev.distance_km > 0 ? `距離: ${ev.distance_km}km` : '距離: -',
+    ev.entry_fee && ev.entry_fee !== '未定' ? `参加費: ${ev.entry_fee}` : '',
     ev.entry_deadline ? `申込締切: ${ev.entry_deadline}` : '',
     ev.links?.official ? `公式サイト: ${ev.links.official}` : '',
     `詳細: ${detailUrl}`,

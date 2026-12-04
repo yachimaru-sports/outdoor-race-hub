@@ -9,6 +9,8 @@ import {
   ENTRY_STATUS_CONFIG,
   formatEventDateSlash,
   formatPeriodSlash,
+  formatEntryFee,
+  formatElevationLabel,
   getGoogleMapsUrl,
   getTravelRouteHubUrl,
   openOrSyncTravelRouteHub,
@@ -210,19 +212,25 @@ export const MobileEventCardList: React.FC<MobileEventCardListProps> = ({
                 <div>
                   <div className="text-[10px] text-slate-600 dark:text-slate-400 font-bold">距離</div>
                   <div className="text-sm font-black text-slate-950 dark:text-white font-mono">
-                    {Math.round(event.distance_km)} <span className="text-[10px] font-normal">km</span>
+                    {event.distance_km > 0 ? (
+                      <>
+                        {Math.round(event.distance_km)} <span className="text-[10px] font-normal">km</span>
+                      </>
+                    ) : (
+                      <span className="text-slate-500 dark:text-slate-400">-</span>
+                    )}
                   </div>
                 </div>
                 <div>
                   <div className="text-[10px] text-slate-600 dark:text-slate-400 font-bold">獲得標高</div>
                   <div className="text-sm font-black text-amber-800 dark:text-amber-400 font-mono">
-                    {event.elevation_m > 0 ? `+${event.elevation_m}m` : '平坦'}
+                    {formatElevationLabel(event.elevation_m, event.distance_km)}
                   </div>
                 </div>
                 <div>
                   <div className="text-[10px] text-slate-600 dark:text-slate-400 font-bold">参加費</div>
                   <div className="text-sm font-black text-slate-900 dark:text-slate-100 font-mono truncate">
-                    {event.entry_fee || '—'}
+                    {formatEntryFee(event.entry_fee)}
                   </div>
                 </div>
               </div>
