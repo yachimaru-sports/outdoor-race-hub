@@ -453,10 +453,16 @@ export const EventTableView: React.FC<EventTableViewProps> = ({
                     {/* 6. 距離 / 標高（文字サイズ大きく視認性抜群・整数表示） */}
                     <td className="py-2.5 px-2.5 text-right align-middle whitespace-nowrap font-mono">
                       <div className="font-black text-slate-950 dark:text-white text-base sm:text-lg tracking-tight">
-                        {Math.round(event.distance_km)}{' '}
-                        <span className="text-xs font-black text-slate-600 dark:text-slate-400">
-                          km
-                        </span>
+                        {event.distance_km > 0 ? (
+                          <>
+                            {Math.round(event.distance_km)}{' '}
+                            <span className="text-xs font-black text-slate-600 dark:text-slate-400">
+                              km
+                            </span>
+                          </>
+                        ) : (
+                          <span className="text-sm text-slate-500 dark:text-slate-400">未定</span>
+                        )}
                       </div>
                       {event.elevation_m > 0 ? (
                         <div className="text-xs sm:text-sm text-amber-800 dark:text-amber-400 font-black flex items-center justify-end gap-0.5 mt-0.5">
@@ -464,7 +470,9 @@ export const EventTableView: React.FC<EventTableViewProps> = ({
                           <span>+{event.elevation_m.toLocaleString()}m</span>
                         </div>
                       ) : (
-                        <div className="text-xs text-slate-400 font-bold mt-0.5">平坦</div>
+                        <div className="text-xs text-slate-400 font-bold mt-0.5">
+                          {event.distance_km > 0 ? '平坦' : '未定'}
+                        </div>
                       )}
                     </td>
 

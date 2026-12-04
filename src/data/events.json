@@ -4163,6 +4163,57 @@
     "date_verified_at": "2026-12-04"
   },
   {
+    "id": "nxpd-mini-plus-onomichi-2027",
+    "category": "adventure",
+    "subCategory": "NXPD（EXPEDITION STYLE）",
+    "elements": [
+      "アドベンチャー",
+      "読図",
+      "パドル",
+      "トレック"
+    ],
+    "title": "NXPD MiNi + Onomichi 2027（広島・尾道 アドベンチャーレース）",
+    "date": "2027-01-22",
+    "end_date": "2027-01-23",
+    "month": 1,
+    "region": "中国",
+    "prefecture": "広島県",
+    "distance_km": 0,
+    "elevation_m": 0,
+    "entry_status": "open",
+    "entry_start_date": null,
+    "entry_deadline": "未定",
+    "entry_fee": "未定",
+    "schedule_locked": true,
+    "links": {
+      "official": "https://nisekoexpedition.jp/miniplus-onomichi-winter",
+      "entry": "https://nisekoexpedition.jp/miniplus-onomichi-winter",
+      "review": null,
+      "sns": null,
+      "verified": true,
+      "verified_at": "2026-12-04"
+    },
+    "mandatory_gear": [
+      {
+        "name": "未定（公式要項確認・地図/コンパス・レインウェア・防寒着等想定）",
+        "category": "ギア"
+      }
+    ],
+    "venue": {
+      "name": "広島県尾道市周辺（詳細会場未定）",
+      "mapQuery": "広島県尾道市",
+      "lat": 34.40916,
+      "lng": 133.20563,
+      "coordPrecision": "exact"
+    },
+    "source": {
+      "portalName": "EXPEDITION STYLE公式"
+    },
+    "added_at": "2026-12-04",
+    "date_verified_at": "2026-12-04",
+    "updated_at": "2026-12-04"
+  },
+  {
     "id": "trjp-gamagori-bayside-trail-2027",
     "category": "trail",
     "subCategory": "トレイルランニング",
@@ -7843,6 +7894,55 @@
     "added_at": "2026-11-16",
     "updated_at": "2026-11-16",
     "date_verified_at": "2026-12-04"
+  },
+  {
+    "id": "nxpd-white-2027",
+    "category": "adventure",
+    "subCategory": "NXPD（EXPEDITION STYLE）",
+    "elements": [
+      "アドベンチャー",
+      "読図",
+      "雪上・スノー"
+    ],
+    "title": "NXPD WHITE 2027（北海道・ニセコ 雪上アドベンチャーレース）",
+    "date": "2027-03-06",
+    "month": 3,
+    "region": "北海道",
+    "prefecture": "北海道",
+    "distance_km": 0,
+    "elevation_m": 0,
+    "entry_status": "upcoming",
+    "entry_start_date": "未定",
+    "entry_deadline": "未定",
+    "entry_fee": "未定",
+    "schedule_locked": true,
+    "links": {
+      "official": "https://nisekoexpedition.jp/white",
+      "entry": null,
+      "review": null,
+      "sns": null,
+      "verified": true,
+      "verified_at": "2026-12-04"
+    },
+    "mandatory_gear": [
+      {
+        "name": "未定（公式要項発表待ち・地図/コンパス・冬山防寒装備等想定）",
+        "category": "ギア"
+      }
+    ],
+    "venue": {
+      "name": "北海道ニセコエリア（詳細会場未定）",
+      "mapQuery": "北海道虻田郡ニセコ町",
+      "lat": 42.80503,
+      "lng": 140.68799,
+      "coordPrecision": "exact"
+    },
+    "source": {
+      "portalName": "EXPEDITION STYLE公式"
+    },
+    "added_at": "2026-12-04",
+    "date_verified_at": "2026-12-04",
+    "updated_at": "2026-12-04"
   },
   {
     "id": "arws-tierra-indomita-vulcania-2027",
@@ -12764,6 +12864,55 @@
     "date_verified_at": "2026-12-04"
   },
   {
+    "id": "nxpd-mini-niseko-2027",
+    "category": "adventure",
+    "subCategory": "NXPD（EXPEDITION STYLE）",
+    "elements": [
+      "アドベンチャー",
+      "読図",
+      "トレック"
+    ],
+    "title": "NXPD MiNi Niseko 2027（北海道・ニセコ アドベンチャーレース）",
+    "date": "2027-05-22",
+    "month": 5,
+    "region": "北海道",
+    "prefecture": "北海道",
+    "distance_km": 0,
+    "elevation_m": 0,
+    "entry_status": "upcoming",
+    "entry_start_date": "未定",
+    "entry_deadline": "未定",
+    "entry_fee": "未定",
+    "schedule_locked": true,
+    "links": {
+      "official": "https://nisekoexpedition.jp/mini-niseko",
+      "entry": null,
+      "review": null,
+      "sns": null,
+      "verified": true,
+      "verified_at": "2026-12-04"
+    },
+    "mandatory_gear": [
+      {
+        "name": "未定（公式要項発表待ち・地図/コンパス・レインウェア等想定）",
+        "category": "ギア"
+      }
+    ],
+    "venue": {
+      "name": "北海道ニセコエリア（詳細会場未定）",
+      "mapQuery": "北海道虻田郡ニセコ町",
+      "lat": 42.80503,
+      "lng": 140.68799,
+      "coordPrecision": "exact"
+    },
+    "source": {
+      "portalName": "EXPEDITION STYLE公式"
+    },
+    "added_at": "2026-12-04",
+    "date_verified_at": "2026-12-04",
+    "updated_at": "2026-12-04"
+  },
+  {
     "id": "trjp-world-geopark-trail-run-2027",
     "category": "trail",
     "subCategory": "ロングトレイル（42km以上）",
@@ -14957,6 +15106,59 @@
     "date_verified_at": "2026-12-04"
   },
   {
+    "id": "nxpd-niseko-expedition-2027",
+    "category": "adventure",
+    "subCategory": "NXPD（EXPEDITION STYLE）",
+    "elements": [
+      "アドベンチャー",
+      "読図",
+      "MTB",
+      "パドル",
+      "トレック",
+      "夜間"
+    ],
+    "title": "NXPD 2027（NISEKO EXPEDITION・北海道ニセコ 4日間本戦）",
+    "date": "2027-08-06",
+    "end_date": "2027-08-09",
+    "month": 8,
+    "region": "北海道",
+    "prefecture": "北海道",
+    "distance_km": 0,
+    "elevation_m": 0,
+    "entry_status": "upcoming",
+    "entry_start_date": "未定",
+    "entry_deadline": "未定",
+    "entry_fee": "未定",
+    "schedule_locked": true,
+    "links": {
+      "official": "https://nisekoexpedition.jp/nxpd",
+      "entry": null,
+      "review": null,
+      "sns": null,
+      "verified": true,
+      "verified_at": "2026-12-04"
+    },
+    "mandatory_gear": [
+      {
+        "name": "未定（公式要項発表待ち・地図/コンパス・ライト・MTB/パドル装備等想定）",
+        "category": "ギア"
+      }
+    ],
+    "venue": {
+      "name": "北海道ニセコエリア（詳細会場未定）",
+      "mapQuery": "北海道虻田郡ニセコ町",
+      "lat": 42.80503,
+      "lng": 140.68799,
+      "coordPrecision": "exact"
+    },
+    "source": {
+      "portalName": "EXPEDITION STYLE公式"
+    },
+    "added_at": "2026-12-04",
+    "date_verified_at": "2026-12-04",
+    "updated_at": "2026-12-04"
+  },
+  {
     "id": "trjp-mt-rokko-trail-run-summer-picnic-2027",
     "category": "trail",
     "subCategory": "トレイルランニング",
@@ -15126,6 +15328,55 @@
     "updated_at": "2026-11-22"
   },
   {
+    "id": "nxpd-jeanne-niseko-2027",
+    "category": "adventure",
+    "subCategory": "NXPD（EXPEDITION STYLE）",
+    "elements": [
+      "アドベンチャー",
+      "読図",
+      "トレック"
+    ],
+    "title": "NXPD JEANNE Niseko 2027（北海道・ニセコ 女性限定アドベンチャーレース）",
+    "date": "2027-09-18",
+    "month": 9,
+    "region": "北海道",
+    "prefecture": "北海道",
+    "distance_km": 0,
+    "elevation_m": 0,
+    "entry_status": "upcoming",
+    "entry_start_date": "未定",
+    "entry_deadline": "未定",
+    "entry_fee": "未定",
+    "schedule_locked": true,
+    "links": {
+      "official": "https://nisekoexpedition.jp/jeanne",
+      "entry": null,
+      "review": null,
+      "sns": null,
+      "verified": true,
+      "verified_at": "2026-12-04"
+    },
+    "mandatory_gear": [
+      {
+        "name": "未定（公式要項発表待ち・地図/コンパス・レインウェア等想定）",
+        "category": "ギア"
+      }
+    ],
+    "venue": {
+      "name": "北海道ニセコエリア（詳細会場未定）",
+      "mapQuery": "北海道虻田郡ニセコ町",
+      "lat": 42.80503,
+      "lng": 140.68799,
+      "coordPrecision": "exact"
+    },
+    "source": {
+      "portalName": "EXPEDITION STYLE公式"
+    },
+    "added_at": "2026-12-04",
+    "date_verified_at": "2026-12-04",
+    "updated_at": "2026-12-04"
+  },
+  {
     "id": "trjp-shiwa-azumane-trail-2027",
     "category": "trail",
     "subCategory": "トレイルランニング",
@@ -15240,6 +15491,55 @@
     "added_at": "2026-11-20",
     "updated_at": "2026-11-20",
     "date_verified_at": "2026-12-04"
+  },
+  {
+    "id": "nxpd-mini-taiki-2027",
+    "category": "adventure",
+    "subCategory": "NXPD（EXPEDITION STYLE）",
+    "elements": [
+      "アドベンチャー",
+      "読図",
+      "トレック"
+    ],
+    "title": "NXPD MiNi Taiki 2027（北海道・大樹町 アドベンチャーレース）",
+    "date": "2027-10-02",
+    "month": 10,
+    "region": "北海道",
+    "prefecture": "北海道",
+    "distance_km": 0,
+    "elevation_m": 0,
+    "entry_status": "upcoming",
+    "entry_start_date": "未定",
+    "entry_deadline": "未定",
+    "entry_fee": "未定",
+    "schedule_locked": true,
+    "links": {
+      "official": "https://nisekoexpedition.jp/mini-taiki",
+      "entry": null,
+      "review": null,
+      "sns": null,
+      "verified": true,
+      "verified_at": "2026-12-04"
+    },
+    "mandatory_gear": [
+      {
+        "name": "未定（公式要項発表待ち・地図/コンパス・レインウェア等想定）",
+        "category": "ギア"
+      }
+    ],
+    "venue": {
+      "name": "北海道広尾郡大樹町周辺（詳細会場未定）",
+      "mapQuery": "北海道広尾郡大樹町",
+      "lat": 42.4977,
+      "lng": 143.27899,
+      "coordPrecision": "exact"
+    },
+    "source": {
+      "portalName": "EXPEDITION STYLE公式"
+    },
+    "added_at": "2026-12-04",
+    "date_verified_at": "2026-12-04",
+    "updated_at": "2026-12-04"
   },
   {
     "id": "trjp-trainic-world-ogose-tokigawa-2027",
@@ -15642,5 +15942,54 @@
     "added_at": "2026-11-20",
     "updated_at": "2026-11-20",
     "date_verified_at": "2026-12-04"
+  },
+  {
+    "id": "nxpd-jeanne-ichikawamisato-2027",
+    "category": "adventure",
+    "subCategory": "NXPD（EXPEDITION STYLE）",
+    "elements": [
+      "アドベンチャー",
+      "読図",
+      "トレック"
+    ],
+    "title": "NXPD JEANNE Ichikawamisato 2027（山梨・市川三郷町 女性限定アドベンチャーレース）",
+    "date": "2027-11-27",
+    "month": 11,
+    "region": "甲信越",
+    "prefecture": "山梨県",
+    "distance_km": 0,
+    "elevation_m": 0,
+    "entry_status": "upcoming",
+    "entry_start_date": "未定",
+    "entry_deadline": "未定",
+    "entry_fee": "未定",
+    "schedule_locked": true,
+    "links": {
+      "official": "https://nisekoexpedition.jp/jeanne-ichikawamisato",
+      "entry": null,
+      "review": null,
+      "sns": null,
+      "verified": true,
+      "verified_at": "2026-12-04"
+    },
+    "mandatory_gear": [
+      {
+        "name": "未定（公式要項発表待ち・地図/コンパス・レインウェア等想定）",
+        "category": "ギア"
+      }
+    ],
+    "venue": {
+      "name": "山梨県西八代郡市川三郷町周辺（詳細会場未定）",
+      "mapQuery": "山梨県西八代郡市川三郷町",
+      "lat": 35.56519,
+      "lng": 138.5024,
+      "coordPrecision": "exact"
+    },
+    "source": {
+      "portalName": "EXPEDITION STYLE公式"
+    },
+    "added_at": "2026-12-04",
+    "date_verified_at": "2026-12-04",
+    "updated_at": "2026-12-04"
   }
 ]

@@ -69,6 +69,7 @@ export interface RaceEvent {
   ai_guide?: EventAiGuide; // 大会情報の入手元ポータルデータ
   added_at?: string;    // 新規発見日（YYYY-MM-DD）
   updated_at?: string;  // 内容更新日（YYYY-MM-DD）
+  schedule_locked?: boolean; // 先行告知スケジュール保護（自動同期での誤アーカイブ・リンク除外を防止）
 }
 
 export interface GearItem {
