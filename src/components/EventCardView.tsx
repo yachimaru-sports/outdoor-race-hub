@@ -278,8 +278,14 @@ export const EventCardView: React.FC<EventCardViewProps> = ({
                     距離
                   </div>
                   <div className="text-base font-black text-slate-950 dark:text-white font-mono mt-0.5">
-                    {Math.round(event.distance_km)}
-                    <span className="text-[11px] font-bold text-slate-600">km</span>
+                    {event.distance_km > 0 ? (
+                      <>
+                        {Math.round(event.distance_km)}
+                        <span className="text-[11px] font-bold text-slate-600">km</span>
+                      </>
+                    ) : (
+                      <span className="text-sm font-black text-slate-500 dark:text-slate-400">未定</span>
+                    )}
                   </div>
                 </div>
 
@@ -288,7 +294,7 @@ export const EventCardView: React.FC<EventCardViewProps> = ({
                     獲得標高
                   </div>
                   <div className="text-sm font-black text-amber-800 dark:text-amber-400 font-mono mt-0.5">
-                    {event.elevation_m > 0 ? `+${event.elevation_m}m` : '平坦'}
+                    {event.elevation_m > 0 ? `+${event.elevation_m}m` : event.distance_km > 0 ? '平坦' : '未定'}
                   </div>
                 </div>
 

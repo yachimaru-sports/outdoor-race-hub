@@ -80,7 +80,7 @@ function computeStatus(ev, today) {
   if (ev.entry_start_date && /^\d{4}-\d{2}-\d{2}$/.test(ev.entry_start_date) && ev.entry_start_date > today) return 'upcoming';
   const soon = addDays(today, 21);
   if (ev.entry_deadline && today <= ev.entry_deadline && ev.entry_deadline <= soon) return 'closing_soon';
-  return ev.entry_status === 'closed' ? 'closed' : 'open';
+  return ev.entry_status === 'closed' ? 'closed' : ev.entry_status === 'upcoming' ? 'upcoming' : 'open';
 }
 
 function slugifyId(title, date) {
@@ -423,7 +423,7 @@ async function main() {
     if (offDateOk || entDateOk) {
       ev.date_verified_at = today;
     } else {
-      const needDateVerify = !ev.date_verified_at || ev.date_verified_at <= recheckCutoff || fixAllDates;
+      const needDateVerify = !ev.schedule_locked && (!ev.date_verified_at || ev.date_verified_at <= recheckCutoff || fixAllDates);
       if (needDateVerify && dateCheckCalls < MAX_DATE_CHECKS && hasGeminiKey()) {
         dateCheckCalls++;
         const info = await researchEventDateAndInfo(ev, today);
@@ -511,8 +511,8 @@ async function main() {
     const entJudge = entUrl ? judgeEventPage(ev, entPage, 'entry') : { verdict: 'none' };
 
     const isOffStale = offJudge.verdict === 'stale';
-    const needFixOff = Boolean(offUrl && (offJudge.verdict === 'dead' || offJudge.verdict === 'wrong' || isOffStale));
-    const needFixEnt = Boolean(entUrl && (entJudge.verdict === 'dead' || entJudge.verdict === 'wrong'));
+    const needFixOff = Boolean(!ev.schedule_locked && offUrl && (offJudge.verdict === 'dead' || offJudge.verdict === 'wrong' || isOffStale));
+    const needFixEnt = Boolean(!ev.schedule_locked && entUrl && (entJudge.verdict === 'dead' || entJudge.verdict === 'wrong'));
 
     if ((needFixOff || needFixEnt) && geminiFixCalls < MAX_FIX_CALLS && hasGeminiKey()) {
       geminiFixCalls++;
