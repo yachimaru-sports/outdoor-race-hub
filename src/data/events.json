@@ -3515,6 +3515,65 @@
     "date_verified_at": "2026-12-04"
   },
   {
+    "id": "yakushima-ultra-2027",
+    "category": "marathon",
+    "subCategory": "世界自然遺産ウルトラ100km",
+    "elements": [
+      "100km+",
+      "ロード"
+    ],
+    "title": "第10回 屋久島一周ウルトラECOマラニック 2027（鹿児島・屋久島 100km）",
+    "date": "2027-01-10",
+    "month": 1,
+    "region": "九州",
+    "prefecture": "鹿児島県",
+    "distance_km": 100,
+    "elevation_m": 1400,
+    "entry_status": "closed",
+    "entry_start_date": "2026-08-05",
+    "entry_deadline": "2026-10-31",
+    "entry_fee": "18,000円",
+    "links": {
+      "official": "https://yakushima-ultramarathon.com/",
+      "entry": "https://yakushima-ultramarathon.com/",
+      "review": null,
+      "sns": null,
+      "verified": true,
+      "verified_at": "2026-12-04"
+    },
+    "mandatory_gear": [
+      {
+        "name": "ランニングシューズ（長距離クッション系）",
+        "category": "シューズ"
+      },
+      {
+        "name": "マイカップ（エイド給水用）＆携帯水分ボトル",
+        "category": "補給"
+      },
+      {
+        "name": "ヘッドライト＆反射材・後方ライト（早朝・夜間走行用）",
+        "category": "ライト"
+      },
+      {
+        "name": "エマージェンシーシート・健康保険証コピー・携帯電話",
+        "category": "エイド"
+      }
+    ],
+    "venue": {
+      "name": "屋久島町役場本庁前（鹿児島県熊毛郡屋久島町小瀬田849-20）",
+      "mapQuery": "鹿児島県屋久島町 屋久島町役場",
+      "lat": 30.38488,
+      "lng": 130.64546,
+      "coordPrecision": "exact"
+    },
+    "source": {
+      "portalName": "大会公式"
+    },
+    "added_at": "2026-12-04",
+    "date_verified_at": "2026-12-04",
+    "updated_at": "2026-12-04"
+  },
+  {
     "id": "trjp-mitake-kodo-hatsumode-race-2027",
     "category": "trail",
     "subCategory": "トレイルランニング",
@@ -5551,6 +5610,65 @@
     "date_verified_at": "2026-12-04"
   },
   {
+    "id": "amami-yoriyori-run-2027",
+    "category": "marathon",
+    "subCategory": "奄美大島ウルトラ100km",
+    "elements": [
+      "100km+",
+      "ロード"
+    ],
+    "title": "第6回 奄美ヨーリヨーリラン 2027（鹿児島・奄美大島 100kmウルトラ）",
+    "date": "2027-02-07",
+    "month": 2,
+    "region": "九州",
+    "prefecture": "鹿児島県",
+    "distance_km": 100,
+    "elevation_m": 1350,
+    "entry_status": "closing_soon",
+    "entry_start_date": "2026-09-01",
+    "entry_deadline": "2026-12-07",
+    "entry_fee": "20,000円",
+    "links": {
+      "official": "https://amami-run.jp/",
+      "entry": "https://amami-run.jp/",
+      "review": null,
+      "sns": null,
+      "verified": true,
+      "verified_at": "2026-12-04"
+    },
+    "mandatory_gear": [
+      {
+        "name": "ランニングシューズ（長距離クッション系）",
+        "category": "シューズ"
+      },
+      {
+        "name": "マイカップ（エイド給水用）＆携帯水分ボトル",
+        "category": "補給"
+      },
+      {
+        "name": "ヘッドライト＆反射材・後方ライト（早朝・夜間走行用）",
+        "category": "ライト"
+      },
+      {
+        "name": "エマージェンシーシート・健康保険証コピー・携帯電話",
+        "category": "エイド"
+      }
+    ],
+    "venue": {
+      "name": "奄美リゾート ばしゃ山村（鹿児島県奄美市笠利町用安1246-1）",
+      "mapQuery": "鹿児島県奄美市 奄美リゾートばしゃ山村",
+      "lat": 28.40582,
+      "lng": 129.64911,
+      "coordPrecision": "exact"
+    },
+    "source": {
+      "portalName": "大会公式"
+    },
+    "added_at": "2026-12-04",
+    "date_verified_at": "2026-12-04",
+    "updated_at": "2026-12-04"
+  },
+  {
     "id": "utmt-urban-trail-tatsunokuchi-2027",
     "category": "trail",
     "subCategory": "アーバントレイル・備前国総社宮",
@@ -7430,6 +7548,122 @@
     },
     "added_at": "2026-12-03",
     "date_verified_at": "2026-12-04"
+  },
+  {
+    "id": "goto-tsubaki-marathon-2027",
+    "category": "marathon",
+    "subCategory": "五島列島絶景フルマラソン",
+    "elements": [
+      "ロード"
+    ],
+    "title": "第27回 五島つばきマラソン 2027（長崎・五島市 福江島フルマラソン）",
+    "date": "2027-02-28",
+    "month": 2,
+    "region": "九州",
+    "prefecture": "長崎県",
+    "distance_km": 42.195,
+    "elevation_m": 320,
+    "entry_status": "open",
+    "entry_start_date": "2026-09-14",
+    "entry_deadline": "2027-01-04",
+    "entry_fee": "6,000円",
+    "links": {
+      "official": "https://goto-tsubaki-marathon.jp/",
+      "entry": "https://goto-tsubaki-marathon.jp/",
+      "review": null,
+      "sns": null,
+      "verified": true,
+      "verified_at": "2026-12-04"
+    },
+    "mandatory_gear": [
+      {
+        "name": "ランニングシューズ（レース用）",
+        "category": "シューズ"
+      },
+      {
+        "name": "補給食・エネルギージェル（10km毎補給用）",
+        "category": "補給"
+      },
+      {
+        "name": "高機能ランニングウェア・吸汗速乾インナー",
+        "category": "ウェア"
+      },
+      {
+        "name": "GPSランニングウォッチ",
+        "category": "ナビゲーション"
+      }
+    ],
+    "venue": {
+      "name": "道の駅 遣唐使ふるさと館（長崎県五島市三井楽町濱ノ畔3150-1）",
+      "mapQuery": "長崎県五島市 道の駅遣唐使ふるさと館",
+      "lat": 32.74075,
+      "lng": 128.67712,
+      "coordPrecision": "exact"
+    },
+    "source": {
+      "portalName": "大会公式"
+    },
+    "added_at": "2026-12-04",
+    "date_verified_at": "2026-12-04",
+    "updated_at": "2026-12-04"
+  },
+  {
+    "id": "tamana-idaten-marathon-2027",
+    "category": "marathon",
+    "subCategory": "横島いちご併催公認フル",
+    "elements": [
+      "ロード"
+    ],
+    "title": "玉名いだてんマラソン 2027（熊本・玉名市 横島いちごマラソン併催フル）",
+    "date": "2027-02-28",
+    "month": 2,
+    "region": "九州",
+    "prefecture": "熊本県",
+    "distance_km": 42.195,
+    "elevation_m": 120,
+    "entry_status": "closed",
+    "entry_start_date": "2026-09-09",
+    "entry_deadline": "2026-11-13",
+    "entry_fee": "10,000円",
+    "links": {
+      "official": "https://ichigo-marathon.jp/",
+      "entry": "https://ichigo-marathon.jp/",
+      "review": null,
+      "sns": null,
+      "verified": true,
+      "verified_at": "2026-12-04"
+    },
+    "mandatory_gear": [
+      {
+        "name": "ランニングシューズ（レース用）",
+        "category": "シューズ"
+      },
+      {
+        "name": "補給食・エネルギージェル（10km毎補給用）",
+        "category": "補給"
+      },
+      {
+        "name": "高機能ランニングウェア・吸汗速乾インナー",
+        "category": "ウェア"
+      },
+      {
+        "name": "GPSランニングウォッチ",
+        "category": "ナビゲーション"
+      }
+    ],
+    "venue": {
+      "name": "玉名市役所 横島支所前（熊本県玉名市横島町横島3644）",
+      "mapQuery": "熊本県玉名市 玉名市役所横島支所",
+      "lat": 32.87376,
+      "lng": 130.55629,
+      "coordPrecision": "exact"
+    },
+    "source": {
+      "portalName": "大会公式"
+    },
+    "added_at": "2026-12-04",
+    "date_verified_at": "2026-12-04",
+    "updated_at": "2026-12-04"
   },
   {
     "id": "trjp-minonokuni-yamajiro-firstheld-2027",
@@ -9569,6 +9803,64 @@
     "date_verified_at": "2026-12-03"
   },
   {
+    "id": "naniwa-yodogawa-marathon-2027",
+    "category": "marathon",
+    "subCategory": "淀川フラットフルマラソン",
+    "elements": [
+      "ロード"
+    ],
+    "title": "なにわ淀川マラソン 2027（大阪・淀川河川敷 フラットフルマラソン）",
+    "date": "2027-03-28",
+    "month": 3,
+    "region": "関西",
+    "prefecture": "大阪府",
+    "distance_km": 42.195,
+    "elevation_m": 30,
+    "entry_status": "open",
+    "entry_start_date": null,
+    "entry_deadline": "2027-03-07",
+    "entry_fee": "11,000円",
+    "links": {
+      "official": "https://sportsone.jp/naniwa/index.html",
+      "entry": "https://sportsone.jp/naniwa/index.html",
+      "review": null,
+      "sns": null,
+      "verified": true,
+      "verified_at": "2026-12-04"
+    },
+    "mandatory_gear": [
+      {
+        "name": "ランニングシューズ（レース用）",
+        "category": "シューズ"
+      },
+      {
+        "name": "補給食・エネルギージェル（10km毎補給用）",
+        "category": "補給"
+      },
+      {
+        "name": "高機能ランニングウェア・吸汗速乾インナー",
+        "category": "ウェア"
+      },
+      {
+        "name": "GPSランニングウォッチ",
+        "category": "ナビゲーション"
+      }
+    ],
+    "venue": {
+      "name": "淀川河川公園 西中島地区（大阪府大阪市淀川区西中島2丁目先）",
+      "mapQuery": "大阪府大阪市淀川区 淀川河川公園西中島地区",
+      "lat": 34.72224,
+      "lng": 135.49695,
+      "coordPrecision": "exact"
+    },
+    "source": {
+      "portalName": "大会公式"
+    },
+    "added_at": "2026-12-04",
+    "date_verified_at": "2026-12-04",
+    "updated_at": "2026-12-04"
+  },
+  {
     "id": "kakamigahara-alps-panorama-trail-2027",
     "category": "trail",
     "subCategory": "ミドル・パノラマトレイル",
@@ -11067,6 +11359,123 @@
     "date_verified_at": "2026-12-04"
   },
   {
+    "id": "tsuyama-kamogo-marathon-2027",
+    "category": "marathon",
+    "subCategory": "新緑と清流の里フルマラソン",
+    "elements": [
+      "ロード"
+    ],
+    "title": "第34回 津山加茂郷フルマラソン全国大会 2027（岡山・津山市 新緑フル）",
+    "date": "2027-04-18",
+    "month": 4,
+    "region": "中国",
+    "prefecture": "岡山県",
+    "distance_km": 42.195,
+    "elevation_m": 450,
+    "entry_status": "open",
+    "entry_start_date": "2026-11-25",
+    "entry_deadline": "2027-01-31",
+    "entry_fee": "8,000円",
+    "links": {
+      "official": "https://kamogo.jp/",
+      "entry": "https://kamogo.jp/",
+      "review": null,
+      "sns": null,
+      "verified": true,
+      "verified_at": "2026-12-04"
+    },
+    "mandatory_gear": [
+      {
+        "name": "ランニングシューズ（レース用）",
+        "category": "シューズ"
+      },
+      {
+        "name": "補給食・エネルギージェル（10km毎補給用）",
+        "category": "補給"
+      },
+      {
+        "name": "高機能ランニングウェア・吸汗速乾インナー",
+        "category": "ウェア"
+      },
+      {
+        "name": "GPSランニングウォッチ",
+        "category": "ナビゲーション"
+      }
+    ],
+    "venue": {
+      "name": "津山市加茂町スポーツセンター総合グラウンド（岡山県津山市加茂町小中原143）",
+      "mapQuery": "岡山県津山市 加茂町スポーツセンター",
+      "lat": 35.1784,
+      "lng": 134.05041,
+      "coordPrecision": "exact"
+    },
+    "source": {
+      "portalName": "大会公式"
+    },
+    "added_at": "2026-12-04",
+    "date_verified_at": "2026-12-04",
+    "updated_at": "2026-12-04"
+  },
+  {
+    "id": "yamadera-zao-ultra-2027",
+    "category": "marathon",
+    "subCategory": "山寺・蔵王ウルトラ110km",
+    "elements": [
+      "100km+",
+      "ロード"
+    ],
+    "title": "第8回 山寺・蔵王ウルトラジャーニー 2027（山形・山寺〜蔵王 110km/101km）",
+    "date": "2027-04-18",
+    "month": 4,
+    "region": "東北",
+    "prefecture": "山形県",
+    "distance_km": 110,
+    "elevation_m": 1800,
+    "entry_status": "open",
+    "entry_start_date": "2026-10-01",
+    "entry_deadline": "2027-01-31",
+    "entry_fee": "15,500円〜",
+    "links": {
+      "official": "https://jogtrail.wixsite.com/website-2",
+      "entry": "https://jogtrail.wixsite.com/website-2",
+      "review": null,
+      "sns": null,
+      "verified": true,
+      "verified_at": "2026-12-04"
+    },
+    "mandatory_gear": [
+      {
+        "name": "ランニングシューズ（長距離クッション系）",
+        "category": "シューズ"
+      },
+      {
+        "name": "マイカップ（エイド給水用）＆携帯水分ボトル",
+        "category": "補給"
+      },
+      {
+        "name": "ヘッドライト＆反射材・後方ライト（早朝・夜間走行用）",
+        "category": "ライト"
+      },
+      {
+        "name": "エマージェンシーシート・健康保険証コピー・携帯電話",
+        "category": "エイド"
+      }
+    ],
+    "venue": {
+      "name": "山寺駐車場（山形県山形市山寺4456-1）",
+      "mapQuery": "山形県山形市 山寺",
+      "lat": 38.31412,
+      "lng": 140.43532,
+      "coordPrecision": "exact"
+    },
+    "source": {
+      "portalName": "大会公式"
+    },
+    "added_at": "2026-12-04",
+    "date_verified_at": "2026-12-04",
+    "updated_at": "2026-12-04"
+  },
+  {
     "id": "mt-fuji-100-2027",
     "category": "trail",
     "subCategory": "100マイル (World Trail Majors)",
@@ -11460,6 +11869,68 @@
     "added_at": "2026-11-16",
     "updated_at": "2026-11-16",
     "date_verified_at": "2026-12-04"
+  },
+  {
+    "id": "tachibana-wangan-2027",
+    "category": "marathon",
+    "subCategory": "超長距離スーパーマラニック173km",
+    "elements": [
+      "100マイル",
+      "100km+",
+      "夜間",
+      "ロード"
+    ],
+    "title": "橘湾岸スーパーマラニック 2027 春のステージ（長崎・173km/80km/55km）",
+    "date": "2027-05-03",
+    "end_date": "2027-05-04",
+    "month": 5,
+    "region": "九州",
+    "prefecture": "長崎県",
+    "distance_km": 173,
+    "elevation_m": 2800,
+    "entry_status": "open",
+    "entry_start_date": "2026-12-01",
+    "entry_deadline": "2027-03-15",
+    "entry_fee": "10,000円〜25,000円",
+    "links": {
+      "official": "https://www.tachibanawangan.net/",
+      "entry": "https://www.tachibanawangan.net/",
+      "review": null,
+      "sns": null,
+      "verified": true,
+      "verified_at": "2026-12-04"
+    },
+    "mandatory_gear": [
+      {
+        "name": "ランニングシューズ（長距離クッション系）",
+        "category": "シューズ"
+      },
+      {
+        "name": "マイカップ（エイド給水用）＆携帯水分ボトル",
+        "category": "補給"
+      },
+      {
+        "name": "ヘッドライト＆反射材・後方ライト（早朝・夜間走行用）",
+        "category": "ライト"
+      },
+      {
+        "name": "エマージェンシーシート・健康保険証コピー・携帯電話",
+        "category": "エイド"
+      }
+    ],
+    "venue": {
+      "name": "長崎水辺の森公園・江戸町公園周辺（長崎県長崎市常盤町）",
+      "mapQuery": "長崎県長崎市 長崎水辺の森公園",
+      "lat": 32.73969,
+      "lng": 129.87054,
+      "coordPrecision": "exact"
+    },
+    "source": {
+      "portalName": "大会公式"
+    },
+    "added_at": "2026-12-04",
+    "date_verified_at": "2026-12-04",
+    "updated_at": "2026-12-04"
   },
   {
     "id": "jinriki-kinosaki-rogaining-2027",
@@ -12109,6 +12580,64 @@
     "updated_at": "2026-12-04",
     "entry_start_date": "2027-01-10",
     "date_verified_at": "2026-12-04"
+  },
+  {
+    "id": "iwate-oshu-kirameki-2027",
+    "category": "marathon",
+    "subCategory": "陸連公認高速フラットフル",
+    "elements": [
+      "ロード"
+    ],
+    "title": "第11回 いわて奥州きらめきマラソン 2027（岩手・奥州市 公認高速フル）",
+    "date": "2027-05-16",
+    "month": 5,
+    "region": "東北",
+    "prefecture": "岩手県",
+    "distance_km": 42.195,
+    "elevation_m": 120,
+    "entry_status": "open",
+    "entry_start_date": "2026-11-20",
+    "entry_deadline": "2027-02-27",
+    "entry_fee": "13,000円",
+    "links": {
+      "official": "https://oshukirameki.jp/",
+      "entry": "https://oshukirameki.jp/",
+      "review": null,
+      "sns": null,
+      "verified": true,
+      "verified_at": "2026-12-04"
+    },
+    "mandatory_gear": [
+      {
+        "name": "ランニングシューズ（レース用）",
+        "category": "シューズ"
+      },
+      {
+        "name": "補給食・エネルギージェル（10km毎補給用）",
+        "category": "補給"
+      },
+      {
+        "name": "高機能ランニングウェア・吸汗速乾インナー",
+        "category": "ウェア"
+      },
+      {
+        "name": "GPSランニングウォッチ",
+        "category": "ナビゲーション"
+      }
+    ],
+    "venue": {
+      "name": "奥州市役所 江刺総合支所（岩手県奥州市江刺大通り1-8）",
+      "mapQuery": "岩手県奥州市 奥州市役所江刺総合支所",
+      "lat": 39.19188,
+      "lng": 141.17433,
+      "coordPrecision": "exact"
+    },
+    "source": {
+      "portalName": "大会公式"
+    },
+    "added_at": "2026-12-04",
+    "date_verified_at": "2026-12-04",
+    "updated_at": "2026-12-04"
   },
   {
     "id": "arws-raid-gallaecia-2027",
@@ -12767,6 +13296,124 @@
     "updated_at": "2026-12-04"
   },
   {
+    "id": "shimanami-surround-2027",
+    "category": "marathon",
+    "subCategory": "しまなみ海道3島縦断ウルトラ100km",
+    "elements": [
+      "100km+",
+      "ロード"
+    ],
+    "title": "しまなみサラウンド 2027（広島・尾道市 生口島〜向島 100km/60km）",
+    "date": "2027-05-30",
+    "month": 5,
+    "region": "中国",
+    "prefecture": "広島県",
+    "distance_km": 100,
+    "elevation_m": 1200,
+    "entry_status": "upcoming",
+    "entry_start_date": "2026-12-09",
+    "entry_deadline": "2027-05-02",
+    "entry_fee": "20,000円",
+    "links": {
+      "official": "https://shimanami-surround.com/about",
+      "entry": "https://shimanami-surround.com/",
+      "review": null,
+      "sns": null,
+      "verified": true,
+      "verified_at": "2026-12-04"
+    },
+    "mandatory_gear": [
+      {
+        "name": "ランニングシューズ（長距離クッション系）",
+        "category": "シューズ"
+      },
+      {
+        "name": "マイカップ（エイド給水用）＆携帯水分ボトル",
+        "category": "補給"
+      },
+      {
+        "name": "ヘッドライト＆反射材・後方ライト（早朝・夜間走行用）",
+        "category": "ライト"
+      },
+      {
+        "name": "エマージェンシーシート・健康保険証コピー・携帯電話",
+        "category": "エイド"
+      }
+    ],
+    "venue": {
+      "name": "瀬戸田市民会館（広島県尾道市瀬戸田町瀬戸田535-1）",
+      "mapQuery": "広島県尾道市 瀬戸田市民会館",
+      "lat": 34.30595,
+      "lng": 133.08933,
+      "coordPrecision": "exact"
+    },
+    "source": {
+      "portalName": "大会公式"
+    },
+    "added_at": "2026-12-04",
+    "date_verified_at": "2026-12-04",
+    "updated_at": "2026-12-04"
+  },
+  {
+    "id": "yamaguchi-hagioukan-2027",
+    "category": "marathon",
+    "subCategory": "維新の歴史街道ウルトラ100km",
+    "elements": [
+      "100km+",
+      "ロード"
+    ],
+    "title": "第6回 やまぐち萩往還マラニック＆ウォーク 2027（山口・歴史街道100km）",
+    "date": "2027-05-30",
+    "month": 5,
+    "region": "中国",
+    "prefecture": "山口県",
+    "distance_km": 100,
+    "elevation_m": 1900,
+    "entry_status": "open",
+    "entry_start_date": "2026-11-30",
+    "entry_deadline": "2027-04-29",
+    "entry_fee": "20,000円",
+    "links": {
+      "official": "https://hagi-okanmaranic.com/",
+      "entry": "https://hagi-okanmaranic.com/",
+      "review": null,
+      "sns": null,
+      "verified": true,
+      "verified_at": "2026-12-04"
+    },
+    "mandatory_gear": [
+      {
+        "name": "ランニングシューズ（長距離クッション系）",
+        "category": "シューズ"
+      },
+      {
+        "name": "マイカップ（エイド給水用）＆携帯水分ボトル",
+        "category": "補給"
+      },
+      {
+        "name": "ヘッドライト＆反射材・後方ライト（早朝・夜間走行用）",
+        "category": "ライト"
+      },
+      {
+        "name": "エマージェンシーシート・健康保険証コピー・携帯電話",
+        "category": "エイド"
+      }
+    ],
+    "venue": {
+      "name": "維新百年記念公園 維新大晃アリーナ前（山口県山口市維新公園4-1-1）",
+      "mapQuery": "山口県山口市 維新百年記念公園",
+      "lat": 34.15754,
+      "lng": 131.43742,
+      "coordPrecision": "exact"
+    },
+    "source": {
+      "portalName": "大会公式"
+    },
+    "added_at": "2026-12-04",
+    "date_verified_at": "2026-12-04",
+    "updated_at": "2026-12-04"
+  },
+  {
     "id": "trjp-tamba100-adventure-trail-2027",
     "category": "trail",
     "subCategory": "100km / 100マイルウルトラトレイル",
@@ -13240,6 +13887,123 @@
     "date_verified_at": "2026-12-04"
   },
   {
+    "id": "iwate-ginga-ultra-2027",
+    "category": "marathon",
+    "subCategory": "みちのく王道ウルトラ100km",
+    "elements": [
+      "100km+",
+      "ロード"
+    ],
+    "title": "第21回 いわて銀河ウルトラマラソン 2027（岩手・北上市 100km/50km）",
+    "date": "2027-06-13",
+    "month": 6,
+    "region": "東北",
+    "prefecture": "岩手県",
+    "distance_km": 100,
+    "elevation_m": 1500,
+    "entry_status": "open",
+    "entry_start_date": "2026-12-01",
+    "entry_deadline": "2027-05-05",
+    "entry_fee": "23,000円",
+    "links": {
+      "official": "https://www.iwate-ginga100.jp/",
+      "entry": "https://www.iwate-ginga100.jp/",
+      "review": null,
+      "sns": null,
+      "verified": true,
+      "verified_at": "2026-12-04"
+    },
+    "mandatory_gear": [
+      {
+        "name": "ランニングシューズ（長距離クッション系）",
+        "category": "シューズ"
+      },
+      {
+        "name": "マイカップ（エイド給水用）＆携帯水分ボトル",
+        "category": "補給"
+      },
+      {
+        "name": "ヘッドライト＆反射材・後方ライト（早朝・夜間走行用）",
+        "category": "ライト"
+      },
+      {
+        "name": "エマージェンシーシート・健康保険証コピー・携帯電話",
+        "category": "エイド"
+      }
+    ],
+    "venue": {
+      "name": "北上総合運動公園 サンディスクスタジアムきたかみ（岩手県北上市相去町高前檀27-36）",
+      "mapQuery": "岩手県北上市 北上総合運動公園",
+      "lat": 39.25991,
+      "lng": 141.09036,
+      "coordPrecision": "exact"
+    },
+    "source": {
+      "portalName": "大会公式"
+    },
+    "added_at": "2026-12-04",
+    "date_verified_at": "2026-12-04",
+    "updated_at": "2026-12-04"
+  },
+  {
+    "id": "mukatsuku-double-marathon-2027",
+    "category": "marathon",
+    "subCategory": "元乃隅神社絶景ダブルフル84.39km",
+    "elements": [
+      "ロード"
+    ],
+    "title": "第11回 JAL向津具（むかつく）ダブルマラソン 2027（山口・長門市 84.39km）",
+    "date": "2027-06-13",
+    "month": 6,
+    "region": "中国",
+    "prefecture": "山口県",
+    "distance_km": 84.39,
+    "elevation_m": 1900,
+    "entry_status": "open",
+    "entry_start_date": "2026-11-26",
+    "entry_deadline": "2027-02-26",
+    "entry_fee": "18,000円",
+    "links": {
+      "official": "https://www.mukatsuku-w-marathon.com/introduction/guide",
+      "entry": "https://www.mukatsuku-w-marathon.com/",
+      "review": null,
+      "sns": null,
+      "verified": true,
+      "verified_at": "2026-12-04"
+    },
+    "mandatory_gear": [
+      {
+        "name": "ランニングシューズ（長距離クッション系）",
+        "category": "シューズ"
+      },
+      {
+        "name": "マイカップ（エイド給水用）＆携帯水分ボトル",
+        "category": "補給"
+      },
+      {
+        "name": "ヘッドライト＆反射材・後方ライト（早朝・夜間走行用）",
+        "category": "ライト"
+      },
+      {
+        "name": "エマージェンシーシート・健康保険証コピー・携帯電話",
+        "category": "エイド"
+      }
+    ],
+    "venue": {
+      "name": "長門市油谷総合運動公園（山口県長門市油谷河原2016-1）",
+      "mapQuery": "山口県長門市 油谷総合運動公園",
+      "lat": 34.3676,
+      "lng": 131.04733,
+      "coordPrecision": "exact"
+    },
+    "source": {
+      "portalName": "大会公式"
+    },
+    "added_at": "2026-12-04",
+    "date_verified_at": "2026-12-04",
+    "updated_at": "2026-12-04"
+  },
+  {
     "id": "trjp-grand-diamond-trail-2027",
     "category": "trail",
     "subCategory": "ロングトレイル（42km以上）",
@@ -13594,6 +14358,64 @@
     "added_at": "2026-11-16",
     "updated_at": "2026-11-16",
     "date_verified_at": "2026-12-04"
+  },
+  {
+    "id": "hakodate-marathon-2027",
+    "category": "marathon",
+    "subCategory": "北海道夏の人気公認フル",
+    "elements": [
+      "ロード"
+    ],
+    "title": "2027 函館マラソン（北海道・函館市 絶景＆グルメ公認フルマラソン）",
+    "date": "2027-06-27",
+    "month": 6,
+    "region": "北海道",
+    "prefecture": "北海道",
+    "distance_km": 42.195,
+    "elevation_m": 190,
+    "entry_status": "upcoming",
+    "entry_start_date": null,
+    "entry_deadline": "",
+    "entry_fee": "13,000円",
+    "links": {
+      "official": "https://hakodate-marathon.jp/",
+      "entry": "https://hakodate-marathon.jp/",
+      "review": null,
+      "sns": null,
+      "verified": true,
+      "verified_at": "2026-12-04"
+    },
+    "mandatory_gear": [
+      {
+        "name": "ランニングシューズ（レース用）",
+        "category": "シューズ"
+      },
+      {
+        "name": "補給食・エネルギージェル（10km毎補給用）",
+        "category": "補給"
+      },
+      {
+        "name": "高機能ランニングウェア・吸汗速乾インナー",
+        "category": "ウェア"
+      },
+      {
+        "name": "GPSランニングウォッチ",
+        "category": "ナビゲーション"
+      }
+    ],
+    "venue": {
+      "name": "千代台公園陸上競技場（北海道函館市千代台町22-24）",
+      "mapQuery": "北海道函館市 千代台公園陸上競技場",
+      "lat": 41.78544,
+      "lng": 140.74788,
+      "coordPrecision": "exact"
+    },
+    "source": {
+      "portalName": "大会公式"
+    },
+    "added_at": "2026-12-04",
+    "date_verified_at": "2026-12-04",
+    "updated_at": "2026-12-04"
   },
   {
     "id": "arws-sud-raid-2027",
