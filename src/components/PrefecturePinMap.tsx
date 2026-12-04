@@ -289,7 +289,7 @@ export const PrefecturePinMap: React.FC<PrefecturePinMapProps> = ({
           </div>
           <div class="race-popup-title">${escapeHtml(event.title)}</div>
           <div class="race-popup-meta">
-            <div>📅 ${escapeHtml(dateLabel)} ／ 📏 ${Math.round(event.distance_km)}km${event.elevation_m > 0 ? ` ／ ⛰️ +${event.elevation_m.toLocaleString()}m` : ''}</div>
+            <div>📅 ${escapeHtml(dateLabel)} ／ 📏 ${event.distance_km > 0 ? `${Math.round(event.distance_km)}km` : '-'}${event.elevation_m > 0 ? ` ／ ⛰️ +${event.elevation_m.toLocaleString()}m` : ''}</div>
             <div>📍 ${escapeHtml(venueName)}</div>
             ${isPrefApprox ? '<div class="race-popup-approx">※広域開催・会場詳細未定のため代表地点に表示</div>' : ''}
           </div>

@@ -12,6 +12,8 @@ import {
   formatDeadlineSlash,
   formatPeriodSlash,
   formatPrice,
+  formatEntryFee,
+  formatElevationLabel,
   getGoogleMapsUrl,
   getTravelRouteHubUrl,
   isOverseasEvent,
@@ -237,7 +239,7 @@ export const EventDetailModal: React.FC<EventDetailModalProps> = ({ event, deals
                       {Math.round(event.distance_km)} <span className="text-[10px] sm:text-xs font-bold text-slate-600">km</span>
                     </>
                   ) : (
-                    <span className="text-sm sm:text-xl font-black text-slate-500 dark:text-slate-400">未定</span>
+                    <span className="text-sm sm:text-xl font-black text-slate-500 dark:text-slate-400">-</span>
                   )}
                 </div>
               </div>
@@ -246,14 +248,14 @@ export const EventDetailModal: React.FC<EventDetailModalProps> = ({ event, deals
                 <span className="text-[10px] sm:text-xs text-slate-600 dark:text-slate-400 font-bold block">累積標高</span>
                 <div className="text-base sm:text-2xl font-black text-amber-700 dark:text-amber-400 font-mono mt-0.5 flex items-center justify-center sm:justify-start gap-0.5 sm:gap-1">
                   <TrendingUp className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-amber-600 dark:text-amber-400 shrink-0" />
-                  <span>{event.elevation_m > 0 ? `+${event.elevation_m.toLocaleString()}m` : event.distance_km > 0 ? '平坦' : '未定'}</span>
+                  <span>{formatElevationLabel(event.elevation_m, event.distance_km)}</span>
                 </div>
               </div>
 
               <div className="text-center sm:text-left">
                 <span className="text-[10px] sm:text-xs text-slate-600 dark:text-slate-400 font-bold block">参加費</span>
                 <div className="text-sm sm:text-2xl font-black text-slate-950 dark:text-white font-mono mt-0.5 truncate">
-                  {event.entry_fee || '—'}
+                  {formatEntryFee(event.entry_fee)}
                 </div>
               </div>
 

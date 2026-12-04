@@ -12,6 +12,7 @@ import {
   getTravelRouteHubUrl,
   openOrSyncTravelRouteHub,
   formatPrice,
+  formatEntryFee,
   formatTableDateRange,
   formatEventDateRange,
   formatEventDateSlash,
@@ -461,7 +462,7 @@ export const EventTableView: React.FC<EventTableViewProps> = ({
                             </span>
                           </>
                         ) : (
-                          <span className="text-sm text-slate-500 dark:text-slate-400">未定</span>
+                          <span className="text-sm text-slate-500 dark:text-slate-400">-</span>
                         )}
                       </div>
                       {event.elevation_m > 0 ? (
@@ -471,7 +472,7 @@ export const EventTableView: React.FC<EventTableViewProps> = ({
                         </div>
                       ) : (
                         <div className="text-xs text-slate-400 font-bold mt-0.5">
-                          {event.distance_km > 0 ? '平坦' : '未定'}
+                          {event.distance_km > 0 ? '平坦' : '-'}
                         </div>
                       )}
                     </td>
@@ -482,7 +483,7 @@ export const EventTableView: React.FC<EventTableViewProps> = ({
                         className="inline-block max-w-full truncate text-[11px] font-black text-slate-900 dark:text-slate-100 bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded border border-slate-300 dark:border-slate-700"
                         title={event.entry_fee || '詳細は公式・申込ページを確認'}
                       >
-                        {event.entry_fee === '詳細はエントリーページを確認' ? '公式・申込頁' : (event.entry_fee || '—')}
+                        {event.entry_fee === '詳細はエントリーページを確認' ? '公式・申込頁' : formatEntryFee(event.entry_fee)}
                       </span>
                     </td>
 

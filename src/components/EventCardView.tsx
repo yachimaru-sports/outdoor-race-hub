@@ -9,6 +9,8 @@ import {
   formatEventDateSlash,
   formatDeadlineSlash,
   formatPeriodSlash,
+  formatEntryFee,
+  formatElevationLabel,
   getGoogleMapsUrl,
   getTravelRouteHubUrl,
   openOrSyncTravelRouteHub,
@@ -284,7 +286,7 @@ export const EventCardView: React.FC<EventCardViewProps> = ({
                         <span className="text-[11px] font-bold text-slate-600">km</span>
                       </>
                     ) : (
-                      <span className="text-sm font-black text-slate-500 dark:text-slate-400">未定</span>
+                      <span className="text-sm font-black text-slate-500 dark:text-slate-400">-</span>
                     )}
                   </div>
                 </div>
@@ -294,7 +296,7 @@ export const EventCardView: React.FC<EventCardViewProps> = ({
                     獲得標高
                   </div>
                   <div className="text-sm font-black text-amber-800 dark:text-amber-400 font-mono mt-0.5">
-                    {event.elevation_m > 0 ? `+${event.elevation_m}m` : event.distance_km > 0 ? '平坦' : '未定'}
+                    {formatElevationLabel(event.elevation_m, event.distance_km)}
                   </div>
                 </div>
 
@@ -303,7 +305,7 @@ export const EventCardView: React.FC<EventCardViewProps> = ({
                     参加費
                   </div>
                   <div className="text-sm font-black text-slate-900 dark:text-slate-100 font-mono mt-0.5 truncate">
-                    {event.entry_fee || '—'}
+                    {formatEntryFee(event.entry_fee)}
                   </div>
                 </div>
               </div>

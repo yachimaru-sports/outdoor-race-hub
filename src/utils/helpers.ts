@@ -403,11 +403,39 @@ export function formatTableDateRange(startDateStr: string, endDateStr?: string):
 }
 
 export function formatPrice(num: number): string {
+  if (!Number.isFinite(num) || num <= 0) {
+    return '-';
+  }
   return new Intl.NumberFormat('ja-JP', {
     style: 'currency',
     currency: 'JPY',
     maximumFractionDigits: 0,
   }).format(num);
+}
+
+/**
+ * 参加費文字列をフォーマット（未定・空文字・ダッシュはハイフンに統一）
+ */
+export function formatEntryFee(fee?: string): string {
+  if (!fee) return '-';
+  const trimmed = fee.trim();
+  if (!trimmed || trimmed === '未定' || trimmed === '—') {
+    return '-';
+  }
+  return trimmed;
+}
+
+/**
+ * 獲得標高の表示文字列をフォーマット（未定時はハイフン）
+ */
+export function formatElevationLabel(elevationM?: number, distanceKm?: number): string {
+  if (typeof elevationM === 'number' && elevationM > 0) {
+    return `+${elevationM.toLocaleString()}m`;
+  }
+  if (typeof distanceKm === 'number' && distanceKm > 0) {
+    return '平坦';
+  }
+  return '-';
 }
 
 /**
