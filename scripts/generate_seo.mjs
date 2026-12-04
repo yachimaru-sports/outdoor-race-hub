@@ -13,6 +13,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const SITE_URL = 'https://yachimaru-sports.github.io/outdoor-race-hub';
+const GA4_ID = 'G-TGG8VV0EWQ';
 const DIST_DIR = 'dist';
 const EVENTS_PATH = 'src/data/events.json';
 const DEALS_PATH = 'src/data/deals.json';
@@ -99,6 +100,8 @@ function layoutHtml({ title, description, canonical, jsonLd, body }) {
 <meta property="og:image" content="${SITE_URL}/og-image.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="${SITE_URL}/og-image.jpg">
+<script async src="https://www.googletagmanager.com/gtag/js?id=${GA4_ID}"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${GA4_ID}');</script>
 <style>
   body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans JP",sans-serif;margin:0;background:#f8fafc;color:#0f172a;line-height:1.65}
   .wrap{max-width:860px;margin:0 auto;padding:20px 16px 48px}

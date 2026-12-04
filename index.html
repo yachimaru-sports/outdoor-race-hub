@@ -25,15 +25,13 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <!-- Google Analytics (GA4) 管理者専用アクセス解析タグ -->
-    <!-- ※管理者の測定ID（G-XXXXXXXXXX）を設定すると、裏側で詳細なアクセス分析（日別PV、訪問地域、クリック統計等）が有効になります -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-OUTDOORHUB"></script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-TGG8VV0EWQ"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
-      // SPAのページ切り替え（大会一覧/商品一覧）をApp.tsx側で重複なく正確に計測するため send_page_view: false に設定
-      // ※本番計測を開始するには、下の2箇所の「G-OUTDOORHUB」を実際のGA4測定ID（G-XXXXXXXXXX）に書き換えてください
-      gtag('config', 'G-OUTDOORHUB', { send_page_view: false });
+      // SPAのページ切り替え（大会一覧/商品一覧/全国マップ）をApp.tsx側で重複なく計測するため send_page_view: false に設定
+      gtag('config', 'G-TGG8VV0EWQ', { send_page_view: false });
     </script>
     <script>
       (function() {
