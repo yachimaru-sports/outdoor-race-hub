@@ -7720,5 +7720,57 @@
     "updated_at": "2026-11-22",
     "archived_at": "2026-12-04",
     "archive_reason": "開催日不一致・公式確認不可のため一時退避"
+  },
+  {
+    "id": "arjs-2027-r2-minakami",
+    "category": "adventure",
+    "subCategory": "ARJS（アドベンチャーレース ジャパンシリーズ）",
+    "elements": [
+      "ARJS",
+      "アドベンチャー",
+      "読図",
+      "パドル",
+      "ラフティング",
+      "トレック"
+    ],
+    "title": "ARJS 2027 第2戦 みなかみ大会",
+    "date": "2027-06-12",
+    "month": 6,
+    "region": "関東",
+    "prefecture": "群馬県",
+    "distance_km": 0,
+    "elevation_m": 0,
+    "entry_status": "closed",
+    "entry_start_date": "未定",
+    "entry_deadline": "未定",
+    "entry_fee": "未定",
+    "links": {
+      "official": "https://www.adventurerace.jp/",
+      "entry": null,
+      "review": null,
+      "sns": "https://www.facebook.com/arjs.adventurerace",
+      "verified": true,
+      "verified_at": "2026-12-04",
+      "official_stale": true
+    },
+    "mandatory_gear": [
+      {
+        "name": "未定（公式要項発表待ち・地図/コンパス・レインウェア・パドル装備等想定）",
+        "category": "ギア"
+      }
+    ],
+    "venue": {
+      "name": "群馬県みなかみ周辺（詳細会場未定）",
+      "mapQuery": "群馬県みなかみ町",
+      "lat": 36.67868,
+      "lng": 138.99907,
+      "coordPrecision": "exact"
+    },
+    "source": {
+      "portalName": "ARJS公式"
+    },
+    "updated_at": "2026-11-22",
+    "archived_at": "2026-12-05",
+    "archive_reason": "開催日不一致・公式確認不可のため一時退避"
   }
 ]
