@@ -1,5 +1,113 @@
 [
   {
+    "id": "ev-add-9-100k-ub77hc-2026-2026-12-05",
+    "date": "2026-12-05",
+    "time": "11:47",
+    "type": "event_added",
+    "title": "新着大会追加: 第9回沖縄100Kウルトラマラソン",
+    "detail": "沖縄県 / 2026-12-20（公式・申込ページ実確認済み）",
+    "eventId": "9-100k-ub77hc-2026"
+  },
+  {
+    "id": "ev-add-2027-vwy23q-2027-2026-12-05",
+    "date": "2026-12-05",
+    "time": "11:47",
+    "type": "event_added",
+    "title": "新着大会追加: 長崎ミュージックフェスマラソン2027",
+    "detail": "長崎県 / 2027-01-31（公式・申込ページ実確認済み）",
+    "eventId": "2027-vwy23q-2027"
+  },
+  {
+    "id": "ev-add-11-t3528r-2027-2026-12-05",
+    "date": "2026-12-05",
+    "time": "11:47",
+    "type": "event_added",
+    "title": "新着大会追加: 第11回 伊平屋ヴィレッジトレイル ラン＆ウォーク",
+    "detail": "沖縄県 / 2027-01-30（公式・申込ページ実確認済み）",
+    "eventId": "11-t3528r-2027"
+  },
+  {
+    "id": "ev-add-2027-rjd1an-2027-2026-12-05",
+    "date": "2026-12-05",
+    "time": "11:47",
+    "type": "event_added",
+    "title": "新着大会追加: やんばる東村アドベンチャーラリー2027",
+    "detail": "沖縄県 / 2027-03-06（公式・申込ページ実確認済み）",
+    "eventId": "2027-rjd1an-2027"
+  },
+  {
+    "id": "ev-add-race-nw5ag3-2027-2026-12-05",
+    "date": "2026-12-05",
+    "time": "11:47",
+    "type": "event_added",
+    "title": "新着大会追加: 大崎町まるごとロゲイニング",
+    "detail": "鹿児島県 / 2027-01-24（公式・申込ページ実確認済み）",
+    "eventId": "race-nw5ag3-2027"
+  },
+  {
+    "id": "fix-off-trjp-takachiho-peaks-2027-2026-12-05",
+    "date": "2026-12-05",
+    "time": "11:47",
+    "type": "link_fixed",
+    "title": "公式リンク修正: Takachiho Peaks ～つながるトレイル～ 2027（宮崎県）",
+    "detail": "誤/切れ/旧年度リンクを正規最新ページへ差し替え",
+    "eventId": "trjp-takachiho-peaks-2027"
+  },
+  {
+    "id": "fix-off-trjp-yarikan-2027-2026-12-05",
+    "date": "2026-12-05",
+    "time": "11:47",
+    "type": "link_fixed",
+    "title": "公式リンク修正: ヤリカン12時間耐久＆100mile 2027（石川県）",
+    "detail": "誤/切れ/旧年度リンクを正規最新ページへ差し替え",
+    "eventId": "trjp-yarikan-2027"
+  },
+  {
+    "id": "fix-off-kurobe-meisui-marathon-2027-2026-12-05",
+    "date": "2026-12-05",
+    "time": "11:47",
+    "type": "link_fixed",
+    "title": "公式リンク修正: 第44回 カーター記念 黒部名水マラソン 2027（富山・黒部市 フル）",
+    "detail": "誤/切れ/旧年度リンクを正規最新ページへ差し替え",
+    "eventId": "kurobe-meisui-marathon-2027"
+  },
+  {
+    "id": "portal-add-trjp-hasetsune-30k-2027-2026-12-05",
+    "date": "2026-12-05",
+    "time": "11:47",
+    "type": "event_added",
+    "title": "新着大会追加: ハセツネ30K 2027（東京都）",
+    "detail": "東京都 / 2027-03-28（トレイルランナー.JP）",
+    "eventId": "trjp-hasetsune-30k-2027"
+  },
+  {
+    "id": "portal-add-trjp-sotochichi-45k-2027-2026-12-05",
+    "date": "2026-12-05",
+    "time": "11:47",
+    "type": "event_added",
+    "title": "新着大会追加: SoToCCHi 45k 2027（埼玉県）",
+    "detail": "埼玉県 / 2027-11-28（トレイルランナー.JP）",
+    "eventId": "trjp-sotochichi-45k-2027"
+  },
+  {
+    "id": "deal-add-gear-deal-mx9ta46q-sap0-2026-12-05",
+    "date": "2026-12-05",
+    "time": "11:47",
+    "type": "deal_added",
+    "title": "新着特価ギア発掘: NATHAN ( ネイサン ) | ピナクル 4L JP | 1個入り XS 〜",
+    "detail": "実測 50%OFF の特価品を追加・入替しました",
+    "gearId": "gear-deal-mx9ta46q-sap0"
+  },
+  {
+    "id": "deal-add-gear-deal-mx9t93oy-ndrb-2026-12-05",
+    "date": "2026-12-05",
+    "time": "11:47",
+    "type": "deal_added",
+    "title": "新着特価ギア発掘: HOKA ONE ONE（ホカ オネ オネ） CLIFTON ONE9 1155",
+    "detail": "実測 40%OFF の特価品を追加・入替しました",
+    "gearId": "gear-deal-mx9t93oy-ndrb"
+  },
+  {
     "id": "ev-sync-2026-12-04",
     "date": "2026-12-04",
     "time": "07:08",
@@ -781,109 +889,5 @@
     "title": "新着特価ギア発掘: (PEARL IZUMI パールイズミ 2026年 春夏モデル) 600-B フ",
     "detail": "実測 20%OFF の特価品を追加・入替しました",
     "gearId": "gear-deal-mwuim288-r7rl"
-  },
-  {
-    "id": "deal-add-gear-deal-mwuin2wk-qzq9-2026-11-24",
-    "date": "2026-11-24",
-    "time": "18:52",
-    "type": "deal_added",
-    "title": "新着特価ギア発掘: ホカ HOKA ランニング ランシュー シューズ 靴 クリフトン 11 CLIF",
-    "detail": "実測 25%OFF の特価品を追加・入替しました",
-    "gearId": "gear-deal-mwuin2wk-qzq9"
-  },
-  {
-    "id": "price-drop-gear-ar-drybag-exped-2026-11-24",
-    "date": "2026-11-24",
-    "time": "18:52",
-    "type": "price_drop",
-    "title": "値下げ検知: EXPED クラウドバースト9 (完全防水ロールトップ・小型超軽量ザック)",
-    "detail": "¥9,900 → ¥8,850",
-    "gearId": "gear-ar-drybag-exped"
-  },
-  {
-    "id": "price-drop-gear-deal-mwbxf6r8-66mp-2026-11-24",
-    "date": "2026-11-24",
-    "time": "18:52",
-    "type": "price_drop",
-    "title": "値下げ検知: ワコール CW-X スポーツタイツ メンズ ジェネレーターモデル ロング S/M",
-    "detail": "¥12,362 → ¥12,352",
-    "gearId": "gear-deal-mwbxf6r8-66mp"
-  },
-  {
-    "id": "price-drop-gear-deal-mwez7vcm-luke-2026-11-24",
-    "date": "2026-11-24",
-    "time": "18:52",
-    "type": "price_drop",
-    "title": "値下げ検知: ワコール CW-X スポーツタイツ レディース ジェネレーターモデル ロング S",
-    "detail": "¥12,362 → ¥12,352",
-    "gearId": "gear-deal-mwez7vcm-luke"
-  },
-  {
-    "id": "price-drop-gear-deal-mw92kizw-0ap8-2026-11-24",
-    "date": "2026-11-24",
-    "time": "06:37",
-    "type": "price_drop",
-    "title": "値下げ検知: ホカ スピードゴート2 ユニセックス HOKA SPEEDGOAT 2 メンズ ",
-    "detail": "¥19,800 → ¥16,500",
-    "gearId": "gear-deal-mw92kizw-0ap8"
-  },
-  {
-    "id": "ev-sync-2026-11-23",
-    "date": "2026-11-23",
-    "time": "07:23",
-    "type": "event_updated",
-    "title": "大会データ定期検証完了（掲載 210 件）",
-    "detail": "開催日修正 0 件 / 終了大会アーカイブ 10 件 / リンク修正 0 件 / ステータス更新 6 件"
-  },
-  {
-    "id": "ev-sync-2026-11-22",
-    "date": "2026-11-22",
-    "time": "06:24",
-    "type": "event_updated",
-    "title": "大会データ定期検証完了（掲載 220 件）",
-    "detail": "開催日修正 0 件 / 終了大会アーカイブ 3 件 / リンク修正 0 件 / ステータス更新 4 件"
-  },
-  {
-    "id": "price-drop-gear-deal-mwbxea18-14eg-2026-11-22",
-    "date": "2026-11-22",
-    "time": "06:24",
-    "type": "price_drop",
-    "title": "値下げ検知: アシックス スニーカー メンズ ブランド asics ゴアテックス GT 100",
-    "detail": "¥12,990 → ¥12,705",
-    "gearId": "gear-deal-mwbxea18-14eg"
-  },
-  {
-    "id": "ev-sync-2026-11-21",
-    "date": "2026-11-21",
-    "time": "06:32",
-    "type": "event_updated",
-    "title": "大会データ定期検証完了（掲載 222 件）",
-    "detail": "開催日修正 0 件 / 終了大会アーカイブ 0 件 / リンク修正 0 件 / ステータス更新 7 件"
-  },
-  {
-    "id": "price-drop-gear-deal-mw92kizw-0ap8-2026-11-21",
-    "date": "2026-11-21",
-    "time": "06:32",
-    "type": "price_drop",
-    "title": "値下げ検知: ホカ スピードゴート2 ユニセックス HOKA SPEEDGOAT 2 メンズ ",
-    "detail": "¥27,500 → ¥19,800",
-    "gearId": "gear-deal-mw92kizw-0ap8"
-  },
-  {
-    "id": "add-shiraishi-mm-2027",
-    "date": "2026-11-20",
-    "time": "20:28",
-    "type": "event_added",
-    "title": "新着大会追加: 白石マウンテンマラソン2027（SMM2027）~epsode1~",
-    "detail": "岡山県笠岡市・白石島 / 2027-03-28（受付中：〜2027-03-14）",
-    "eventId": "shiraishi-mountain-marathon-2027"
-  },
-  {
-    "id": "spoen-cycle-sync-2026-11-20",
-    "date": "2026-11-20",
-    "time": "19:31",
-    "type": "event_added",
-    "title": "スポエンCYCLE（ロングライド50km以上・ブルベ）40大会を新規登録",
-    "detail": "サイクリングカテゴリーにロングライド・BRMブルベ大会を一括同期しました"
   }
 ]
