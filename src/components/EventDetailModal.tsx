@@ -4,7 +4,7 @@ import { RaceEvent, DealItem, GearItem } from '../types';
 import { matchMandatoryGear } from '../utils/gearMatcher';
 import { MandatoryGearLinks } from './MandatoryGearLinks';
 import { getPrefectureBackgroundUrl } from '../utils/seasonalBg';
-import colabEnrichment from '../data/colab_gpu_enrichment.json';
+import similarEventsMap from '../data/similar_events.json';
 import {
   CATEGORY_LABELS,
   ENTRY_STATUS_CONFIG,
@@ -88,8 +88,7 @@ export const EventDetailModal: React.FC<EventDetailModalProps> = ({
 
   const similarEventsList = useMemo(() => {
     if (!event || !allEvents.length) return [];
-    const simMap = (colabEnrichment as { similar_events?: Record<string, { id: string; score: number }[]> })
-      ?.similar_events;
+    const simMap = similarEventsMap as Record<string, { id: string; score: number }[]>;
     const recs = simMap?.[event.id] || [];
     const byId = new Map(allEvents.map((e) => [e.id, e]));
     return recs

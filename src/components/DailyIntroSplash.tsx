@@ -85,8 +85,9 @@ export const DailyIntroSplash: React.FC<DailyIntroSplashProps> = ({
     }
   };
 
-  // HTML側の初期暗幕をシームレスに引き継いで除去する
+  // HTML側の初期暗幕を、playing または hidden に遷移したタイミングでシームレスに除去する
   useEffect(() => {
+    if (phase === 'preloading') return;
     try {
       if (typeof window.__introBootTimer === 'number') {
         window.clearTimeout(window.__introBootTimer);
@@ -95,7 +96,7 @@ export const DailyIntroSplash: React.FC<DailyIntroSplashProps> = ({
       document.documentElement.removeAttribute('data-intro-boot');
       document.getElementById('initial-intro-curtain')?.remove();
     } catch {}
-  }, []);
+  }, [phase]);
 
   // 演出のアクティブ状態を親へ通知（裏側の自動カルーセル等を一時停止させるため）
   useEffect(() => {
@@ -142,28 +143,21 @@ export const DailyIntroSplash: React.FC<DailyIntroSplashProps> = ({
       if (cancelled || triggered) return;
       triggered = true;
       raf1 = requestAnimationFrame(() => {
-        raf2 = requestAnimationFrame(() => {
-          if (cancelled) return;
-          setShowPreloadHint(false);
-          setPhase('playing');
-        });
+        if (cancelled) return;
+        setShowPreloadHint(false);
+        setPhase('playing');
       });
     };
 
-    const handleDomImageReady = (imgEl: HTMLImageElement) => {
-      if (cancelled || triggered) return;
-      if (typeof imgEl.decode === 'function') {
-        imgEl.decode().catch(() => {}).finally(triggerPlay);
-      } else {
-        triggerPlay();
-      }
+    const handleDomImageReady = () => {
+      triggerPlay();
     };
 
     const hintTimer = window.setTimeout(() => {
       if (!cancelled && !triggered) {
         setShowPreloadHint(true);
       }
-    }, 450);
+    }, 350);
 
     const switchToFallbackOrPlay = () => {
       if (cancelled || triggered) return;
@@ -177,7 +171,7 @@ export const DailyIntroSplash: React.FC<DailyIntroSplashProps> = ({
     const imgEl = imgRef.current;
     if (imgEl && imgEl.complete) {
       if (imgEl.naturalWidth > 0) {
-        handleDomImageReady(imgEl);
+        handleDomImageReady();
       } else {
         switchToFallbackOrPlay();
       }
@@ -187,13 +181,13 @@ export const DailyIntroSplash: React.FC<DailyIntroSplashProps> = ({
       if (cancelled || triggered) return;
       const curImg = imgRef.current;
       if (curImg && curImg.complete && curImg.naturalWidth > 0) {
-        handleDomImageReady(curImg);
+        handleDomImageReady();
       } else if (activeBgUrl !== fallbackBgUrl) {
         setActiveBgUrl(fallbackBgUrl);
       } else {
         triggerPlay();
       }
-    }, 3500);
+    }, 1200);
 
     return () => {
       cancelled = true;
@@ -237,24 +231,10 @@ export const DailyIntroSplash: React.FC<DailyIntroSplashProps> = ({
     if (phase !== 'preloading') return;
     const imgEl = e.currentTarget;
     if (imgEl.naturalWidth <= 0) return;
-    if (typeof imgEl.decode === 'function') {
-      imgEl
-        .decode()
-        .catch(() => {})
-        .finally(() => {
-          requestAnimationFrame(() => {
-            requestAnimationFrame(() => {
-              setPhase((prev) => (prev === 'preloading' ? 'playing' : prev));
-            });
-          });
-        });
-    } else {
-      requestAnimationFrame(() => {
-        requestAnimationFrame(() => {
-          setPhase((prev) => (prev === 'preloading' ? 'playing' : prev));
-        });
-      });
-    }
+    requestAnimationFrame(() => {
+      setShowPreloadHint(false);
+      setPhase((prev) => (prev === 'preloading' ? 'playing' : prev));
+    });
   };
 
   const handleImgError = () => {

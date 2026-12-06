@@ -3093,7 +3093,7 @@
     "region": "関東",
     "prefecture": "神奈川県",
     "distance_km": 70,
-    "elevation_m": 0,
+    "elevation_m": 200,
     "entry_status": "open",
     "entry_fee": "詳細はエントリーページを確認",
     "links": {
@@ -3135,7 +3135,9 @@
       "portalUrl": "https://cycle.spoen.jp/"
     },
     "added_at": "2026-12-06",
-    "date_verified_at": "2026-12-06"
+    "date_verified_at": "2026-12-06",
+    "entry_deadline": "2026-12-30",
+    "updated_at": "2026-12-07"
   },
   {
     "id": "trjp-boroishiyama-100-2027",
@@ -3271,7 +3273,7 @@
     "region": "関東",
     "prefecture": "神奈川県",
     "distance_km": 50,
-    "elevation_m": 0,
+    "elevation_m": 300,
     "entry_status": "open",
     "entry_fee": "詳細はエントリーページを確認",
     "links": {
@@ -3313,7 +3315,9 @@
       "portalUrl": "https://cycle.spoen.jp/"
     },
     "added_at": "2026-12-06",
-    "date_verified_at": "2026-12-06"
+    "date_verified_at": "2026-12-06",
+    "entry_deadline": "2026-12-30",
+    "updated_at": "2026-12-07"
   },
   {
     "id": "spoen-cycle-106518",
@@ -4153,12 +4157,12 @@
     "month": 1,
     "region": "中国",
     "prefecture": "広島県",
-    "distance_km": 0,
+    "distance_km": 80.0,
     "elevation_m": 0,
     "entry_status": "open",
     "entry_start_date": null,
-    "entry_deadline": "未定",
-    "entry_fee": "未定",
+    "entry_deadline": "2027-01-16",
+    "entry_fee": "38,000円",
     "schedule_locked": true,
     "links": {
       "official": "https://nisekoexpedition.jp/miniplus-onomichi-winter",
@@ -4170,12 +4174,72 @@
     },
     "mandatory_gear": [
       {
-        "name": "未定（公式要項確認・地図/コンパス・レインウェア・防寒着等想定）",
-        "category": "ギア"
+        "name": "自転車修理セット",
+        "category": "基本装備"
+      },
+      {
+        "name": "防水マップケース",
+        "category": "補給・ハイドレーション"
+      },
+      {
+        "name": "防水マップケース",
+        "category": "補給・ハイドレーション"
+      },
+      {
+        "name": "防水マップケース",
+        "category": "補給・ハイドレーション"
+      },
+      {
+        "name": "防水マップケース",
+        "category": "補給・ハイドレーション"
+      },
+      {
+        "name": "防水マップケース",
+        "category": "補給・ハイドレーション"
+      },
+      {
+        "name": "防水マップケース",
+        "category": "補給・ハイドレーション"
+      },
+      {
+        "name": "防水マップケース",
+        "category": "補給・ハイドレーション"
+      },
+      {
+        "name": "防水マップケース",
+        "category": "補給・ハイドレーション"
+      },
+      {
+        "name": "防水マップケース",
+        "category": "補給・ハイドレーション"
+      },
+      {
+        "name": "防水マップケース",
+        "category": "補給・ハイドレーション"
+      },
+      {
+        "name": "防水マップケース",
+        "category": "補給・ハイドレーション"
+      },
+      {
+        "name": "防水マップケース",
+        "category": "補給・ハイドレーション"
+      },
+      {
+        "name": "防水マップケース",
+        "category": "補給・ハイドレーション"
+      },
+      {
+        "name": "防水マップケース",
+        "category": "補給・ハイドレーション"
+      },
+      {
+        "name": "防水マップケース",
+        "category": "補給・ハイドレーション"
       }
     ],
     "venue": {
-      "name": "広島県尾道市周辺（詳細会場未定）",
+      "name": "ONOMICHI U2",
       "mapQuery": "広島県尾道市",
       "lat": 34.40916,
       "lng": 133.20563,
@@ -4186,7 +4250,7 @@
     },
     "added_at": "2026-12-04",
     "date_verified_at": "2026-12-04",
-    "updated_at": "2026-12-04"
+    "updated_at": "2026-12-07"
   },
   {
     "id": "trjp-gamagori-bayside-trail-2027",
@@ -4562,7 +4626,7 @@
     "entry_fee": "4,500円（一般ソロ等の場合）",
     "entry_status": "open",
     "entry_start_date": "2026-11-01",
-    "entry_deadline": "",
+    "entry_deadline": "2026-12-31",
     "links": {
       "official": null,
       "entry": "https://www.sportsentry.ne.jp/event/t/107333",
@@ -4596,7 +4660,7 @@
       "portalName": "AI検索・公式確認"
     },
     "added_at": "2026-12-03",
-    "updated_at": "2026-12-03",
+    "updated_at": "2026-12-07",
     "date_verified_at": "2026-12-06"
   },
   {
@@ -4666,7 +4730,7 @@
     "region": "関東",
     "prefecture": "神奈川県",
     "distance_km": 50,
-    "elevation_m": 0,
+    "elevation_m": 300,
     "entry_status": "open",
     "entry_fee": "詳細はエントリーページを確認",
     "links": {
@@ -4708,7 +4772,9 @@
       "portalUrl": "https://cycle.spoen.jp/"
     },
     "added_at": "2026-12-06",
-    "date_verified_at": "2026-12-06"
+    "date_verified_at": "2026-12-06",
+    "entry_deadline": "2027-01-17",
+    "updated_at": "2026-12-07"
   },
   {
     "id": "spoen-cycle-108062",
@@ -4723,7 +4789,7 @@
     "region": "関東",
     "prefecture": "神奈川県",
     "distance_km": 70,
-    "elevation_m": 0,
+    "elevation_m": 200,
     "entry_status": "open",
     "entry_fee": "詳細はエントリーページを確認",
     "links": {
@@ -4765,7 +4831,9 @@
       "portalUrl": "https://cycle.spoen.jp/"
     },
     "added_at": "2026-12-06",
-    "date_verified_at": "2026-12-06"
+    "date_verified_at": "2026-12-06",
+    "entry_deadline": "2027-01-21",
+    "updated_at": "2026-12-07"
   },
   {
     "id": "trjp-nara-ishibutai-100-trail-2027",
@@ -5384,10 +5452,22 @@
       "verified_at": "2026-12-06"
     },
     "mandatory_gear": [
-      { "name": "くだまつ笠戸島アイランドトレイル2027へのエントリー必須", "category": "基本装備" },
-      { "name": "トレイルランニングシューズ", "category": "シューズ" },
-      { "name": "行動食・水分", "category": "補給・ハイドレーション" },
-      { "name": "防寒着・レインウェア", "category": "ウェア" }
+      {
+        "name": "くだまつ笠戸島アイランドトレイル2027へのエントリー必須",
+        "category": "基本装備"
+      },
+      {
+        "name": "トレイルランニングシューズ",
+        "category": "シューズ"
+      },
+      {
+        "name": "行動食・水分",
+        "category": "補給・ハイドレーション"
+      },
+      {
+        "name": "防寒着・レインウェア",
+        "category": "ウェア"
+      }
     ],
     "venue": {
       "name": "笠戸公民館（下松市笠戸島209）→ スカイ1号頂上",

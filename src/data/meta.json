@@ -19,20 +19,28 @@
     "gear_changes": []
   },
   "daily_hero": {
-    "date": "2026-12-06",
-    "event_id": "spoen-cycle-107527",
-    "event_title": "富士グラベルエクストラ",
-    "event_date": "2026-12-06",
-    "place_label": "静岡県",
-    "image": "hero-bg/summer-cycling.webp",
+    "date": "2026-12-07",
+    "event_id": "mt-fuji-marathon-2026",
+    "event_title": "第15回 富士山マラソン 2026（山梨・富士河口湖町 フルマラソン）",
+    "event_date": "2026-12-13",
+    "place_label": "山梨県（冬の朝焼けと雪山稜線（冬））",
+    "image": "hero-bg/winter-trail.webp",
     "source_type": "curated_local",
     "license": "Original",
     "author": "OUTDOOR RACE HUB",
     "source_url": "",
     "ai_verified": true,
     "ai_reason": "事前審査済みの安全な自前自然ギャラリーを使用",
-    "updated_at": "2026-12-06T02:44:02.097Z",
+    "updated_at": "2026-12-06T23:36:08.355Z",
     "recent_history": [
+      {
+        "date": "2026-12-07",
+        "event_id": "mt-fuji-marathon-2026",
+        "place_label": "山梨県（冬の朝焼けと雪山稜線（冬））",
+        "prefecture": "山梨県",
+        "source_url": "",
+        "image": "hero-bg/winter-trail.webp"
+      },
       {
         "date": "2026-12-06",
         "event_id": "spoen-cycle-107527",
@@ -135,14 +143,6 @@
         "place_label": "長野県・陣馬形山",
         "prefecture": "長野県",
         "source_url": "https://commons.wikimedia.org/wiki/File:Mt.Utsugidake_12.jpg",
-        "image": "hero-bg/daily-featured.jpg"
-      },
-      {
-        "date": "2026-11-28",
-        "event_id": "spoen-cycle-106733",
-        "place_label": "鹿児島県・甑島",
-        "prefecture": "鹿児島県",
-        "source_url": "https://commons.wikimedia.org/wiki/File:Namako_Pond_from_Tanojiri_ViewPoint.jpg",
         "image": "hero-bg/daily-featured.jpg"
       }
     ]

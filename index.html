@@ -83,7 +83,12 @@
     </script>
   </head>
   <body class="bg-slate-50 text-slate-900 dark:bg-[#0b0f19] dark:text-slate-100 min-h-screen selection:bg-emerald-500/20 selection:text-emerald-700 dark:selection:bg-emerald-500/30 dark:selection:text-emerald-300">
-    <div id="root"></div>
+    <div id="root">
+      <div style="min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;font-family:sans-serif;color:#0f766e;">
+        <div style="width:28px;height:28px;border-radius:9999px;border:3px solid rgba(15,118,110,0.2);border-top-color:#0f766e;animation:intro-boot-spin 0.8s linear infinite;"></div>
+        <span style="font-size:12px;font-weight:800;letter-spacing:0.12em;">OUTDOOR RACE HUB 読み込み中...</span>
+      </div>
+    </div>
     <div id="initial-intro-curtain" aria-hidden="true" style="position:fixed;inset:0;height:100dvh;z-index:9998;background:#060b14;align-items:center;justify-content:center;flex-direction:column;gap:10px;color:#94a3b8;font-family:sans-serif;pointer-events:none;">
       <div style="width:24px;height:24px;border-radius:9999px;border:2px solid rgba(94,234,212,0.22);border-top-color:#5eead4;animation:intro-boot-spin 0.8s linear infinite;"></div>
       <span style="font-size:10px;font-weight:700;letter-spacing:0.28em;color:rgba(153,246,228,0.85);">TODAY'S FIELD</span>

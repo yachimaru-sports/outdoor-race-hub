@@ -24,7 +24,8 @@ $DataFiles = @(
     'src/data/gears.json',
     'src/data/deals.json',
     'src/data/meta.json',
-    'src/data/changelog.json'
+    'src/data/changelog.json',
+    'src/data/events.json'
 )
 
 if (-not (Test-Path $LogDir)) {
@@ -192,6 +193,16 @@ try {
         Restore-DataFiles
         Save-RunStatus -Result '失敗（Step 1）' -Summary '商品実測更新に失敗したため、前日の正常データを維持しました。'
         exit 1
+    }
+
+    # Step 1.5: 不備大会（距離0・未定項目あり）のローカルGPU自動調査・補正
+    if (Get-Command 'py' -ErrorAction SilentlyContinue) {
+        if (-not (Invoke-LoggedCommand -Title 'Step 1.5: 不備大会情報の自動補正 (heal_incomplete_events_local.py)' -Command { py -u scripts/heal_incomplete_events_local.py })) {
+            Write-Log 'Step 1.5（不備大会の自動補正）で警告が発生しましたが、装備同期と検証を続行します。' 'WARN'
+            & git checkout -- 'src/data/events.json' 2>$null
+        }
+    } else {
+        Write-Log 'Python (py) が見つからないため Step 1.5（不備大会補正）をスキップしました。' 'WARN'
     }
 
     # Step 2: 公開前最終ゲート検証
