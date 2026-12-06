@@ -1,14 +1,14 @@
 {
-  "last_updated_at": "2026-12-06T02:43:44.649Z",
+  "last_updated_at": "2026-12-06T04:15:09.419Z",
   "events_count": 279,
-  "deals_count": 39,
-  "gears_count": 69,
+  "deals_count": 38,
+  "gears_count": 70,
   "sync_source": "Google Sheets & Rakuten API Automated Sync",
   "gear_sync_source": "refresh_gears.mjs (自己修復・在庫/実売価格実測・公式定価厳格照合・画像HTTP200検証済)",
   "gear_removed": [],
   "run_summary": {
     "updated_date": "2026-12-06",
-    "updated_time": "11:42",
+    "updated_time": "13:15",
     "events_added": 8,
     "events_updated": 45,
     "event_changes": [
@@ -27,14 +27,21 @@
     "events_archived": 5,
     "links_fixed": 4,
     "links_removed": 0,
-    "deals_added": 0,
-    "price_drops": 0,
+    "deals_added": 2,
+    "price_drops": 5,
     "gears_checked": 69,
-    "gears_verified_today": 4,
+    "gears_verified_today": 69,
     "gears_sold_out_removed": 0,
-    "gears_price_updated": 0,
-    "gears_unverified_waf": 65,
-    "gear_changes": []
+    "gears_price_updated": 8,
+    "gears_unverified_waf": 0,
+    "gear_changes": [
+      "追加/入替: (PEARL IZUMI パールイズミ 2026年 春夏モデル) (20%OFF)",
+      "追加/入替: ホカ HOKA ランニング トレラン シューズ トレイル ランニ (20%OFF)",
+      "値下げ: NATHAN ( ネイサン ) | ピナクル 4L JP (¥8,250→¥4,950)",
+      "値下げ: SALOMON ACTIVE SKIN 12 (レディー (¥15,400→¥12,870)",
+      "値下げ: EXPED クラウドバースト9 (完全防水ロールトップ・ (¥8,850→¥7,590)",
+      "値下げ: ザ・ノース・フェイス ノースフェイス ベンチャージャケッ (¥15,400→¥13,200)"
+    ]
   },
   "daily_hero": {
     "date": "2026-12-06",

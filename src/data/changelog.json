@@ -1,5 +1,50 @@
 [
   {
+    "id": "deal-add-gear-deal-mxbbvib0-vdwf-2026-12-06",
+    "date": "2026-12-06",
+    "time": "13:15",
+    "type": "deal_added",
+    "title": "新着特価ギア発掘: (PEARL IZUMI パールイズミ 2026年 春夏モデル) 600-B フ",
+    "detail": "実測 20%OFF の特価品を追加・入替しました",
+    "gearId": "gear-deal-mxbbvib0-vdwf"
+  },
+  {
+    "id": "deal-add-gear-deal-mxbbv5oc-5rou-2026-12-06",
+    "date": "2026-12-06",
+    "time": "13:15",
+    "type": "deal_added",
+    "title": "新着特価ギア発掘: ホカ HOKA ランニング トレラン シューズ トレイル ランニング 靴 スピー",
+    "detail": "実測 20%OFF の特価品を追加・入替しました",
+    "gearId": "gear-deal-mxbbv5oc-5rou"
+  },
+  {
+    "id": "price-drop-gear-deal-mx9ta46q-sap0-2026-12-06",
+    "date": "2026-12-06",
+    "time": "13:15",
+    "type": "price_drop",
+    "title": "値下げ検知: NATHAN ( ネイサン ) | ピナクル 4L JP | 1個入り XS 〜",
+    "detail": "¥8,250 → ¥4,950",
+    "gearId": "gear-deal-mx9ta46q-sap0"
+  },
+  {
+    "id": "price-drop-gear-trail-pack-salomon-actskin12-2026-12-06",
+    "date": "2026-12-06",
+    "time": "13:15",
+    "type": "price_drop",
+    "title": "値下げ検知: SALOMON ACTIVE SKIN 12 (レディース・ユニセックス / フ",
+    "detail": "¥15,400 → ¥12,870",
+    "gearId": "gear-trail-pack-salomon-actskin12"
+  },
+  {
+    "id": "price-drop-gear-ar-drybag-exped-2026-12-06",
+    "date": "2026-12-06",
+    "time": "13:15",
+    "type": "price_drop",
+    "title": "値下げ検知: EXPED クラウドバースト9 (完全防水ロールトップ・小型超軽量ザック)",
+    "detail": "¥8,850 → ¥7,590",
+    "gearId": "gear-ar-drybag-exped"
+  },
+  {
     "id": "ev-sync-2026-12-06",
     "date": "2026-12-06",
     "time": "11:42",
@@ -846,49 +891,5 @@
     "title": "値下げ検知: セールsale 最大35％OFF ミレー MILLET タンペート ジャケット ",
     "detail": "¥18,480 → ¥17,178",
     "gearId": "gear-deal-mwuili0n-2ety"
-  },
-  {
-    "id": "ev-sync-2026-11-26",
-    "date": "2026-11-26",
-    "time": "09:00",
-    "type": "event_updated",
-    "title": "大会データ定期検証完了（掲載 215 件）",
-    "detail": "開催日修正 0 件 / 終了大会アーカイブ 0 件 / リンク修正 0 件 / ステータス更新 6 件"
-  },
-  {
-    "id": "price-drop-gear-deal-mwbxea18-14eg-2026-11-26",
-    "date": "2026-11-26",
-    "time": "09:00",
-    "type": "price_drop",
-    "title": "値下げ検知: アシックス スニーカー メンズ ブランド asics ゴアテックス GT 100",
-    "detail": "¥14,890 → ¥12,990",
-    "gearId": "gear-deal-mwbxea18-14eg"
-  },
-  {
-    "id": "portal-add-trjp-arataki-samurai-trail-2027-2026-11-26",
-    "date": "2026-11-26",
-    "time": "07:45",
-    "type": "event_added",
-    "title": "新着大会追加: 荒滝SAMURAIトレイル 2027（山口県）",
-    "detail": "山口県 / 2027-02-27（トレイルランナー.JP）",
-    "eventId": "trjp-arataki-samurai-trail-2027"
-  },
-  {
-    "id": "portal-add-spoen-cycle-107674-2026-11-26",
-    "date": "2026-11-26",
-    "time": "07:45",
-    "type": "event_added",
-    "title": "新着大会追加: 2027BRM（AJ西東京）",
-    "detail": "茨城県 / 2027-02-01（スポエンCYCLE）",
-    "eventId": "spoen-cycle-107674"
-  },
-  {
-    "id": "portal-add-spoen-cycle-107430-2026-11-26",
-    "date": "2026-11-26",
-    "time": "07:45",
-    "type": "event_added",
-    "title": "新着大会追加: BRM2027（AJ広島）",
-    "detail": "岡山県 / 2026-11-26（スポエンCYCLE）",
-    "eventId": "spoen-cycle-107430"
   }
 ]
