@@ -1,5 +1,13 @@
 [
   {
+    "id": "ev-sync-2026-12-06",
+    "date": "2026-12-06",
+    "time": "11:42",
+    "type": "event_updated",
+    "title": "大会データ定期検証完了（掲載 279 件）",
+    "detail": "開催日修正 0 件 / 終了大会アーカイブ 0 件 / リンク修正 0 件 / ステータス更新 1 件"
+  },
+  {
     "id": "ev-add-10-nkjhof-2027-2026-12-06",
     "date": "2026-12-06",
     "time": "11:00",
@@ -882,14 +890,5 @@
     "title": "新着大会追加: BRM2027（AJ広島）",
     "detail": "岡山県 / 2026-11-26（スポエンCYCLE）",
     "eventId": "spoen-cycle-107430"
-  },
-  {
-    "id": "portal-add-spoen-cycle-107270-2026-11-26",
-    "date": "2026-11-26",
-    "time": "07:45",
-    "type": "event_added",
-    "title": "新着大会追加: 2027BRM（オダックス埼玉）",
-    "detail": "埼玉県 / 2026-11-26（スポエンCYCLE）",
-    "eventId": "spoen-cycle-107270"
   }
 ]

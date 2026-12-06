@@ -1,5 +1,5 @@
 {
-  "last_updated_at": "2026-12-06T02:05:40.451Z",
+  "last_updated_at": "2026-12-06T02:43:44.649Z",
   "events_count": 279,
   "deals_count": 39,
   "gears_count": 69,
@@ -8,9 +8,9 @@
   "gear_removed": [],
   "run_summary": {
     "updated_date": "2026-12-06",
-    "updated_time": "11:00",
+    "updated_time": "11:42",
     "events_added": 8,
-    "events_updated": 39,
+    "events_updated": 45,
     "event_changes": [
       "新着大会追加: 第10回 うつくしま、ふくしま。ジャーニーラン",
       "新着大会追加: TSURUIサイクルスポーツフェスティバル 2027（ツルサイ2027）",
@@ -26,23 +26,39 @@
     "events_date_fixed": 0,
     "events_archived": 5,
     "links_fixed": 4,
-    "links_removed": 0
+    "links_removed": 0,
+    "deals_added": 0,
+    "price_drops": 0,
+    "gears_checked": 69,
+    "gears_verified_today": 4,
+    "gears_sold_out_removed": 0,
+    "gears_price_updated": 0,
+    "gears_unverified_waf": 65,
+    "gear_changes": []
   },
   "daily_hero": {
     "date": "2026-12-06",
-    "event_id": "naha-marathon-2026",
-    "event_title": "第40回記念 NAHAマラソン 2026（沖縄・那覇市 フルマラソン）",
+    "event_id": "spoen-cycle-107527",
+    "event_title": "富士グラベルエクストラ",
     "event_date": "2026-12-06",
-    "place_label": "沖縄県（冬の朝焼けと雪山稜線（冬））",
-    "image": "hero-bg/winter-trail.webp",
+    "place_label": "静岡県（瀬戸内海沿いのロード（夏））",
+    "image": "hero-bg/summer-cycling.webp",
     "source_type": "curated_local",
     "license": "Original",
     "author": "OUTDOOR RACE HUB",
     "source_url": "",
     "ai_verified": true,
     "ai_reason": "事前審査済みの安全な自前自然ギャラリーを使用",
-    "updated_at": "2026-12-06T02:10:33.463Z",
+    "updated_at": "2026-12-06T02:44:02.097Z",
     "recent_history": [
+      {
+        "date": "2026-12-06",
+        "event_id": "spoen-cycle-107527",
+        "place_label": "静岡県（瀬戸内海沿いのロード（夏））",
+        "prefecture": "静岡県",
+        "source_url": "",
+        "image": "hero-bg/summer-cycling.webp"
+      },
       {
         "date": "2026-12-06",
         "event_id": "naha-marathon-2026",
@@ -145,14 +161,6 @@
         "place_label": "鹿児島県・甑島",
         "prefecture": "鹿児島県",
         "source_url": "https://commons.wikimedia.org/wiki/File:Namako_Pond_from_Tanojiri_ViewPoint.jpg",
-        "image": "hero-bg/daily-featured.jpg"
-      },
-      {
-        "date": "2026-11-28",
-        "event_id": "trjp-awaji-island-trail-2026",
-        "place_label": "兵庫県・鳴門海峡",
-        "prefecture": "兵庫県",
-        "source_url": "https://commons.wikimedia.org/wiki/File:Matsuhonoura%EF%BC%88Awaji,_Hyogo%EF%BC%89-01.jpg",
         "image": "hero-bg/daily-featured.jpg"
       }
     ]
