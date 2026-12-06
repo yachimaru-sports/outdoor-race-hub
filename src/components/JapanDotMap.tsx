@@ -43,46 +43,48 @@ const OKI_INSET_VIEWBOX: RegionViewBox = { x: 520, y: 568, w: 325, h: 160 };
 // スマホ幅専用のタイト全国viewBox（九州・中国左側にも十分な余白を確保）
 const MOBILE_NATIONAL_VIEWBOX: RegionViewBox = { x: -105, y: -8, w: 970, h: 816 };
 
-// 9地方の吹き出し位置（PC版 NATIONAL_VIEWBOX 用・本土ポリゴンとも重なりゼロ）
-type CalloutPointer =
-  | 'down-left'
-  | 'down-right'
-  | 'up-left'
-  | 'up-right'
-  | 'up'
-  | 'down'
-  | 'left'
-  | 'right';
-
-const PC_CALLOUT_LAYOUT: Record<
-  MapRegionId,
-  { leftPct: number; topPct: number; pointer: CalloutPointer }
-> = {
-  hokkaido: { leftPct: 47.0, topPct: 16.0, pointer: 'right' },
-  tohoku: { leftPct: 77.5, topPct: 41.0, pointer: 'left' },
-  kinki: { leftPct: 36.5, topPct: 56.5, pointer: 'down-right' },
-  chugoku: { leftPct: 19.5, topPct: 60.5, pointer: 'down-right' },
-  kanto: { leftPct: 73.5, topPct: 62.5, pointer: 'left' },
-  chubu: { leftPct: 51.0, topPct: 81.5, pointer: 'up' },
-  kyushu: { leftPct: 8.5, topPct: 88.5, pointer: 'right' },
-  shikoku: { leftPct: 34.5, topPct: 92.2, pointer: 'up-left' },
-  okinawa: { leftPct: 84.5, topPct: 92.8, pointer: 'up-left' },
+// 9地方の吹き出し位置と地図上の接続先（ターゲット座標）
+// カードは地図周囲の広い余白にゆったり配置し、洗練された引き出し線＋アンカーリングで接続
+type CalloutConfig = {
+  leftPct: number;
+  topPct: number;
 };
 
-// 9地方の吹き出し位置（スマホ版 MOBILE_NATIONAL_VIEWBOX 用・列島とも海外カードとも重なりゼロ）
-const MOBILE_CALLOUT_LAYOUT: Record<
-  MapRegionId,
-  { leftPct: number; topPct: number; pointer: CalloutPointer }
-> = {
-  hokkaido: { leftPct: 48.0, topPct: 14.5, pointer: 'right' },
-  tohoku: { leftPct: 79.0, topPct: 41.0, pointer: 'left' },
-  kinki: { leftPct: 37.5, topPct: 56.5, pointer: 'down-right' },
-  chugoku: { leftPct: 18.5, topPct: 61.5, pointer: 'down-right' },
-  kanto: { leftPct: 75.5, topPct: 62.0, pointer: 'left' },
-  chubu: { leftPct: 51.5, topPct: 81.5, pointer: 'up' },
-  kyushu: { leftPct: 9.0, topPct: 87.5, pointer: 'right' },
-  shikoku: { leftPct: 33.5, topPct: 92.2, pointer: 'up-left' },
-  okinawa: { leftPct: 84.0, topPct: 92.8, pointer: 'up-left' },
+const REGION_CALLOUT_TARGET: Record<MapRegionId, { x: number; y: number }> = {
+  hokkaido: { x: 486, y: 148 },
+  tohoku: { x: 550, y: 330 },
+  kanto: { x: 512, y: 495 },
+  chubu: { x: 406, y: 552 },
+  kinki: { x: 302, y: 530 },
+  chugoku: { x: 186, y: 548 },
+  shikoku: { x: 216, y: 638 },
+  kyushu: { x: 98, y: 676 },
+  okinawa: { x: 708, y: 622 },
+};
+
+const PC_CALLOUT_LAYOUT: Record<MapRegionId, CalloutConfig> = {
+  hokkaido: { leftPct: 43.0, topPct: 16.5 },
+  tohoku: { leftPct: 82.0, topPct: 39.0 },
+  kinki: { leftPct: 34.5, topPct: 43.0 },
+  chugoku: { leftPct: 14.5, topPct: 54.0 },
+  kanto: { leftPct: 79.0, topPct: 62.0 },
+  kyushu: { leftPct: 5.5, topPct: 86.0 },
+  chubu: { leftPct: 48.0, topPct: 87.5 },
+  shikoku: { leftPct: 30.0, topPct: 91.5 },
+  okinawa: { leftPct: 84.5, topPct: 92.2 },
+};
+
+// 9地方の吹き出し位置（スマホ版 MOBILE_NATIONAL_VIEWBOX 用）
+const MOBILE_CALLOUT_LAYOUT: Record<MapRegionId, CalloutConfig> = {
+  hokkaido: { leftPct: 43.0, topPct: 15.0 },
+  tohoku: { leftPct: 82.0, topPct: 39.0 },
+  kinki: { leftPct: 34.0, topPct: 43.0 },
+  chugoku: { leftPct: 14.5, topPct: 54.0 },
+  kanto: { leftPct: 80.0, topPct: 62.0 },
+  kyushu: { leftPct: 7.5, topPct: 86.0 },
+  chubu: { leftPct: 50.5, topPct: 87.5 },
+  shikoku: { leftPct: 31.0, topPct: 91.5 },
+  okinawa: { leftPct: 84.0, topPct: 92.2 },
 };
 
 // 種目別マーカーカラー（色相を大きく離した高コントラスト4色）
@@ -921,7 +923,7 @@ export const JapanDotMap: React.FC<JapanDotMapProps> = ({
               );
             })}
 
-          {/* 全国ビュー用：SVGネイティブ 9地方カラー吹き出し（スマホ/PCそれぞれの最適化サイズ＆配置） */}
+          {/* 全国ビュー用：SVGネイティブ 9地方カラー吹き出し（引き出し線＋アンカーリング＋カード） */}
           <g
             style={{
               opacity: showNationalCallouts ? 1 : 0,
@@ -929,6 +931,56 @@ export const JapanDotMap: React.FC<JapanDotMapProps> = ({
             }}
             className={showNationalCallouts ? '' : 'pointer-events-none'}
           >
+            {/* 引き出し線（カードの背面に描画し、カードの縁から途切れなく伸びるようにする） */}
+            <g className="pointer-events-none">
+              {MAP_REGIONS.map((region) => {
+                const layout = activeCalloutLayout[region.id];
+                const target = REGION_CALLOUT_TARGET[region.id];
+                const isHover = hoveredRegion === region.id;
+                const cx = baseNationalBox.x + baseNationalBox.w * (layout.leftPct / 100);
+                const cy = baseNationalBox.y + baseNationalBox.h * (layout.topPct / 100);
+
+                return (
+                  <g key={`leader-${region.id}`}>
+                    <line
+                      x1={cx}
+                      y1={cy}
+                      x2={target.x}
+                      y2={target.y}
+                      stroke="#ffffff"
+                      strokeWidth={isHover ? 5.6 : 4.4}
+                      strokeOpacity={0.92}
+                      strokeLinecap="round"
+                    />
+                    <line
+                      x1={cx}
+                      y1={cy}
+                      x2={target.x}
+                      y2={target.y}
+                      stroke={region.color}
+                      strokeWidth={isHover ? 3.0 : 2.1}
+                      strokeOpacity={isHover ? 1 : 0.85}
+                      strokeLinecap="round"
+                    />
+                    <circle
+                      cx={target.x}
+                      cy={target.y}
+                      r={isHover ? 6.2 : 5.0}
+                      fill="#ffffff"
+                      stroke={region.color}
+                      strokeWidth={isHover ? 2.6 : 2.0}
+                    />
+                    <circle
+                      cx={target.x}
+                      cy={target.y}
+                      r={isHover ? 2.8 : 2.2}
+                      fill={region.color}
+                    />
+                  </g>
+                );
+              })}
+            </g>
+
             {MAP_REGIONS.map((region) => {
               const layout = activeCalloutLayout[region.id];
               const stat = regionStats[region.id];
@@ -941,30 +993,6 @@ export const JapanDotMap: React.FC<JapanDotMapProps> = ({
               const headH = isCompact ? 30 : 26;
               const halfW = bw / 2;
               const halfH = bh / 2;
-              const arrowSpan = isCompact ? 18 : 16;
-              const arrowDepth = isCompact ? 15 : 14;
-              const arrowOffset = isCompact ? 28 : 26;
-
-              const arrowCenterY = isCompact ? 8 : 6;
-
-              let arrowPoints = '';
-              if (layout.pointer === 'down-right') {
-                arrowPoints = `${halfW - arrowOffset},${halfH - 1} ${halfW - arrowOffset + arrowSpan},${halfH - 1} ${halfW - arrowOffset + arrowSpan / 2},${halfH + arrowDepth}`;
-              } else if (layout.pointer === 'down-left') {
-                arrowPoints = `${-halfW + arrowOffset - arrowSpan},${halfH - 1} ${-halfW + arrowOffset},${halfH - 1} ${-halfW + arrowOffset - arrowSpan / 2},${halfH + arrowDepth}`;
-              } else if (layout.pointer === 'down') {
-                arrowPoints = `${-arrowSpan / 2},${halfH - 1} ${arrowSpan / 2},${halfH - 1} 0,${halfH + arrowDepth}`;
-              } else if (layout.pointer === 'up-right') {
-                arrowPoints = `${halfW - arrowOffset},${-halfH + 1} ${halfW - arrowOffset + arrowSpan},${-halfH + 1} ${halfW - arrowOffset + arrowSpan / 2},${-halfH - arrowDepth}`;
-              } else if (layout.pointer === 'up-left') {
-                arrowPoints = `${-halfW + arrowOffset - arrowSpan},${-halfH + 1} ${-halfW + arrowOffset},${-halfH + 1} ${-halfW + arrowOffset - arrowSpan / 2},${-halfH - arrowDepth}`;
-              } else if (layout.pointer === 'up') {
-                arrowPoints = `${-arrowSpan / 2},${-halfH + 1} ${arrowSpan / 2},${-halfH + 1} 0,${-halfH - arrowDepth}`;
-              } else if (layout.pointer === 'left') {
-                arrowPoints = `${-halfW + 1},${arrowCenterY - arrowSpan / 2} ${-halfW + 1},${arrowCenterY + arrowSpan / 2} ${-halfW - arrowDepth},${arrowCenterY}`;
-              } else if (layout.pointer === 'right') {
-                arrowPoints = `${halfW - 1},${arrowCenterY - arrowSpan / 2} ${halfW - 1},${arrowCenterY + arrowSpan / 2} ${halfW + arrowDepth},${arrowCenterY}`;
-              }
 
               return (
                 <g
@@ -983,7 +1011,6 @@ export const JapanDotMap: React.FC<JapanDotMapProps> = ({
                     rx={isCompact ? 12 : 10}
                     fill="rgba(15, 23, 42, 0.14)"
                   />
-                  <polygon points={arrowPoints} fill={region.color} />
                   <rect
                     x={-halfW}
                     y={-halfH}
