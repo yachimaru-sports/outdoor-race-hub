@@ -15,11 +15,13 @@ Playwright（ヘッドレスブラウザ）で自動撮影し、日替わり風�
 from __future__ import annotations
 
 import argparse
+import asyncio
 import hashlib
 import io
 import json
 import math
 import os
+import random
 import re
 import shutil
 import subprocess
@@ -829,39 +831,141 @@ def transition_frame(prev_img: Image.Image, next_img: Image.Image, p: float, kin
     return Image.blend(prev_img, next_img, p)
 
 
-# ----------------- BGM生成 -----------------
-def generate_upbeat_bgm(out_wav: Path, duration_sec: float, sample_rate: int = 22050):
-    n_samples = int(duration_sec * sample_rate)
-    chords = [
-        (261.63, 329.63, 392.00),
-        (196.00, 246.94, 293.66),
-        (220.00, 261.63, 329.63),
-        (174.61, 220.00, 261.63),
-    ]
-    beat_sec = 0.5
-    frames = bytearray()
-    for i in range(n_samples):
-        t = i / sample_rate
-        freqs = chords[int(t / 2.0) % len(chords)]
-        beat_pos = (t % beat_sec) / beat_sec
-        pad = sum(math.sin(2 * math.pi * f * t) for f in freqs) / 3.0
-        arp_freq = freqs[int(t / 0.25) % 3] * 2.0
-        arp = math.sin(2 * math.pi * arp_freq * t) * math.exp(-beat_pos * 5.5) * 0.45
-        kick = math.sin(2 * math.pi * (95.0 * math.exp(-beat_pos * 8.0) + 45.0) * t) * math.exp(-beat_pos * 18.0) * 0.35
-        env = 1.0
-        if t < 0.35:
-            env = t / 0.35
-        elif t > duration_sec - 1.5:
-            env = max(0.0, (duration_sec - t) / 1.5)
-        val = (pad * 0.26 + arp + kick) * env * 0.26
-        s16 = max(-32767, min(32767, int(val * 32767)))
-        frames.extend(s16.to_bytes(2, byteorder="little", signed=True))
+# ----------------- Gemini Lyria RealTime 音楽生成（完全無料枠優先） -----------------
+SPORTS_ADVENTURE_PROMPTS = [
+    {
+        "style": "epic_adventure_rock",
+        "prompt": "Epic cinematic adventure rock, soaring electric guitar, driving drums, uplifting heroic sports anthem, energetic",
+        "bpm": 128,
+        "brightness": 0.75,
+        "density": 0.75,
+    },
+    {
+        "style": "trail_electronic_pop",
+        "prompt": "High energy electronic sports commercial, punchy synth bass, crisp drums, triumphant uplifting melody, outdoor adventure vibe",
+        "bpm": 132,
+        "brightness": 0.85,
+        "density": 0.70,
+    },
+    {
+        "style": "mountain_orchestral_hybrid",
+        "prompt": "Uplifting orchestral hybrid adventure, cinematic percussion, dramatic strings, inspiring mountain summit expedition theme",
+        "bpm": 120,
+        "brightness": 0.70,
+        "density": 0.80,
+    },
+    {
+        "style": "sunny_roadtrip_indie",
+        "prompt": "Fast paced upbeat indie pop rock, bright electric guitars, energetic live drums, sunny outdoor road trip adventure",
+        "bpm": 136,
+        "brightness": 0.90,
+        "density": 0.72,
+    },
+    {
+        "style": "victory_synthwave",
+        "prompt": "Dynamic sports broadcast synthwave, energetic arpeggio, bold brassy synths, victorious finish line excitement",
+        "bpm": 126,
+        "brightness": 0.80,
+        "density": 0.75,
+    },
+    {
+        "style": "extreme_cycling_beat",
+        "prompt": "Adrenaline pumping modern sports breakbeat, driving bassline, heroic synth lead, fast cycling and trail race energy",
+        "bpm": 138,
+        "brightness": 0.78,
+        "density": 0.80,
+    },
+]
 
-    with wave.open(str(out_wav), "wb") as wf:
-        wf.setnchannels(1)
-        wf.setsampwidth(2)
-        wf.setframerate(sample_rate)
-        wf.writeframes(bytes(frames))
+
+async def _stream_lyria_pcm(api_key: str, spec: dict, target_bytes: int, timeout_sec: float = 35.0) -> bytes:
+    from google import genai
+    from google.genai import types
+
+    client = genai.Client(api_key=api_key, http_options={"api_version": "v1alpha"})
+    buf = bytearray()
+    done_event = asyncio.Event()
+
+    async def receiver(session):
+        try:
+            async for message in session.receive():
+                sc = getattr(message, "server_content", None)
+                chunks = getattr(sc, "audio_chunks", None) if sc else None
+                if chunks:
+                    for ch in chunks:
+                        if getattr(ch, "data", None):
+                            buf.extend(ch.data)
+                            if len(buf) >= target_bytes:
+                                done_event.set()
+                                return
+        except asyncio.CancelledError:
+            pass
+
+    async with client.aio.live.music.connect(model="models/lyria-realtime-exp") as session:
+        recv_task = asyncio.create_task(receiver(session))
+        try:
+            await session.set_weighted_prompts(
+                prompts=[types.WeightedPrompt(text=spec["prompt"], weight=1.0)]
+            )
+            await session.set_music_generation_config(
+                config=types.LiveMusicGenerationConfig(
+                    bpm=spec["bpm"],
+                    temperature=1.1,
+                    brightness=spec["brightness"],
+                    density=spec["density"],
+                )
+            )
+            await session.play()
+            await asyncio.wait_for(done_event.wait(), timeout=timeout_sec)
+        finally:
+            recv_task.cancel()
+            try:
+                await recv_task
+            except BaseException:
+                pass
+
+    return bytes(buf[:target_bytes])
+
+
+def generate_gemini_sports_bgm(out_wav: Path, duration_sec: float) -> tuple[bool, str]:
+    """
+    Gemini Lyria RealTime (lyria-realtime-exp) で毎回異なるスポーツ・アドベンチャーBGMを生成。
+    無料枠キー(GEMINI_FREE_API_KEY)を優先し、失敗時は GEMINI_API_KEY を試行。
+    """
+    sample_rate = 48000
+    channels = 2
+    sampwidth = 2
+    target_bytes = int((duration_sec + 1.0) * sample_rate * channels * sampwidth)
+
+    spec = random.choice(SPORTS_ADVENTURE_PROMPTS)
+    keys = [
+        ("GEMINI_FREE_API_KEY", (os.environ.get("GEMINI_FREE_API_KEY") or "").strip()),
+        ("GEMINI_API_KEY", (os.environ.get("GEMINI_API_KEY") or "").strip()),
+    ]
+    keys = [(name, k) for name, k in keys if k]
+    if not keys:
+        print("⚠️ Gemini APIキーが未設定のため、音声なしでエンコードします。")
+        return False, "none"
+
+    for key_name, api_key in keys:
+        try:
+            print(f"🎵 Gemini Lyria ({key_name}) でスポーツ・アドベンチャーBGM生成中: {spec['style']} (BPM {spec['bpm']})")
+            pcm_bytes = asyncio.run(_stream_lyria_pcm(api_key, spec, target_bytes))
+            if len(pcm_bytes) < sample_rate * channels * sampwidth * 3:
+                raise RuntimeError(f"受信音声が短すぎます ({len(pcm_bytes)} bytes)")
+
+            with wave.open(str(out_wav), "wb") as wf:
+                wf.setnchannels(channels)
+                wf.setsampwidth(sampwidth)
+                wf.setframerate(sample_rate)
+                wf.writeframes(pcm_bytes)
+
+            print(f"✅ Gemini Lyria BGM生成完了 ({len(pcm_bytes) / (1024 * 1024):.2f} MB)")
+            return True, spec["style"]
+        except Exception as e:
+            print(f"⚠️ {key_name} での Lyria BGM生成に失敗: {e}")
+
+    return False, "none"
 
 
 # ----------------- メインエンコード -----------------
@@ -914,25 +1018,39 @@ def main():
         total_frames = sum(s[0] for s in scenes_spec) - xfade_f * (len(scenes_spec) - 1)
         duration_sec = total_frames / FPS
         bgm_wav = tmp / "bgm.wav"
-        generate_upbeat_bgm(bgm_wav, duration_sec=duration_sec)
+        has_bgm, bgm_style = generate_gemini_sports_bgm(bgm_wav, duration_sec=duration_sec)
 
         out_mp4 = Path(args.out)
         out_mp4.parent.mkdir(parents=True, exist_ok=True)
         ffmpeg = shutil.which("ffmpeg") or imageio_ffmpeg.get_ffmpeg_exe()
 
-        cmd = [
-            ffmpeg, "-y",
-            "-f", "rawvideo", "-vcodec", "rawvideo",
-            "-s", f"{W}x{H}", "-pix_fmt", "rgb24", "-r", str(FPS),
-            "-i", "-",
-            "-i", str(bgm_wav),
-            "-map", "0:v", "-map", "1:a",
-            "-c:v", "libx264", "-preset", "veryfast", "-crf", "23",
-            "-pix_fmt", "yuv420p",
-            "-c:a", "aac", "-b:a", "96k",
-            "-shortest", "-movflags", "+faststart",
-            str(out_mp4),
-        ]
+        fade_start = max(1.0, duration_sec - 1.6)
+        if has_bgm:
+            cmd = [
+                ffmpeg, "-y",
+                "-f", "rawvideo", "-vcodec", "rawvideo",
+                "-s", f"{W}x{H}", "-pix_fmt", "rgb24", "-r", str(FPS),
+                "-i", "-",
+                "-i", str(bgm_wav),
+                "-map", "0:v", "-map", "1:a",
+                "-c:v", "libx264", "-preset", "veryfast", "-crf", "23",
+                "-pix_fmt", "yuv420p",
+                "-af", f"afade=t=in:st=0:d=0.4,afade=t=out:st={fade_start:.2f}:d=1.6,volume=0.85",
+                "-c:a", "aac", "-b:a", "160k",
+                "-shortest", "-movflags", "+faststart",
+                str(out_mp4),
+            ]
+        else:
+            cmd = [
+                ffmpeg, "-y",
+                "-f", "rawvideo", "-vcodec", "rawvideo",
+                "-s", f"{W}x{H}", "-pix_fmt", "rgb24", "-r", str(FPS),
+                "-i", "-",
+                "-c:v", "libx264", "-preset", "veryfast", "-crf", "23",
+                "-pix_fmt", "yuv420p",
+                "-movflags", "+faststart",
+                str(out_mp4),
+            ]
 
         print(f"🎬 PPT風モーション動画をエンコード中 ({total_frames}フレーム / {duration_sec:.1f}秒)...")
         proc = subprocess.Popen(cmd, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
@@ -978,6 +1096,7 @@ def main():
         summary = {
             "today": today,
             "theme": theme["name"],
+            "bgmStyle": bgm_style,
             "videoPath": str(out_mp4),
             "videoSizeMb": round(size_mb, 2),
             "eventTitle": (data["featured_event"] or {}).get("title", ""),
