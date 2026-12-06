@@ -26,6 +26,18 @@ const shouldPostApi = process.argv.includes('--post-api');
 const noAi = process.argv.includes('--no-ai');
 const draftFileArg = process.argv.find((a) => a.startsWith('--draft-file='));
 const draftFilePath = draftFileArg ? draftFileArg.slice('--draft-file='.length) : null;
+const videoMetaArg = process.argv.find((a) => a.startsWith('--video-meta='));
+const videoMetaPath = videoMetaArg ? videoMetaArg.slice('--video-meta='.length) : null;
+
+function loadVideoMeta() {
+  if (!videoMetaPath) return null;
+  try {
+    if (fs.existsSync(videoMetaPath)) {
+      return JSON.parse(fs.readFileSync(videoMetaPath, 'utf-8'));
+    }
+  } catch { /* ignore */ }
+  return null;
+}
 
 /** 日本時間（JST）の YYYY-MM-DD を取得 */
 function getTodayJST() {
@@ -202,13 +214,13 @@ function buildTikTokDraft({ today, eventsCount, dealsCount, featuredDeal, priceD
 }
 
 /** メール送信用本文を作成 */
-function buildMailBody(payload) {
+function buildMailBody(payload, videoMeta = null) {
   const { today, tweetText, intentUrl, featuredDeal } = payload;
   const tiktok = buildTikTokDraft(payload);
 
   const sections = [
     `アウトドアレースハブ（OUTDOOR RACE HUB）の毎朝更新（${today}）が完了しました！`,
-    `そのままX（@yachimaru000）やTikTokへ投稿できるテキストをお送りします。`,
+    `そのままX（@yachimaru000）やTikTokへ投稿できるテキストと、HP全4ページ（大会・全国マップ・特価ギア・トラベル比較）連動のショート動画をお送りします。`,
     '',
     '========================================',
     '📱 ワンタップでX投稿画面を開く（スマホ・PC対応）',
@@ -219,6 +231,24 @@ function buildMailBody(payload) {
     '📋 コピペ用X投稿テキスト',
     '========================================',
     tweetText,
+  ];
+
+  if (videoMeta) {
+    sections.push(
+      '',
+      '========================================',
+      `🎬 添付ショート動画（9:16 縦型 / 約15秒 / ${videoMeta.videoSizeMb || ''}MB）`,
+      '========================================',
+      `※メールに添付の MP4 動画を保存し、上のX投稿画面にそのまま添付して投稿できます！`,
+      `・テーマ: ${videoMeta.theme || '日替わり'}`,
+      videoMeta.eventTitle ? `・①アウトドア大会: ${videoMeta.eventHook || ''} ${videoMeta.eventTitle}` : '',
+      videoMeta.focusPref ? `・②全国マップ: ${videoMeta.focusPref}（${videoMeta.focusPrefCount || 0}大会掲載中）` : '',
+      videoMeta.dealTitle ? `・③特価ギア商品: ${videoMeta.dealHook || ''} ${videoMeta.dealTitle}` : '',
+      videoMeta.travelSaleTitle ? `・④トラベル比較: 開催中セール${videoMeta.travelLiveCount || 0}件 / ${videoMeta.travelSaleTitle}` : ''
+    );
+  }
+
+  sections.push(
     '',
     '========================================',
     '🎵 TikTok用 スライド画像テキスト案（フォトモード推奨）',
@@ -234,8 +264,8 @@ function buildMailBody(payload) {
     '🖼️ 画像・アイキャッチについて',
     '========================================',
     '※XではサイトURLを含めて投稿すると、自動で大きなアイキャッチ画像（OGPカード）が表示されます：',
-    `サイトOGP画像: ${OGP_IMAGE_URL}`,
-  ];
+    `サイトOGP画像: ${OGP_IMAGE_URL}`
+  );
 
   if (featuredDeal?.image_url) {
     sections.push('');
@@ -244,9 +274,9 @@ function buildMailBody(payload) {
   }
 
   sections.push('');
-  sections.push('※画像付きで投稿したい場合は、上記の画像URLを開いて保存し、投稿画面で添付してください。');
+  sections.push('※添付の動画（または上記画像）を保存して、X・TikTok投稿画面で添付してください。');
 
-  return sections.join('\n');
+  return sections.filter((line) => line !== undefined && line !== null).join('\n');
 }
 
 /** RFC 3986 準拠のパーセントエンコード */
@@ -359,8 +389,9 @@ async function main() {
   }
 
   if (draftFilePath) {
+    const videoMeta = loadVideoMeta();
     fs.mkdirSync(path.dirname(draftFilePath), { recursive: true });
-    fs.writeFileSync(draftFilePath, buildMailBody(payload), 'utf-8');
+    fs.writeFileSync(draftFilePath, buildMailBody(payload, videoMeta), 'utf-8');
     console.log(`✉️ メール送信用テキストを出力しました: ${draftFilePath}`);
   }
 

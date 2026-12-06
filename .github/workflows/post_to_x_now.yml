@@ -1,4 +1,4 @@
-name: "Post to X Now (AI最適化テキスト生成＆メール送信)"
+name: "Post to X Now (AI最適化テキスト＆ショート動画生成＆メール送信)"
 
 on:
   workflow_dispatch:
@@ -10,12 +10,23 @@ jobs:
       - name: "Checkout Repository"
         uses: actions/checkout@v4
 
+      - name: "Set up Python 3.11"
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
       - name: "Set up Node.js 20"
         uses: actions/setup-node@v4
         with:
           node-version: 20
 
-      - name: "AI最適化ポスト生成＆メール本文作成"
+      - name: "Install Python Dependencies & Japanese Fonts"
+        run: |
+          pip install -r requirements.txt
+          sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-cjk
+
+      - name: "AI最適化ポスト＆4ページ連動ショート動画生成"
         id: draft
         env:
           GEMINI_FREE_API_KEY: ${{ secrets.GEMINI_FREE_API_KEY }}
@@ -23,7 +34,8 @@ jobs:
           MAIL_USERNAME: ${{ secrets.MAIL_USERNAME }}
           MAIL_PASSWORD: ${{ secrets.MAIL_PASSWORD }}
         run: |
-          node scripts/post_to_x.mjs --draft-file=/tmp/x_mail_draft.txt
+          python scripts/generate_x_daily_short.py --out /tmp/x_promo_short.mp4 --meta-out /tmp/x_promo_meta.json || echo "⚠️ ショート動画生成をスキップしました"
+          node scripts/post_to_x.mjs --draft-file=/tmp/x_mail_draft.txt --video-meta=/tmp/x_promo_meta.json
           if [ -f /tmp/x_mail_draft.txt ]; then
             {
               echo "## 📱 AI最適化 X投稿テキスト＆ワンタップ投稿リンク"
@@ -38,9 +50,29 @@ jobs:
           else
             echo "mail_ready=false" >> "$GITHUB_OUTPUT"
           fi
+          if [ -f /tmp/x_promo_short.mp4 ]; then
+            echo "has_video=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_video=false" >> "$GITHUB_OUTPUT"
+          fi
 
-      - name: "AI最適化X投稿テキストをメール送信（Gmail SMTP）"
-        if: ${{ steps.draft.outputs.mail_ready == 'true' }}
+      - name: "AI最適化X投稿テキスト＆ショート動画をメール送信（Gmail SMTP）"
+        if: ${{ steps.draft.outputs.mail_ready == 'true' && steps.draft.outputs.has_video == 'true' }}
+        uses: dawidd6/action-send-mail@v3
+        with:
+          server_address: smtp.gmail.com
+          server_port: 465
+          secure: true
+          username: ${{ secrets.MAIL_USERNAME }}
+          password: ${{ secrets.MAIL_PASSWORD }}
+          subject: "⚡【即時生成】AI最適化X投稿テキスト＆ショート動画（OUTDOOR RACE HUB）"
+          to: ${{ secrets.MAIL_TO || secrets.MAIL_USERNAME }}
+          from: "OUTDOOR RACE HUB Bot"
+          body: file:///tmp/x_mail_draft.txt
+          attachments: /tmp/x_promo_short.mp4
+
+      - name: "AI最適化X投稿テキストをメール送信（動画なしフォールバック）"
+        if: ${{ steps.draft.outputs.mail_ready == 'true' && steps.draft.outputs.has_video != 'true' }}
         uses: dawidd6/action-send-mail@v3
         with:
           server_address: smtp.gmail.com
