@@ -538,22 +538,17 @@ export const JapanDotMap: React.FC<JapanDotMapProps> = ({
   const hoveredPrefMeta = hoveredPrefCode ? PREFECTURE_BY_CODE[hoveredPrefCode] : null;
   const hoveredPrefStat = hoveredPrefMeta ? prefStats[hoveredPrefMeta.name] : undefined;
 
-  // 現在描画する本土ポリゴンの描画順（アクティブ地方・ホバー県を手前に）
+  // 現在描画する本土ポリゴンの描画順（選択中の地方を手前にし、ホバー時のDOM再配置によるもたつきを防止）
   const orderedMainlandPrefs = useMemo(() => {
     return [...PREFECTURES_META]
       .filter((p) => p.code !== 47)
       .sort((a, b) => {
-        if (a.code === hoveredPrefCode) return 1;
-        if (b.code === hoveredPrefCode) return -1;
         const aInSelected = selectedRegionId && a.regionId === selectedRegionId ? 1 : 0;
         const bInSelected = selectedRegionId && b.regionId === selectedRegionId ? 1 : 0;
         if (aInSelected !== bInSelected) return aInSelected - bInSelected;
-        const aRegHover = hoveredRegion === a.regionId ? 1 : 0;
-        const bRegHover = hoveredRegion === b.regionId ? 1 : 0;
-        if (aRegHover !== bRegHover) return aRegHover - bRegHover;
         return a.code - b.code;
       });
-  }, [hoveredPrefCode, hoveredRegion, selectedRegionId]);
+  }, [selectedRegionId]);
 
   const okinawaPref = PREFECTURE_BY_CODE[47];
   const okinawaPath = PREF_SVG_PATHS[47];
@@ -803,7 +798,7 @@ export const JapanDotMap: React.FC<JapanDotMapProps> = ({
                   strokeWidth={isPrefHover ? 3.2 : 2.0}
                   strokeLinejoin="round"
                   vectorEffect="non-scaling-stroke"
-                  className="stroke-white dark:stroke-slate-900 cursor-pointer transition-colors duration-150"
+                  className="stroke-white dark:stroke-slate-900 cursor-pointer"
                   onPointerEnter={(e) => isMouseEvent(e) && setHoveredPrefCode(pref.code)}
                   onClick={() => handleClickPrefecture(pref.name)}
                 />
@@ -821,7 +816,7 @@ export const JapanDotMap: React.FC<JapanDotMapProps> = ({
                 strokeWidth={isPrefHover ? 2.4 : 1.15}
                 strokeLinejoin="round"
                 vectorEffect="non-scaling-stroke"
-                className="stroke-white dark:stroke-slate-900 cursor-pointer transition-all duration-150"
+                className="stroke-white dark:stroke-slate-900 cursor-pointer"
                 onPointerEnter={(e) => {
                   if (!isMouseEvent(e)) return;
                   setHoveredRegion(pref.regionId);
@@ -863,7 +858,7 @@ export const JapanDotMap: React.FC<JapanDotMapProps> = ({
                 strokeWidth={isOkinawaHover ? 2.4 : 1.3}
                 strokeLinejoin="round"
                 vectorEffect="non-scaling-stroke"
-                className="stroke-white dark:stroke-slate-900 transition-all duration-150"
+                className="stroke-white dark:stroke-slate-900"
               />
               {okinawaDots.map((pt) =>
                 renderCategoryShape(pt.category, pt.x, pt.y, okiMarkerSize, 1.4, `oki-${pt.id}`)
@@ -998,7 +993,7 @@ export const JapanDotMap: React.FC<JapanDotMapProps> = ({
                 <g
                   key={`callout-${region.id}`}
                   transform={`translate(${cx.toFixed(1)}, ${cy.toFixed(1)}) scale(${isHover ? 1.08 : 1})`}
-                  className="cursor-pointer transition-transform duration-150"
+                  className="cursor-pointer"
                   onPointerEnter={(e) => isMouseEvent(e) && setHoveredRegion(region.id)}
                   onPointerLeave={(e) => isMouseEvent(e) && setHoveredRegion(null)}
                   onClick={() => handleClickRegion(region.id)}
