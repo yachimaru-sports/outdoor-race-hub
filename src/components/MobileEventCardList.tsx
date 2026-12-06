@@ -202,7 +202,8 @@ export const MobileEventCardList: React.FC<MobileEventCardListProps> = ({
                     申込期間
                   </span>
                   <span className="font-mono font-bold text-slate-800 dark:text-slate-200">
-                    {formatPeriodSlash(event.entry_start_date, event.entry_deadline) || '受付終了'}
+                    {formatPeriodSlash(event.entry_start_date, event.entry_deadline) ||
+                      (event.entry_status === 'closed' ? '受付終了' : '公式サイト確認')}
                   </span>
                 </div>
               </div>

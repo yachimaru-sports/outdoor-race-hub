@@ -275,14 +275,9 @@ export const DealsTicker: React.FC<DealsTickerProps> = ({
             onError={handleThumbError}
             className="w-10 h-10 sm:w-12 sm:h-12 object-contain bg-white rounded-lg p-0.5 border border-slate-700 shadow-2xs"
           />
-          <div className="absolute -top-1.5 -left-1.5 bg-red-600 text-white font-black text-[10px] px-1.5 py-0.2 rounded shadow border border-white/80 tracking-tight leading-none">
+          <div className="absolute top-0.5 left-0.5 bg-red-600/95 text-white font-black text-[9px] px-1 py-0.5 rounded shadow leading-none">
             {deal.discount_rate}%OFF
           </div>
-          {isNew && (
-            <div className="absolute -bottom-1 -left-1 bg-gradient-to-r from-emerald-500 to-teal-400 text-slate-950 font-black text-[9px] px-1 py-0.2 rounded shadow border border-white/90 leading-none">
-              新着NEW
-            </div>
-          )}
         </div>
 
         {/* 商品情報 */}

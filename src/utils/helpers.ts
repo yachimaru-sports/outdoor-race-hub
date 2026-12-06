@@ -428,12 +428,9 @@ export function formatEntryFee(fee?: string): string {
 /**
  * 獲得標高の表示文字列をフォーマット（未定時はハイフン）
  */
-export function formatElevationLabel(elevationM?: number, distanceKm?: number): string {
+export function formatElevationLabel(elevationM?: number, _distanceKm?: number): string {
   if (typeof elevationM === 'number' && elevationM > 0) {
     return `+${elevationM.toLocaleString()}m`;
-  }
-  if (typeof distanceKm === 'number' && distanceKm > 0) {
-    return '平坦';
   }
   return '-';
 }

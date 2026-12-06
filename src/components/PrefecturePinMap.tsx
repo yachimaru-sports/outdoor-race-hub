@@ -106,11 +106,11 @@ export const PrefecturePinMap: React.FC<PrefecturePinMapProps> = ({
   const onOpenEventDetailRef = useRef(onOpenEventDetail);
   onOpenEventDetailRef.current = onOpenEventDetail;
 
-  const [tileStyle, setTileStyle] = useState<MapTileStyle>(isOverseas ? 'osm' : 'gsi-pale');
+  const [tileStyle, setTileStyle] = useState<MapTileStyle>('osm');
 
   // 国内↔海外が切り替わったら見やすいタイルへ自動切替
   useEffect(() => {
-    setTileStyle(isOverseas ? 'osm' : 'gsi-pale');
+    setTileStyle('osm');
   }, [isOverseas]);
 
   // 同一座標の重なりを防ぐため、同座標の複数大会を表示用スパイラルに微小分散する

@@ -210,8 +210,9 @@ export const EventCardView: React.FC<EventCardViewProps> = ({
                         {formatPeriodSlash(event.entry_start_date, event.entry_deadline)}
                       </span>
                     ) : (
-                      <span className="text-xs text-slate-500 font-bold font-mono">
-                        {formatPeriodSlash(event.entry_start_date, event.entry_deadline) || '受付終了'}
+                      <span className="text-xs text-slate-500 dark:text-slate-400 font-bold font-mono">
+                        {formatPeriodSlash(event.entry_start_date, event.entry_deadline) ||
+                          (event.entry_status === 'closed' ? '受付終了' : '公式サイト確認')}
                       </span>
                     )}
                   </div>

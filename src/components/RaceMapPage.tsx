@@ -457,17 +457,17 @@ export const RaceMapPage: React.FC<RaceMapPageProps> = ({
               <span className="sm:hidden">一覧へ</span>
             </button>
 
-            <div className="flex items-center gap-2 min-w-0">
-              <div className="w-8 h-8 rounded-xl bg-teal-600 text-white flex items-center justify-center shadow-sm shrink-0">
-                <MapIcon className="w-4 h-4" />
+            <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
+              <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-teal-600 text-white flex items-center justify-center shadow-sm shrink-0">
+                <MapIcon className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
               </div>
               <div className="min-w-0">
-                <div className="flex items-center gap-1.5 flex-wrap">
-                  <h1 className="text-sm sm:text-lg font-black tracking-tight truncate">
+                <div className="flex items-center gap-1.5 flex-nowrap min-w-0">
+                  <h1 className="text-xs sm:text-lg font-black tracking-tight truncate">
                     全国レースマップ
                   </h1>
-                  <span className="text-[10px] sm:text-xs font-mono font-black px-2 py-0.5 rounded-full bg-teal-500/20 text-teal-300 border border-teal-500/40 shrink-0">
-                    {attributeFilteredEvents.length}件表示中
+                  <span className="text-[10px] sm:text-xs font-mono font-black px-1.5 sm:px-2 py-0.5 rounded-full bg-teal-500/20 text-teal-300 border border-teal-500/40 shrink-0 whitespace-nowrap">
+                    {areaEvents.length}件
                   </span>
                 </div>
                 <p className="hidden md:block text-[11px] text-slate-400 font-bold">

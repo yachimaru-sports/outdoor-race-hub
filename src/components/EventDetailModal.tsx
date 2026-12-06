@@ -41,6 +41,8 @@ import {
   Copy,
   Check,
   AlertTriangle,
+  Bell,
+  BellOff,
 } from 'lucide-react';
 
 interface EventDetailModalProps {
@@ -129,6 +131,49 @@ export const EventDetailModal: React.FC<EventDetailModalProps> = ({ event, deals
 
   const cat = CATEGORY_LABELS[event.category];
   const [copied, setCopied] = useState(false);
+  const [isReminded, setIsReminded] = useState<boolean>(() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem('race_hub_reminders') || '[]') as string[];
+      return Array.isArray(saved) && saved.includes(event.id);
+    } catch {
+      return false;
+    }
+  });
+
+  useEffect(() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem('race_hub_reminders') || '[]') as string[];
+      setIsReminded(Array.isArray(saved) && saved.includes(event.id));
+    } catch {
+      setIsReminded(false);
+    }
+  }, [event.id]);
+
+  const handleToggleReminder = async () => {
+    try {
+      const saved = JSON.parse(localStorage.getItem('race_hub_reminders') || '[]') as string[];
+      const list = Array.isArray(saved) ? saved : [];
+      if (isReminded) {
+        const next = list.filter((id) => id !== event.id);
+        localStorage.setItem('race_hub_reminders', JSON.stringify(next));
+        setIsReminded(false);
+        return;
+      }
+      if (typeof Notification !== 'undefined' && Notification.permission === 'default') {
+        await Notification.requestPermission().catch(() => 'denied');
+      }
+      const next = Array.from(new Set([event.id, ...list]));
+      localStorage.setItem('race_hub_reminders', JSON.stringify(next));
+      setIsReminded(true);
+      if (typeof Notification !== 'undefined' && Notification.permission === 'granted') {
+        new Notification(`リマインダー設定完了: ${event.title}`, {
+          body: '申込締切や開催日の直前にアプリ起動時にお知らせします。',
+        });
+      }
+    } catch {
+      // ignore
+    }
+  };
   const shareUrl = typeof window !== 'undefined'
     ? `${window.location.origin}${window.location.pathname}?event=${encodeURIComponent(event.id)}`
     : '';
@@ -175,10 +220,11 @@ export const EventDetailModal: React.FC<EventDetailModalProps> = ({ event, deals
 
           <button
             onClick={onClose}
-            className="p-1.5 sm:p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 hover:text-slate-950 dark:text-slate-300 dark:hover:text-white transition-colors border border-slate-200 dark:border-slate-700 shadow-2xs cursor-pointer shrink-0"
+            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 hover:text-slate-950 dark:text-slate-200 dark:hover:text-white transition-colors border border-slate-200 dark:border-slate-700 shadow-2xs cursor-pointer shrink-0 text-xs font-bold"
             aria-label="閉じる"
           >
-            <X className="w-5 h-5" />
+            <X className="w-4 h-4" />
+            <span>閉じる</span>
           </button>
         </div>
 
@@ -254,8 +300,8 @@ export const EventDetailModal: React.FC<EventDetailModalProps> = ({ event, deals
 
               <div className="text-center sm:text-left">
                 <span className="text-[10px] sm:text-xs text-slate-600 dark:text-slate-400 font-bold block">参加費</span>
-                <div className="text-sm sm:text-2xl font-black text-slate-950 dark:text-white font-mono mt-0.5 truncate">
-                  {formatEntryFee(event.entry_fee)}
+                <div className="text-xs sm:text-xl font-black text-slate-950 dark:text-white font-mono mt-0.5 leading-tight break-words">
+                  {event.entry_fee === '詳細はエントリーページを確認' ? '公式・申込頁確認' : formatEntryFee(event.entry_fee)}
                 </div>
               </div>
 
@@ -440,8 +486,21 @@ export const EventDetailModal: React.FC<EventDetailModalProps> = ({ event, deals
                 </a>
               )}
 
-              <div className="flex items-center justify-center sm:justify-start">
+              <div className="flex items-center gap-2 flex-wrap justify-center sm:justify-start">
                 <CalendarAddButton event={event} variant="button" menuPlacement="bottom-left" />
+                <button
+                  type="button"
+                  onClick={handleToggleReminder}
+                  className={`py-2 sm:py-2.5 px-3 rounded-xl border text-xs font-bold inline-flex items-center gap-1.5 transition-colors shadow-2xs cursor-pointer ${
+                    isReminded
+                      ? 'bg-amber-500 text-slate-950 border-amber-400 hover:bg-amber-400'
+                      : 'bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 border-slate-300 dark:border-slate-700'
+                  }`}
+                  title="締切や開催直前をブラウザ通知でお知らせ"
+                >
+                  {isReminded ? <Bell className="w-3.5 h-3.5 fill-slate-950" /> : <BellOff className="w-3.5 h-3.5 text-slate-500" />}
+                  <span>{isReminded ? '通知ON' : '通知リマインド'}</span>
+                </button>
               </div>
 
               <div className="col-span-2 sm:col-span-1 grid grid-cols-3 sm:flex items-center gap-2">

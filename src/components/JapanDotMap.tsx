@@ -68,7 +68,7 @@ const PC_CALLOUT_LAYOUT: Record<MapRegionId, CalloutConfig> = {
   kinki: { leftPct: 34.5, topPct: 43.0 },
   chugoku: { leftPct: 14.5, topPct: 54.0 },
   kanto: { leftPct: 79.0, topPct: 62.0 },
-  kyushu: { leftPct: 5.5, topPct: 86.0 },
+  kyushu: { leftPct: 9.0, topPct: 86.0 },
   chubu: { leftPct: 52.0, topPct: 85.5 },
   shikoku: { leftPct: 36.5, topPct: 91.8 },
   okinawa: { leftPct: 84.5, topPct: 92.2 },
@@ -81,7 +81,7 @@ const MOBILE_CALLOUT_LAYOUT: Record<MapRegionId, CalloutConfig> = {
   kinki: { leftPct: 34.0, topPct: 43.0 },
   chugoku: { leftPct: 14.5, topPct: 54.0 },
   kanto: { leftPct: 80.0, topPct: 62.0 },
-  kyushu: { leftPct: 7.5, topPct: 86.0 },
+  kyushu: { leftPct: 9.5, topPct: 86.0 },
   chubu: { leftPct: 53.5, topPct: 82.5 },
   shikoku: { leftPct: 37.8, topPct: 92.0 },
   okinawa: { leftPct: 84.0, topPct: 92.2 },
@@ -709,7 +709,7 @@ export const JapanDotMap: React.FC<JapanDotMapProps> = ({
 
         {/* 単一統合SVGキャンバス（県ズーム時はふわっとクロスフェードしつつ拡大） */}
         <svg
-          viewBox={`${animatedBox.x.toFixed(2)} ${animatedBox.y.toFixed(2)} ${animatedBox.w.toFixed(2)} ${animatedBox.h.toFixed(2)}`}
+          viewBox={`${animatedBox.x.toFixed(2)} ${animatedBox.y.toFixed(2)} ${Math.max(10, animatedBox.w).toFixed(2)} ${Math.max(10, animatedBox.h).toFixed(2)}`}
           preserveAspectRatio="xMidYMid meet"
           className={`w-full h-[390px] xs:h-[430px] sm:h-[600px] lg:h-[680px] select-none block touch-manipulation transition-opacity duration-300 ${
             zoomingTarget ? 'opacity-25' : 'opacity-100'
@@ -1214,7 +1214,7 @@ export const JapanDotMap: React.FC<JapanDotMapProps> = ({
           })}
         </div>
       ) : (
-        <div className="grid grid-cols-2 sm:grid-cols-5 gap-2 sm:gap-2.5 animate-map-fade-up">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2 sm:gap-2.5 animate-map-fade-up">
           {MAP_REGIONS.map((region) => {
             const stat = regionStats[region.id];
             const isHover = hoveredRegion === region.id;

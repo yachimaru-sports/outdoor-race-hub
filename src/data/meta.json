@@ -48,7 +48,7 @@
     "event_id": "spoen-cycle-107527",
     "event_title": "富士グラベルエクストラ",
     "event_date": "2026-12-06",
-    "place_label": "静岡県（瀬戸内海沿いのロード（夏））",
+    "place_label": "静岡県",
     "image": "hero-bg/summer-cycling.webp",
     "source_type": "curated_local",
     "license": "Original",
@@ -61,7 +61,7 @@
       {
         "date": "2026-12-06",
         "event_id": "spoen-cycle-107527",
-        "place_label": "静岡県（瀬戸内海沿いのロード（夏））",
+        "place_label": "静岡県",
         "prefecture": "静岡県",
         "source_url": "",
         "image": "hero-bg/summer-cycling.webp"

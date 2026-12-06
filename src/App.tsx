@@ -973,7 +973,7 @@ export const App: React.FC = () => {
   }
 
   return (
-    <div className="relative min-h-screen flex flex-col bg-slate-100 dark:bg-[#0b0f19] text-slate-900 dark:text-slate-100 transition-colors duration-150 w-full">
+    <div className="relative min-h-screen flex flex-col bg-slate-100 dark:bg-[#0b0f19] text-slate-900 dark:text-slate-100 transition-colors duration-150 w-full overflow-x-clip">
       {/* 季節感・開催地の自然を感じる日替わり背景（視認性を損なわない範囲ではっきりと美しく表示） */}
       <div
         aria-hidden="true"

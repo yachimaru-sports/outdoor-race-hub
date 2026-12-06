@@ -231,7 +231,7 @@ export const ToretoreBanner: React.FC<ToretoreBannerProps> = ({
               ? 'bg-emerald-600 text-white border-emerald-700 shadow-sm font-black'
               : isChugokuExclude
               ? 'bg-rose-100 dark:bg-rose-950/60 text-rose-900 dark:text-rose-200 border-rose-500 font-black'
-              : 'bg-emerald-50/95 dark:bg-emerald-950/40 text-emerald-900 dark:text-emerald-200 border-emerald-300 dark:border-emerald-800 hover:bg-emerald-100 font-bold'
+              : 'bg-emerald-50/95 dark:bg-emerald-900/65 text-emerald-950 dark:text-emerald-100 border-emerald-300 dark:border-emerald-500/70 hover:bg-emerald-100 dark:hover:bg-emerald-800/75 font-bold'
           }`}
         >
           <span className={`text-[11px] font-black truncate ${isChugokuExclude ? 'line-through' : ''}`}>
@@ -251,7 +251,7 @@ export const ToretoreBanner: React.FC<ToretoreBannerProps> = ({
               ? 'bg-sky-600 text-white border-sky-700 shadow-sm font-black'
               : isShikokuExclude
               ? 'bg-rose-100 dark:bg-rose-950/60 text-rose-900 dark:text-rose-200 border-rose-500 font-black'
-              : 'bg-sky-50/95 dark:bg-sky-950/40 text-sky-900 dark:text-sky-200 border-sky-300 dark:border-sky-800 hover:bg-sky-100 font-bold'
+              : 'bg-sky-50/95 dark:bg-sky-900/65 text-sky-950 dark:text-sky-100 border-sky-300 dark:border-sky-500/70 hover:bg-sky-100 dark:hover:bg-sky-800/75 font-bold'
           }`}
         >
           <span className={`text-[11px] font-black truncate ${isShikokuExclude ? 'line-through' : ''}`}>
@@ -271,7 +271,7 @@ export const ToretoreBanner: React.FC<ToretoreBannerProps> = ({
               ? 'bg-indigo-600 text-white border-indigo-700 shadow-sm font-black'
               : isArwsExclude
               ? 'bg-rose-100 dark:bg-rose-950/60 text-rose-900 dark:text-rose-200 border-rose-500 font-black'
-              : 'bg-indigo-50/95 dark:bg-indigo-950/40 text-indigo-900 dark:text-indigo-200 border-indigo-300 dark:border-indigo-800 hover:bg-indigo-100 font-bold'
+              : 'bg-indigo-50/95 dark:bg-indigo-900/65 text-indigo-950 dark:text-indigo-100 border-indigo-300 dark:border-indigo-500/70 hover:bg-indigo-100 dark:hover:bg-indigo-800/75 font-bold'
           }`}
         >
           <span className={`font-black text-[11px] truncate ${isArwsExclude ? 'line-through opacity-85' : ''}`}>

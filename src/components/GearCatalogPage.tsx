@@ -167,8 +167,11 @@ export const GearCatalogPage: React.FC<GearCatalogPageProps> = ({
       const regMs = deal?.registered_at ? new Date(deal.registered_at).getTime() : 0;
       const isNew = Boolean(regMs && nowMs - regMs < 7 * 24 * 60 * 60 * 1000);
       const isRecentNew = Boolean(regMs && nowMs - regMs < 48 * 60 * 60 * 1000);
-      const isPriceDropped = Boolean(gear.prevPrice && gear.prevPrice > price);
-      const dropAmount = isPriceDropped && gear.prevPrice ? gear.prevPrice - price : 0;
+      const rawDrop = gear.prevPrice && gear.prevPrice > price ? gear.prevPrice - price : 0;
+      const isPriceDropped = Boolean(
+        gear.prevPrice && rawDrop > 0 && (rawDrop >= 100 || rawDrop / gear.prevPrice >= 0.03)
+      );
+      const dropAmount = isPriceDropped ? rawDrop : 0;
       const isFreshUpdate = isRecentNew || isPriceDropped;
 
       return {
@@ -290,7 +293,7 @@ export const GearCatalogPage: React.FC<GearCatalogPageProps> = ({
     const list = [...filteredGears];
     switch (sortBy) {
       case 'discount_desc':
-        list.sort((a, b) => (b.isBestDeal ? 1 : 0) - (a.isBestDeal ? 1 : 0) || b.discountRate - a.discountRate || (b.savedAmount - a.savedAmount));
+        list.sort((a, b) => b.discountRate - a.discountRate || b.savedAmount - a.savedAmount);
         break;
       case 'price_asc':
         list.sort((a, b) => a.price - b.price);
@@ -670,8 +673,8 @@ export const GearCatalogPage: React.FC<GearCatalogPageProps> = ({
         ) : (
           <div className={`grid gap-3 sm:gap-5 ${
             mobileViewMode === 'compact'
-              ? 'grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4'
-              : 'grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4'
+              ? 'grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4'
+              : 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4'
           }`}>
             {sortedGears.map((item) => {
               // 楽天市場での別型番・類似品検索用URL（アフィリエイト付き）
@@ -727,8 +730,8 @@ export const GearCatalogPage: React.FC<GearCatalogPageProps> = ({
                       loading="lazy"
                     />
 
-                    {/* 左上バッジ群：割引率 ＆ 定番 ＆ 新着 */}
-                    <div className="absolute top-2 left-2 flex flex-col items-start gap-1">
+                    {/* 左上バッジ：割引率または定番のみ（商品画像を隠さない） */}
+                    <div className="absolute top-2 left-2">
                       {item.isBestDeal ? (
                         <span className="bg-gradient-to-r from-red-600 via-rose-600 to-amber-600 text-white font-black text-[11px] sm:text-xs px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-md shadow-lg border border-amber-300 leading-tight flex items-center gap-1">
                           <Flame className="w-3 h-3 sm:w-3.5 sm:h-3.5 fill-amber-300 text-amber-300 shrink-0" />
@@ -743,35 +746,36 @@ export const GearCatalogPage: React.FC<GearCatalogPageProps> = ({
                           {item.badge || '必携定番'}
                         </span>
                       )}
-                      {item.isNew && (
-                        <span className="bg-gradient-to-r from-emerald-500 to-teal-400 text-slate-950 font-black text-[9px] sm:text-[10px] px-1.5 sm:px-2 py-0.5 rounded shadow border border-white/90 leading-tight">
-                          🆕 新着
-                        </span>
-                      )}
-                      {item.isPriceDropped && (
-                        <span className="bg-rose-600 text-white font-black text-[9px] sm:text-[10px] px-1.5 sm:px-2 py-0.5 rounded shadow border border-white/80 leading-tight">
-                          📉 本日値下げ
-                        </span>
-                      )}
-                    </div>
-
-                    {/* 右上バッジ：ポイント還元 */}
-                    {item.pointRate > 1 && (
-                      <div className="absolute top-2 right-2 bg-amber-400 text-slate-950 font-black text-[10px] sm:text-xs px-1.5 sm:px-2 py-0.5 rounded-md shadow-md flex items-center gap-0.5">
-                        <Flame className="w-2.5 h-2.5 sm:w-3 sm:h-3 fill-red-600 text-red-600" />
-                        <span>P{item.pointRate}倍</span>
-                      </div>
-                    )}
-
-                    {/* ギア種別ピル */}
-                    <div className="absolute bottom-2 left-2 bg-slate-900/85 backdrop-blur-xs text-white font-bold text-[9px] sm:text-[10px] px-2 py-0.5 rounded-md">
-                      {item.gearType}
                     </div>
                   </div>
 
                   {/* カード中部：商品詳細情報（スマホで超目立つレイアウトに刷新！） */}
                   <div className="p-3 sm:p-4 flex-1 flex flex-col justify-between space-y-2.5 sm:space-y-3">
                     <div className="space-y-2">
+                      {/* ステータスバッジ群（新着・実質値下げ・ポイント・種別） */}
+                      {(item.isNew || item.isPriceDropped || item.pointRate > 1 || item.gearType) && (
+                        <div className="flex flex-wrap items-center gap-1">
+                          <span className="bg-slate-800 text-white dark:bg-slate-700 font-bold text-[9px] sm:text-[10px] px-1.5 py-0.5 rounded">
+                            {item.gearType}
+                          </span>
+                          {item.isNew && (
+                            <span className="bg-gradient-to-r from-emerald-500 to-teal-400 text-slate-950 font-black text-[9px] sm:text-[10px] px-1.5 py-0.5 rounded leading-tight">
+                              🆕 新着
+                            </span>
+                          )}
+                          {item.isPriceDropped && (
+                            <span className="bg-rose-600 text-white font-black text-[9px] sm:text-[10px] px-1.5 py-0.5 rounded leading-tight">
+                              📉 本日値下げ
+                            </span>
+                          )}
+                          {item.pointRate > 1 && (
+                            <span className="bg-amber-400 text-slate-950 font-black text-[9px] sm:text-[10px] px-1.5 py-0.5 rounded inline-flex items-center gap-0.5 leading-tight">
+                              <Flame className="w-2.5 h-2.5 fill-red-600 text-red-600" />
+                              <span>P{item.pointRate}倍</span>
+                            </span>
+                          )}
+                        </div>
+                      )}
                       {/* ブランド ＆ 対象スポーツピル */}
                       <div className="flex items-center justify-between gap-1 text-[10px] sm:text-[11px] text-slate-500 dark:text-slate-400 font-bold">
                         <span className="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 font-black truncate max-w-[150px]">
