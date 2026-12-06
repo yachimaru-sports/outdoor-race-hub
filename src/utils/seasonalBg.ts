@@ -3,6 +3,7 @@
  * 近日開催大会の開催地風景（meta.json の daily_hero）または季節感・スポーツ・自然を感じる背景画像を返すヘルパー
  */
 import metaData from '../data/meta.json';
+import { PREFECTURE_BY_NAME } from '../data/japanMapData';
 
 export interface SeasonalBgItem {
   file: string;
@@ -93,4 +94,16 @@ export function getDailySeasonalBackground(): {
     url: `${base}hero-bg/${chosen.file}`,
     label: chosen.label,
   };
+}
+
+/**
+ * 47都道府県別の生成済みオリジナル風景背景（public/hero-bg/prefectures/01.webp〜47.webp）のURLを返す
+ */
+export function getPrefectureBackgroundUrl(prefectureName?: string | null): string | null {
+  if (!prefectureName) return null;
+  const meta = PREFECTURE_BY_NAME[prefectureName];
+  if (!meta) return null;
+  const code = String(meta.code).padStart(2, '0');
+  const base = import.meta.env.BASE_URL || '/';
+  return `${base}hero-bg/prefectures/${code}.webp`;
 }

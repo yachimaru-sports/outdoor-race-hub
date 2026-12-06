@@ -1,8 +1,10 @@
 import { handleImageError } from '../utils/imageFallback';
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { RaceEvent, DealItem, GearItem } from '../types';
 import { matchMandatoryGear } from '../utils/gearMatcher';
 import { MandatoryGearLinks } from './MandatoryGearLinks';
+import { getPrefectureBackgroundUrl } from '../utils/seasonalBg';
+import colabEnrichment from '../data/colab_gpu_enrichment.json';
 import {
   CATEGORY_LABELS,
   ENTRY_STATUS_CONFIG,
@@ -49,12 +51,24 @@ interface EventDetailModalProps {
   event: RaceEvent | null;
   deals: DealItem[];
   gears?: GearItem[];
+  allEvents?: RaceEvent[];
   isFavorite?: boolean;
   onClose: () => void;
   onOpenCatalog?: () => void;
+  onSelectEvent?: (event: RaceEvent) => void;
 }
 
-export const EventDetailModal: React.FC<EventDetailModalProps> = ({ event, deals, gears = [], isFavorite = false, onClose, onOpenCatalog }) => {
+export const EventDetailModal: React.FC<EventDetailModalProps> = ({
+  event,
+  deals,
+  gears = [],
+  allEvents = [],
+  isFavorite = false,
+  onClose,
+  onOpenCatalog,
+  onSelectEvent,
+}) => {
+  const modalBodyRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
@@ -67,9 +81,26 @@ export const EventDetailModal: React.FC<EventDetailModalProps> = ({ event, deals
 
   useEffect(() => {
     setMobileTab('overview');
+    if (modalBodyRef.current) {
+      modalBodyRef.current.scrollTop = 0;
+    }
   }, [event?.id]);
 
+  const similarEventsList = useMemo(() => {
+    if (!event || !allEvents.length) return [];
+    const simMap = (colabEnrichment as { similar_events?: Record<string, { id: string; score: number }[]> })
+      ?.similar_events;
+    const recs = simMap?.[event.id] || [];
+    const byId = new Map(allEvents.map((e) => [e.id, e]));
+    return recs
+      .map((r) => ({ item: byId.get(r.id), score: r.score }))
+      .filter((x): x is { item: RaceEvent; score: number } => Boolean(x.item))
+      .slice(0, 4);
+  }, [event, allEvents]);
+
   if (!event) return null;
+
+  const prefBgUrl = getPrefectureBackgroundUrl(event.prefecture);
 
   const storageKey = `gear_check_${event.id}`;
   const [checkedItems, setCheckedItems] = useState<Record<string, boolean>>(() => {
@@ -80,6 +111,15 @@ export const EventDetailModal: React.FC<EventDetailModalProps> = ({ event, deals
       return {};
     }
   });
+
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem(`gear_check_${event.id}`);
+      setCheckedItems(saved ? JSON.parse(saved) : {});
+    } catch {
+      setCheckedItems({});
+    }
+  }, [event.id]);
 
   const toggleCheck = (name: string) => {
     setCheckedItems((prev) => {
@@ -198,6 +238,7 @@ export const EventDetailModal: React.FC<EventDetailModalProps> = ({ event, deals
   return (
     <div className="fixed inset-0 z-50 overflow-y-auto bg-slate-950/70 dark:bg-black/80 backdrop-blur-xs flex items-center justify-center p-2 sm:p-5 animate-fadeIn">
       <div
+        ref={modalBodyRef}
         className="relative bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-3xl w-full max-h-[92vh] sm:max-h-[90vh] overflow-y-auto shadow-2xl flex flex-col text-slate-900 dark:text-slate-100 transition-colors"
         onClick={(e) => e.stopPropagation()}
       >
@@ -230,8 +271,20 @@ export const EventDetailModal: React.FC<EventDetailModalProps> = ({ event, deals
 
         {/* モーダル本体コンテンツ */}
         <div className="p-3.5 sm:p-6 space-y-3.5 sm:space-y-6">
-          {/* 大会名 & 概要 */}
-          <div>
+          {/* 大会名 & 概要（都道府県風景ビジュアルヘッダー付き） */}
+          <div className={prefBgUrl ? 'relative overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-700/80 p-3.5 sm:p-5' : ''}>
+            {prefBgUrl && (
+              <>
+                <img
+                  src={prefBgUrl}
+                  alt={`${event.prefecture}の風景`}
+                  className="absolute inset-0 w-full h-full object-cover opacity-35 dark:opacity-30 pointer-events-none select-none"
+                  loading="lazy"
+                />
+                <div className="absolute inset-0 bg-gradient-to-r from-white/92 via-white/80 to-white/55 dark:from-slate-900/92 dark:via-slate-900/82 dark:to-slate-900/60 pointer-events-none" />
+              </>
+            )}
+            <div className="relative z-10">
             <h2 className="text-lg sm:text-2xl font-black text-slate-950 dark:text-white tracking-tight leading-snug">
               {event.title}
             </h2>
@@ -271,6 +324,7 @@ export const EventDetailModal: React.FC<EventDetailModalProps> = ({ event, deals
                   <ExternalLink className="w-3 h-3 text-sky-500/70 group-hover/travel:text-sky-600 shrink-0" />
                 </a>
               )}
+            </div>
             </div>
           </div>
 
@@ -776,6 +830,60 @@ export const EventDetailModal: React.FC<EventDetailModalProps> = ({ event, deals
               })}
             </div>
           </div>
+
+          {/* 類似大会レコメンド（AIベクトル解析） */}
+          {similarEventsList.length > 0 && onSelectEvent && (
+            <div className={`${mobileTab === 'overview' ? 'block' : 'hidden sm:block'} bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700/80 rounded-2xl p-3.5 sm:p-5`}>
+              <div className="flex items-center justify-between gap-2 mb-3">
+                <h3 className="text-sm sm:text-base font-black text-slate-900 dark:text-white flex items-center gap-1.5">
+                  <Sparkles className="w-4 h-4 text-teal-600 dark:text-teal-400 shrink-0" />
+                  <span>この大会に似たおすすめ大会</span>
+                </h3>
+                <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400">
+                  種目・難易度・特徴からAI選出
+                </span>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                {similarEventsList.map(({ item: simEv, score }) => {
+                  const simCat = CATEGORY_LABELS[simEv.category] || {
+                    label: simEv.category,
+                    badgeBg: 'bg-slate-100 text-slate-800 border-slate-300',
+                  };
+                  return (
+                    <button
+                      key={simEv.id}
+                      type="button"
+                      onClick={() => onSelectEvent(simEv)}
+                      className="group text-left p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-teal-500 dark:hover:border-teal-400 transition-all shadow-2xs cursor-pointer flex items-center justify-between gap-2.5"
+                    >
+                      <div className="min-w-0 flex-1">
+                        <div className="flex items-center gap-1.5 mb-1">
+                          <span className={`px-2 py-0.5 rounded-full text-[10px] font-extrabold border shrink-0 ${simCat.badgeBg}`}>
+                            {simCat.label}
+                          </span>
+                          <span className="text-[11px] font-bold text-teal-700 dark:text-teal-300">
+                            {simEv.prefecture}
+                          </span>
+                          <span className="text-[10px] font-mono text-slate-500 dark:text-slate-400">
+                            一致度 {Math.round(score * 100)}%
+                          </span>
+                        </div>
+                        <p className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white line-clamp-1 group-hover:text-teal-700 dark:group-hover:text-teal-300 transition-colors">
+                          {simEv.title}
+                        </p>
+                        <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
+                          {formatEventDateSlash(simEv.date, simEv.end_date)}
+                          {simEv.distance_km > 0 ? ` ・ ${simEv.distance_km}km` : ''}
+                          {simEv.elevation_m > 0 ? ` / ${formatElevationLabel(simEv.elevation_m)}` : ''}
+                        </p>
+                      </div>
+                      <ChevronRight className="w-4 h-4 text-slate-400 group-hover:text-teal-600 group-hover:translate-x-0.5 transition-all shrink-0" />
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          )}
         </div>
       </div>
     </div>

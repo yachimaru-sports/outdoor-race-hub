@@ -936,8 +936,10 @@ export const App: React.FC = () => {
               event={selectedEvent}
               deals={deals}
               gears={gears}
+              allEvents={events}
               isFavorite={favoriteIds.includes(selectedEvent.id)}
               onClose={() => setSelectedEvent(null)}
+              onSelectEvent={(ev) => setSelectedEvent(ev)}
               onOpenCatalog={() => {
                 setSelectedEvent(null);
                 navigateTo('gears');
@@ -1313,8 +1315,10 @@ export const App: React.FC = () => {
           event={selectedEvent}
           deals={deals}
           gears={gears}
+          allEvents={events}
           isFavorite={favoriteIds.includes(selectedEvent.id)}
           onClose={() => setSelectedEvent(null)}
+          onSelectEvent={(ev) => setSelectedEvent(ev)}
           onOpenCatalog={() => {
             setSelectedEvent(null);
             navigateTo('gears');
