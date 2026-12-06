@@ -44,34 +44,44 @@ const OKI_INSET_VIEWBOX: RegionViewBox = { x: 520, y: 568, w: 325, h: 160 };
 const MOBILE_NATIONAL_VIEWBOX: RegionViewBox = { x: -105, y: -8, w: 970, h: 816 };
 
 // 9地方の吹き出し位置（PC版 NATIONAL_VIEWBOX 用・本土ポリゴンとも重なりゼロ）
+type CalloutPointer =
+  | 'down-left'
+  | 'down-right'
+  | 'up-left'
+  | 'up-right'
+  | 'up'
+  | 'down'
+  | 'left'
+  | 'right';
+
 const PC_CALLOUT_LAYOUT: Record<
   MapRegionId,
-  { leftPct: number; topPct: number; pointer: 'down-left' | 'down-right' | 'up-left' | 'up-right' }
+  { leftPct: number; topPct: number; pointer: CalloutPointer }
 > = {
-  hokkaido: { leftPct: 48.0, topPct: 13.5, pointer: 'down-right' },
-  chubu: { leftPct: 37.5, topPct: 32.5, pointer: 'down-right' },
-  tohoku: { leftPct: 80.5, topPct: 38.0, pointer: 'down-left' },
-  kinki: { leftPct: 28.0, topPct: 47.0, pointer: 'down-right' },
-  kanto: { leftPct: 78.5, topPct: 60.0, pointer: 'down-left' },
-  chugoku: { leftPct: 11.5, topPct: 60.5, pointer: 'down-right' },
-  kyushu: { leftPct: 7.6, topPct: 88.5, pointer: 'up-right' },
-  shikoku: { leftPct: 38.5, topPct: 92.2, pointer: 'up-left' },
+  hokkaido: { leftPct: 47.0, topPct: 16.0, pointer: 'right' },
+  tohoku: { leftPct: 77.5, topPct: 41.0, pointer: 'left' },
+  kinki: { leftPct: 36.5, topPct: 56.5, pointer: 'down-right' },
+  chugoku: { leftPct: 19.5, topPct: 60.5, pointer: 'down-right' },
+  kanto: { leftPct: 73.5, topPct: 62.5, pointer: 'left' },
+  chubu: { leftPct: 51.0, topPct: 81.5, pointer: 'up' },
+  kyushu: { leftPct: 8.5, topPct: 88.5, pointer: 'right' },
+  shikoku: { leftPct: 34.5, topPct: 92.2, pointer: 'up-left' },
   okinawa: { leftPct: 84.5, topPct: 92.8, pointer: 'up-left' },
 };
 
 // 9地方の吹き出し位置（スマホ版 MOBILE_NATIONAL_VIEWBOX 用・列島とも海外カードとも重なりゼロ）
 const MOBILE_CALLOUT_LAYOUT: Record<
   MapRegionId,
-  { leftPct: number; topPct: number; pointer: 'down-left' | 'down-right' | 'up-left' | 'up-right' }
+  { leftPct: number; topPct: number; pointer: CalloutPointer }
 > = {
-  hokkaido: { leftPct: 50.0, topPct: 12.0, pointer: 'down-right' },
-  chubu: { leftPct: 36.5, topPct: 32.0, pointer: 'down-right' },
-  tohoku: { leftPct: 82.0, topPct: 38.0, pointer: 'down-left' },
-  kinki: { leftPct: 27.5, topPct: 47.5, pointer: 'down-right' },
-  kanto: { leftPct: 80.5, topPct: 60.0, pointer: 'down-left' },
-  chugoku: { leftPct: 11.0, topPct: 61.5, pointer: 'down-right' },
-  kyushu: { leftPct: 8.8, topPct: 88.5, pointer: 'up-right' },
-  shikoku: { leftPct: 40.0, topPct: 92.2, pointer: 'up-left' },
+  hokkaido: { leftPct: 48.0, topPct: 14.5, pointer: 'right' },
+  tohoku: { leftPct: 79.0, topPct: 41.0, pointer: 'left' },
+  kinki: { leftPct: 37.5, topPct: 56.5, pointer: 'down-right' },
+  chugoku: { leftPct: 18.5, topPct: 61.5, pointer: 'down-right' },
+  kanto: { leftPct: 75.5, topPct: 62.0, pointer: 'left' },
+  chubu: { leftPct: 51.5, topPct: 81.5, pointer: 'up' },
+  kyushu: { leftPct: 9.0, topPct: 87.5, pointer: 'right' },
+  shikoku: { leftPct: 33.5, topPct: 92.2, pointer: 'up-left' },
   okinawa: { leftPct: 84.0, topPct: 92.8, pointer: 'up-left' },
 };
 
@@ -935,15 +945,25 @@ export const JapanDotMap: React.FC<JapanDotMapProps> = ({
               const arrowDepth = isCompact ? 15 : 14;
               const arrowOffset = isCompact ? 28 : 26;
 
+              const arrowCenterY = isCompact ? 8 : 6;
+
               let arrowPoints = '';
               if (layout.pointer === 'down-right') {
                 arrowPoints = `${halfW - arrowOffset},${halfH - 1} ${halfW - arrowOffset + arrowSpan},${halfH - 1} ${halfW - arrowOffset + arrowSpan / 2},${halfH + arrowDepth}`;
               } else if (layout.pointer === 'down-left') {
                 arrowPoints = `${-halfW + arrowOffset - arrowSpan},${halfH - 1} ${-halfW + arrowOffset},${halfH - 1} ${-halfW + arrowOffset - arrowSpan / 2},${halfH + arrowDepth}`;
+              } else if (layout.pointer === 'down') {
+                arrowPoints = `${-arrowSpan / 2},${halfH - 1} ${arrowSpan / 2},${halfH - 1} 0,${halfH + arrowDepth}`;
               } else if (layout.pointer === 'up-right') {
                 arrowPoints = `${halfW - arrowOffset},${-halfH + 1} ${halfW - arrowOffset + arrowSpan},${-halfH + 1} ${halfW - arrowOffset + arrowSpan / 2},${-halfH - arrowDepth}`;
-              } else {
+              } else if (layout.pointer === 'up-left') {
                 arrowPoints = `${-halfW + arrowOffset - arrowSpan},${-halfH + 1} ${-halfW + arrowOffset},${-halfH + 1} ${-halfW + arrowOffset - arrowSpan / 2},${-halfH - arrowDepth}`;
+              } else if (layout.pointer === 'up') {
+                arrowPoints = `${-arrowSpan / 2},${-halfH + 1} ${arrowSpan / 2},${-halfH + 1} 0,${-halfH - arrowDepth}`;
+              } else if (layout.pointer === 'left') {
+                arrowPoints = `${-halfW + 1},${arrowCenterY - arrowSpan / 2} ${-halfW + 1},${arrowCenterY + arrowSpan / 2} ${-halfW - arrowDepth},${arrowCenterY}`;
+              } else if (layout.pointer === 'right') {
+                arrowPoints = `${halfW - 1},${arrowCenterY - arrowSpan / 2} ${halfW - 1},${arrowCenterY + arrowSpan / 2} ${halfW + arrowDepth},${arrowCenterY}`;
               }
 
               return (
