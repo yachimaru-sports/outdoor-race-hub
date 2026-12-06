@@ -262,6 +262,7 @@ jobs:
           MAIL_PASSWORD: ${{ secrets.MAIL_PASSWORD }}
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-cjk
+          python -m playwright install chromium --with-deps || true
           python scripts/generate_x_daily_short.py --out /tmp/x_promo_short.mp4 --meta-out /tmp/x_promo_meta.json || echo "⚠️ ショート動画生成をスキップしました"
           node scripts/post_to_x.mjs --draft-file=/tmp/x_mail_draft.txt --video-meta=/tmp/x_promo_meta.json
           if [ -n "$MAIL_USERNAME" ] && [ -n "$MAIL_PASSWORD" ] && [ -f /tmp/x_mail_draft.txt ]; then
