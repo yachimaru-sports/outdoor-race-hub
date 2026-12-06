@@ -33,6 +33,7 @@ __pycache__/
 # APIキー（手動バッチ用・絶対にコミットしない）
 .env
 
-# ローカル仮想環境・生成動画
+# ローカル仮想環境・生成動画・GPUキャッシュ
 .venv/
 promo_videos/
+.gpu_cache/
