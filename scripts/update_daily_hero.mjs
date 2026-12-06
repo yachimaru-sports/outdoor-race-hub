@@ -27,6 +27,27 @@ import {
 const EVENTS_PATH = 'src/data/events.json';
 const META_PATH = 'src/data/meta.json';
 const OUT_IMG_PATH = path.join('public', 'hero-bg', 'daily-featured.jpg');
+
+const PREF_CODE_MAP = {
+  '北海道': '01', '青森県': '02', '岩手県': '03', '宮城県': '04', '秋田県': '05',
+  '山形県': '06', '福島県': '07', '茨城県': '08', '栃木県': '09', '群馬県': '10',
+  '埼玉県': '11', '千葉県': '12', '東京都': '13', '神奈川県': '14', '新潟県': '15',
+  '富山県': '16', '石川県': '17', '福井県': '18', '山梨県': '19', '長野県': '20',
+  '岐阜県': '21', '静岡県': '22', '愛知県': '23', '三重県': '24', '滋賀県': '25',
+  '京都府': '26', '大阪府': '27', '兵庫県': '28', '奈良県': '29', '和歌山県': '30',
+  '鳥取県': '31', '島根県': '32', '岡山県': '33', '広島県': '34', '山口県': '35',
+  '徳島県': '36', '香川県': '37', '愛媛県': '38', '高知県': '39', '福岡県': '40',
+  '佐賀県': '41', '長崎県': '42', '熊本県': '43', '大分県': '44', '宮崎県': '45',
+  '鹿児島県': '46', '沖縄県': '47',
+};
+
+function resolvePrefBgImage(prefecture) {
+  const code = PREF_CODE_MAP[prefecture || ''];
+  if (!code) return null;
+  const rel = `hero-bg/prefectures/${code}.webp`;
+  const abs = path.join(process.cwd(), 'public', rel);
+  return fs.existsSync(abs) ? rel : null;
+}
 const UA = 'OutdoorRaceHub/2.0 (https://yachimaru-sports.github.io/outdoor-race-hub/)';
 
 // 許可するフリーライセンス（NC/ND/Fair use/Copyright はすべて拒否）
@@ -648,81 +669,41 @@ async function main() {
 
   console.log(`🛡️ 本日の背景更新を開始 (${dateStr} JST / mode: ${isDryRun ? 'DRY-RUN' : '本番'} / 履歴: ${recentHistory.length}件)`);
 
-  for (const target of candidateEvents) {
-    if (!canCallGemini()) break;
-    const { placeLabel, queries } = await extractScenicPlaces(target);
-    console.log(`🏔️ 候補大会: ${target.title} (${target.prefecture} / ${target.date})`);
-    console.log(`   変換景勝地: 「${placeLabel}」 / 検索クエリ: ${queries.join(' | ')}`);
+  // 生成済み47都道府県オリジナル風景を最優先で毎日入れ替え表示（APIエラー・コストゼロ）
+  const primaryTarget =
+    candidateEvents.find((ev) => {
+      const img = resolvePrefBgImage(ev.prefecture);
+      return img && img !== lastImage;
+    }) || candidateEvents[0];
 
-    const candidates = await collectSafeCandidates(queries, target.prefecture);
-    console.log(`   ライセンス＆メタデータ通過候補数: ${candidates.length}件`);
+  const prefImg = resolvePrefBgImage(primaryTarget.prefecture);
+  if (prefImg) {
+    const prefEntry = {
+      date: dateStr,
+      event_id: primaryTarget.id,
+      event_title: primaryTarget.title,
+      event_date: primaryTarget.date,
+      place_label: `${primaryTarget.prefecture}（オリジナル風景）`,
+      image: prefImg,
+      source_type: 'curated_local',
+      license: 'Original',
+      author: 'OUTDOOR RACE HUB',
+      source_url: '',
+      ai_verified: true,
+      ai_reason: 'ローカルGPU生成済みの47都道府県オリジナル自然風景を使用',
+      updated_at: new Date().toISOString(),
+    };
 
-    for (const cand of candidates.slice(0, 4)) {
-      if (!canCallGemini()) break;
-      if (cand.sourceUrl && recentSourceUrls.has(cand.sourceUrl)) {
-        console.log(`   ⏭️ 直近14日以内に使用済み画像のためスキップ: ${cand.title}`);
-        continue;
-      }
-      try {
-        const imgRes = await fetch(cand.saveUrl, { headers: { 'User-Agent': UA }, signal: AbortSignal.timeout(15000) });
-        if (!imgRes.ok) {
-          console.log(`   ⏭️ 取得失敗 (${imgRes.status}): ${cand.title}`);
-          continue;
-        }
-        const buf = Buffer.from(await imgRes.arrayBuffer());
-        // JPEGマジックバイト (FF D8) および最低サイズ・上限サイズ確認
-        if (buf.length < 15000 || buf.length > 8 * 1024 * 1024 || buf[0] !== 0xff || buf[1] !== 0xd8) {
-          console.log(`   ⏭️ JPEG形式/サイズ不正 (${Math.round(buf.length / 1024)}KB): ${cand.title}`);
-          continue;
-        }
-
-        const review = await verifyImageWithGeminiVision(buf, 'image/jpeg', {
-          prefecture: target.prefecture,
-          placeLabel,
-          eventTitle: target.title,
-          fileName: cand.title,
-        });
-
-        if (!review.ok) {
-          console.log(`   🚫 AI審査不合格 [${cand.license}]: ${cand.title} -> ${review.reason}`);
-          continue;
-        }
-
-        console.log(`   ✅ AI審査合格 (${review.score}/10, ${review.model}) [${cand.license}]: ${cand.title} -> ${review.reason}`);
-        const newEntry = {
-          date: dateStr,
-          event_id: target.id,
-          event_title: target.title,
-          event_date: target.date,
-          place_label: `${target.prefecture}・${placeLabel}`,
-          image: 'hero-bg/daily-featured.jpg',
-          source_type: 'wikimedia_commons',
-          license: cand.license,
-          author: cand.author,
-          source_url: cand.sourceUrl,
-          ai_verified: true,
-          ai_reason: review.reason,
-          updated_at: new Date().toISOString(),
-        };
-
-        if (isDryRun) {
-          console.log('🧪 --dry-run のためファイル保存をスキップしました。採用予定メタ:', JSON.stringify(newEntry, null, 2));
-        } else {
-          fs.mkdirSync(path.dirname(OUT_IMG_PATH), { recursive: true });
-          fs.writeFileSync(OUT_IMG_PATH, buf);
-          saveMetaDailyHero(newEntry, recentHistory);
-          console.log(`🎉 本日の開催地風景を更新しました: ${OUT_IMG_PATH} (${Math.round(buf.length / 1024)} KB)`);
-          console.log(`   出典: ${cand.author} / ${cand.license} (${cand.sourceUrl})`);
-        }
-        return;
-      } catch (e) {
-        console.log(`   ⏭️ 候補処理例外: ${cand.title} -> ${e.message}`);
-      }
+    if (isDryRun) {
+      console.log('🧪 --dry-run 47都道府県背景結果:', JSON.stringify(prefEntry, null, 2));
+    } else {
+      saveMetaDailyHero(prefEntry, recentHistory);
+      console.log(`🎉 本日の背景を47都道府県オリジナル風景へ更新しました: ${prefImg} (${primaryTarget.prefecture} / ${primaryTarget.title})`);
     }
+    return;
   }
 
-  // 全候補でAI審査通過画像を得られなかった場合は、前日画像を残さず安全な自前ギャラリーへ切り替え
-  const primaryTarget = candidateEvents[0];
+  // 都道府県背景がない場合（海外大会等）は従来の安全な自前ギャラリーへフォールバック
   const fb = pickSafeLocalFallback(primaryTarget, month, lastImage);
   const fallbackEntry = {
     date: dateStr,

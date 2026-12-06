@@ -20,19 +20,27 @@
   },
   "daily_hero": {
     "date": "2026-12-07",
-    "event_id": "mt-fuji-marathon-2026",
-    "event_title": "第15回 富士山マラソン 2026（山梨・富士河口湖町 フルマラソン）",
-    "event_date": "2026-12-13",
-    "place_label": "山梨県（冬の朝焼けと雪山稜線（冬））",
-    "image": "hero-bg/winter-trail.webp",
+    "event_id": "spoen-cycle-107415",
+    "event_title": "湘南大磯小田原漁港と小田原城めぐり70kmポタリング",
+    "event_date": "2026-12-09",
+    "place_label": "神奈川県（オリジナル風景）",
+    "image": "hero-bg/prefectures/14.webp",
     "source_type": "curated_local",
     "license": "Original",
     "author": "OUTDOOR RACE HUB",
     "source_url": "",
     "ai_verified": true,
-    "ai_reason": "事前審査済みの安全な自前自然ギャラリーを使用",
-    "updated_at": "2026-12-06T23:36:08.355Z",
+    "ai_reason": "ローカルGPU生成済みの47都道府県オリジナル自然風景を使用",
+    "updated_at": "2026-12-06T23:46:20.509Z",
     "recent_history": [
+      {
+        "date": "2026-12-07",
+        "event_id": "spoen-cycle-107415",
+        "place_label": "神奈川県（オリジナル風景）",
+        "prefecture": "神奈川県",
+        "source_url": "",
+        "image": "hero-bg/prefectures/14.webp"
+      },
       {
         "date": "2026-12-07",
         "event_id": "mt-fuji-marathon-2026",
@@ -135,14 +143,6 @@
         "place_label": "山梨県・身延山",
         "prefecture": "山梨県",
         "source_url": "https://commons.wikimedia.org/wiki/File:Lake_Kawaguchiko_Sakura_Mount_Fuji_3.JPG",
-        "image": "hero-bg/daily-featured.jpg"
-      },
-      {
-        "date": "2026-11-28",
-        "event_id": "trjp-jinbagatayama-eco-trail-2026",
-        "place_label": "長野県・陣馬形山",
-        "prefecture": "長野県",
-        "source_url": "https://commons.wikimedia.org/wiki/File:Mt.Utsugidake_12.jpg",
         "image": "hero-bg/daily-featured.jpg"
       }
     ]
