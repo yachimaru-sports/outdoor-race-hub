@@ -707,16 +707,21 @@ export const App: React.FC = () => {
         // キーワード検索
         if (filters.searchKeyword.trim()) {
           const kw = filters.searchKeyword.toLowerCase().trim();
-          const matchTitle = event.title.toLowerCase().includes(kw);
-          const matchPref = event.prefecture.toLowerCase().includes(kw);
-          const matchRegion = event.region.toLowerCase().includes(kw);
+          const matchTitle = (event.title || '').toLowerCase().includes(kw);
+          const matchPref = (event.prefecture || '').toLowerCase().includes(kw);
+          const matchRegion = (event.region || '').toLowerCase().includes(kw);
           const matchSub = event.subCategory ? event.subCategory.toLowerCase().includes(kw) : false;
           const matchVenue = event.venue?.name ? event.venue.name.toLowerCase().includes(kw) : false;
-          const matchId = event.id.toLowerCase().includes(kw);
-          const matchElements = event.elements
-            ? event.elements.some((el) => el.toLowerCase().includes(kw))
+          const matchId = (event.id || '').toLowerCase().includes(kw);
+          const matchElements = Array.isArray(event.elements)
+            ? event.elements.some((el) => typeof el === 'string' && el.toLowerCase().includes(kw))
             : false;
-          const matchGear = event.mandatory_gear.some((g) => g.name.toLowerCase().includes(kw));
+          const matchGear = Array.isArray(event.mandatory_gear)
+            ? event.mandatory_gear.some((g) => {
+                const gName = typeof g === 'string' ? g : g?.name;
+                return typeof gName === 'string' && gName.toLowerCase().includes(kw);
+              })
+            : false;
           if (!matchTitle && !matchPref && !matchRegion && !matchSub && !matchVenue && !matchId && !matchElements && !matchGear) {
             return false;
           }
