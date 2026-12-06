@@ -69,8 +69,8 @@ const PC_CALLOUT_LAYOUT: Record<MapRegionId, CalloutConfig> = {
   chugoku: { leftPct: 14.5, topPct: 54.0 },
   kanto: { leftPct: 79.0, topPct: 62.0 },
   kyushu: { leftPct: 5.5, topPct: 86.0 },
-  chubu: { leftPct: 48.0, topPct: 87.5 },
-  shikoku: { leftPct: 30.0, topPct: 91.5 },
+  chubu: { leftPct: 52.0, topPct: 85.5 },
+  shikoku: { leftPct: 36.5, topPct: 91.8 },
   okinawa: { leftPct: 84.5, topPct: 92.2 },
 };
 
@@ -82,8 +82,8 @@ const MOBILE_CALLOUT_LAYOUT: Record<MapRegionId, CalloutConfig> = {
   chugoku: { leftPct: 14.5, topPct: 54.0 },
   kanto: { leftPct: 80.0, topPct: 62.0 },
   kyushu: { leftPct: 7.5, topPct: 86.0 },
-  chubu: { leftPct: 50.5, topPct: 87.5 },
-  shikoku: { leftPct: 31.0, topPct: 91.5 },
+  chubu: { leftPct: 53.5, topPct: 82.5 },
+  shikoku: { leftPct: 37.8, topPct: 92.0 },
   okinawa: { leftPct: 84.0, topPct: 92.2 },
 };
 
@@ -729,7 +729,7 @@ export const JapanDotMap: React.FC<JapanDotMapProps> = ({
           {/* 沖縄インセット区切り線（全国ビュー＆沖縄ズーム関連時） */}
           {showOkinawaInset && (
             <path
-              d="M 475 735 L 525 568 L 860 568"
+              d="M 508 735 L 540 568 L 860 568"
               fill="none"
               stroke="currentColor"
               className="text-slate-300 dark:text-slate-700 transition-opacity duration-300"
