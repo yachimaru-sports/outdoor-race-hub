@@ -7772,5 +7772,313 @@
     "updated_at": "2026-11-22",
     "archived_at": "2026-12-05",
     "archive_reason": "開催日不一致・公式確認不可のため一時退避"
+  },
+  {
+    "id": "toretore-tomisu-2026",
+    "category": "adventure",
+    "subCategory": "アドベンチャーゲーム",
+    "elements": [
+      "読図",
+      "MTB",
+      "トレック",
+      "オリエンテーリング"
+    ],
+    "title": "富栖ミニアドベンチャーゲーム2026",
+    "date": "2026-12-05",
+    "month": 12,
+    "region": "近畿",
+    "prefecture": "兵庫県",
+    "distance_km": 32,
+    "elevation_m": 980,
+    "entry_status": "closed",
+    "entry_start_date": "2026-09-25",
+    "entry_deadline": "2026-11-24",
+    "entry_fee": "9,200円",
+    "links": {
+      "official": "http://toretore.web.fc2.com/tomisu/2026/TMAG2026.htm",
+      "entry": "http://toretore.web.fc2.com/tomisu/2026/TMAG2026.htm",
+      "review": null,
+      "sns": null,
+      "verified": true,
+      "verified_at": "2026-12-05"
+    },
+    "mandatory_gear": [
+      {
+        "name": "マウンテンバイク（MTB）＆JCF公認ヘルメット",
+        "category": "ギア"
+      },
+      {
+        "name": "シルバコンパス（方位磁石",
+        "category": "ナビゲーション"
+      },
+      {
+        "name": "プレート式）",
+        "category": "ギア"
+      },
+      {
+        "name": "国土地理院2万5千分の1地図用防水マップケース",
+        "category": "補給"
+      },
+      {
+        "name": "MTBパンク修理キット＆携帯マルチツール",
+        "category": "ギア"
+      },
+      {
+        "name": "ファーストエイドキット＆エマージェンシーシート",
+        "category": "エイド"
+      },
+      {
+        "name": "行動食・水分1.5L以上",
+        "category": "補給"
+      }
+    ],
+    "venue": {
+      "name": "富栖の里（兵庫県姫路市安富町皆河50-54）",
+      "mapQuery": "兵庫県姫路市安富町 富栖の里",
+      "lat": 34.9964,
+      "lng": 134.5978,
+      "coordPrecision": "exact"
+    },
+    "source": {
+      "portalName": "とれとれバイク"
+    },
+    "date_verified_at": "2026-12-05",
+    "updated_at": "2026-11-25",
+    "archived_at": "2026-12-06"
+  },
+  {
+    "id": "trjp-yoro-mountains-trail-2026",
+    "category": "trail",
+    "subCategory": "トレイルランニング",
+    "elements": [
+      "トレック"
+    ],
+    "title": "養老山地トレイルランニングレース 2026（岐阜県）",
+    "date": "2026-12-05",
+    "month": 12,
+    "region": "東海",
+    "prefecture": "岐阜県",
+    "distance_km": 41,
+    "elevation_m": 2100,
+    "entry_fee": "公式サイト参照",
+    "entry_status": "closed",
+    "entry_start_date": "2026-09-27",
+    "entry_deadline": "2026-11-09",
+    "links": {
+      "official": "https://www.nature-scene.net/yoro/about/",
+      "entry": null,
+      "review": null,
+      "sns": null,
+      "verified": true,
+      "verified_at": "2026-12-05"
+    },
+    "mandatory_gear": [
+      {
+        "name": "トレイルランニングシューズ・ザック",
+        "category": "ギア"
+      },
+      {
+        "name": "レインジャケット（防風・防水シェル）",
+        "category": "ウェア"
+      },
+      {
+        "name": "水分・行動食・マイカップ",
+        "category": "補給"
+      },
+      {
+        "name": "ファーストエイドキット・携帯電話・保険証",
+        "category": "エイド"
+      }
+    ],
+    "venue": {
+      "name": "養老公園",
+      "mapQuery": "岐阜県 養老公園",
+      "lat": 35.30842,
+      "lng": 136.56142,
+      "coordPrecision": "exact"
+    },
+    "source": {
+      "portalName": "トレイルランナー.JP",
+      "portalUrl": "https://trailrunner.jp/race-detail-yoro-mountains-trail.html"
+    },
+    "added_at": "2026-11-16",
+    "updated_at": "2026-11-16",
+    "date_verified_at": "2026-12-05",
+    "archived_at": "2026-12-06"
+  },
+  {
+    "id": "trjp-mashiko-trail-2026",
+    "category": "trail",
+    "subCategory": "トレイルランニング",
+    "elements": [
+      "トレック"
+    ],
+    "title": "トレラン益子 2026（栃木県）",
+    "date": "2026-12-05",
+    "month": 12,
+    "region": "関東",
+    "prefecture": "栃木県",
+    "distance_km": 17,
+    "elevation_m": 0,
+    "entry_fee": "公式サイト参照",
+    "entry_status": "closed",
+    "entry_start_date": "2026-10-01",
+    "entry_deadline": "2026-11-07",
+    "links": {
+      "official": "https://universal-field.com/event/mashiko-trail/",
+      "entry": "https://universal-field.com/event/mashiko-trail/entry/",
+      "review": null,
+      "sns": null,
+      "verified": true,
+      "verified_at": "2026-12-05"
+    },
+    "mandatory_gear": [
+      {
+        "name": "トレイルランニングシューズ・ザック",
+        "category": "ギア"
+      },
+      {
+        "name": "レインジャケット（防風・防水シェル）",
+        "category": "ウェア"
+      },
+      {
+        "name": "水分・行動食・マイカップ",
+        "category": "補給"
+      },
+      {
+        "name": "ファーストエイドキット・携帯電話・保険証",
+        "category": "エイド"
+      }
+    ],
+    "venue": {
+      "name": "尾羽の里交遊館",
+      "mapQuery": "栃木県 尾羽の里交遊館",
+      "lat": 36.5657,
+      "lng": 139.8836,
+      "coordPrecision": "prefecture"
+    },
+    "source": {
+      "portalName": "トレイルランナー.JP",
+      "portalUrl": "https://trailrunner.jp/race-detail-mashiko-trail.html"
+    },
+    "added_at": "2026-11-16",
+    "updated_at": "2026-11-16",
+    "date_verified_at": "2026-12-04",
+    "archived_at": "2026-12-06"
+  },
+  {
+    "id": "spoen-cycle-107290",
+    "category": "cycling",
+    "subCategory": "ロングライド (50km以上)",
+    "elements": [
+      "ロングライド"
+    ],
+    "title": "イナシキライド・フォトサイクリングvol.3",
+    "date": "2026-12-05",
+    "month": 12,
+    "region": "関東",
+    "prefecture": "茨城県",
+    "distance_km": 80,
+    "elevation_m": 0,
+    "entry_status": "closed",
+    "entry_start_date": "2026-09-28",
+    "entry_deadline": "2026-11-30",
+    "entry_fee": "詳細はエントリーページを確認",
+    "links": {
+      "official": "https://www.sportsentry.ne.jp/event/t/107290",
+      "entry": "https://www.sportsentry.ne.jp/event/t/107290",
+      "review": null,
+      "sns": null,
+      "verified": true,
+      "verified_at": "2026-12-05"
+    },
+    "mandatory_gear": [
+      {
+        "name": "JCF公認ヘルメット＆グローブ",
+        "category": "ギア"
+      },
+      {
+        "name": "前後ライト（フロント・テール）・リフレクター",
+        "category": "ライト"
+      },
+      {
+        "name": "携帯工具・パンク修理キット・ボトル",
+        "category": "ギア"
+      },
+      {
+        "name": "防寒ウインドブレーカー・レインウェア",
+        "category": "ウェア"
+      }
+    ],
+    "venue": {
+      "name": "茨城県 和田公園芝生広場（茨城県稲敷市浮島5020-2）",
+      "address": "茨城県",
+      "mapQuery": "茨城県 イナシキライド・フォトサイクリングvol.3",
+      "lat": 35.9742,
+      "lng": 140.44835,
+      "coordPrecision": "exact"
+    },
+    "source": {
+      "portalName": "スポエンCYCLE",
+      "portalUrl": "https://cycle.spoen.jp/"
+    },
+    "added_at": "2026-11-20",
+    "date_verified_at": "2026-12-03",
+    "updated_at": "2026-12-01",
+    "archived_at": "2026-12-06"
+  },
+  {
+    "id": "arjs-2027-r3-choshu",
+    "category": "adventure",
+    "subCategory": "ARJS（アドベンチャーレース ジャパンシリーズ）",
+    "elements": [
+      "ARJS",
+      "アドベンチャー",
+      "読図",
+      "パドル",
+      "シーカヤック",
+      "トレック",
+      "夜間"
+    ],
+    "title": "ARJS 2027 第3戦 長州大会",
+    "date": "2027-09-18",
+    "end_date": "2027-09-19",
+    "month": 9,
+    "region": "中国",
+    "prefecture": "山口県",
+    "distance_km": 0,
+    "elevation_m": 0,
+    "entry_status": "closed",
+    "entry_start_date": "未定",
+    "entry_deadline": "未定",
+    "entry_fee": "未定",
+    "links": {
+      "official": "https://www.adventurerace.jp/",
+      "entry": null,
+      "review": null,
+      "sns": "https://www.facebook.com/arjs.adventurerace",
+      "verified": true,
+      "verified_at": "2026-12-05",
+      "official_stale": true
+    },
+    "mandatory_gear": [
+      {
+        "name": "未定（公式要項発表待ち・地図/コンパス・レインウェア・パドル装備等想定）",
+        "category": "ギア"
+      }
+    ],
+    "venue": {
+      "name": "山口県長州エリア（詳細会場未定）",
+      "mapQuery": "山口県下関市 唐戸市場",
+      "lat": 34.37056,
+      "lng": 131.18262,
+      "coordPrecision": "exact"
+    },
+    "source": {
+      "portalName": "ARJS公式"
+    },
+    "updated_at": "2026-11-22",
+    "archived_at": "2026-12-06",
+    "archive_reason": "開催日不一致・公式確認不可のため一時退避"
   }
 ]

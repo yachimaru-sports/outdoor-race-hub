@@ -4,15 +4,15 @@
   "hardMaxYen": 1500,
   "dailyRequestLimit": 40,
   "usdToJpy": 158.3,
-  "totalRequests": 132,
-  "freeRequests": 12,
-  "paidRequests": 120,
-  "totalGroundedRequests": 120,
-  "totalInputTokens": 39080,
-  "totalOutputTokens": 25354,
+  "totalRequests": 177,
+  "freeRequests": 17,
+  "paidRequests": 160,
+  "totalGroundedRequests": 160,
+  "totalInputTokens": 51436,
+  "totalOutputTokens": 32037,
   "totalThinkingTokens": 0,
-  "estimatedCostYen": 16.4998,
-  "estimatedWorstCaseYen": 282.4438,
+  "estimatedCostYen": 20.9768,
+  "estimatedWorstCaseYen": 375.5688,
   "dailyRequests": {
     "2026-12-03": {
       "requests": 43,
@@ -40,18 +40,27 @@
       "inputTokens": 14919,
       "outputTokens": 7776,
       "costYen": 5.2023
+    },
+    "2026-12-06": {
+      "requests": 45,
+      "freeRequests": 5,
+      "paidRequests": 40,
+      "grounded": 40,
+      "inputTokens": 12356,
+      "outputTokens": 6683,
+      "costYen": 4.477
     }
   },
   "byPurpose": {
     "gear_price_check": {
-      "requests": 41,
+      "requests": 56,
       "freeRequests": 0,
-      "paidRequests": 41,
-      "grounded": 41,
-      "inputTokens": 6273,
-      "outputTokens": 1302,
+      "paidRequests": 56,
+      "grounded": 56,
+      "inputTokens": 8599,
+      "outputTokens": 1761,
       "thinkingTokens": 0,
-      "costYen": 1.5174
+      "costYen": 2.0659
     },
     "gear_url_search": {
       "requests": 1,
@@ -64,45 +73,45 @@
       "costYen": 0.0262
     },
     "gear_deal_discovery": {
-      "requests": 12,
+      "requests": 18,
       "freeRequests": 0,
-      "paidRequests": 12,
-      "grounded": 12,
-      "inputTokens": 2482,
-      "outputTokens": 2941,
+      "paidRequests": 18,
+      "grounded": 18,
+      "inputTokens": 3718,
+      "outputTokens": 3840,
       "thinkingTokens": 0,
-      "costYen": 2.0407
+      "costYen": 2.7211
     },
     "search": {
-      "requests": 66,
+      "requests": 85,
       "freeRequests": 0,
-      "paidRequests": 66,
-      "grounded": 66,
-      "inputTokens": 18891,
-      "outputTokens": 17979,
+      "paidRequests": 85,
+      "grounded": 85,
+      "inputTokens": 23074,
+      "outputTokens": 22614,
       "thinkingTokens": 0,
-      "costYen": 12.9155
+      "costYen": 16.1636
     },
     "deal_comment": {
-      "requests": 6,
-      "freeRequests": 6,
+      "requests": 7,
+      "freeRequests": 7,
       "paidRequests": 0,
       "grounded": 0,
-      "inputTokens": 5999,
-      "outputTokens": 2756,
+      "inputTokens": 7039,
+      "outputTokens": 3198,
       "thinkingTokens": 0,
       "costYen": 0
     },
     "daily_hero": {
-      "requests": 6,
-      "freeRequests": 6,
+      "requests": 10,
+      "freeRequests": 10,
       "paidRequests": 0,
       "grounded": 0,
-      "inputTokens": 5364,
-      "outputTokens": 346,
+      "inputTokens": 8935,
+      "outputTokens": 594,
       "thinkingTokens": 0,
       "costYen": 0
     }
   },
-  "lastUpdatedAt": "2026-12-05T11:58:25+09:00"
+  "lastUpdatedAt": "2026-12-06T11:06:04+09:00"
 }
