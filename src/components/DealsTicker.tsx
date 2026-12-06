@@ -383,12 +383,12 @@ export const DealsTicker: React.FC<DealsTickerProps> = ({
                   {isPcView ? (
                     <>
                       <Smartphone className="w-3 h-3 text-teal-400 shrink-0" />
-                      <span>スマホ版</span>
+                      <span>スマホ</span>
                     </>
                   ) : (
                     <>
                       <Monitor className="w-3 h-3 text-amber-400 shrink-0" />
-                      <span>PC版</span>
+                      <span>PC</span>
                     </>
                   )}
                 </button>
@@ -397,12 +397,12 @@ export const DealsTicker: React.FC<DealsTickerProps> = ({
               {onOpenGuide && (
                 <button
                   onClick={onOpenGuide}
-                  className="inline-flex items-center gap-0.5 px-2 py-1 rounded-lg border border-sky-400/80 bg-sky-500/25 hover:bg-sky-500/40 text-sky-100 text-[10px] font-black transition-colors cursor-pointer whitespace-nowrap shadow-xs"
+                  className="inline-flex items-center gap-0.5 px-1.5 py-1 rounded-lg border border-sky-400/80 bg-sky-500/25 hover:bg-sky-500/40 text-sky-100 text-[10px] font-black transition-colors cursor-pointer whitespace-nowrap shadow-xs"
                   aria-label="使い方マニュアルを開く"
                   title="使い方マニュアルを開く"
                 >
                   <HelpCircle className="w-3.5 h-3.5 shrink-0" />
-                  <span>マニュアル</span>
+                  <span className="hidden sm:inline">マニュアル</span>
                 </button>
               )}
               {onToggleTheme && (
@@ -548,12 +548,12 @@ export const DealsTicker: React.FC<DealsTickerProps> = ({
                   {isPcView ? (
                     <>
                       <Smartphone className="w-3 h-3 text-teal-400 shrink-0" />
-                      <span>スマホ版</span>
+                      <span>スマホ</span>
                     </>
                   ) : (
                     <>
                       <Monitor className="w-3 h-3 text-amber-400 shrink-0" />
-                      <span>PC版</span>
+                      <span>PC</span>
                     </>
                   )}
                 </button>

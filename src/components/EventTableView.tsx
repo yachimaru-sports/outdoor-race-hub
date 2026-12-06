@@ -472,7 +472,7 @@ export const EventTableView: React.FC<EventTableViewProps> = ({
                         </div>
                       ) : (
                         <div className="text-xs text-slate-400 font-bold mt-0.5">
-                          {event.distance_km > 0 ? '平坦' : '-'}
+                          -
                         </div>
                       )}
                     </td>
