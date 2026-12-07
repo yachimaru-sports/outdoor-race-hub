@@ -181,3 +181,48 @@ export function getRankMeta(rank: number, explicitRole?: string): {
     roleLabel: explicitRole || '編集部セレクト',
   };
 }
+
+export const SPORT_DISPLAY_ORDER = ['marathon', 'trail', 'cycling', 'adventure'] as const;
+export type SportKey = (typeof SPORT_DISPLAY_ORDER)[number];
+
+export const SPORT_LABELS: Record<SportKey, string> = {
+  marathon: 'マラソン',
+  trail: 'トレラン',
+  cycling: 'サイクル',
+  adventure: 'アドベンチャー',
+};
+
+/**
+ * 小分類（gearType）の自然な表示順序（足元 → ウェア → 収納 → 装備 → 補給）
+ */
+export const GEAR_TYPE_ORDER: string[] = [
+  'ランニングシューズ',
+  'トレランシューズ',
+  'ランニングソックス',
+  'ランニングシャツ',
+  'ランニングパンツ',
+  'ランニングウェア',
+  'サポートタイツ',
+  'アンダーウェア',
+  'レインウェア',
+  'レインパンツ',
+  'トレランザック',
+  'ウエストポーチ',
+  'ゼッケンボタン・ベルト',
+  '防水スタッフバッグ',
+  'ヘッドライト',
+  'トレッキングポール',
+  'サイクル用品',
+  '読図・コンパス・マップ',
+  'エマージェンシー・救急',
+  '補給食・エナジージェル',
+];
+
+export function compareGearTypes(a: string, b: string): number {
+  const ia = GEAR_TYPE_ORDER.indexOf(a);
+  const ib = GEAR_TYPE_ORDER.indexOf(b);
+  if (ia !== -1 && ib !== -1) return ia - ib;
+  if (ia !== -1) return -1;
+  if (ib !== -1) return 1;
+  return a.localeCompare(b, 'ja');
+}
