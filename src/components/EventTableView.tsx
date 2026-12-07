@@ -1,4 +1,3 @@
-import { handleImageError } from '../utils/imageFallback';
 import React, { useState } from 'react';
 import { RaceEvent, DealItem, GearItem, SortOption } from '../types';
 import { matchMandatoryGear } from '../utils/gearMatcher';
@@ -11,7 +10,6 @@ import {
   getGoogleMapsUrl,
   getTravelRouteHubUrl,
   openOrSyncTravelRouteHub,
-  formatPrice,
   formatEntryFee,
   formatTableDateRange,
   formatEventDateRange,
@@ -39,7 +37,6 @@ import {
   ExternalLink,
   CheckSquare,
   Square,
-  Sparkles,
   X,
   ArrowUpDown,
 } from 'lucide-react';
@@ -57,7 +54,6 @@ interface EventTableViewProps {
 
 export const EventTableView: React.FC<EventTableViewProps> = ({
   events,
-  deals = [],
   gears = [],
   favoriteIds,
   sortBy,
@@ -219,19 +215,17 @@ export const EventTableView: React.FC<EventTableViewProps> = ({
                 : status.badge;
               const statusDotClass = isAwaitingRace ? 'bg-sky-500 animate-pulse' : status.dot;
 
-              const totalGearCount = event.mandatory_gear?.length || 0;
-              const checkedGearCount = getGearProgress(event);
+              const uniqueMandatoryGears = Array.from(
+                new Map((event.mandatory_gear || []).map((g) => [g.name, g])).values()
+              );
+              const totalGearCount = uniqueMandatoryGears.length;
+              const checkedGearCount = getGearProgress({ ...event, mandatory_gear: uniqueMandatoryGears });
               const canEntry = !!event.links.entry && event.entry_status !== 'closed' && !isPastRace;
               const isClosingSoon = event.entry_status === 'closing_soon';
               const isOpen = event.entry_status === 'open';
               const isGearExpanded = expandedGearEventId === event.id;
               const dateInfo = formatTableDateRange(event.date, event.end_date);
               const fullDateTooltip = formatEventDateRange(event.date, event.end_date, true);
-
-              // この大会に関連する特価ギア
-              const eventGearCats = new Set((event.mandatory_gear || []).map((g) => g.category));
-              const matchedDeals = deals.filter((d) => eventGearCats.has(d.category));
-              const displayDeals = matchedDeals.length > 0 ? matchedDeals.slice(0, 3) : deals.slice(0, 3);
 
               return (
                 <React.Fragment key={event.id}>
@@ -557,9 +551,9 @@ export const EventTableView: React.FC<EventTableViewProps> = ({
                             </div>
                           </div>
 
-                          {/* 必携品アイテムリスト ＆ 楽天購入ボタン */}
+                          {/* 必携品アイテムリスト ＆ 定番・特価リンク */}
                           <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
-                            {event.mandatory_gear.map((gear) => {
+                            {uniqueMandatoryGears.map((gear) => {
                               const isChecked = !!(checkedGears[event.id] || {})[gear.name];
                               const matchedGear = matchMandatoryGear(gear.name, event.category, gears);
 
@@ -620,82 +614,6 @@ export const EventTableView: React.FC<EventTableViewProps> = ({
                               );
                             })}
                           </div>
-
-                          {/* 楽天市場 特価セールギアの連動レコメンド（deals.json） */}
-                          {displayDeals.length > 0 && (
-                            <div className="mt-3 pt-3 border-t border-slate-200 dark:border-slate-800">
-                              <div className="flex items-center justify-between mb-2">
-                                <div className="flex items-center gap-1.5 text-xs font-black text-slate-900 dark:text-white">
-                                  <Sparkles className="w-4 h-4 text-amber-500" />
-                                  <span>この大会におすすめの楽天市場 特価セールギア（15%〜53%OFF）</span>
-                                </div>
-                                <span className="text-[10px] font-extrabold text-red-600 dark:text-red-400">
-                                  🔥 特価厳選
-                                </span>
-                              </div>
-
-                              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-                                {displayDeals.map((deal) => {
-                                  const savedYen = deal.original_price - deal.price;
-                                  const isNew = Boolean(
-                                    deal.registered_at &&
-                                      Date.now() - new Date(deal.registered_at).getTime() <= 48 * 60 * 60 * 1000
-                                  );
-                                  return (
-                                    <a
-                                      key={deal.id}
-                                      href={deal.affiliate_url}
-                                      target="_blank"
-                                      rel="noopener noreferrer"
-                                      className="flex gap-2.5 p-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-250 dark:border-slate-700 hover:border-amber-500 dark:hover:border-amber-400 transition-all shadow-2xs group relative"
-                                    >
-                                      <div className="relative shrink-0">
-                                        <img
-                                          src={deal.image_url}
-                                          alt={deal.title}
-                                          onError={(e) => handleImageError(e, deal.category)}
-                                          className="w-14 h-14 object-cover rounded-lg bg-slate-100 dark:bg-slate-900 shrink-0 border border-slate-200 dark:border-slate-700"
-                                        />
-                                        {isNew && (
-                                          <span className="absolute -top-1.5 -left-1.5 bg-emerald-600 text-white font-black text-[9px] px-1 py-0.2 rounded shadow leading-none border border-white">
-                                            NEW
-                                          </span>
-                                        )}
-                                      </div>
-                                      <div className="min-w-0 flex-1 flex flex-col justify-between">
-                                        <div>
-                                          <div className="flex items-center gap-1">
-                                            {isNew && (
-                                              <span className="text-[9px] font-black px-1.5 py-0.2 rounded bg-emerald-600 text-white leading-none">
-                                                🆕 新規
-                                              </span>
-                                            )}
-                                            <span className="text-[10px] font-black px-1.5 py-0.2 rounded bg-red-600 text-white">
-                                              {deal.discount_rate}%OFF
-                                            </span>
-                                            <span className="text-[10px] font-bold text-amber-600 dark:text-amber-400">
-                                              (¥{savedYen.toLocaleString()}引)
-                                            </span>
-                                          </div>
-                                          <p className="text-xs font-bold text-slate-800 dark:text-slate-200 line-clamp-1 group-hover:text-teal-700 dark:group-hover:text-teal-300 mt-0.5">
-                                            {deal.title}
-                                          </p>
-                                        </div>
-                                        <div className="flex items-center justify-between text-xs mt-1">
-                                          <span className="font-mono font-black text-amber-800 dark:text-amber-300">
-                                            {formatPrice(deal.price)}
-                                          </span>
-                                          <span className="text-[10px] text-teal-700 dark:text-teal-400 font-extrabold flex items-center gap-0.5">
-                                            楽天で購入 →
-                                          </span>
-                                        </div>
-                                      </div>
-                                    </a>
-                                  );
-                                })}
-                              </div>
-                            </div>
-                          )}
                         </div>
                       </td>
                     </tr>

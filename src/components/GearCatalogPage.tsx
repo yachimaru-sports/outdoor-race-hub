@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useEffect } from 'react';
+import React, { useState, useMemo, useEffect, useRef } from 'react';
 import metaData from '../data/meta.json';
 import { GearItem, DealItem, GearCategoryGroupId, GearDistanceTier } from '../types';
 import { formatPrice } from '../utils/helpers';
@@ -35,6 +35,8 @@ import {
   Crown,
   ChevronDown,
   ChevronUp,
+  ChevronLeft,
+  ChevronRight,
   Layers,
   ShieldCheck,
   Backpack,
@@ -145,8 +147,10 @@ export const GearCatalogPage: React.FC<GearCatalogPageProps> = ({
   // ソート順（デフォルト：ランキング順）
   const [sortBy, setSortBy] = useState<SortOption>('recommended');
 
-  // 本日のお買い得ハイライト枠の開閉
+  // 本日のお買い得ハイライト枠の開閉・自動スライド制御
   const [showDealsSpotlight, setShowDealsSpotlight] = useState<boolean>(true);
+  const [isSpotlightPaused, setIsSpotlightPaused] = useState<boolean>(false);
+  const spotlightScrollRef = useRef<HTMLDivElement>(null);
 
   // TOP3以外の通常ラインナップ展開状態
   const [showOtherNonDeals, setShowOtherNonDeals] = useState<boolean>(false);
@@ -264,7 +268,7 @@ export const GearCatalogPage: React.FC<GearCatalogPageProps> = ({
     });
   }, [gears, dealsMap]);
 
-  // 本日のお買い得・底値ハンター枠（上位5件を厳選）
+  // 本日のお買い得・底値ハンター枠（上位8件を厳選してスライド表示）
   const spotlightDeals = useMemo(() => {
     return [...combinedGears]
       .filter((g) => g.isBestDeal || g.discountRate >= 25 || g.isPriceDropped || g.isLowest30d)
@@ -275,8 +279,41 @@ export const GearCatalogPage: React.FC<GearCatalogPageProps> = ({
           b.discountRate - a.discountRate ||
           b.dropAmount - a.dropAmount
       )
-      .slice(0, 5);
+      .slice(0, 8);
   }, [combinedGears]);
+
+  // お買い得スライダーの自動スクロール（3.5秒ごと・ホバー時は一時停止）
+  useEffect(() => {
+    if (!showDealsSpotlight || isSpotlightPaused || spotlightDeals.length <= 1) return;
+    const timer = window.setInterval(() => {
+      const el = spotlightScrollRef.current;
+      if (!el) return;
+      if (el.scrollLeft + el.clientWidth >= el.scrollWidth - 20) {
+        el.scrollTo({ left: 0, behavior: 'smooth' });
+      } else {
+        el.scrollBy({ left: 260, behavior: 'smooth' });
+      }
+    }, 3500);
+    return () => window.clearInterval(timer);
+  }, [showDealsSpotlight, isSpotlightPaused, spotlightDeals.length]);
+
+  const slideSpotlight = (dir: 'left' | 'right') => {
+    const el = spotlightScrollRef.current;
+    if (!el) return;
+    if (dir === 'left') {
+      if (el.scrollLeft <= 10) {
+        el.scrollTo({ left: el.scrollWidth, behavior: 'smooth' });
+      } else {
+        el.scrollBy({ left: -260, behavior: 'smooth' });
+      }
+    } else {
+      if (el.scrollLeft + el.clientWidth >= el.scrollWidth - 20) {
+        el.scrollTo({ left: 0, behavior: 'smooth' });
+      } else {
+        el.scrollBy({ left: 260, behavior: 'smooth' });
+      }
+    }
+  };
 
   // 40%OFF以上の商品数
   const superDealsCount = useMemo(
@@ -537,9 +574,15 @@ export const GearCatalogPage: React.FC<GearCatalogPageProps> = ({
 
       {/* メインコンテンツ */}
       <main className="relative z-10 flex-1 max-w-7xl w-full mx-auto px-3 sm:px-4 py-3 sm:py-5 space-y-4">
-        {/* 2. 本日のお買い得・底値ハンター厳選枠（折りたたみ可） */}
+        {/* 2. 本日のお買い得・底値ハンター厳選枠（自動＆手動スライダー・折りたたみ可） */}
         {spotlightDeals.length > 0 && (
-          <section className="bg-slate-950/90 dark:bg-slate-900/95 backdrop-blur-md rounded-2xl border border-amber-500/35 p-3 sm:p-4 shadow-lg text-white">
+          <section
+            onMouseEnter={() => setIsSpotlightPaused(true)}
+            onMouseLeave={() => setIsSpotlightPaused(false)}
+            onTouchStart={() => setIsSpotlightPaused(true)}
+            onTouchEnd={() => setIsSpotlightPaused(false)}
+            className="bg-slate-950/90 dark:bg-slate-900/95 backdrop-blur-md rounded-2xl border border-amber-500/35 p-3 sm:p-4 shadow-lg text-white"
+          >
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2 min-w-0">
                 <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-gradient-to-r from-amber-500 to-orange-500 text-slate-950 text-[10px] sm:text-xs font-black shrink-0">
@@ -550,18 +593,45 @@ export const GearCatalogPage: React.FC<GearCatalogPageProps> = ({
                   定番ギアの大幅値下げ・底値ピックアップ（{spotlightDeals.length}品）
                 </h2>
               </div>
-              <button
-                type="button"
-                onClick={() => setShowDealsSpotlight((prev) => !prev)}
-                className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-[11px] font-bold transition-colors cursor-pointer shrink-0"
-              >
-                <span>{showDealsSpotlight ? '閉じる' : '開く'}</span>
-                {showDealsSpotlight ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
-              </button>
+              <div className="flex items-center gap-1.5 shrink-0">
+                {showDealsSpotlight && (
+                  <div className="flex items-center gap-1">
+                    <button
+                      type="button"
+                      onClick={() => slideSpotlight('left')}
+                      className="p-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition-colors cursor-pointer"
+                      aria-label="前のお買い得商品へ"
+                      title="左へスライド"
+                    >
+                      <ChevronLeft className="w-3.5 h-3.5" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => slideSpotlight('right')}
+                      className="p-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition-colors cursor-pointer"
+                      aria-label="次のお買い得商品へ"
+                      title="右へスライド"
+                    >
+                      <ChevronRight className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+                )}
+                <button
+                  type="button"
+                  onClick={() => setShowDealsSpotlight((prev) => !prev)}
+                  className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-[11px] font-bold transition-colors cursor-pointer"
+                >
+                  <span>{showDealsSpotlight ? '閉じる' : '開く'}</span>
+                  {showDealsSpotlight ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
+                </button>
+              </div>
             </div>
 
             {showDealsSpotlight && (
-              <div className="mt-3 flex gap-2.5 overflow-x-auto pb-1 no-scrollbar snap-x">
+              <div
+                ref={spotlightScrollRef}
+                className="mt-3 flex gap-2.5 overflow-x-auto pb-1 no-scrollbar snap-x scroll-smooth"
+              >
                 {spotlightDeals.map((deal) => (
                   <a
                     key={deal.id}
