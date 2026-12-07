@@ -335,11 +335,16 @@ export const FilterSection: React.FC<FilterSectionProps> = ({
   }
 
   // エリア
+  const isExcludeOverseas = filters.region === '海外' && filters.regionMode === 'exclude';
   if (filters.region !== 'all') {
     activeChips.push({
       id: 'region',
-      label: `エリア: ${filters.region}`,
-      onRemove: () => onFilterChange({ ...filters, region: 'all' }),
+      label: isExcludeOverseas
+        ? 'エリア: 海外を除く（国内のみ）'
+        : filters.regionMode === 'exclude'
+        ? `エリア除外: ${filters.region}`
+        : `エリア: ${filters.region}`,
+      onRemove: () => onFilterChange({ ...filters, region: 'all', regionMode: undefined }),
     });
   }
 
@@ -421,6 +426,31 @@ export const FilterSection: React.FC<FilterSectionProps> = ({
             >
               {favoriteIds.length}
             </span>
+          </button>
+
+          {/* 海外レースを除く（日本国内のみ） */}
+          <button
+            type="button"
+            onClick={() =>
+              onFilterChange(
+                isExcludeOverseas
+                  ? { ...filters, region: 'all', regionMode: undefined }
+                  : { ...filters, region: '海外', regionMode: 'exclude', prefecture: 'all' }
+              )
+            }
+            className={`inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-1 sm:py-1.5 rounded-lg sm:rounded-xl text-[11px] sm:text-sm font-black border-2 transition-all cursor-pointer select-none ${
+              isExcludeOverseas
+                ? 'bg-sky-700 text-white border-sky-700 shadow-xs'
+                : 'bg-sky-50 dark:bg-sky-950/40 text-sky-950 dark:text-sky-200 border-sky-300 dark:border-sky-700 hover:bg-sky-100'
+            }`}
+            title="海外レースを非表示にして日本国内の大会のみを表示"
+          >
+            {isExcludeOverseas ? (
+              <CheckSquare className="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-white text-sky-700 shrink-0" />
+            ) : (
+              <Square className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-sky-700 dark:text-sky-400 shrink-0" />
+            )}
+            <span>海外を除く</span>
           </button>
 
           {/* 🔥 締切まじか */}
@@ -861,13 +891,19 @@ export const FilterSection: React.FC<FilterSectionProps> = ({
         <div className="relative">
           <Compass className="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
           <select
-            value={filters.region}
-            onChange={(e) =>
-              onFilterChange({ ...filters, region: e.target.value, prefecture: 'all' })
-            }
+            value={isExcludeOverseas ? 'domestic' : filters.region}
+            onChange={(e) => {
+              const val = e.target.value;
+              if (val === 'domestic') {
+                onFilterChange({ ...filters, region: '海外', regionMode: 'exclude', prefecture: 'all' });
+              } else {
+                onFilterChange({ ...filters, region: val, regionMode: undefined, prefecture: 'all' });
+              }
+            }}
             className="w-full bg-white dark:bg-slate-800 border-2 border-slate-300 dark:border-slate-700 rounded-xl pl-9 pr-3 py-2 text-xs sm:text-sm text-slate-950 dark:text-white focus:outline-none focus:ring-2 focus:ring-teal-500/20 focus:border-teal-700 transition-all appearance-none cursor-pointer font-black"
           >
             <option value="all">エリア：すべて（国内・海外）</option>
+            <option value="domestic">日本国内のみ（海外を除く）</option>
             {REGIONS.map((r) => (
               <option key={r} value={r}>
                 {r === '海外' ? '海外（ARWS・世界選手権）' : `${r}地方`}

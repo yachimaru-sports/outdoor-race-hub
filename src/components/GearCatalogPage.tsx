@@ -44,7 +44,6 @@ import {
   Backpack,
   Flashlight,
   Droplets,
-  Menu,
 } from 'lucide-react';
 
 interface GearCatalogPageProps {
@@ -488,7 +487,9 @@ export const GearCatalogPage: React.FC<GearCatalogPageProps> = ({
   }, []);
 
   /**
-   * ハイクオリティ・ランキング行（楽天ランキング風の明快な視線導線 × モダンカード）
+   * ハイクオリティ・ランキングカード
+   * - スマホ: 大きな商品写真＋大きめ文字＋押しやすい全幅ボタンの縦型レイアウト
+   * - PC: 176px大迫力写真＋大きく読みやすいテキスト＋右端CTAの比較しやすい横長ランキング行
    */
   const renderRankingRow = (
     item: (typeof combinedGears)[number],
@@ -497,7 +498,7 @@ export const GearCatalogPage: React.FC<GearCatalogPageProps> = ({
   ) => {
     const isPartnerItem = item.id.startsWith('gear-runplus-');
     const isInnerFact = item.id.startsWith('gear-innerfact-');
-    const rankMeta = getRankMeta(rankNumber, item.rankRole);
+    const rankMeta = getRankMeta(rankNumber);
     const rakutenAltUrl = buildRakutenSearchAffiliateUrl(
       `${item.brand ? item.brand + ' ' : ''}${item.title}`
     );
@@ -505,44 +506,47 @@ export const GearCatalogPage: React.FC<GearCatalogPageProps> = ({
     return (
       <div
         key={item.id}
-        className={`group relative flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4 p-3 sm:p-4 rounded-xl border transition-all duration-150 ${
+        className={`group relative flex flex-col md:flex-row md:items-center gap-3.5 md:gap-5 p-3.5 sm:p-4 md:p-5 rounded-2xl border transition-all duration-150 ${
           isTopRank && rankNumber === 1
-            ? 'bg-gradient-to-r from-amber-50/70 via-white to-white dark:from-amber-950/25 dark:via-slate-900 dark:to-slate-900 border-amber-400/80 shadow-sm'
-            : 'bg-white dark:bg-slate-900/95 border-slate-200 dark:border-slate-800 hover:border-amber-400/70 dark:hover:border-amber-500/60 shadow-2xs hover:shadow-md'
+            ? 'bg-gradient-to-r from-amber-50/80 via-white to-white dark:from-amber-950/30 dark:via-slate-900 dark:to-slate-900 border-2 border-amber-400 shadow-md'
+            : 'bg-white dark:bg-slate-900 border-slate-300/90 dark:border-slate-800 hover:border-amber-400/80 dark:hover:border-amber-500/60 shadow-xs hover:shadow-lg'
         }`}
       >
-        {/* 左：順位バッジ ＋ サムネイル画像 */}
-        <div className="flex items-center gap-3 shrink-0">
-          {/* 順位ブロック */}
-          <div className="w-12 sm:w-14 flex flex-col items-center justify-center shrink-0">
+        {/* 左（スマホは上部）：順位バッジ ＋ 大きく魅力的な商品写真 */}
+        <div className="flex flex-col md:flex-row md:items-center gap-3 shrink-0">
+          {/* 順位ブロック（スマホは横長バー、PCは左端メダル列） */}
+          <div className="flex md:flex-col items-center justify-between md:justify-center md:w-16 shrink-0 pb-2 md:pb-0 border-b md:border-b-0 border-slate-100 dark:border-slate-800">
             {isTopRank && rankNumber <= 3 ? (
-              <>
-                <span className="text-lg sm:text-xl leading-none">{rankMeta.medal}</span>
+              <div className="flex md:flex-col items-center gap-1.5 md:gap-0.5">
+                <span className="text-2xl sm:text-3xl leading-none">{rankMeta.medal}</span>
                 <span
-                  className={`text-sm sm:text-base font-black tracking-tight mt-0.5 ${
+                  className={`text-base sm:text-lg font-black tracking-tight ${
                     rankNumber === 1
                       ? 'text-amber-600 dark:text-amber-400'
                       : rankNumber === 2
-                      ? 'text-slate-600 dark:text-slate-300'
+                      ? 'text-slate-700 dark:text-slate-200'
                       : 'text-orange-700 dark:text-orange-400'
                   }`}
                 >
                   {rankNumber}位
                 </span>
-              </>
+              </div>
             ) : (
-              <span className="px-2 py-0.5 rounded-md bg-rose-100 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 text-[10px] font-black">
+              <span className="px-2.5 py-1 rounded-lg bg-rose-600 text-white text-xs font-black">
                 {item.discountRate > 0 ? '特価' : `${rankNumber}位`}
               </span>
             )}
+            <span className="md:hidden text-xs font-black text-slate-600 dark:text-slate-300">
+              {item.brand || '厳選ギア'}
+            </span>
           </div>
 
-          {/* 統一白枠サムネイル */}
+          {/* 大きな統一白枠サムネイル（スマホ: h-48全幅 / PC: 160〜176px角） */}
           <a
             href={item.affiliateUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="relative w-20 h-20 sm:w-24 sm:h-24 rounded-xl bg-white border border-slate-200 dark:border-slate-700 p-1.5 flex items-center justify-center shrink-0 overflow-hidden"
+            className="relative w-full h-48 sm:h-52 md:w-40 md:h-40 lg:w-44 lg:h-44 rounded-xl bg-white border border-slate-200 dark:border-slate-700 p-3 flex items-center justify-center shrink-0 overflow-hidden"
           >
             <img
               src={item.imageUrl}
@@ -552,37 +556,37 @@ export const GearCatalogPage: React.FC<GearCatalogPageProps> = ({
               loading="lazy"
             />
             {item.discountRate > 0 && (
-              <span className="absolute top-1 left-1 bg-rose-600 text-white font-black text-[9px] px-1.5 py-0.2 rounded shadow-xs">
-                {item.discountRate}%OFF
+              <span className="absolute top-2 left-2 bg-rose-600 text-white font-black text-xs px-2 py-0.5 rounded-md shadow-md">
+                {item.discountRate}% OFF
               </span>
             )}
           </a>
         </div>
 
-        {/* 中央：役割・ブランド・商品名・選定ポイント */}
-        <div className="flex-1 min-w-0 space-y-1.5">
+        {/* 中央：役割・ブランド・商品名・選定ポイント（文字大きめ・高可読性） */}
+        <div className="flex-1 min-w-0 space-y-2">
           <div className="flex flex-wrap items-center gap-1.5">
             {isTopRank && rankNumber <= 3 && (
               <span
-                className={`text-[10px] font-black px-2 py-0.5 rounded-full ${
+                className={`text-xs font-black px-2.5 py-0.5 rounded-full ${
                   rankNumber === 1
                     ? 'bg-amber-500 text-slate-950'
-                    : 'bg-slate-800 text-slate-100 dark:bg-slate-700'
+                    : 'bg-slate-800 text-white dark:bg-slate-700'
                 }`}
               >
                 {rankMeta.roleLabel}
               </span>
             )}
-            <span className="text-[10px] font-black px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">
+            <span className="hidden md:inline-block text-xs font-black px-2.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200">
               {item.brand || '厳選ギア'}
             </span>
             {(isPartnerItem || isInnerFact) && (
-              <span className="text-[10px] font-black px-2 py-0.5 rounded bg-teal-50 dark:bg-teal-950/60 text-teal-700 dark:text-teal-300 border border-teal-200 dark:border-teal-800">
+              <span className="text-xs font-black px-2.5 py-0.5 rounded bg-teal-50 dark:bg-teal-950/60 text-teal-800 dark:text-teal-300 border border-teal-300 dark:border-teal-800">
                 {isInnerFact ? 'INNER FACT 公式' : '提携店 RUNPLUS'}
               </span>
             )}
             {item.isPriceDropped && (
-              <span className="text-[10px] font-black px-1.5 py-0.5 rounded bg-rose-600 text-white">
+              <span className="text-xs font-black px-2 py-0.5 rounded bg-rose-600 text-white">
                 本日値下げ
               </span>
             )}
@@ -592,58 +596,58 @@ export const GearCatalogPage: React.FC<GearCatalogPageProps> = ({
             href={item.affiliateUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="block text-sm sm:text-base font-black text-slate-900 dark:text-slate-100 hover:text-amber-600 dark:hover:text-amber-400 leading-snug line-clamp-2 transition-colors"
+            className="block text-base sm:text-lg font-black text-slate-900 dark:text-slate-100 hover:text-amber-600 dark:hover:text-amber-400 leading-snug line-clamp-2 transition-colors"
           >
             {item.title}
           </a>
 
-          <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed line-clamp-2 flex items-start gap-1">
-            <Zap className="w-3.5 h-3.5 text-amber-500 fill-amber-500 shrink-0 mt-0.5" />
+          <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-200 font-medium leading-relaxed line-clamp-3 flex items-start gap-1.5 bg-slate-100/80 dark:bg-slate-800/70 p-2.5 rounded-xl border border-slate-200/80 dark:border-slate-700/80">
+            <Zap className="w-4 h-4 text-amber-500 fill-amber-500 shrink-0 mt-0.5" />
             <span>{item.rankReason || item.standardTitle}</span>
           </p>
         </div>
 
-        {/* 右：価格 ＋ 購入CTA */}
-        <div className="sm:w-48 shrink-0 flex sm:flex-col items-center sm:items-end justify-between gap-2 pt-2 sm:pt-0 border-t sm:border-t-0 border-slate-100 dark:border-slate-800">
-          <div className="sm:text-right">
-            <div className="text-lg sm:text-xl font-black font-mono text-rose-600 dark:text-amber-400 tracking-tight">
+        {/* 右（スマホは下部全幅）：大きな価格 ＋ 押しやすい購入CTA */}
+        <div className="md:w-52 shrink-0 flex flex-col sm:flex-row md:flex-col items-stretch sm:items-center md:items-end justify-between gap-2.5 pt-2.5 md:pt-0 border-t md:border-t-0 border-slate-200 dark:border-slate-800">
+          <div className="flex sm:flex-col items-baseline sm:items-start md:items-end justify-between gap-2">
+            <div className="text-2xl sm:text-3xl font-black font-mono text-rose-600 dark:text-amber-400 tracking-tight">
               {formatPrice(item.price)}
             </div>
             {item.originalPrice > item.price ? (
-              <div className="flex sm:justify-end items-center gap-1.5 text-[10px] font-mono">
+              <div className="flex items-center gap-1.5 text-xs font-mono">
                 <span className="text-slate-400 line-through">{formatPrice(item.originalPrice)}</span>
                 <span className="text-rose-600 dark:text-rose-400 font-black flex items-center gap-0.5">
-                  <TrendingDown className="w-3 h-3" />
+                  <TrendingDown className="w-3.5 h-3.5" />
                   ¥{item.savedAmount.toLocaleString()}引
                 </span>
               </div>
             ) : (
-              <div className="text-[10px] text-slate-400 font-bold">税込・実測確認済</div>
+              <div className="text-xs text-slate-500 dark:text-slate-400 font-bold">税込・実測確認済</div>
             )}
           </div>
 
-          <div className="flex sm:flex-col gap-1.5 sm:w-full">
+          <div className="flex flex-col gap-1.5 w-full sm:w-auto md:w-full">
             <a
               href={item.affiliateUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className={`inline-flex items-center justify-center gap-1 px-3 py-2 rounded-xl font-black text-xs shadow-sm hover:shadow transition-all whitespace-nowrap ${
+              className={`w-full inline-flex items-center justify-center gap-1.5 px-4 py-3 md:py-2.5 rounded-xl font-black text-sm shadow-sm hover:shadow-md transition-all whitespace-nowrap ${
                 isPartnerItem
                   ? 'bg-gradient-to-r from-teal-500 to-emerald-500 text-slate-950 hover:from-teal-400'
                   : 'bg-gradient-to-r from-amber-500 to-orange-500 text-slate-950 hover:from-amber-400'
               }`}
             >
               <span>{isPartnerItem ? 'RUNPLUSで見る' : '楽天市場で見る'}</span>
-              <ExternalLink className="w-3 h-3 shrink-0" />
+              <ExternalLink className="w-3.5 h-3.5 shrink-0" />
             </a>
             {!isPartnerItem && (
               <a
                 href={rakutenAltUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hidden sm:inline-flex items-center justify-center gap-1 px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 font-bold text-[10px] transition-colors"
+                className="w-full inline-flex items-center justify-center gap-1 px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold text-xs transition-colors"
               >
-                <Search className="w-2.5 h-2.5" />
+                <Search className="w-3 h-3" />
                 <span>他サイズ・最安検索</span>
               </a>
             )}
@@ -721,75 +725,139 @@ export const GearCatalogPage: React.FC<GearCatalogPageProps> = ({
         </div>
       </header>
 
-      {/* モバイル専用：スクロール追従スポーツ＆区分バー */}
-      <div className="lg:hidden sticky top-[53px] z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 px-3 py-2 shadow-sm space-y-1.5">
-        <div className="flex items-center justify-between gap-2">
-          <div className="flex items-center gap-1 overflow-x-auto no-scrollbar">
-            {SPORT_TABS.map((tab) => {
-              const Icon = tab.icon;
-              const active = selectedSport === tab.id;
-              return (
-                <button
-                  key={tab.id}
-                  type="button"
-                  onClick={() => handleJumpToSport(tab.id)}
-                  className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-black shrink-0 border transition-all cursor-pointer ${
-                    active
-                      ? 'bg-teal-700 text-white border-teal-800'
-                      : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700'
-                  }`}
-                >
-                  <Icon className="w-3 h-3" />
-                  <span>{tab.label}</span>
-                </button>
-              );
-            })}
-          </div>
+      {/* モバイル専用：スマホ最適化クイック操作バー（スポーツ・大分類・距離＆特価を即切替） */}
+      <div className="lg:hidden sticky top-[53px] z-40 bg-slate-900/95 text-white backdrop-blur-md border-b border-slate-700 px-3 py-2 shadow-md space-y-2">
+        {/* 1行目：スポーツ切替 */}
+        <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+          {SPORT_TABS.map((tab) => {
+            const Icon = tab.icon;
+            const active = selectedSport === tab.id;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => handleJumpToSport(tab.id)}
+                className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-black shrink-0 border transition-all cursor-pointer ${
+                  active
+                    ? 'bg-teal-500 text-slate-950 border-teal-400 shadow-xs'
+                    : 'bg-slate-800 text-slate-200 border-slate-700'
+                }`}
+              >
+                <Icon className="w-3.5 h-3.5" />
+                <span>{tab.label}</span>
+              </button>
+            );
+          })}
+        </div>
+
+        {/* 2行目：カテゴリー（大分類）＋ 距離・特価クイック切替 */}
+        <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
           <button
             type="button"
-            onClick={() => setMobileMenuOpen((prev) => !prev)}
-            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-900 text-white dark:bg-amber-500 dark:text-slate-950 text-[11px] font-black shrink-0 cursor-pointer"
+            onClick={() => {
+              setSelectedGroup('all');
+              setSelectedGearType('all');
+              setMobileMenuOpen(false);
+            }}
+            className={`px-2.5 py-1 rounded-lg text-[11px] font-black shrink-0 border cursor-pointer ${
+              selectedGroup === 'all' && selectedGearType === 'all'
+                ? 'bg-amber-400 text-slate-950 border-amber-400'
+                : 'bg-slate-800 text-slate-300 border-slate-700'
+            }`}
           >
-            <Menu className="w-3.5 h-3.5" />
-            <span>区分</span>
+            全カテゴリー
+          </button>
+          {sidebarTaxonomyTree.map((grp) => {
+            const active = selectedGroup === grp.id;
+            return (
+              <button
+                key={grp.id}
+                type="button"
+                onClick={() => {
+                  if (active && mobileMenuOpen) {
+                    setMobileMenuOpen(false);
+                  } else {
+                    setSelectedGroup(grp.id);
+                    setSelectedGearType('all');
+                    setMobileMenuOpen(true);
+                  }
+                }}
+                className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-black shrink-0 border cursor-pointer ${
+                  active
+                    ? 'bg-amber-400 text-slate-950 border-amber-400'
+                    : 'bg-slate-800 text-slate-200 border-slate-700'
+                }`}
+              >
+                <span>{grp.shortLabel}</span>
+                <ChevronDown className="w-3 h-3 opacity-80" />
+              </button>
+            );
+          })}
+          <button
+            type="button"
+            onClick={() => setOnlySuperDeals((prev) => !prev)}
+            className={`px-2.5 py-1 rounded-lg text-[11px] font-black shrink-0 border cursor-pointer ${
+              onlySuperDeals
+                ? 'bg-rose-600 text-white border-rose-500'
+                : 'bg-slate-800 text-rose-300 border-rose-800/70'
+            }`}
+          >
+            🔥 40%OFF
+          </button>
+          <button
+            type="button"
+            onClick={() =>
+              setSelectedDistanceTier((prev) =>
+                prev === 'all' ? 'short_mid' : prev === 'short_mid' ? 'long_ultra' : 'all'
+              )
+            }
+            className={`px-2.5 py-1 rounded-lg text-[11px] font-black shrink-0 border cursor-pointer ${
+              selectedDistanceTier !== 'all'
+                ? 'bg-teal-500 text-slate-950 border-teal-400'
+                : 'bg-slate-800 text-slate-200 border-slate-700'
+            }`}
+          >
+            {selectedDistanceTier === 'all'
+              ? '距離: すべて'
+              : selectedDistanceTier === 'short_mid'
+              ? '⚡ 短・中距離'
+              : '🏔️ 長距離'}
           </button>
         </div>
 
-        {mobileMenuOpen && (
-          <div className="pt-2 pb-1 border-t border-slate-200 dark:border-slate-800 space-y-2 max-h-[60vh] overflow-y-auto">
-            <div className="flex flex-wrap gap-1">
-              <button
-                type="button"
-                onClick={() => {
-                  setSelectedGroup('all');
-                  setSelectedGearType('all');
-                  setMobileMenuOpen(false);
-                }}
-                className={`px-2 py-1 rounded-lg text-[11px] font-black border ${
-                  selectedGearType === 'all' && selectedGroup === 'all'
-                    ? 'bg-amber-500 text-slate-950 border-amber-500'
-                    : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700'
-                }`}
-              >
-                全区分を表示
-              </button>
-              {sidebarTaxonomyTree.flatMap((grp) =>
-                grp.types.map((t) => (
-                  <button
-                    key={t.type}
-                    type="button"
-                    onClick={() => handleSidebarTypeClick(grp.id, t.type)}
-                    className={`px-2 py-1 rounded-lg text-[11px] font-bold border ${
-                      selectedGearType === t.type
-                        ? 'bg-teal-600 text-white border-teal-700'
-                        : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700'
-                    }`}
-                  >
-                    {t.type} ({t.count})
-                  </button>
-                ))
-              )}
-            </div>
+        {/* 選択中の大分類の小分類チップ展開 */}
+        {mobileMenuOpen && selectedGroup !== 'all' && (
+          <div className="pt-1.5 border-t border-slate-800 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+            <button
+              type="button"
+              onClick={() => {
+                setSelectedGearType('all');
+                setMobileMenuOpen(false);
+              }}
+              className={`px-2.5 py-1 rounded-lg text-[11px] font-black shrink-0 border ${
+                selectedGearType === 'all'
+                  ? 'bg-teal-500 text-slate-950 border-teal-400'
+                  : 'bg-slate-800 text-slate-300 border-slate-700'
+              }`}
+            >
+              すべて
+            </button>
+            {sidebarTaxonomyTree
+              .find((g) => g.id === selectedGroup)
+              ?.types.map((t) => (
+                <button
+                  key={t.type}
+                  type="button"
+                  onClick={() => handleSidebarTypeClick(selectedGroup, t.type)}
+                  className={`px-2.5 py-1 rounded-lg text-[11px] font-bold shrink-0 border ${
+                    selectedGearType === t.type
+                      ? 'bg-teal-500 text-slate-950 border-teal-400 font-black'
+                      : 'bg-slate-800 text-slate-200 border-slate-700'
+                  }`}
+                >
+                  {t.type} ({t.count})
+                </button>
+              ))}
           </div>
         )}
       </div>

@@ -489,7 +489,13 @@ async function sendSingleTierRaw({
         };
       } catch (err) {
         if (i + 1 < tries) {
+          if (includeThinking && /timeout|abort/i.test(err?.message || err?.name || '')) {
+            includeThinking = false;
+          }
           await sleep(1500);
+        } else if (mIdx + 1 < models.length) {
+          console.warn(`⚠️ ${activeModel} タイムアウトのため ${models[mIdx + 1]} へ切り替えます`);
+          break;
         } else {
           return { ok: false, status: 0, message: err?.message || 'タイムアウト' };
         }
@@ -575,7 +581,7 @@ export async function askGeminiSearch(
   {
     model = 'gemini-3.8-flash',
     temperature = 0.1,
-    timeoutMs = 30000,
+    timeoutMs = 55000,
     tries = 2,
     thinkingBudget = 0,
     maxOutputTokens = 1600,

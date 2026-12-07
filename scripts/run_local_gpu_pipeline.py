@@ -128,27 +128,33 @@ def is_cache_fresh(entry: dict, cache_days: int) -> bool:
         return False
 
 
-def phase1_generate_prefecture_backgrounds(max_bg: int = 47):
-    print('\n=== [フェーズ1] 47都道府県オリジナル風景背景の生成 ===')
+def phase1_generate_prefecture_backgrounds(max_bg: int = 47, force_bg: bool = False):
+    print('\n=== [フェーズ1] 47都道府県オリジナル風景背景の生成（RealVisXL_V4.0 フォトリアル版） ===')
     pending = [
         (code, info)
         for code, info in PREF_PROMPTS.items()
-        if not (PREF_BG_OUT_DIR / f'{code}.webp').exists()
+        if force_bg
+        or not (PREF_BG_OUT_DIR / f'{code}.webp').exists()
         or (PREF_BG_OUT_DIR / f'{code}.webp').stat().st_size < 10_000
     ]
-    print(f'完了済み: {47 - len(pending)}枚 / 未生成: {len(pending)}枚')
+    print(f'生成対象: {len(pending)}枚 (force={force_bg})')
     pending = pending[:max_bg]
     if not pending:
         return
 
-    from diffusers import AutoPipelineForText2Image
+    from diffusers import StableDiffusionXLPipeline, DPMSolverMultistepScheduler
 
-    print('SDXL (fp16 + CPUオフロード) をロード中...')
-    pipe = AutoPipelineForText2Image.from_pretrained(
-        'stabilityai/stable-diffusion-xl-base-1.0',
+    model_id = 'SG161222/RealVisXL_V4.0'
+    print(f'{model_id} (fp16 + Karras + CPUオフロード) をロード中...')
+    pipe = StableDiffusionXLPipeline.from_pretrained(
+        model_id,
         torch_dtype=torch.float16,
         variant='fp16',
         use_safetensors=True,
+    )
+    pipe.scheduler = DPMSolverMultistepScheduler.from_config(
+        pipe.scheduler.config,
+        use_karras_sigmas=True,
     )
     # RTX 3080 (10GB VRAM) 向けメモリ最適化
     pipe.enable_model_cpu_offload()
@@ -157,20 +163,29 @@ def phase1_generate_prefecture_backgrounds(max_bg: int = 47):
     if hasattr(pipe, 'enable_vae_tiling'):
         pipe.enable_vae_tiling()
 
+    neg_prompt = (
+        'haze, washed out, faded, dull colors, foggy, illustration, painting, cgi, 3d render, '
+        'sketch, blurry, low quality, deformed, distorted, text, watermark, signature, logo'
+    )
+
     for idx, (code, (pref_name, prompt)) in enumerate(pending, 1):
         out_path = PREF_BG_OUT_DIR / f'{code}.webp'
-        full_prompt = f'{prompt}, no text, no watermark, no people close-up, wide angle editorial photography'
+        full_prompt = (
+            f'RAW photo, {prompt}, dramatic golden hour sunlight, dynamic clouds, crisp clear air, '
+            'vivid natural colors, deep contrast, shot on Sony A7R V 24mm f/4, ultra detailed, 8k uhd'
+        )
         generator = torch.Generator('cpu').manual_seed(202600 + int(code))
         img = pipe(
             prompt=full_prompt,
+            negative_prompt=neg_prompt,
             width=1024,
             height=576,
-            num_inference_steps=20,
-            guidance_scale=6.5,
+            num_inference_steps=28,
+            guidance_scale=5.5,
             generator=generator,
         ).images[0]
         tmp_path = out_path.with_suffix('.tmp.webp')
-        img.save(tmp_path, format='WEBP', quality=84, method=6)
+        img.save(tmp_path, format='WEBP', quality=88, method=6)
         os.replace(tmp_path, out_path)
         print(f'[{idx}/{len(pending)}] 保存完了: {pref_name} ({out_path.name})', flush=True)
 
@@ -467,6 +482,7 @@ def main():
     parser = argparse.ArgumentParser(description='ローカルGPU（RTX 3080）統合バッチパイプライン')
     parser.add_argument('--phase', choices=['all', 'bg', 'vlm', 'embed'], default='all')
     parser.add_argument('--max-bg', type=int, default=47, help='1回の背景生成上限枚数')
+    parser.add_argument('--force-bg', action='store_true', help='既存の都道府県背景もすべて再生成する')
     parser.add_argument('--max-audit', type=int, default=60, help='1回のVLM監査対象上限')
     parser.add_argument('--cache-days', type=int, default=7, help='VLM監査キャッシュ有効日数')
     args = parser.parse_args()
@@ -480,7 +496,7 @@ def main():
     events_data = load_json_safe(EVENTS_PATH, [])
 
     if args.phase in ('all', 'bg'):
-        phase1_generate_prefecture_backgrounds(max_bg=args.max_bg)
+        phase1_generate_prefecture_backgrounds(max_bg=args.max_bg, force_bg=args.force_bg)
     if args.phase in ('all', 'vlm'):
         phase2_and_3_vlm_audit(events_data, max_audit=args.max_audit, cache_days=args.cache_days)
     if args.phase in ('all', 'embed'):

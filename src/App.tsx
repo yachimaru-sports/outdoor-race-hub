@@ -396,13 +396,15 @@ export const App: React.FC = () => {
       filters.featureTag === 'toretore' && filters.featureMode === 'exclude';
 
     if (!isAdventureIncluded && !isAdventureExcluded) {
-      // 1. 抽出（これのみ表示）
+      // 1. 抽出（これのみ表示・海外レースは除外）
       setFilters({
         ...INITIAL_FILTERS,
         category: 'adventure',
         featureTag: 'toretore',
         featureMode: 'include',
         selectedCategories: ['adventure'],
+        region: '海外',
+        regionMode: 'exclude',
       });
     } else if (isAdventureIncluded) {
       // 2. 除外（これ以外を表示）
