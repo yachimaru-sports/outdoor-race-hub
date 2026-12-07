@@ -13,33 +13,33 @@ export interface GearCategoryGroupMeta {
 export const GEAR_CATEGORY_GROUPS: GearCategoryGroupMeta[] = [
   {
     id: 'footwear',
-    label: '足元・走る',
-    shortLabel: '足元',
-    description: 'ロード/トレランシューズ・ソックス',
+    label: 'シューズ・ソックス',
+    shortLabel: 'シューズ',
+    description: 'ロード/トレランシューズ・ランニングソックス',
   },
   {
     id: 'apparel',
-    label: '着る・守る',
-    shortLabel: '着る',
-    description: 'シャツ・パンツ・タイツ・レインウェア',
+    label: 'ウェア・レイン・タイツ',
+    shortLabel: 'ウェア',
+    description: 'シャツ・パンツ・タイツ・インナー・レインウェア',
   },
   {
     id: 'carry',
-    label: '持つ・背負う',
-    shortLabel: '持つ',
-    description: 'ザック・ポーチ・ゼッケン留め・防水バッグ',
+    label: 'ザック・ポーチ・小物',
+    shortLabel: '収納・小物',
+    description: 'トレランザック・ウエストポーチ・ゼッケン留め・防水バッグ',
   },
   {
     id: 'equipment',
-    label: '照らす・装備',
-    shortLabel: '装備',
-    description: 'ライト・ポール・読図・救急・サイクル用品',
+    label: 'ライト・ポール・ギア',
+    shortLabel: 'ギア・装備',
+    description: 'ヘッドライト・トレッキングポール・読図・救急・サイクル用品',
   },
   {
     id: 'nutrition',
-    label: '補給・ケア',
-    shortLabel: '補給',
-    description: 'エナジージェル・補給食・電解質・ケア',
+    label: '補給食・ケア',
+    shortLabel: '補給食',
+    description: 'エナジージェル・補給食・ボディケア',
   },
 ];
 
