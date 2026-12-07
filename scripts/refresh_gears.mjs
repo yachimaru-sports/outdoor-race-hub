@@ -52,6 +52,7 @@ const SMALL_EXEMPT_CATEGORIES = new Set([
   'アンダーウェア',
   'エマージェンシー・救急',
   '防水スタッフバッグ',
+  'ゼッケンボタン・ベルト',
 ]);
 function meetsQualityPrice(category, price) {
   if (SMALL_EXEMPT_CATEGORIES.has(category)) return price > 0;
