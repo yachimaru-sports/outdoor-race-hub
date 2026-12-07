@@ -535,9 +535,10 @@ export async function scrapeItem(url) {
   return { ok: false, blocked: false, reason: 'itemInfoSku_missing' };
 }
 
-/** 1. 楽天モール検索スクレイピング（APIキー完全不要で生きた item.rakuten.co.jp を抽出） */
-export async function searchRakutenDirect(keyword) {
-  const url = `https://search.rakuten.co.jp/search/mall/${encodeURIComponent(keyword)}/`;
+/** 1. 楽天モール検索スクレイピング（APIキー完全不要・デフォルトはレビュー件数順 s=4 で人気商品を抽出） */
+export async function searchRakutenDirect(keyword, sortMode = 'popular') {
+  const sortParam = sortMode === 'popular' ? '?s=4' : '';
+  const url = `https://search.rakuten.co.jp/search/mall/${encodeURIComponent(keyword)}/${sortParam}`;
   try {
     const res = await fetchRetry(url, {}, 2);
     if (!res || !res.ok) return [];

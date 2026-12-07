@@ -873,7 +873,7 @@ export const GearCatalogPage: React.FC<GearCatalogPageProps> = ({
               aria-label="並び替え"
               className="py-1.5 px-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-xs font-bold text-slate-800 dark:text-slate-200 focus:ring-2 focus:ring-teal-500 cursor-pointer"
             >
-              <option value="recommended">👑 おすすめランキング順</option>
+              <option value="recommended">👑 人気ランキング順</option>
               <option value="discount_desc">🔥 割引率が高い順</option>
               <option value="price_asc">💴 価格が安い順</option>
               <option value="price_desc">💎 価格が高い順</option>
@@ -1338,7 +1338,7 @@ export const GearCatalogPage: React.FC<GearCatalogPageProps> = ({
                     <div className="flex items-center justify-between px-1">
                       <h3 className="text-xs sm:text-sm font-black text-rose-700 dark:text-rose-400 flex items-center gap-1.5">
                         <Flame className="w-4 h-4 text-rose-500 fill-rose-500" />
-                        <span>さらに今お買い得！このカテゴリの割引・特価アイテム（{extraDiscountItems.length}品）</span>
+                        <span>ランク外のお買い得・割引アイテム（{extraDiscountItems.length}品）</span>
                       </h3>
                     </div>
                     <div

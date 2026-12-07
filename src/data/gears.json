@@ -1,40 +1,5 @@
 [
   {
-    "id": "gear-deal-mwxhsj5r-2y1n",
-    "sports": [
-      "trail"
-    ],
-    "gearType": "トレランシューズ",
-    "matchKeywords": [
-      "HOKA",
-      "トレランシューズ",
-      "セール",
-      "特価",
-      "目玉"
-    ],
-    "title": "HOKA F26 U SPEEDGOAT 2 BLACK / ASPHALTGREY 1162710-BHLT",
-    "brand": "HOKA",
-    "standardTitle": "トレランシューズの定番おすすめモデル。",
-    "standardUrl": "https://item.rakuten.co.jp/yamaotoko/1162710-bhlt",
-    "dealKeyword": "HOKA スピードゴート セール",
-    "price": 19250,
-    "originalPrice": 19250,
-    "discountRate": 0,
-    "pointRate": 10,
-    "dealUrl": "https://item.rakuten.co.jp/yamaotoko/1162710-bhlt",
-    "imageUrl": "https://shop.r10s.jp/yamaotoko/cabinet/hijklmnop-26/1162710-bhlt-1.jpg",
-    "badge": "定番おすすめ",
-    "isBestDeal": false,
-    "priceVerifiedAt": "2026-12-06T22:46:56.018Z",
-    "lowest30d": 19250,
-    "prevPrice": 27500,
-    "categoryGroup": "footwear",
-    "distanceTier": "long_ultra",
-    "rankReason": "トレランシューズの定番おすすめモデル。",
-    "rank": 3,
-    "rankRole": "専門特化・こだわり派"
-  },
-  {
     "id": "gear-deal-mwotkj1y-7hfi",
     "sports": [
       "trail"
@@ -66,7 +31,7 @@
     "distanceTier": "long_ultra",
     "rankReason": "トレランシューズの厳選おすすめモデル。",
     "rank": 1,
-    "rankRole": "長距離王道・迷ったらコレ"
+    "rankRole": "長距離・人気No.1定番"
   },
   {
     "id": "gear-deal-mx9ta46q-sap0",
@@ -100,8 +65,8 @@
     "categoryGroup": "carry",
     "distanceTier": "short_mid",
     "rankReason": "【最新セール発掘】",
-    "rank": 1,
-    "rankRole": "短中距離王道・迷ったらコレ"
+    "rank": 2,
+    "rankRole": "人気No.2・実戦派"
   },
   {
     "id": "gear-trail-pack-salomon-actskin12",
@@ -136,8 +101,8 @@
     "categoryGroup": "carry",
     "distanceTier": "long_ultra",
     "rankReason": "12Lの大容量で防寒具や必携装備を余裕で収納。ロングトレイル・100マイルにも対応する高機能パック。",
-    "rank": 2,
-    "rankRole": "実戦派・安定モデル"
+    "rank": 1,
+    "rankRole": "長距離・人気No.1定番"
   },
   {
     "id": "gear-ar-drybag-exped",
@@ -173,8 +138,8 @@
     "categoryGroup": "carry",
     "distanceTier": "short_mid",
     "rankReason": "耐水圧10,000mm。突然の豪雨や渡渉があるアドベンチャーレースでも荷物をドライに保つ防水アタックパック。",
-    "rank": 2,
-    "rankRole": "コスパ注目・お買い得"
+    "rank": 3,
+    "rankRole": "人気No.3・高評価モデル"
   },
   {
     "id": "gear-trail-poles-bd-distance-z",
@@ -210,7 +175,7 @@
     "distanceTier": "all",
     "rankReason": "岩場での突き刺しに強い高強度アルミ製3セクションZポール。耐久性重視の山岳アドベンチャーに最適。",
     "rank": 1,
-    "rankRole": "王道・迷ったらコレ"
+    "rankRole": "人気No.1定番"
   },
   {
     "id": "gear-deal-mw92miiy-j7ad",
@@ -243,8 +208,8 @@
     "categoryGroup": "carry",
     "distanceTier": "long_ultra",
     "rankReason": "トレランザックの厳選おすすめモデル。",
-    "rank": 1,
-    "rankRole": "長距離王道・迷ったらコレ"
+    "rank": 3,
+    "rankRole": "人気No.3・高評価モデル"
   },
   {
     "id": "gear-trail-poles-bd-pursuit",
@@ -279,8 +244,8 @@
     "categoryGroup": "equipment",
     "distanceTier": "all",
     "rankReason": "フリックロックプロ搭載で登り・下りに応じて瞬時に長さ調節が可能。コルクグリップで汗を吸い快適。",
-    "rank": 2,
-    "rankRole": "コスパ注目・お買い得"
+    "rank": 3,
+    "rankRole": "人気No.3・高評価モデル"
   },
   {
     "id": "gear-trail-poles-leki-fx-one-std",
@@ -311,8 +276,8 @@
     "categoryGroup": "equipment",
     "distanceTier": "all",
     "rankReason": "トレイルシャークグリップで推進力を逃さない世界標準ポール。",
-    "rank": 3,
-    "rankRole": "専門特化・こだわり派"
+    "rank": 2,
+    "rankRole": "人気No.2・実戦派"
   },
   {
     "id": "gear-deal-mx10o7k6-ki07",
@@ -348,8 +313,8 @@
     "categoryGroup": "apparel",
     "distanceTier": "all",
     "rankReason": "レインウェアの厳選おすすめモデル。",
-    "rank": 5,
-    "rankRole": "編集部セレクト"
+    "rank": 2,
+    "rankRole": "人気No.2・実戦派"
   },
   {
     "id": "gear-deal-mwuili0n-2ety",
@@ -385,8 +350,8 @@
     "categoryGroup": "apparel",
     "distanceTier": "all",
     "rankReason": "レインウェアの厳選おすすめモデル。",
-    "rank": 6,
-    "rankRole": "編集部セレクト"
+    "rank": 3,
+    "rankRole": "人気No.3・高評価モデル"
   },
   {
     "id": "gear-trail-rain-pants-stretch",
@@ -419,8 +384,8 @@
     "categoryGroup": "apparel",
     "distanceTier": "all",
     "rankReason": "股関節の屈曲を妨げない立体裁断。急な豪雨でも靴を履いたまま着脱しやすい裾ファスナー仕様。",
-    "rank": 1,
-    "rankRole": "王道・迷ったらコレ"
+    "rank": 3,
+    "rankRole": "人気No.3・高評価モデル"
   },
   {
     "id": "gear-trail-rain-pants-millet-dry",
@@ -454,8 +419,8 @@
     "categoryGroup": "apparel",
     "distanceTier": "all",
     "rankReason": "小雨や霧雨を弾き飛ばす高耐久撥水加工。タイツの上から履いてもゴワつかないスリムシルエット。",
-    "rank": 2,
-    "rankRole": "コスパ注目・お買い得"
+    "rank": 1,
+    "rankRole": "人気No.1定番"
   },
   {
     "id": "gear-trail-rain-pants-tnf",
@@ -488,8 +453,8 @@
     "categoryGroup": "apparel",
     "distanceTier": "all",
     "rankReason": "超軽量コンパクト・耐水圧20,000mmの完全防水トレイルパンツ。",
-    "rank": 3,
-    "rankRole": "専門特化・こだわり派"
+    "rank": 2,
+    "rankRole": "人気No.2・実戦派"
   },
   {
     "id": "gear-trail-light-petzl-actik",
@@ -524,8 +489,8 @@
     "categoryGroup": "equipment",
     "distanceTier": "long_ultra",
     "rankReason": "COREバッテリー付属でUSB充電可能。赤色光モード搭載で夜間レースの山小屋やテント内でも重宝。",
-    "rank": 2,
-    "rankRole": "長距離王道・迷ったらコレ"
+    "rank": 1,
+    "rankRole": "長距離・人気No.1定番"
   },
   {
     "id": "gear-trail-light-petzl-tikkina",
@@ -560,8 +525,8 @@
     "categoryGroup": "equipment",
     "distanceTier": "short_mid",
     "rankReason": "わずか92g。トレラン大会の『予備ヘッドランプ』必携チェックを最も低予算でクリアできる高信頼モデル。",
-    "rank": 2,
-    "rankRole": "専門特化・こだわり派"
+    "rank": 1,
+    "rankRole": "短中距離・人気No.1定番"
   },
   {
     "id": "gear-trail-light-bd-spot400",
@@ -593,78 +558,8 @@
     "categoryGroup": "equipment",
     "distanceTier": "short_mid",
     "rankReason": "水深1.1mに30分耐える完全防水規格IPX8。豪雨や夜間渡渉でも一切トラブルを起こさない堅牢機。",
-    "rank": 1,
-    "rankRole": "実戦派・安定モデル"
-  },
-  {
-    "id": "gear-deal-mwxhsum7-wq2h",
-    "sports": [
-      "trail",
-      "marathon"
-    ],
-    "gearType": "サポートタイツ",
-    "matchKeywords": [
-      "CW-X",
-      "サポートタイツ",
-      "セール",
-      "特価",
-      "目玉"
-    ],
-    "title": "25%OFF ワコール メンズ CW-X スポーツタイツ 保温タイプ＜GENERATOR HOT＞ジェネレーターモデル（ホットタイプ）男性用（ロング）HZO719（日本国内向け・正規品）wcl-cwx-ms",
-    "brand": "CW-X",
-    "standardTitle": "【最新セール発掘】定価より25%OFF（¥4,950引き）。楽天市場の本日更新目玉特価品。",
-    "standardUrl": "https://item.rakuten.co.jp/cooper/hzo719/",
-    "dealKeyword": "CW-X ジェネレーター セール",
-    "price": 14850,
-    "originalPrice": 19800,
-    "discountRate": 25,
-    "pointRate": 10,
-    "dealUrl": "https://item.rakuten.co.jp/cooper/hzo719/",
-    "imageUrl": "https://shop.r10s.jp/cooper/cabinet/00831496/hzy219wen-23a.gif",
-    "badge": "25%OFF 特価",
-    "isBestDeal": false,
-    "priceVerifiedAt": "2026-12-06T22:46:57.224Z",
-    "lowest30d": 14850,
-    "categoryGroup": "apparel",
-    "distanceTier": "long_ultra",
-    "rankReason": "サポートタイツの厳選おすすめモデル。",
-    "rank": 3,
-    "rankRole": "専門特化・こだわり派"
-  },
-  {
-    "id": "gear-deal-mwkns0xk-3503",
-    "sports": [
-      "trail",
-      "marathon"
-    ],
-    "gearType": "サポートタイツ",
-    "matchKeywords": [
-      "CW-X",
-      "サポートタイツ",
-      "セール",
-      "特価",
-      "目玉"
-    ],
-    "title": "ワコール メンズ CW-X スポーツタイツ＜GENERATOR＞ジェネレーターモデル（ロング） HZO639（日本国内向け・正規品）wcl-cwx-ms",
-    "brand": "CW-X",
-    "standardTitle": "【カテゴリ最安26%OFF】【最新セール発掘】定価より26%OFF（¥4,900引き）。楽天市場の本日更新目玉特価品。",
-    "standardUrl": "https://item.rakuten.co.jp/cooper/hzo639",
-    "dealKeyword": "CW-X ジェネレーター セール",
-    "price": 13800,
-    "originalPrice": 18700,
-    "discountRate": 26,
-    "pointRate": 10,
-    "dealUrl": "https://item.rakuten.co.jp/cooper/hzo639",
-    "imageUrl": "https://shop.r10s.jp/cooper/cabinet/00831496/hzo639wen.gif",
-    "badge": "🔥 26%OFF 最安特価",
-    "isBestDeal": true,
-    "priceVerifiedAt": "2026-12-06T22:46:57.339Z",
-    "lowest30d": 13800,
-    "categoryGroup": "apparel",
-    "distanceTier": "long_ultra",
-    "rankReason": "【最新セール発掘】",
-    "rank": 1,
-    "rankRole": "長距離王道・迷ったらコレ"
+    "rank": 2,
+    "rankRole": "人気No.2・実戦派"
   },
   {
     "id": "gear-deal-mx58qpsj-xgei",
@@ -692,14 +587,14 @@
     "dealUrl": "https://item.rakuten.co.jp/cooper/hzy219",
     "imageUrl": "https://shop.r10s.jp/cooper/cabinet/00831496/hzy219wen-23.gif",
     "badge": "25%OFF 特価",
-    "isBestDeal": false,
+    "isBestDeal": true,
     "priceVerifiedAt": "2026-12-06T22:46:57.344Z",
     "lowest30d": 14850,
     "categoryGroup": "apparel",
     "distanceTier": "long_ultra",
     "rankReason": "サポートタイツの厳選おすすめモデル。",
-    "rank": 4,
-    "rankRole": "編集部セレクト"
+    "rank": 2,
+    "rankRole": "人気No.2・実戦派"
   },
   {
     "id": "gear-deal-mwbxhmr9-ep0p",
@@ -733,8 +628,8 @@
     "categoryGroup": "apparel",
     "distanceTier": "long_ultra",
     "rankReason": "サポートタイツの厳選おすすめモデル。",
-    "rank": 5,
-    "rankRole": "編集部セレクト"
+    "rank": 1,
+    "rankRole": "長距離・人気No.1定番"
   },
   {
     "id": "gear-trail-wear-tnf-drycrew",
@@ -770,7 +665,7 @@
     "distanceTier": "all",
     "rankReason": "疎水性ファイバー採用で汗を肌面から瞬時に外側へ放出。肌を常にサラサラに保ち汗冷えを徹底ブロック。",
     "rank": 3,
-    "rankRole": "専門特化・こだわり派"
+    "rankRole": "人気No.3・高評価モデル"
   },
   {
     "id": "gear-trail-wear-mil-drynamic",
@@ -806,8 +701,8 @@
     "categoryGroup": "apparel",
     "distanceTier": "all",
     "rankReason": "網シャツ構造で汗を素早く吸い上げ肌を常にドライに維持。",
-    "rank": 4,
-    "rankRole": "編集部セレクト"
+    "rank": 1,
+    "rankRole": "人気No.1定番"
   },
   {
     "id": "gear-trail-wear-finetrack-dry",
@@ -839,8 +734,8 @@
     "categoryGroup": "apparel",
     "distanceTier": "all",
     "rankReason": "耐久撥水加工により汗の逆流を完全に防ぎ、低体温症のリスクを劇的に軽減する必携インナー。",
-    "rank": 5,
-    "rankRole": "編集部セレクト"
+    "rank": 2,
+    "rankRole": "人気No.2・実戦派"
   },
   {
     "id": "gear-marathon-socks-5toe-grip",
@@ -875,8 +770,8 @@
     "categoryGroup": "footwear",
     "distanceTier": "all",
     "rankReason": "足指が自由に動いて地面を強くグリップ。シリコン滑り止めでシューズ内のズレを解消。",
-    "rank": 3,
-    "rankRole": "専門特化・こだわり派"
+    "rank": 6,
+    "rankRole": "ランク外・注目アイテム"
   },
   {
     "id": "gear-marathon-socks-injinji-mini",
@@ -909,8 +804,8 @@
     "categoryGroup": "footwear",
     "distanceTier": "all",
     "rankReason": "靴擦れとマメを完全に防ぐ独立指構造。足裏のクッションパイルで長距離でも疲れない。",
-    "rank": 4,
-    "rankRole": "編集部セレクト"
+    "rank": 2,
+    "rankRole": "人気No.2・実戦派"
   },
   {
     "id": "gear-marathon-socks-injinji-crew",
@@ -942,8 +837,8 @@
     "categoryGroup": "footwear",
     "distanceTier": "all",
     "rankReason": "クルー丈でトレイルの小石や小枝の侵入をシャットアウト。ゲイターなしでも安心して山を駆け抜けられる。",
-    "rank": 6,
-    "rankRole": "編集部セレクト"
+    "rank": 5,
+    "rankRole": "ランク外・注目アイテム"
   },
   {
     "id": "gear-marathon-socks-tabio",
@@ -978,8 +873,8 @@
     "categoryGroup": "footwear",
     "distanceTier": "all",
     "rankReason": "足裏の衝撃を分散しマメ・水ぶくれを徹底防止する高機能5本指。",
-    "rank": 5,
-    "rankRole": "編集部セレクト"
+    "rank": 1,
+    "rankRole": "人気No.1定番"
   },
   {
     "id": "gear-nutrition-aminovital-pro",
@@ -1015,7 +910,7 @@
     "distanceTier": "short_mid",
     "rankReason": "必須アミノ酸BCAA＋グルタミンを高配合。レース前後の摂取で翌日の筋肉痛を大幅に抑える定番サプリ。",
     "rank": 1,
-    "rankRole": "短中距離王道・迷ったらコレ"
+    "rankRole": "短中距離・人気No.1定番"
   },
   {
     "id": "gear-nutrition-medalist-set",
@@ -1050,7 +945,7 @@
     "distanceTier": "long_ultra",
     "rankReason": "リンゴ・ブドウ・グレープフルーツ・コーヒーの4フレーバー。美味しく飲みやすい天然果汁配合の急速エネルギー補給。",
     "rank": 2,
-    "rankRole": "長距離王道・迷ったらコレ"
+    "rankRole": "人気No.2・実戦派"
   },
   {
     "id": "gear-nutrition-magon-gel",
@@ -1086,8 +981,8 @@
     "categoryGroup": "nutrition",
     "distanceTier": "short_mid",
     "rankReason": "急速吸収マグネシウム50mg配合。後半の脚攣り予防に必須。",
-    "rank": 3,
-    "rankRole": "実戦派・安定モデル"
+    "rank": 2,
+    "rankRole": "人気No.2・実戦派"
   },
   {
     "id": "gear-marathon-pouch-salomon-pulse",
@@ -1119,8 +1014,8 @@
     "categoryGroup": "carry",
     "distanceTier": "all",
     "rankReason": "ウエスト周りを包み込むチューブ型ベルト。500mlソフトフラスクやウィンドシェルもすっぽり収まる。",
-    "rank": 2,
-    "rankRole": "実戦派・安定モデル"
+    "rank": 1,
+    "rankRole": "人気No.1定番"
   },
   {
     "id": "gear-marathon-pouch-nathan-hip",
@@ -1152,8 +1047,8 @@
     "categoryGroup": "carry",
     "distanceTier": "all",
     "rankReason": "前後左右4箇所のポケットで小分け収納が完璧。段差でも中身が跳ねないタイトフィット。",
-    "rank": 1,
-    "rankRole": "王道・迷ったらコレ"
+    "rank": 3,
+    "rankRole": "人気No.3・高評価モデル"
   },
   {
     "id": "gear-marathon-pouch-yurenikui",
@@ -1185,8 +1080,8 @@
     "categoryGroup": "carry",
     "distanceTier": "all",
     "rankReason": "背面にボトル、前面に大容量ポケット。フルマラソン完走ランナーの絶大な支持。",
-    "rank": 3,
-    "rankRole": "専門特化・こだわり派"
+    "rank": 2,
+    "rankRole": "人気No.2・実戦派"
   },
   {
     "id": "gear-firstaid-kit-21set",
@@ -1219,8 +1114,8 @@
     "categoryGroup": "equipment",
     "distanceTier": "all",
     "rankReason": "包帯、滅菌ガーゼ、テーピング、ピンセットなど大会必携救急品を防水ポーチに完全セット。",
-    "rank": 2,
-    "rankRole": "実戦派・安定モデル"
+    "rank": 1,
+    "rankRole": "人気No.1定番"
   },
   {
     "id": "gear-firstaid-poison-remover",
@@ -1255,8 +1150,8 @@
     "categoryGroup": "equipment",
     "distanceTier": "all",
     "rankReason": "ハチ・アブ・ブヨ・毒虫に刺された際の緊急毒吸出し器。ロック機能付きで手を離しても強力吸引を持続。",
-    "rank": 1,
-    "rankRole": "王道・迷ったらコレ"
+    "rank": 3,
+    "rankRole": "人気No.3・高評価モデル"
   },
   {
     "id": "gear-trail-bivvy-sol-escape",
@@ -1291,8 +1186,8 @@
     "categoryGroup": "equipment",
     "distanceTier": "all",
     "rankReason": "内部の湿気を逃がし結露を防ぐ高機能アルミヴィヴィ。",
-    "rank": 3,
-    "rankRole": "専門特化・こだわり派"
+    "rank": 2,
+    "rankRole": "人気No.2・実戦派"
   },
   {
     "id": "gear-ar-mapcase-sealline-std",
@@ -1327,7 +1222,7 @@
     "distanceTier": "all",
     "rankReason": "紫外線にも強いクリアTPU素材。首掛けストラップ付きで走りながら瞬時に地図確認が可能。",
     "rank": 1,
-    "rankRole": "王道・迷ったらコレ"
+    "rankRole": "人気No.1定番"
   },
   {
     "id": "gear-ar-compass-suunto-sk8",
@@ -1361,8 +1256,8 @@
     "categoryGroup": "equipment",
     "distanceTier": "all",
     "rankReason": "腕に装着できるため両手をフリーにしてMTBハンドルやトレッキングポールを握ったまま方位角を確認できる。",
-    "rank": 3,
-    "rankRole": "専門特化・こだわり派"
+    "rank": 2,
+    "rankRole": "人気No.2・実戦派"
   },
   {
     "id": "gear-ar-compass-silva-no3",
@@ -1398,8 +1293,8 @@
     "categoryGroup": "equipment",
     "distanceTier": "all",
     "rankReason": "1:25,000縮尺対応。アドベンチャー・OMM必携品。",
-    "rank": 2,
-    "rankRole": "実戦派・安定モデル"
+    "rank": 3,
+    "rankRole": "人気No.3・高評価モデル"
   },
   {
     "id": "gear-ar-drybag-exped-versa",
@@ -1433,7 +1328,7 @@
     "distanceTier": "all",
     "rankReason": "ザック内の防寒着や必携装備を水濡れから確実に守る完全防水ロールトップ・ドライバッグ。",
     "rank": 1,
-    "rankRole": "王道・迷ったらコレ"
+    "rankRole": "人気No.1定番"
   },
   {
     "id": "gear-ar-drybag-seatosummit-ultra",
@@ -1466,8 +1361,8 @@
     "categoryGroup": "carry",
     "distanceTier": "all",
     "rankReason": "わずか30g。着替えやダウンジャケットを圧縮してザック内のスペースを最大化する超軽量ドライバッグ。",
-    "rank": 2,
-    "rankRole": "実戦派・安定モデル"
+    "rank": 3,
+    "rankRole": "人気No.3・高評価モデル"
   },
   {
     "id": "gear-ar-drybag-seatosummit-20l",
@@ -1499,8 +1394,8 @@
     "categoryGroup": "carry",
     "distanceTier": "all",
     "rankReason": "底面にeVent防水透湿素材を使用。空気を外へ押し出しながらロールダウンできるバルブ不要の圧縮ドライバッグ。",
-    "rank": 3,
-    "rankRole": "専門特化・こだわり派"
+    "rank": 2,
+    "rankRole": "人気No.2・実戦派"
   },
   {
     "id": "gear-deal-mxbbvib0-vdwf",
@@ -1534,7 +1429,7 @@
     "distanceTier": "all",
     "rankReason": "サイクル用品の厳選おすすめモデル。",
     "rank": 4,
-    "rankRole": "編集部セレクト"
+    "rankRole": "ランク外・注目アイテム"
   },
   {
     "id": "gear-deal-mwxhrnlh-y5ha",
@@ -1568,8 +1463,8 @@
     "categoryGroup": "equipment",
     "distanceTier": "all",
     "rankReason": "【最新セール発掘】",
-    "rank": 1,
-    "rankRole": "王道・迷ったらコレ"
+    "rank": 6,
+    "rankRole": "ランク外・注目アイテム"
   },
   {
     "id": "gear-deal-mx83ml5j-ka3f",
@@ -1602,42 +1497,8 @@
     "categoryGroup": "equipment",
     "distanceTier": "all",
     "rankReason": "サイクル用品の厳選おすすめモデル。",
-    "rank": 6,
-    "rankRole": "編集部セレクト"
-  },
-  {
-    "id": "gear-deal-mwez824f-gqb1",
-    "sports": [
-      "cycling"
-    ],
-    "gearType": "サイクル用品",
-    "matchKeywords": [
-      "PEARL iZUMi",
-      "サイクル用品",
-      "セール",
-      "特価",
-      "目玉"
-    ],
-    "title": "20％OFF(PEARL IZUMI パールイズミ 2024年 秋冬モデル) 3455-BL プリント ジャージ S/M/L/XL 吸汗 速乾性 裏起毛 長袖 ベーシックフィット サイクルウェア メンズ サイクリング ロードバイク ブラック ダークネイビー ピンク イエロー",
-    "brand": "PEARL iZUMi",
-    "standardTitle": "【最新セール発掘】定価より20%OFF（¥3,080引き）。楽天市場の本日更新目玉特価品。",
-    "standardUrl": "https://item.rakuten.co.jp/bc-moriwaki/2024-fw-3455-bl",
-    "dealKeyword": "パールイズミ サイクルウェア セール",
-    "price": 12320,
-    "originalPrice": 15400,
-    "discountRate": 20,
-    "pointRate": 10,
-    "dealUrl": "https://item.rakuten.co.jp/bc-moriwaki/2024-fw-3455-bl",
-    "imageUrl": "https://shop.r10s.jp/bc-moriwaki/cabinet/04147615/2024-fw/men/24-fw-3455-bl-00.jpg",
-    "badge": "20%OFF 特価",
-    "isBestDeal": false,
-    "priceVerifiedAt": "2026-12-06T22:46:58.918Z",
-    "lowest30d": 12320,
-    "categoryGroup": "equipment",
-    "distanceTier": "all",
-    "rankReason": "サイクル用品の厳選おすすめモデル。",
-    "rank": 5,
-    "rankRole": "編集部セレクト"
+    "rank": 3,
+    "rankRole": "人気No.3・高評価モデル"
   },
   {
     "id": "gear-deal-mwotm4bz-lxv9",
@@ -1670,8 +1531,8 @@
     "categoryGroup": "equipment",
     "distanceTier": "all",
     "rankReason": "保温性・防風透湿性に優れたパールイズミの正規サイクルタイツ。",
-    "rank": 2,
-    "rankRole": "コスパ注目・お買い得"
+    "rank": 5,
+    "rankRole": "ランク外・注目アイテム"
   },
   {
     "id": "gear-deal-mwknsccn-u4px",
@@ -1704,8 +1565,8 @@
     "categoryGroup": "footwear",
     "distanceTier": "short_mid",
     "rankReason": "ランニングシューズの厳選おすすめモデル。",
-    "rank": 2,
-    "rankRole": "コスパ注目・お買い得"
+    "rank": 3,
+    "rankRole": "人気No.3・高評価モデル"
   },
   {
     "id": "gear-deal-mwotlclj-uffw",
@@ -1739,8 +1600,8 @@
     "categoryGroup": "footwear",
     "distanceTier": "long_ultra",
     "rankReason": "【最新セール発掘】",
-    "rank": 1,
-    "rankRole": "長距離王道・迷ったらコレ"
+    "rank": 3,
+    "rankRole": "人気No.3・高評価モデル"
   },
   {
     "id": "gear-deal-mwxhskkd-mwb3",
@@ -1773,8 +1634,8 @@
     "categoryGroup": "footwear",
     "distanceTier": "short_mid",
     "rankReason": "ランニングシューズの厳選おすすめモデル。",
-    "rank": 3,
-    "rankRole": "専門特化・こだわり派"
+    "rank": 4,
+    "rankRole": "ランク外・注目アイテム"
   },
   {
     "id": "gear-deal-mx9t93oy-ndrb",
@@ -1808,8 +1669,8 @@
     "categoryGroup": "footwear",
     "distanceTier": "long_ultra",
     "rankReason": "ランニングシューズの厳選おすすめモデル。",
-    "rank": 2,
-    "rankRole": "実戦派・安定モデル"
+    "rank": 1,
+    "rankRole": "長距離・人気No.1定番"
   },
   {
     "id": "gear-innerfact-seamless-pant",
@@ -1849,8 +1710,8 @@
     "categoryGroup": "apparel",
     "distanceTier": "all",
     "rankReason": "無縫製シームレス加工により、過酷な100マイルや雨天レースでも肌への摩擦・痛みを完全排除。吸汗速乾性に優れサラサラが持続。",
-    "rank": 2,
-    "rankRole": "実戦派・安定モデル"
+    "rank": 4,
+    "rankRole": "ランク外・注目アイテム"
   },
   {
     "id": "gear-innerfact-5fingers-socks",
@@ -1891,8 +1752,8 @@
     "categoryGroup": "footwear",
     "distanceTier": "all",
     "rankReason": "水分を保持しない天然ラミー（麻）繊維100%仕様。長時間の雨・泥水・汗でも足がふやけず、靴擦れ・マメの発生を徹底的に防ぐトレラン界の最強靴下。",
-    "rank": 1,
-    "rankRole": "王道・迷ったらコレ"
+    "rank": 3,
+    "rankRole": "人気No.3・高評価モデル"
   },
   {
     "id": "gear-innerfact-tabi-socks",
@@ -1933,8 +1794,8 @@
     "categoryGroup": "footwear",
     "distanceTier": "all",
     "rankReason": "親指が独立する足袋型形状により、下りや登りの踏ん張りと着地グリップを両立。五本指が苦手な人にも最適な高ホールド感＆超耐久ラミーモデル。",
-    "rank": 2,
-    "rankRole": "実戦派・安定モデル"
+    "rank": 4,
+    "rankRole": "ランク外・注目アイテム"
   },
   {
     "id": "gear-runplus-tetonbros-windriver",
@@ -1973,8 +1834,8 @@
     "categoryGroup": "apparel",
     "distanceTier": "all",
     "rankReason": "通気性と防風性を高次元で両立するPERTEX EQUILIBRIUM採用。発汗しても肌に張り付かず、トレラン・ハイキングで最も頼れるウィンドシェル。",
-    "rank": 1,
-    "rankRole": "王道・迷ったらコレ"
+    "rank": 4,
+    "rankRole": "ランク外・注目アイテム"
   },
   {
     "id": "gear-runplus-omm-core-boxer",
@@ -2014,8 +1875,8 @@
     "categoryGroup": "apparel",
     "distanceTier": "all",
     "rankReason": "PRIMALOFT® ACTIVEを採用した超軽量・高通気インサレーションボクサー。発汗しても蒸れにくく保温性を維持し、寒冷期トレランや山岳レースの冷え。",
-    "rank": 1,
-    "rankRole": "王道・迷ったらコレ"
+    "rank": 5,
+    "rankRole": "ランク外・注目アイテム"
   },
   {
     "id": "gear-deal-mwxhq06o-o4bn",
@@ -2049,8 +1910,8 @@
     "categoryGroup": "apparel",
     "distanceTier": "all",
     "rankReason": "レインウェアの厳選おすすめモデル。",
-    "rank": 4,
-    "rankRole": "編集部セレクト"
+    "rank": 1,
+    "rankRole": "人気No.1定番"
   },
   {
     "id": "gear-deal-mwez80xm-us59",
@@ -2085,8 +1946,8 @@
     "categoryGroup": "apparel",
     "distanceTier": "all",
     "rankReason": "【最新セール発掘】",
-    "rank": 2,
-    "rankRole": "コスパ注目・お買い得"
+    "rank": 5,
+    "rankRole": "ランク外・注目アイテム"
   },
   {
     "id": "gear-deal-mx83mjpr-avpq",
@@ -2120,44 +1981,8 @@
     "categoryGroup": "apparel",
     "distanceTier": "all",
     "rankReason": "レインウェアの厳選おすすめモデル。",
-    "rank": 3,
-    "rankRole": "専門特化・こだわり派"
-  },
-  {
-    "id": "gear-deal-mx6o6kn5-xedw",
-    "sports": [
-      "trail",
-      "marathon"
-    ],
-    "gearType": "サポートタイツ",
-    "matchKeywords": [
-      "CW-X",
-      "サポートタイツ",
-      "セール",
-      "特価",
-      "目玉"
-    ],
-    "title": "ワコール CW-X スポーツタイツ メンズ ジェネレーターモデル ロング S/M/L HZO669",
-    "brand": "CW-X",
-    "standardTitle": "【最新セール発掘】定価より25%OFF（¥4,145引き）。楽天市場の本日更新目玉特価品。",
-    "standardUrl": "https://item.rakuten.co.jp/intesucre/wahzo669",
-    "dealKeyword": "CW-X ジェネレーター セール",
-    "price": 12355,
-    "originalPrice": 16500,
-    "discountRate": 25,
-    "pointRate": 10,
-    "dealUrl": "https://item.rakuten.co.jp/intesucre/wahzo669",
-    "imageUrl": "https://shop.r10s.jp/intesucre/cabinet/25ss_wa/hzo669.jpg",
-    "badge": "25%OFF 特価",
-    "isBestDeal": false,
-    "priceVerifiedAt": "2026-12-06T22:46:59.880Z",
-    "lowest30d": 12355,
-    "prevPrice": 12365,
-    "categoryGroup": "apparel",
-    "distanceTier": "long_ultra",
-    "rankReason": "サポートタイツの厳選おすすめモデル。",
-    "rank": 2,
-    "rankRole": "コスパ注目・お買い得"
+    "rank": 6,
+    "rankRole": "ランク外・注目アイテム"
   },
   {
     "id": "gear-ledlenser-hf6r-signature",
@@ -2196,7 +2021,7 @@
     "distanceTier": "short_mid",
     "rankReason": "レッドレンザー公式限定特価モデル。",
     "rank": 3,
-    "rankRole": "編集部セレクト"
+    "rankRole": "人気No.3・高評価モデル"
   },
   {
     "id": "gear-deal-mwuimcrs-z302",
@@ -2230,8 +2055,8 @@
     "categoryGroup": "equipment",
     "distanceTier": "all",
     "rankReason": "サイクル用品の厳選おすすめモデル。",
-    "rank": 3,
-    "rankRole": "専門特化・こだわり派"
+    "rank": 2,
+    "rankRole": "人気No.2・実戦派"
   },
   {
     "id": "gear-deal-mwuin9v0-f50d",
@@ -2266,8 +2091,8 @@
     "categoryGroup": "apparel",
     "distanceTier": "all",
     "rankReason": "ランニングウェアの厳選おすすめモデル。",
-    "rank": 3,
-    "rankRole": "専門特化・こだわり派"
+    "rank": 1,
+    "rankRole": "人気No.1定番"
   },
   {
     "id": "gear-deal-mx3tbx9b-z3me",
@@ -2301,8 +2126,8 @@
     "categoryGroup": "apparel",
     "distanceTier": "all",
     "rankReason": "ランニングウェアの厳選おすすめモデル。",
-    "rank": 2,
-    "rankRole": "コスパ注目・お買い得"
+    "rank": 3,
+    "rankRole": "人気No.3・高評価モデル"
   },
   {
     "id": "gear-deal-mwuiucii-q198",
@@ -2335,8 +2160,8 @@
     "categoryGroup": "apparel",
     "distanceTier": "all",
     "rankReason": "定価より40%OFFのランニングウェア。",
-    "rank": 1,
-    "rankRole": "王道・迷ったらコレ"
+    "rank": 4,
+    "rankRole": "ランク外・注目アイテム"
   },
   {
     "id": "gear-deal-mwxhsvh9-10gi",
@@ -2371,8 +2196,8 @@
     "categoryGroup": "apparel",
     "distanceTier": "all",
     "rankReason": "ランニングウェアの厳選おすすめモデル。",
-    "rank": 4,
-    "rankRole": "編集部セレクト"
+    "rank": 2,
+    "rankRole": "人気No.2・実戦派"
   },
   {
     "id": "gear-deal-mx10nwc0-46ak",
@@ -2400,14 +2225,14 @@
     "dealUrl": "https://item.rakuten.co.jp/canpanera/s22186",
     "imageUrl": "https://shop.r10s.jp/canpanera/cabinet/item274/item_s22186_0.jpg",
     "badge": "🔥 40%OFF 最安特価",
-    "isBestDeal": true,
+    "isBestDeal": false,
     "priceVerifiedAt": "2026-12-06T22:47:00.895Z",
     "lowest30d": 9240,
     "categoryGroup": "footwear",
     "distanceTier": "short_mid",
     "rankReason": "【最新セール発掘】",
-    "rank": 1,
-    "rankRole": "短中距離王道・迷ったらコレ"
+    "rank": 2,
+    "rankRole": "人気No.2・実戦派"
   },
   {
     "id": "gear-ledlenser-h8r_se",
@@ -2444,42 +2269,8 @@
     "categoryGroup": "equipment",
     "distanceTier": "long_ultra",
     "rankReason": "【公式Webshopセール】レッドレンザー公式限定特価モデル。",
-    "rank": 1,
-    "rankRole": "短中距離王道・迷ったらコレ"
-  },
-  {
-    "id": "gear-deal-mxbbv5oc-5rou",
-    "sports": [
-      "trail"
-    ],
-    "gearType": "トレランシューズ",
-    "matchKeywords": [
-      "HOKA",
-      "トレランシューズ",
-      "セール",
-      "特価",
-      "目玉"
-    ],
-    "title": "HOKA ONE ONE U SPEEDGOAT 2 スピードゴート２/BHLT・ タウンシューズ・ロードランニング・ クイックレース・厚底・クッション性・MEN'S / LADY'S",
-    "brand": "HOKA",
-    "standardTitle": "【最新セール発掘】定価より20%OFF（¥5,500引き）。楽天市場の本日更新目玉特価品。",
-    "standardUrl": "https://item.rakuten.co.jp/beacle/523-1162710-bhlt/",
-    "dealKeyword": "HOKA スピードゴート セール",
-    "price": 22000,
-    "originalPrice": 27500,
-    "discountRate": 20,
-    "pointRate": 10,
-    "dealUrl": "https://item.rakuten.co.jp/beacle/523-1162710-bhlt/",
-    "imageUrl": "https://shop.r10s.jp/beacle/cabinet/image0064/523-1162710-bhlt-000.jpg",
-    "badge": "20%OFF 特価",
-    "isBestDeal": false,
-    "priceVerifiedAt": "2026-12-06T22:47:01.043Z",
-    "lowest30d": 22000,
-    "categoryGroup": "footwear",
-    "distanceTier": "long_ultra",
-    "rankReason": "トレランシューズの厳選おすすめモデル。",
-    "rank": 2,
-    "rankRole": "コスパ注目・お買い得"
+    "rank": 3,
+    "rankRole": "人気No.3・高評価モデル"
   },
   {
     "id": "gear-deal-mxcibsnb-zjgu",
@@ -2490,7 +2281,7 @@
     "gearType": "ゼッケンボタン・ベルト",
     "categoryGroup": "carry",
     "distanceTier": "all",
-    "rankRole": "王道・ウェアを傷めない",
+    "rankRole": "人気No.1定番",
     "rankReason": "安全ピン不要で大切なレースシャツに穴を開けずにゼッケンを確実固定。付け外しも一瞬。",
     "matchKeywords": [
       "ゼッケン",
@@ -2522,7 +2313,7 @@
     "gearType": "ゼッケンボタン・ベルト",
     "categoryGroup": "carry",
     "distanceTier": "all",
-    "rankRole": "実戦派・着替えも快適",
+    "rankRole": "人気No.2・実戦派",
     "rankReason": "腹巻き型ベルトでゼッケンの位置調整が自由。レインウェアの上からでも素早く付け替え可能。",
     "matchKeywords": [
       "ゼッケンベルト",
@@ -2542,7 +2333,7 @@
     "badge": "定番おすすめ",
     "isBestDeal": false,
     "priceVerifiedAt": "2026-12-07T00:03:25.658Z",
-    "rank": 3
+    "rank": 2
   },
   {
     "id": "gear-deal-mxcibttv-3fzn",
@@ -2553,7 +2344,7 @@
     "gearType": "ゼッケンボタン・ベルト",
     "categoryGroup": "carry",
     "distanceTier": "all",
-    "rankRole": "コスパ・軽量定番",
+    "rankRole": "人気No.3・高評価モデル",
     "rankReason": "超軽量プラスチック留め具で揺れを抑え、フルマラソンからトレランまで幅広く活躍。",
     "matchKeywords": [
       "ゼッケンクリップ",
@@ -2573,7 +2364,7 @@
     "badge": "定番おすすめ",
     "isBestDeal": false,
     "priceVerifiedAt": "2026-12-07T00:03:26.275Z",
-    "rank": 2
+    "rank": 3
   },
   {
     "id": "gear-deal-mxcibupa-9une",
@@ -2584,7 +2375,7 @@
     "gearType": "ランニングシャツ",
     "categoryGroup": "apparel",
     "distanceTier": "short_mid",
-    "rankRole": "王道・吸汗速乾モデル",
+    "rankRole": "短中距離・人気No.1定番",
     "rankReason": "肌離れが良く汗冷えしにくい軽量レーシングTシャツ。フルマラソン後半でもベタつきを軽減。",
     "matchKeywords": [
       "ランニングシャツ",
@@ -2605,7 +2396,7 @@
     "badge": "定番おすすめ",
     "isBestDeal": false,
     "priceVerifiedAt": "2026-12-07T00:03:27.406Z",
-    "rank": 2
+    "rank": 1
   },
   {
     "id": "gear-deal-mxcibv6l-kdc6",
@@ -2616,7 +2407,7 @@
     "gearType": "ランニングシャツ",
     "categoryGroup": "apparel",
     "distanceTier": "short_mid",
-    "rankRole": "スピード・記録狙い向け",
+    "rankRole": "人気No.2・実戦派",
     "rankReason": "肩周りの可動域を妨げないノースリーブ設計。通気性抜群でタイムを狙うレースの定番。",
     "matchKeywords": [
       "シングレット",
@@ -2637,7 +2428,7 @@
     "badge": "20%OFF 特価",
     "isBestDeal": true,
     "priceVerifiedAt": "2026-12-07T00:03:28.044Z",
-    "rank": 1
+    "rank": 2
   },
   {
     "id": "gear-deal-mxcibvsd-hxb0",
@@ -2648,7 +2439,7 @@
     "gearType": "ランニングシャツ",
     "categoryGroup": "apparel",
     "distanceTier": "long_ultra",
-    "rankRole": "長距離・快適性重視",
+    "rankRole": "長距離・人気No.1定番",
     "rankReason": "ザックを背負っても擦れにくい縫製と高い速乾性。ロング走やトレラン兼用で頼れる1着。",
     "matchKeywords": [
       "ノースフェイス",
@@ -2680,7 +2471,7 @@
     "gearType": "ランニングパンツ",
     "categoryGroup": "apparel",
     "distanceTier": "long_ultra",
-    "rankRole": "長距離王道・手ぶらで走れる",
+    "rankRole": "長距離・人気No.1定番",
     "rankReason": "腰回りにスマホや補給食ジェルを揺れずに収納できるマルチポケット搭載。フル・ウルトラ必携。",
     "matchKeywords": [
       "マルチポケット",
@@ -2701,7 +2492,7 @@
     "badge": "定番おすすめ",
     "isBestDeal": false,
     "priceVerifiedAt": "2026-12-07T00:03:29.671Z",
-    "rank": 2
+    "rank": 1
   },
   {
     "id": "gear-deal-mxcibwyf-hdvv",
@@ -2712,7 +2503,7 @@
     "gearType": "ランニングパンツ",
     "categoryGroup": "apparel",
     "distanceTier": "long_ultra",
-    "rankRole": "実戦派・収納力と軽さ両立",
+    "rankRole": "人気No.2・実戦派",
     "rankReason": "360度ポケットでジェルや鍵が暴れにくく、ポーチ要らずでフルマラソンを快適に走り切れる。",
     "matchKeywords": [
       "マルチポケットパンツ",
@@ -2732,7 +2523,7 @@
     "badge": "定番おすすめ",
     "isBestDeal": false,
     "priceVerifiedAt": "2026-12-07T00:03:30.327Z",
-    "rank": 1
+    "rank": 2
   },
   {
     "id": "gear-deal-mxcibxfl-v1rf",
@@ -2743,7 +2534,7 @@
     "gearType": "ランニングパンツ",
     "categoryGroup": "apparel",
     "distanceTier": "short_mid",
-    "rankRole": "スピード・軽快ラン向け",
+    "rankRole": "短中距離・人気No.1定番",
     "rankReason": "脚さばきを邪魔しない軽量ストレッチ素材。ハーフ〜フルのスピードレースに最適。",
     "matchKeywords": [
       "ランニングショーツ",
@@ -2767,40 +2558,6 @@
     "rank": 1
   },
   {
-    "id": "gear-deal-mxcibznf-8h3e",
-    "sports": [
-      "marathon",
-      "trail",
-      "adventure",
-      "cycling"
-    ],
-    "gearType": "補給食・エナジージェル",
-    "categoryGroup": "nutrition",
-    "distanceTier": "long_ultra",
-    "rankRole": "長距離・胃に優しい定番",
-    "rankReason": "トロッとした食感で飲みやすく、長時間のレースでも胃腸トラブルを起こしにくい安心の補給食。",
-    "matchKeywords": [
-      "メダリスト",
-      "エナジージェル",
-      "クエン酸",
-      "持久"
-    ],
-    "title": "エナジージェル メダリスト エナジージェル 4袋 ( 4種 各1袋 合計4袋セット ) フルマラソン エナジージェル アリスト MEDALIST 補給食 高エネルギー 持久力 マラソン ゼリー飲料 エネルギージェル 送料無料",
-    "brand": "MEDALIST",
-    "standardTitle": "トロッとした食感で飲みやすく、長時間のレースでも胃腸トラブルを起こしにくい安心の補給食。",
-    "standardUrl": "https://item.rakuten.co.jp/sup-s-r/medalist-20240114-1",
-    "dealKeyword": "メダリスト エナジージェル 補給食 マラソン",
-    "originalPrice": 1300,
-    "price": 1300,
-    "discountRate": 0,
-    "dealUrl": "https://item.rakuten.co.jp/sup-s-r/medalist-20240114-1",
-    "imageUrl": "https://shop.r10s.jp/sup-s-r/cabinet/10333518/imgrc0095275713.jpg",
-    "badge": "定番おすすめ",
-    "isBestDeal": false,
-    "priceVerifiedAt": "2026-12-07T00:03:33.819Z",
-    "rank": 3
-  },
-  {
     "id": "gear-deal-mxcic076-mknj",
     "sports": [
       "trail",
@@ -2809,7 +2566,7 @@
     "gearType": "トレランシューズ",
     "categoryGroup": "footwear",
     "distanceTier": "short_mid",
-    "rankRole": "短中距離王道・オールラウンド",
+    "rankRole": "人気No.3・高評価モデル",
     "rankReason": "ロードから林道・シングルトラックまで軽快に駆け抜けられる定番ショート〜ミドル用シューズ。",
     "matchKeywords": [
       "サロモン",
@@ -2830,7 +2587,7 @@
     "badge": "定番おすすめ",
     "isBestDeal": false,
     "priceVerifiedAt": "2026-12-07T00:03:34.530Z",
-    "rank": 2
+    "rank": 3
   },
   {
     "id": "gear-deal-mxcic111-vysc",
@@ -2841,7 +2598,7 @@
     "gearType": "トレランシューズ",
     "categoryGroup": "footwear",
     "distanceTier": "short_mid",
-    "rankRole": "実戦派・自然な足運び",
+    "rankRole": "短中距離・人気No.1定番",
     "rankReason": "足指が自然に広がるワイド設計とゼロドロップで、テクニカルなトレイルでも接地感が抜群。",
     "matchKeywords": [
       "アルトラ",
@@ -2862,7 +2619,7 @@
     "badge": "定番おすすめ",
     "isBestDeal": false,
     "priceVerifiedAt": "2026-12-07T00:03:35.605Z",
-    "rank": 3
+    "rank": 1
   },
   {
     "id": "gear-deal-mxcic1kk-75zz",
@@ -2872,7 +2629,7 @@
     "gearType": "ランニングシューズ",
     "categoryGroup": "footwear",
     "distanceTier": "short_mid",
-    "rankRole": "王道・カーボン入門＆レース",
+    "rankRole": "人気No.2・実戦派",
     "rankReason": "カーボンプレート搭載で高い推進力と反発性を発揮。自己ベスト更新を狙うランナーの筆頭。",
     "matchKeywords": [
       "マジックスピード",
@@ -2893,7 +2650,7 @@
     "badge": "35%OFF 特価",
     "isBestDeal": true,
     "priceVerifiedAt": "2026-12-07T00:03:36.308Z",
-    "rank": 1
+    "rank": 2
   },
   {
     "id": "gear-deal-mxciq3vd-e7tm",
@@ -2903,7 +2660,7 @@
     "gearType": "ランニングシューズ",
     "categoryGroup": "footwear",
     "distanceTier": "long_ultra",
-    "rankRole": "長距離王道・安定クッション",
+    "rankRole": "人気No.2・実戦派",
     "rankReason": "オーバープロネーションを抑える高い安定性と極厚クッション。フルマラソン完走やLSDの強い味方。",
     "matchKeywords": [
       "ゲルカヤノ",
@@ -2925,7 +2682,7 @@
     "badge": "定番おすすめ",
     "isBestDeal": false,
     "priceVerifiedAt": "2026-12-07T00:14:32.473Z",
-    "rank": 3
+    "rank": 2
   },
   {
     "id": "gear-deal-mxciq4gh-y61n",
@@ -2936,7 +2693,7 @@
     "gearType": "トレランザック",
     "categoryGroup": "carry",
     "distanceTier": "short_mid",
-    "rankRole": "短中距離王道・揺れない密着",
+    "rankRole": "短中距離・人気No.1定番",
     "rankReason": "ソフトフラスク2本付きで身体に吸い付くフィット感。ショート〜ミドルレースで軽快に動ける定番ザック。",
     "matchKeywords": [
       "サロモン",
@@ -2957,7 +2714,7 @@
     "badge": "定番おすすめ",
     "isBestDeal": false,
     "priceVerifiedAt": "2026-12-07T00:14:33.233Z",
-    "rank": 3
+    "rank": 1
   },
   {
     "id": "gear-deal-mxciq4y0-mpk0",
@@ -2968,7 +2725,7 @@
     "gearType": "トレランザック",
     "categoryGroup": "carry",
     "distanceTier": "long_ultra",
-    "rankRole": "長距離王道・日本発の名作",
+    "rankRole": "人気No.2・実戦派",
     "rankReason": "日本人の体型に合う高重心設計と大容量10L。UTMFなどのロングレース必携品を余裕で収納可能。",
     "matchKeywords": [
       "ノースフェイス",
@@ -2989,7 +2746,7 @@
     "badge": "定番おすすめ",
     "isBestDeal": false,
     "priceVerifiedAt": "2026-12-07T00:14:33.864Z",
-    "rank": 3
+    "rank": 2
   },
   {
     "id": "gear-deal-mxciq77q-deq9",
@@ -3002,7 +2759,7 @@
     "gearType": "補給食・エナジージェル",
     "categoryGroup": "nutrition",
     "distanceTier": "long_ultra",
-    "rankRole": "長距離・片手で食べられる固形食",
+    "rankRole": "人気No.3・高評価モデル",
     "rankReason": "ジェルに飽きた長距離後半の救世主。片手で押し出せるパッケージと腹持ちの良さでトレイル・ブルベ定番。",
     "matchKeywords": [
       "スポーツようかん",
@@ -3023,7 +2780,7 @@
     "badge": "定番おすすめ",
     "isBestDeal": false,
     "priceVerifiedAt": "2026-12-07T00:14:36.806Z",
-    "rank": 1
+    "rank": 3
   },
   {
     "id": "gear-deal-mxciqdyu-tneh",
@@ -3036,7 +2793,7 @@
     "gearType": "補給食・エナジージェル",
     "categoryGroup": "nutrition",
     "distanceTier": "short_mid",
-    "rankRole": "短中距離・素早いエネルギー",
+    "rankRole": "人気No.3・高評価モデル",
     "rankReason": "飲みやすいゼリータイプでレース前半〜中盤の素早いエネルギー補給に最適。",
     "matchKeywords": [
       "アミノバイタル",
@@ -3057,7 +2814,7 @@
     "badge": "定番おすすめ",
     "isBestDeal": false,
     "priceVerifiedAt": "2026-12-07T00:14:45.558Z",
-    "rank": 2
+    "rank": 3
   },
   {
     "id": "gear-deal-mxciqyo8-7ifq",
@@ -3068,7 +2825,7 @@
     "gearType": "ヘッドライト",
     "categoryGroup": "equipment",
     "distanceTier": "long_ultra",
-    "rankRole": "長距離王道・100マイル定番",
+    "rankRole": "人気No.2・実戦派",
     "rankReason": "電球色LEDで霧やガスの中でも見やすく、大容量バッテリーで一晩中安心して使える名機。",
     "matchKeywords": [
       "マイルストーン",
@@ -3089,6 +2846,263 @@
     "badge": "定番おすすめ",
     "isBestDeal": false,
     "priceVerifiedAt": "2026-12-07T00:15:12.392Z",
+    "rank": 2
+  },
+  {
+    "id": "gear-pop-mxcj134g-j3ps",
+    "sports": [
+      "trail",
+      "adventure"
+    ],
+    "gearType": "トレランシューズ",
+    "categoryGroup": "footwear",
+    "distanceTier": "long_ultra",
+    "rankRole": "人気No.2・実戦派",
+    "rankReason": "長距離トレイルでも脚が疲れにくい厚底クッションと、サロモンならではのフィット感を両立。",
+    "matchKeywords": [
+      "サロモン",
+      "ウルトラグライド",
+      "厚底",
+      "ロングトレイル"
+    ],
+    "title": "サロモン スニーカー トレイルランニングシューズ SALOMON ULTRA GLIDE 2 レディース 女性 イエロー l47465100",
+    "brand": "SALOMON",
+    "standardTitle": "長距離トレイルでも脚が疲れにくい厚底クッションと、サロモンならではのフィット感を両立。 定価より50%OFF（¥9,900引き）。",
+    "standardUrl": "https://item.rakuten.co.jp/neoglobe/l47465100-sp",
+    "dealKeyword": "サロモン ウルトラグライド トレイルランニングシューズ",
+    "originalPrice": 19800,
+    "price": 9900,
+    "discountRate": 50,
+    "dealUrl": "https://item.rakuten.co.jp/neoglobe/l47465100-sp",
+    "imageUrl": "https://shop.r10s.jp/neoglobe/cabinet/salomon/l47465100.jpg",
+    "badge": "50%OFF 特価",
+    "isBestDeal": true,
+    "priceVerifiedAt": "2026-12-07T00:23:04.736Z",
+    "rank": 2
+  },
+  {
+    "id": "gear-pop-mxcj14qd-2u5t",
+    "sports": [
+      "trail",
+      "adventure"
+    ],
+    "gearType": "トレランシューズ",
+    "categoryGroup": "footwear",
+    "distanceTier": "long_ultra",
+    "rankRole": "人気No.3・高評価モデル",
+    "rankReason": "ウェットな岩場や木の根でも圧倒的に滑らないASICSGRIPソールと安定感で、完走率を高める定番。",
+    "matchKeywords": [
+      "アシックス",
+      "ゲルトラブーコ",
+      "ASICSGRIP",
+      "安定性"
+    ],
+    "title": "アシックス asics ゲルトラブーコ MT GTX 1012B864-500 レディース トレイル ランニング シューズ 防水 GORE-TEX ゴアテックス ミドルカット 26AW",
+    "brand": "ASICS",
+    "standardTitle": "ウェットな岩場や木の根でも圧倒的に滑らないASICSGRIPソールと安定感で、完走率を高める定番。 定価より20%OFF（¥4,840引き）。",
+    "standardUrl": "https://item.rakuten.co.jp/auc-athlete1/1012b864-500",
+    "dealKeyword": "アシックス ゲルトラブーコ トレイルランニングシューズ",
+    "originalPrice": 24200,
+    "price": 19360,
+    "discountRate": 20,
+    "dealUrl": "https://item.rakuten.co.jp/auc-athlete1/1012b864-500",
+    "imageUrl": "https://shop.r10s.jp/auc-athlete1/cabinet/running/asics/26shoes/1012b864-500_000.jpg",
+    "badge": "20%OFF 特価",
+    "isBestDeal": false,
+    "priceVerifiedAt": "2026-12-07T00:23:06.805Z",
     "rank": 3
+  },
+  {
+    "id": "gear-pop-mxcj1557-984t",
+    "sports": [
+      "marathon",
+      "trail"
+    ],
+    "gearType": "サポートタイツ",
+    "categoryGroup": "apparel",
+    "distanceTier": "all",
+    "rankRole": "人気No.1定番",
+    "rankReason": "筋肉のブレを抑える段階着圧設計で世界中のマラソン・トライアスリートが愛用する定番タイツ。",
+    "matchKeywords": [
+      "2XU",
+      "コンプレッションタイツ",
+      "段階着圧",
+      "疲労軽減"
+    ],
+    "title": "コンプレッションショーツ 2XU MCS RUN COMP SHORTS メンズ ランニング タイツ ショート アンダーウェア インナー スポーツウェア ベースレイヤー",
+    "brand": "2XU",
+    "standardTitle": "筋肉のブレを抑える段階着圧設計で世界中のマラソン・トライアスリートが愛用する定番タイツ。",
+    "standardUrl": "https://item.rakuten.co.jp/miraiyuki/fy9eq0xtchhkxz80q73r6ho",
+    "dealKeyword": "2XU ツータイムズユー コンプレッション タイツ ランニング",
+    "originalPrice": 14300,
+    "price": 14300,
+    "discountRate": 0,
+    "dealUrl": "https://item.rakuten.co.jp/miraiyuki/fy9eq0xtchhkxz80q73r6ho",
+    "imageUrl": "https://shop.r10s.jp/miraiyuki/cabinet/typer-0143/mx78yaci6c9a.jpg",
+    "badge": "人気定番",
+    "isBestDeal": false,
+    "priceVerifiedAt": "2026-12-07T00:23:07.339Z",
+    "rank": 1
+  },
+  {
+    "id": "gear-pop-mxcj16sk-pkar",
+    "sports": [
+      "marathon",
+      "trail"
+    ],
+    "gearType": "サポートタイツ",
+    "categoryGroup": "apparel",
+    "distanceTier": "all",
+    "rankRole": "人気No.2・実戦派",
+    "rankReason": "リバーシブル仕様で縫い目が少なく、骨盤と膝を的確に支えるミズノの最高峰サポートタイツ。",
+    "matchKeywords": [
+      "ミズノ",
+      "BG9000",
+      "バイオギア",
+      "骨盤サポート"
+    ],
+    "title": "最大6500円OFFクーポン配布中！12/11 01:59まで！ミズノ スポーツタイツ ポケット付きバイオギア ソニック ST U2MBD53296 mizuno BIOGEAR SONIC ST スパッツ ランニング 26AW 26FW ap-m-tights",
+    "brand": "MIZUNO",
+    "standardTitle": "リバーシブル仕様で縫い目が少なく、骨盤と膝を的確に支えるミズノの最高峰サポートタイツ。 定価より10%OFF（¥1,300引き）。",
+    "standardUrl": "https://item.rakuten.co.jp/step-sports/u2mbd53296",
+    "dealKeyword": "ミズノ バイオギアタイツ BG9000 ランニング",
+    "originalPrice": 13200,
+    "price": 11900,
+    "discountRate": 10,
+    "dealUrl": "https://item.rakuten.co.jp/step-sports/u2mbd53296",
+    "imageUrl": "https://shop.r10s.jp/step-sports/cabinet/13433027/u2mbd53296.jpg",
+    "badge": "人気定番",
+    "isBestDeal": false,
+    "priceVerifiedAt": "2026-12-07T00:23:09.476Z",
+    "rank": 2
+  },
+  {
+    "id": "gear-pop-mxcj178d-bmxg",
+    "sports": [
+      "marathon",
+      "trail"
+    ],
+    "gearType": "サポートタイツ",
+    "categoryGroup": "apparel",
+    "distanceTier": "all",
+    "rankRole": "人気No.3・高評価モデル",
+    "rankReason": "しっかりした膝・腰サポート力と高い通気性を両立。夏場や発汗量の多いレースでも快適。",
+    "matchKeywords": [
+      "C3fit",
+      "インパクトエアー",
+      "通気性",
+      "軽量サポート"
+    ],
+    "title": "シースリーフィット C3fit 健康・ボディケアウェア メンズ インパクトエアー ロングタイツ GC15151 2020SS",
+    "brand": "C3fit / Goldwin",
+    "standardTitle": "しっかりした膝・腰サポート力と高い通気性を両立。夏場や発汗量の多いレースでも快適。 定価より7%OFF（¥1,220引き）。",
+    "standardUrl": "https://item.rakuten.co.jp/kpiwellness/gc15151",
+    "dealKeyword": "シースリーフィット インパクトエアー ロングタイツ",
+    "originalPrice": 17050,
+    "price": 15830,
+    "discountRate": 7,
+    "dealUrl": "https://item.rakuten.co.jp/kpiwellness/gc15151",
+    "imageUrl": "https://shop.r10s.jp/kpiwellness/cabinet/kkk30032/gc15151-all.jpg",
+    "badge": "人気定番",
+    "isBestDeal": false,
+    "priceVerifiedAt": "2026-12-07T00:23:10.045Z",
+    "rank": 3
+  },
+  {
+    "id": "gear-pop-mxcj17xt-wf4e",
+    "sports": [
+      "marathon",
+      "trail",
+      "cycling",
+      "adventure"
+    ],
+    "gearType": "補給食・エナジージェル",
+    "categoryGroup": "nutrition",
+    "distanceTier": "long_ultra",
+    "rankRole": "長距離・人気No.1定番",
+    "rankReason": "血糖値の急上昇を抑え、エネルギーが長時間持続するパラチノース配合。ロング走の定番補給食。",
+    "matchKeywords": [
+      "エネモチ",
+      "パラチノース",
+      "持続エネルギー",
+      "補給食"
+    ],
+    "title": "Enemoti(エネモチ) パラチノース含有 エネルギー食 24本入り (くるみ餅/塩餅/甘酒餅)",
+    "brand": "Enemoti",
+    "standardTitle": "血糖値の急上昇を抑え、エネルギーが長時間持続するパラチノース配合。ロング走の定番補給食。",
+    "standardUrl": "https://item.rakuten.co.jp/biteki-life/nuzrjeqkckyx7uiuvkzi--b086mmryky",
+    "dealKeyword": "エネモチ Enemoti 補給食 マラソン トレラン",
+    "originalPrice": 5720,
+    "price": 5720,
+    "discountRate": 0,
+    "dealUrl": "https://item.rakuten.co.jp/biteki-life/nuzrjeqkckyx7uiuvkzi--b086mmryky",
+    "imageUrl": "https://shop.r10s.jp/biteki-life/cabinet/hp-1576/nuzrjeqb086mmryky-4.jpg",
+    "badge": "人気定番",
+    "isBestDeal": false,
+    "priceVerifiedAt": "2026-12-07T00:23:10.961Z",
+    "rank": 1
+  },
+  {
+    "id": "gear-pop-mxcj18eu-q3rd",
+    "sports": [
+      "cycling",
+      "adventure"
+    ],
+    "gearType": "サイクル用品",
+    "categoryGroup": "equipment",
+    "distanceTier": "all",
+    "rankRole": "人気No.1定番",
+    "rankReason": "国内シェアトップクラスのOGKカブト製。軽量・高通気かつ日本人の頭型にフィットする人気モデル。",
+    "matchKeywords": [
+      "OGKカブト",
+      "ヘルメット",
+      "REZZA",
+      "ロードバイク"
+    ],
+    "title": "OGK KABUTO（オージーケーカブト）REZZA-3 レッツァ-3 ヘルメット 自転車 ロードバイク ※要エントリ",
+    "brand": "OGK KABUTO",
+    "standardTitle": "国内シェアトップクラスのOGKカブト製。軽量・高通気かつ日本人の頭型にフィットする人気モデル。",
+    "standardUrl": "https://item.rakuten.co.jp/phalconcycle/ogkk-063266",
+    "dealKeyword": "OGK KABUTO 自転車 ヘルメット レッツァ REZZA",
+    "originalPrice": 9311,
+    "price": 9311,
+    "discountRate": 0,
+    "dealUrl": "https://item.rakuten.co.jp/phalconcycle/ogkk-063266",
+    "imageUrl": "https://shop.r10s.jp/phalconcycle/cabinet/item_03/4966094634711-1.jpg",
+    "badge": "人気定番",
+    "isBestDeal": false,
+    "priceVerifiedAt": "2026-12-07T00:23:11.574Z",
+    "rank": 1
+  },
+  {
+    "id": "gear-pop-mxcj18zf-imya",
+    "sports": [
+      "marathon"
+    ],
+    "gearType": "ランニングシューズ",
+    "categoryGroup": "footwear",
+    "distanceTier": "short_mid",
+    "rankRole": "短中距離・人気No.1定番",
+    "rankReason": "Air ZoomユニットとReactXフォームによる反発とクッションの黄金比。練習からレースまで使える不動の人気作。",
+    "matchKeywords": [
+      "ナイキ",
+      "ペガサス41",
+      "Air Zoom",
+      "オールラウンド"
+    ],
+    "title": "ナイキ Nike Air Zoom Pegasus 41 FP Blueprint Multi Color エアズームペガサス41 ブループリント マルチカラー HF0013-900 ランニングシューズ スニーカー メンズ 国内発送",
+    "brand": "NIKE",
+    "standardTitle": "Air ZoomユニットとReactXフォームによる反発とクッションの黄金比。練習からレースまで使える不動の人気作。",
+    "standardUrl": "https://item.rakuten.co.jp/carryme/compass1796429522",
+    "dealKeyword": "ナイキ ペガサス 41 ランニングシューズ メンズ",
+    "originalPrice": 22600,
+    "price": 22600,
+    "discountRate": 0,
+    "dealUrl": "https://item.rakuten.co.jp/carryme/compass1796429522",
+    "imageUrl": "https://shop.r10s.jp/carryme/cabinet/ts26120503/ts6b1356a5092b.jpg",
+    "badge": "人気定番",
+    "isBestDeal": false,
+    "priceVerifiedAt": "2026-12-07T00:23:12.315Z",
+    "rank": 1
   }
 ]
