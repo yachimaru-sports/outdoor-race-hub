@@ -39,6 +39,22 @@ from playwright.sync_api import sync_playwright
 ROOT_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT_DIR / "src" / "data"
 HERO_BG_PATH = ROOT_DIR / "public" / "hero-bg" / "daily-featured.jpg"
+PREF_BG_DIR = ROOT_DIR / "public" / "hero-bg" / "prefectures"
+PREF_PATHS_TS = DATA_DIR / "japanPrefPaths.ts"
+
+PREF_LIST = [
+    ("01", "北海道"), ("02", "青森県"), ("03", "岩手県"), ("04", "宮城県"), ("05", "秋田県"),
+    ("06", "山形県"), ("07", "福島県"), ("08", "茨城県"), ("09", "栃木県"), ("10", "群馬県"),
+    ("11", "埼玉県"), ("12", "千葉県"), ("13", "東京都"), ("14", "神奈川県"), ("15", "新潟県"),
+    ("16", "富山県"), ("17", "石川県"), ("18", "福井県"), ("19", "山梨県"), ("20", "長野県"),
+    ("21", "岐阜県"), ("22", "静岡県"), ("23", "愛知県"), ("24", "三重県"), ("25", "滋賀県"),
+    ("26", "京都府"), ("27", "大阪府"), ("28", "兵庫県"), ("29", "奈良県"), ("30", "和歌山県"),
+    ("31", "鳥取県"), ("32", "島根県"), ("33", "岡山県"), ("34", "広島県"), ("35", "山口県"),
+    ("36", "徳島県"), ("37", "香川県"), ("38", "愛媛県"), ("39", "高知県"), ("40", "福岡県"),
+    ("41", "佐賀県"), ("42", "長崎県"), ("43", "熊本県"), ("44", "大分県"), ("45", "宮崎県"),
+    ("46", "鹿児島県"), ("47", "沖縄県"),
+]
+PREF_NAME_TO_CODE = {name: code for code, name in PREF_LIST}
 
 OUTDOOR_URL = "https://yachimaru-sports.github.io/outdoor-race-hub/"
 TRAVEL_URL = "https://yachimaru-sports.github.io/travel-route-hub/"
@@ -211,9 +227,21 @@ def download_image(url: str) -> Image.Image | None:
         return None
 
 
+def day_index_from_epoch(today: str) -> int:
+    """2026-01-01 からの経過日数を返す（毎日必ず1ずつ増えるため連続被りを防げる）"""
+    dt = datetime.strptime(today, "%Y-%m-%d").date()
+    return max(0, (dt - datetime(2026, 1, 1).date()).days)
+
+
 def pick_daily_content(today: str) -> dict:
     seed = day_seed(today)
-    theme = THEMES[seed % len(THEMES)]
+    day_idx = day_index_from_epoch(today)
+    # 47と互いに素な11を掛けて、毎日違う地方の県を47日間重複ゼロで巡回する
+    pref_pos = (day_idx * 11) % len(PREF_LIST)
+    focus_pref_code, focus_pref_name = PREF_LIST[pref_pos]
+
+    # 配色テーマも毎日順番に切り替え
+    theme = THEMES[day_idx % len(THEMES)]
 
     meta = load_json_safe(DATA_DIR / "meta.json", {})
     changelog = load_json_safe(DATA_DIR / "changelog.json", [])
@@ -223,47 +251,27 @@ def pick_daily_content(today: str) -> dict:
     travel_sales, travel_meta = load_travel_data()
 
     today_logs = [c for c in changelog if c.get("date") == today]
-    event_added = next((c for c in today_logs if c.get("type") == "event_added"), None)
     price_drop = next((c for c in today_logs if c.get("type") == "price_drop"), None)
     deal_added = next((c for c in today_logs if c.get("type") == "deal_added"), None)
 
     upcoming = [e for e in events if (e.get("date") or "") >= today and e.get("entry_status") != "closed"]
-    closing_soon = sorted(
-        [e for e in upcoming if (e.get("entry_deadline") or "") >= today],
-        key=lambda e: e["entry_deadline"],
-    )
-    newly_added = sorted(
-        [e for e in upcoming if e.get("added_at")],
-        key=lambda e: e.get("added_at", ""),
-        reverse=True,
-    )
+    pref_events = [e for e in upcoming if e.get("prefecture") == focus_pref_name]
+    focus_pref_count = len(pref_events)
 
+    # 特集県の開催予定大会を最優先で日替わり選出（0件の県のみ全国大会から日替わり選出）
     featured_event = None
-    event_hook = "🔥 本日の注目レース"
-    if event_added:
-        ev_title = event_added.get("title", "").replace("新規大会追加:", "").strip()
-        featured_event = next((e for e in upcoming if ev_title and ev_title in e.get("title", "")), None)
-        if featured_event:
-            event_hook = "🆕 本日新規追加の大会！"
+    if pref_events:
+        # 締切が近い・開催日が近い順をベースに日替わりでずらす
+        pref_sorted = sorted(pref_events, key=lambda e: (e.get("entry_deadline") or "9999-99-99", e.get("date") or "9999-99-99"))
+        featured_event = pref_sorted[(day_idx // 47) % len(pref_sorted)]
+        event_hook = f"📍 {focus_pref_name}のおすすめレース"
+    elif upcoming:
+        featured_event = upcoming[(day_idx * 7) % len(upcoming)]
+        event_hook = "🔥 本日の注目レース"
+    else:
+        event_hook = "🔥 本日の注目レース"
 
-    if not featured_event and closing_soon and (seed % 2 == 0 or not newly_added):
-        featured_event = closing_soon[seed % min(3, len(closing_soon))]
-        event_hook = "⏳ まもなく申込締切！"
-    elif not featured_event and newly_added:
-        featured_event = newly_added[seed % min(4, len(newly_added))]
-        event_hook = "✨ 新着・注目レース"
-    elif not featured_event and upcoming:
-        featured_event = upcoming[seed % len(upcoming)]
-
-    pref_counts = Counter(e.get("prefecture", "") for e in upcoming if e.get("prefecture"))
-    top_prefs = pref_counts.most_common(6)
-    focus_pref_name, focus_pref_count = ("長野県", 0)
-    if featured_event and featured_event.get("prefecture") and seed % 2 == 1:
-        focus_pref_name = featured_event["prefecture"]
-        focus_pref_count = pref_counts.get(focus_pref_name, 1)
-    elif top_prefs:
-        focus_pref_name, focus_pref_count = top_prefs[seed % len(top_prefs)]
-
+    # 特集ギアは毎日確実に違う商品・カテゴリになるよう全プールから連番ローテーション
     featured_deal = None
     deal_hook = "🏷️ 本日の特価ギア"
     target_gear_id = (price_drop or {}).get("gearId") or (deal_added or {}).get("gearId")
@@ -275,31 +283,31 @@ def pick_daily_content(today: str) -> dict:
             deal_hook = "🆕 新着特価ギア発掘！"
 
     if not featured_deal and deals:
-        sorted_deals = sorted(deals, key=lambda d: (d.get("discount_rate") or 0), reverse=True)
-        pool = sorted_deals[: min(6, len(sorted_deals))]
-        featured_deal = pool[seed % len(pool)]
-        deal_hook = f"💥 最大級 {featured_deal.get('discount_rate', 0)}%OFF！"
+        featured_deal = deals[(day_idx * 5) % len(deals)]
+        disc = featured_deal.get("discount_rate") or 0
+        deal_hook = f"💥 本日の目玉 {disc}%OFF！" if disc else "🏷️ 本日のおすすめギア"
     elif not featured_deal and gears:
-        featured_deal = gears[seed % len(gears)]
+        featured_deal = gears[(day_idx * 5) % len(gears)]
         deal_hook = "🎒 必携おすすめギア"
 
     live_sales = [s for s in travel_sales if s.get("startDate", "") <= today <= s.get("endDate", "")]
     if not live_sales:
         live_sales = [s for s in travel_sales if (s.get("endDate") or "") >= today] or travel_sales
 
-    featured_sale = live_sales[seed % len(live_sales)] if live_sales else None
+    featured_sale = live_sales[day_idx % len(live_sales)] if live_sales else None
     live_sales_count = travel_meta.get("liveSalesCount") or len(live_sales)
 
     hero_hooks = [
-        "⚡ 毎朝6時 自動更新！",
-        "⏳ 締切＆値下げを見逃すな！",
-        "🏔️ 次の遠征とギアを一括検索！",
-        "🔥 本日の最新アップデート！",
+        f"🏔️ 本日の特集：{focus_pref_name}",
+        f"📍 {focus_pref_name} × レース＆ギア",
+        f"⚡ {focus_pref_name}の最新アウトドア情報",
+        f"🔥 今日は【{focus_pref_name}】をピックアップ！",
     ]
-    hero_hook = hero_hooks[seed % len(hero_hooks)]
+    hero_hook = hero_hooks[day_idx % len(hero_hooks)]
 
     return {
         "today": today,
+        "day_idx": day_idx,
         "seed": seed,
         "theme": theme,
         "hero_hook": hero_hook,
@@ -307,6 +315,8 @@ def pick_daily_content(today: str) -> dict:
         "deals_count": meta.get("deals_count") or len(deals),
         "event_hook": event_hook,
         "featured_event": featured_event,
+        "focus_pref_code": focus_pref_code,
+        "focus_pref_num": int(focus_pref_code),
         "focus_pref_name": focus_pref_name,
         "focus_pref_count": focus_pref_count,
         "deal_hook": deal_hook,
@@ -477,22 +487,130 @@ def paste_centered(base: Image.Image, fg: Image.Image, cx: int, cy: int, angle: 
     base.paste(img, (x, y), img)
 
 
+def load_japan_pref_polygons() -> dict[int, list[list[tuple[float, float]]]]:
+    """src/data/japanPrefPaths.ts から47都道府県のポリゴン座標を読み込む"""
+    if not PREF_PATHS_TS.exists():
+        return {}
+    txt = PREF_PATHS_TS.read_text(encoding="utf-8")
+    result: dict[int, list[list[tuple[float, float]]]] = {}
+    for m in re.finditer(r"(\d+):\s*\{\s*d:\s*'([^']+)'", txt):
+        code = int(m.group(1))
+        d_str = m.group(2)
+        polys: list[list[tuple[float, float]]] = []
+        for sub in d_str.split("Z"):
+            sub = sub.strip()
+            if not sub:
+                continue
+            pts = [(float(x), float(y)) for x, y in re.findall(r"([-\d.]+),([-\d.]+)", sub)]
+            if len(pts) >= 3:
+                # 沖縄(47)は日本海/東シナ海のインセット位置へ平行移動して全体図に収める
+                if code == 47:
+                    pts = [(x * 0.45 + 115, (y - 920) * 0.45 + 110) for x, y in pts]
+                polys.append(pts)
+        if polys:
+            result[code] = polys
+    return result
+
+
+def render_japan_highlight_card(
+    polygons: dict[int, list[list[tuple[float, float]]]],
+    focus_num: int,
+    accent_rgb: tuple[int, int, int, int],
+    box_w: int = 640,
+    box_h: int = 440,
+    zoom_t: float = 0.0,
+) -> Image.Image:
+    """日本地図全体から特集県がネオン発光しながらズームインするカードを描画"""
+    canvas = Image.new("RGBA", (box_w, box_h), (8, 18, 38, 235))
+    if not polygons:
+        return canvas
+
+    # 日本全土(x: -20..790, y: 0..760)と特集県バウンディングを補間してズームイン
+    nat_x0, nat_y0, nat_x1, nat_y1 = -10.0, 5.0, 770.0, 755.0
+    focus_polys = polygons.get(focus_num, [])
+    if focus_polys:
+        fx = [p[0] for poly in focus_polys for p in poly]
+        fy = [p[1] for poly in focus_polys for p in poly]
+        cx_f = (min(fx) + max(fx)) / 2
+        cy_f = (min(fy) + max(fy)) / 2
+        span = max(max(fx) - min(fx), max(fy) - min(fy), 95.0) * 2.2
+        z_x0, z_y0 = cx_f - span / 2, cy_f - span / 2 * (box_h / box_w)
+        z_x1, z_y1 = cx_f + span / 2, cy_f + span / 2 * (box_h / box_w)
+    else:
+        z_x0, z_y0, z_x1, z_y1 = nat_x0, nat_y0, nat_x1, nat_y1
+
+    p = ease_in_out_sine(zoom_t) * 0.72
+    vx0 = nat_x0 + (z_x0 - nat_x0) * p
+    vy0 = nat_y0 + (z_y0 - nat_y0) * p
+    vx1 = nat_x1 + (z_x1 - nat_x1) * p
+    vy1 = nat_y1 + (z_y1 - nat_y1) * p
+
+    scale = min((box_w - 24) / max(1.0, vx1 - vx0), (box_h - 24) / max(1.0, vy1 - vy0))
+    ox = (box_w - (vx1 - vx0) * scale) / 2 - vx0 * scale
+    oy = (box_h - (vy1 - vy0) * scale) / 2 - vy0 * scale
+
+    draw = ImageDraw.Draw(canvas)
+    # 薄いグリッド線（地図らしさ）
+    for gx in range(0, box_w, 64):
+        draw.line([(gx, 0), (gx, box_h)], fill=(30, 58, 95, 70), width=1)
+    for gy in range(0, box_h, 64):
+        draw.line([(0, gy), (box_w, gy)], fill=(30, 58, 95, 70), width=1)
+
+    for code, polys in polygons.items():
+        if code == focus_num:
+            continue
+        for poly in polys:
+            mapped = [(x * scale + ox, y * scale + oy) for x, y in poly]
+            draw.polygon(mapped, fill=(38, 58, 92, 220), outline=(71, 95, 130, 180))
+
+    # 特集県をネオン発光で描画
+    glow_layer = Image.new("RGBA", (box_w, box_h), (0, 0, 0, 0))
+    gd = ImageDraw.Draw(glow_layer)
+    for poly in focus_polys:
+        mapped = [(x * scale + ox, y * scale + oy) for x, y in poly]
+        gd.polygon(mapped, fill=(accent_rgb[0], accent_rgb[1], accent_rgb[2], 190), outline=(255, 255, 255, 255))
+    glow_blur = glow_layer.filter(ImageFilter.GaussianBlur(8))
+    canvas = Image.alpha_composite(canvas, glow_blur)
+
+    draw = ImageDraw.Draw(canvas)
+    for poly in focus_polys:
+        mapped = [(x * scale + ox, y * scale + oy) for x, y in poly]
+        draw.polygon(mapped, fill=(accent_rgb[0], accent_rgb[1], accent_rgb[2], 245), outline=(255, 255, 255, 255))
+
+    # 特集県の中心ピン
+    if focus_polys:
+        px = cx_f * scale + ox
+        py = cy_f * scale + oy
+        pulse_r = 12 + 6 * abs(math.sin(zoom_t * math.pi * 3))
+        draw.ellipse((px - pulse_r, py - pulse_r, px + pulse_r, py + pulse_r), outline=(253, 224, 71, 230), width=3)
+        draw.ellipse((px - 6, py - 6, px + 6, py + 6), fill=(253, 224, 71, 255), outline=(255, 255, 255, 255), width=2)
+
+    draw.rounded_rectangle((1, 1, box_w - 2, box_h - 2), radius=24, outline=(56, 189, 248, 220), width=3)
+    return canvas
+
+
 # ----------------- シーン別フレーム描画 -----------------
-def render_scene_1(t: float, data: dict, hero_base: Image.Image, fonts: tuple) -> Image.Image:
-    """Scene 1 (0..3.0s): 日替わり風景ズーム ＋ キャッチコピー ＋ 検索バー風URL"""
+def make_ken_burns_frame(hero_wide: Image.Image, t: float, pan_dir: int = 1, darken: int = 115) -> Image.Image:
+    """2K横長風景画像(2275x1280等)から横パン＆ズームで縦長フレームを切り出す"""
+    zoom = 1.0 + 0.10 * ease_in_out_sine(t)
+    nw, nh = int(hero_wide.width * zoom), int(hero_wide.height * zoom)
+    bg_z = hero_wide.resize((nw, nh), Image.Resampling.BILINEAR)
+    max_x = max(0, nw - W)
+    pan_p = ease_in_out_sine(t) if pan_dir >= 0 else (1.0 - ease_in_out_sine(t))
+    lx = int(max_x * (0.2 + 0.6 * pan_p))
+    ty = max(0, (nh - H) // 2)
+    img = bg_z.crop((lx, ty, lx + W, ty + H)).convert("RGBA")
+    if darken > 0:
+        img = Image.alpha_composite(img, Image.new("RGBA", (W, H), (6, 14, 28, darken)))
+    return img
+
+
+def render_scene_1(t: float, data: dict, hero_wide: Image.Image, polygons: dict, fonts: tuple) -> Image.Image:
+    """Scene 1 (0..3.0s): 特集県の2K絶景パン＆ズーム ＋ ミニ日本地図 ＋ ビッグタイトル"""
     f_xl, f_lg, f_md, f_sm = fonts
     theme = data["theme"]
 
-    # 背景ズーム（1.0 -> 1.12）
-    zoom = 1.0 + 0.12 * ease_in_out_sine(t)
-    nw, nh = int(hero_base.width * zoom), int(hero_base.height * zoom)
-    bg_z = hero_base.resize((nw, nh), Image.Resampling.BILINEAR)
-    lx, ty = (nw - W) // 2, (nh - H) // 2
-    img = bg_z.crop((lx, ty, lx + W, ty + H)).convert("RGBA")
-
-    # 暗めビネット
-    overlay = Image.new("RGBA", (W, H), (6, 14, 28, 130))
-    img = Image.alpha_composite(img, overlay)
+    img = make_ken_burns_frame(hero_wide, t, pan_dir=1, darken=105)
     draw = ImageDraw.Draw(img)
 
     # 上部ブランドバー（0.0..0.35 でスライドイン）
@@ -504,34 +622,39 @@ def render_scene_1(t: float, data: dict, hero_base: Image.Image, fonts: tuple) -
     draw.rounded_rectangle((490, top_y + 12, W - 52, top_y + 54), radius=21, fill=theme["badge_bg"])
     draw_shadow_text(draw, (579, top_y + 33), f"{mmdd} 更新", f_sm, anchor="mm")
 
+    # ミニ日本地図バッジ（特集県が光る！）
+    p_map = ease_out_back((t - 0.08) / 0.35)
+    if p_map > 0.05 and polygons:
+        mini_map = render_japan_highlight_card(polygons, data["focus_pref_num"], theme["accent"], box_w=270, box_h=220, zoom_t=0.0)
+        paste_centered(img, mini_map, W // 2, 255, scale=max(0.2, p_map))
+
     # 中央フック（0.15..0.55 でポップイン）
-    p_hook = ease_out_back((t - 0.12) / 0.38)
+    p_hook = ease_out_back((t - 0.14) / 0.38)
     if p_hook > 0.05:
         hook_card = Image.new("RGBA", (630, 90), (0, 0, 0, 0))
         hd = ImageDraw.Draw(hook_card)
         hd.rounded_rectangle((0, 0, 630, 90), radius=24, fill=theme["badge_bg"], outline=(255, 255, 255, 180), width=2)
         draw_shadow_text(hd, (315, 45), data["hero_hook"], f_lg, anchor="mm")
-        paste_centered(img, hook_card, W // 2, 370, scale=max(0.1, p_hook))
+        paste_centered(img, hook_card, W // 2, 445, scale=max(0.1, p_hook))
 
-    # メインタイトル（0.25..0.65 でスライドアップ）
+    # メインタイトル
     p_title = ease_out_cubic((t - 0.22) / 0.35)
     if p_title > 0.01:
         draw = ImageDraw.Draw(img)
         ty_off = int((1.0 - p_title) * 50)
-        draw_shadow_text(draw, (W // 2, 500 + ty_off), f"全国 {data['events_count']} 大会 × 地図", f_xl, anchor="mm")
-        draw_shadow_text(draw, (W // 2, 575 + ty_off), f"特価ギア × トラベル比較", f_xl, fill=theme["accent_soft"], anchor="mm")
+        draw_shadow_text(draw, (W // 2, 575 + ty_off), f"{data['focus_pref_name']}のレース・地図", f_xl, anchor="mm")
+        draw_shadow_text(draw, (W // 2, 650 + ty_off), "おすすめギア × 遠征情報", f_xl, fill=theme["accent_soft"], anchor="mm")
 
-    # 下部リンク・検索バー風カード（0.35..0.75 でスライドアップ + シマー光沢）
+    # 下部リンク・検索バー風カード
     p_url = ease_out_cubic((t - 0.35) / 0.35)
     if p_url > 0.01:
-        uy = int(860 + (1.0 - p_url) * 160)
+        uy = int(880 + (1.0 - p_url) * 160)
         bar = Image.new("RGBA", (620, 120), (0, 0, 0, 0))
         bd = ImageDraw.Draw(bar)
         bd.rounded_rectangle((0, 0, 620, 120), radius=28, fill=(10, 22, 42, 235), outline=theme["accent_soft"], width=3)
         draw_shadow_text(bd, (310, 40), "🔍 OUTDOOR RACE HUB で検索", f_md, fill=(255, 255, 255, 255), anchor="mm")
         draw_shadow_text(bd, (310, 84), "yachimaru-sports.github.io/outdoor-race-hub", f_sm, fill=theme["accent_soft"], anchor="mm")
 
-        # シマー光沢アニメーション
         if 0.55 <= t <= 0.95:
             st = (t - 0.55) / 0.40
             sx = int(-100 + st * 820)
@@ -545,40 +668,40 @@ def render_scene_1(t: float, data: dict, hero_base: Image.Image, fonts: tuple) -
     return img.convert("RGB")
 
 
-def render_scene_2(t: float, data: dict, screens: dict, bg_grad: Image.Image, fonts: tuple) -> Image.Image:
-    """Scene 2 (3.0..6.2s): 実HP画面（大会一覧）スクロール ＋ 本日の更新大会カード"""
+def render_scene_2(t: float, data: dict, screens: dict, hero_dark: Image.Image, fonts: tuple) -> Image.Image:
+    """Scene 2 (3.0..6.2s): 特集県の2K風景バック ＋ 実HP画面 ＋ その県のおすすめレース"""
     f_xl, f_lg, f_md, f_sm = fonts
     theme = data["theme"]
-    img = bg_grad.copy().convert("RGBA")
+    img = make_ken_burns_frame(hero_dark, t, pan_dir=-1, darken=155)
     draw = ImageDraw.Draw(img)
 
     # 上部ヘッダー
-    draw.rounded_rectangle((40, 42, 430, 102), radius=20, fill=theme["badge_bg"])
-    draw_shadow_text(draw, (235, 72), "① 大会一覧（実HP画面）", f_md, anchor="mm")
+    draw.rounded_rectangle((40, 42, 520, 102), radius=20, fill=theme["badge_bg"])
+    draw_shadow_text(draw, (280, 72), f"① {data['focus_pref_name']}のおすすめレース", f_md, anchor="mm")
 
-    # スマホモックアップ（右から中央へスライドしつつ内部スクロール）
+    # スマホモックアップ
     p_in = ease_out_cubic(t / 0.32)
     mock = make_phone_mockup(screens["list"], box_w=460, box_h=780, scroll_t=t, scroll_range=0.28)
     mx = int(W // 2 + (1.0 - p_in) * 280)
     paste_centered(img, mock, mx, 520)
 
-    # 下部ガラスカード（本日の更新大会）
+    # 下部ガラスカード（その県の注目レース）
     p_card = ease_out_cubic((t - 0.18) / 0.32)
     cy = int(1080 + (1.0 - p_card) * 220)
     card = Image.new("RGBA", (650, 270), (0, 0, 0, 0))
     cd = ImageDraw.Draw(card)
-    cd.rounded_rectangle((0, 0, 650, 270), radius=28, fill=(8, 16, 34, 238), outline=theme["accent"], width=3)
-    cd.rounded_rectangle((24, 20, 340, 66), radius=16, fill=(225, 29, 72, 240))
-    draw_shadow_text(cd, (182, 43), data["event_hook"], f_sm, anchor="mm")
+    cd.rounded_rectangle((0, 0, 650, 270), radius=28, fill=(8, 16, 34, 240), outline=theme["accent"], width=3)
+    cd.rounded_rectangle((24, 20, 410, 66), radius=16, fill=(225, 29, 72, 240))
+    draw_shadow_text(cd, (217, 43), data["event_hook"], f_sm, anchor="mm")
 
     ev = data["featured_event"] or {}
-    lines = wrap_lines(ev.get("title", "注目のアウトドア大会"), max_chars=17, max_lines=2)
+    lines = wrap_lines(ev.get("title", f"{data['focus_pref_name']}のアウトドア大会"), max_chars=17, max_lines=2)
     yy = 105
     for ln in lines:
         draw_shadow_text(cd, (32, yy), ln, f_md, anchor="lt")
         yy += 42
     dt = ev.get("date", "")
-    pref = ev.get("prefecture", "")
+    pref = ev.get("prefecture", data["focus_pref_name"])
     dl = ev.get("entry_deadline") or "受付中"
     draw_shadow_text(cd, (32, 205), f"📅 {dt} ({pref})  |  ⏰ 締切: {dl}", f_sm, fill=theme["accent_soft"], anchor="lt")
 
@@ -586,54 +709,46 @@ def render_scene_2(t: float, data: dict, screens: dict, bg_grad: Image.Image, fo
     return img.convert("RGB")
 
 
-def render_scene_3(t: float, data: dict, screens: dict, bg_grad: Image.Image, fonts: tuple) -> Image.Image:
-    """Scene 3 (6.2..9.4s): 実HP画面（全国マップ）カメラズーム演出"""
+def render_scene_3(t: float, data: dict, screens: dict, polygons: dict, bg_grad: Image.Image, fonts: tuple) -> Image.Image:
+    """Scene 3 (6.2..9.4s): 日本地図から特集県へのハイライトズーム ＋ 実HPマップ"""
     f_xl, f_lg, f_md, f_sm = fonts
     theme = data["theme"]
     img = bg_grad.copy().convert("RGBA")
 
-    # 実HPマップ画面を拡大＆ズームイン
+    # 上段：日本地図ハイライトズームカード（特集県が発光＆拡大）
+    if polygons:
+        map_card = render_japan_highlight_card(polygons, data["focus_pref_num"], theme["accent"], box_w=640, box_h=450, zoom_t=t)
+        paste_centered(img, map_card, W // 2, 435)
+
+    # 中段：実HP全国マップのミニプレビュー（右下寄り）
     map_src = screens["map"]
-    zoom = 1.0 + 0.18 * ease_in_out_sine(t)
-    box_w = 640
-    scale = (box_w / map_src.width) * zoom
-    nw, nh = int(map_src.width * scale), int(map_src.height * scale)
-    resized = map_src.resize((nw, nh), Image.Resampling.BILINEAR)
-
-    frame_w, frame_h = 640, 740
-    cx = max(0, min(nw - frame_w, (nw - frame_w) // 2))
-    cy = max(0, min(nh - frame_h, (nh - frame_h) // 2))
-    cropped = resized.crop((cx, cy, cx + frame_w, cy + frame_h))
-
-    # 角丸カード化＋シャドウ
-    card_wrap = Image.new("RGBA", (frame_w + 30, frame_h + 30), (0, 0, 0, 0))
-    sd = ImageDraw.Draw(card_wrap)
-    sd.rounded_rectangle((15, 22, 15 + frame_w, 22 + frame_h), radius=32, fill=(0, 0, 0, 170))
-    card_wrap = card_wrap.filter(ImageFilter.GaussianBlur(10))
-    mask = create_rounded_mask((frame_w, frame_h), radius=28)
-    card_wrap.paste(cropped, (15, 15), mask)
-    cd = ImageDraw.Draw(card_wrap)
-    cd.rounded_rectangle((15, 15, 15 + frame_w, 15 + frame_h), radius=28, outline=(56, 189, 248, 220), width=3)
-
-    p_map = ease_out_back(t / 0.35)
-    paste_centered(img, card_wrap, W // 2, 595, scale=max(0.75, 0.85 + 0.15 * min(1.0, p_map)))
+    mw, mh = 340, 290
+    sc = mw / map_src.width
+    rs = map_src.resize((mw, max(mh, int(map_src.height * sc))), Image.Resampling.BILINEAR).crop((0, 0, mw, mh))
+    m_wrap = Image.new("RGBA", (mw + 12, mh + 12), (0, 0, 0, 0))
+    mask = create_rounded_mask((mw, mh), 20)
+    m_wrap.paste(rs, (6, 6), mask)
+    md = ImageDraw.Draw(m_wrap)
+    md.rounded_rectangle((6, 6, 6 + mw, 6 + mh), radius=20, outline=(56, 189, 248, 220), width=3)
+    p_m = ease_out_cubic((t - 0.15) / 0.35)
+    paste_centered(img, m_wrap, W // 2, 835, scale=max(0.6, 0.85 + 0.15 * p_m))
 
     draw = ImageDraw.Draw(img)
-    # 上部テロップ（左からスライドイン）
     p_top = ease_out_cubic(t / 0.30)
     tx = int(40 - (1.0 - p_top) * 350)
-    draw.rounded_rectangle((tx, 42, tx + 420, 102), radius=20, fill=(2, 132, 199, 245))
-    draw_shadow_text(draw, (tx + 210, 72), "② 全国マップ（実HP画面）", f_md, anchor="mm")
-    draw_shadow_text(draw, (W // 2, 165), f"全国 {data['events_count']} 大会を地図で検索！", f_lg, anchor="mm")
+    draw.rounded_rectangle((tx, 42, tx + 440, 102), radius=20, fill=(2, 132, 199, 245))
+    draw_shadow_text(draw, (tx + 220, 72), "② 全国マップ（特集エリア）", f_md, anchor="mm")
+    draw_shadow_text(draw, (W // 2, 155), f"本日のピックアップ：{data['focus_pref_name']}", f_lg, anchor="mm")
 
     # 下部注目エリアカード
     p_bot = ease_out_cubic((t - 0.20) / 0.30)
-    by = int(1105 + (1.0 - p_bot) * 160)
+    by = int(1125 + (1.0 - p_bot) * 160)
     bcard = Image.new("RGBA", (640, 145), (0, 0, 0, 0))
     bd = ImageDraw.Draw(bcard)
     bd.rounded_rectangle((0, 0, 640, 145), radius=24, fill=(10, 20, 40, 238), outline=(251, 191, 36, 230), width=3)
-    draw_shadow_text(bd, (320, 48), f"📍 本日の注目エリア：{data['focus_pref_name']}", f_lg, fill=(253, 224, 71, 255), anchor="mm")
-    draw_shadow_text(bd, (320, 102), f"現在 {data['focus_pref_count']} 大会がエントリー受付・予定中！", f_sm, fill=(226, 232, 240, 255), anchor="mm")
+    draw_shadow_text(bd, (320, 48), f"📍 {data['focus_pref_name']}の開催情報", f_lg, fill=(253, 224, 71, 255), anchor="mm")
+    cnt_txt = f"現在 {data['focus_pref_count']} 大会がエントリー受付・予定中！" if data["focus_pref_count"] > 0 else f"全国 {data['events_count']} 大会から周辺エリアを検索可能！"
+    draw_shadow_text(bd, (320, 102), cnt_txt, f_sm, fill=(226, 232, 240, 255), anchor="mm")
     paste_centered(img, bcard, W // 2, by)
 
     return img.convert("RGB")
@@ -758,11 +873,11 @@ def render_scene_5(t: float, data: dict, screens: dict, prod_img: Image.Image | 
     return bg.convert("RGB")
 
 
-def render_scene_6(t: float, data: dict, screens: dict, bg_grad: Image.Image, fonts: tuple) -> Image.Image:
-    """Scene 6 (15.8..18.5s): 4画面が4方向から集まるコラージュ ＋ CTA"""
+def render_scene_6(t: float, data: dict, screens: dict, hero_dark: Image.Image, fonts: tuple) -> Image.Image:
+    """Scene 6 (15.8..18.5s): 特集県の2K風景バック ＋ 4画面コラージュ ＋ CTA"""
     f_xl, f_lg, f_md, f_sm = fonts
     theme = data["theme"]
-    img = bg_grad.copy().convert("RGBA")
+    img = make_ken_burns_frame(hero_dark, t, pan_dir=1, darken=150)
 
     p_col = ease_out_cubic(t / 0.40)
 
@@ -973,11 +1088,14 @@ def main():
     parser = argparse.ArgumentParser(description="実HP画面＋PPT風モーションXショート動画生成")
     parser.add_argument("--out", default=str(ROOT_DIR / "promo_videos" / "x_promo_short_latest.mp4"))
     parser.add_argument("--meta-out", default="")
+    parser.add_argument("--date", default="", help="日付指定テスト用 (YYYY-MM-DD)")
     args = parser.parse_args()
 
-    today = get_today_jst()
+    today = args.date.strip() or get_today_jst()
     data = pick_daily_content(today)
     theme = data["theme"]
+    polygons = load_japan_pref_polygons()
+    print(f"🗺️ 本日の特集県: {data['focus_pref_name']} ({data['focus_pref_code']}) / theme={theme['name']}")
 
     fonts = (
         load_font(FONT_BOLD_CANDIDATES, 50),
@@ -991,15 +1109,17 @@ def main():
         print("📸 公開HP（大会・地図・ギア・トラベル）の最新画面を撮影中...")
         screens = capture_hp_screenshots(today, tmp / "screens")
 
-        # 日替わり背景画像準備
-        if HERO_BG_PATH.exists():
-            hb = Image.open(HERO_BG_PATH).convert("RGB")
-            sc = max(W / hb.width, H / hb.height)
-            hb = hb.resize((int(hb.width * sc), int(hb.height * sc)), Image.Resampling.LANCZOS)
-            lx, ty = (hb.width - W) // 2, (hb.height - H) // 2
-            hero_base = hb.crop((lx, ty, lx + W, ty + H))
+        # 特集県の2K絶景背景画像を読み込み（横パン用に幅広サイズで保持）
+        pref_img_path = PREF_BG_DIR / f"{data['focus_pref_code']}.webp"
+        bg_src_path = pref_img_path if pref_img_path.exists() else HERO_BG_PATH
+        if bg_src_path.exists():
+            hb = Image.open(bg_src_path).convert("RGB")
+            sc = H / hb.height
+            hero_wide = hb.resize((max(W, int(hb.width * sc)), H), Image.Resampling.LANCZOS)
+            hero_dark = hero_wide.filter(ImageFilter.GaussianBlur(3))
         else:
-            hero_base = make_gradient_bg(theme["bg_top"], theme["bg_bottom"])
+            hero_wide = make_gradient_bg(theme["bg_top"], theme["bg_bottom"])
+            hero_dark = hero_wide
 
         bg_grad = make_gradient_bg(theme["bg_top"], theme["bg_bottom"])
         prod_img = download_image((data["featured_deal"] or {}).get("image_url", ""))
@@ -1007,12 +1127,12 @@ def main():
         # シーン定義 (フレーム数, 描画関数, 次へのトランジション)
         xfade_f = 10  # 0.33秒トランジション
         scenes_spec = [
-            (90, lambda p: render_scene_1(p, data, hero_base, fonts), "wipe_left"),
-            (96, lambda p: render_scene_2(p, data, screens, bg_grad, fonts), "circle_open"),
-            (96, lambda p: render_scene_3(p, data, screens, bg_grad, fonts), "slide_up"),
+            (90, lambda p: render_scene_1(p, data, hero_wide, polygons, fonts), "wipe_left"),
+            (96, lambda p: render_scene_2(p, data, screens, hero_dark, fonts), "circle_open"),
+            (96, lambda p: render_scene_3(p, data, screens, polygons, bg_grad, fonts), "slide_up"),
             (96, lambda p: render_scene_4(p, data, screens, fonts), "blend"),
             (96, lambda p: render_scene_5(p, data, screens, prod_img, bg_grad, fonts), "blend"),
-            (84, lambda p: render_scene_6(p, data, screens, bg_grad, fonts), None),
+            (84, lambda p: render_scene_6(p, data, screens, hero_dark, fonts), None),
         ]
 
         total_frames = sum(s[0] for s in scenes_spec) - xfade_f * (len(scenes_spec) - 1)
