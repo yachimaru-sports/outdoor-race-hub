@@ -1,5 +1,149 @@
 [
   {
+    "id": "ev-add-2027-l37lsq-2027-2026-12-07",
+    "date": "2026-12-07",
+    "time": "11:56",
+    "type": "event_added",
+    "title": "新着大会追加: 東京チャレンジマラソン2027【日本陸連公認】",
+    "detail": "東京都 / 2027-01-24（公式・申込ページ実確認済み）",
+    "eventId": "2027-l37lsq-2027"
+  },
+  {
+    "id": "ev-add-17-200k-igfpwl-2027-2026-12-07",
+    "date": "2026-12-07",
+    "time": "11:56",
+    "type": "event_added",
+    "title": "新着大会追加: 第17回 小江戸大江戸200k",
+    "detail": "埼玉県 / 2027-03-13（公式・申込ページ実確認済み）",
+    "eventId": "17-200k-igfpwl-2027"
+  },
+  {
+    "id": "ev-add-6-funtrails-round-50k-30k-tjvz7k-2027-2026-12-07",
+    "date": "2026-12-07",
+    "time": "11:56",
+    "type": "event_added",
+    "title": "新着大会追加: 第6回 FunTrails Round みなの 50K/30K",
+    "detail": "埼玉県 / 2027-05-09（公式・申込ページ実確認済み）",
+    "eventId": "6-funtrails-round-50k-30k-tjvz7k-2027"
+  },
+  {
+    "id": "ev-add-ogawa-trail-festival-2027-oi1j45-2027-2026-12-07",
+    "date": "2026-12-07",
+    "time": "11:56",
+    "type": "event_added",
+    "title": "新着大会追加: OGAWA TRAIL FESTIVAL 2027（OTF KINSYOUZAN）",
+    "detail": "埼玉県 / 2027-02-07（公式・申込ページ実確認済み）",
+    "eventId": "ogawa-trail-festival-2027-oi1j45-2027"
+  },
+  {
+    "id": "ev-add-2026-27-4-okti25-2027-2026-12-07",
+    "date": "2026-12-07",
+    "time": "11:56",
+    "type": "event_added",
+    "title": "新着大会追加: 大磯クリテリウム2026-27 第4戦",
+    "detail": "神奈川県 / 2027-01-17（公式・申込ページ実確認済み）",
+    "eventId": "2026-27-4-okti25-2027"
+  },
+  {
+    "id": "ev-add-2027-fav2lf-2027-2026-12-07",
+    "date": "2026-12-07",
+    "time": "11:56",
+    "type": "event_added",
+    "title": "新着大会追加: バイクナビグランプリ2027 ウィンターエンデューロ下総",
+    "detail": "千葉県 / 2027-02-07（公式・申込ページ実確認済み）",
+    "eventId": "2027-fav2lf-2027"
+  },
+  {
+    "id": "ev-add-6-pc4ytc-2026-2026-12-07",
+    "date": "2026-12-07",
+    "time": "11:56",
+    "type": "event_added",
+    "title": "新着大会追加: 東京下町めぐりロゲ6",
+    "detail": "東京都 / 2026-12-26（公式・申込ページ実確認済み）",
+    "eventId": "6-pc4ytc-2026"
+  },
+  {
+    "id": "ev-add-race-81ntyt-2027-2026-12-07",
+    "date": "2026-12-07",
+    "time": "11:56",
+    "type": "event_added",
+    "title": "新着大会追加: ネコ探し干支巡りロゲイン",
+    "detail": "東京都 / 2027-01-16（公式・申込ページ実確認済み）",
+    "eventId": "race-81ntyt-2027"
+  },
+  {
+    "id": "portal-add-trjp-deep-echizen-trail-2027-2026-12-07",
+    "date": "2026-12-07",
+    "time": "11:56",
+    "type": "event_added",
+    "title": "新着大会追加: DEEP ECHIZEN TRAIL 2027（福井県）",
+    "detail": "福井県 / 2027-06-27（トレイルランナー.JP）",
+    "eventId": "trjp-deep-echizen-trail-2027"
+  },
+  {
+    "id": "portal-add-spoen-cycle-108070-2026-12-07",
+    "date": "2026-12-07",
+    "time": "11:56",
+    "type": "event_added",
+    "title": "新着大会追加: 湘南藤沢茅ヶ崎田園ポタリング50km 腰掛狛犬と藍苺の里",
+    "detail": "神奈川県 / 2027-02-10（スポエンCYCLE）",
+    "eventId": "spoen-cycle-108070"
+  },
+  {
+    "id": "portal-add-spoen-cycle-108071-2026-12-07",
+    "date": "2026-12-07",
+    "time": "11:56",
+    "type": "event_added",
+    "title": "新着大会追加: おだわら戦国自転車旅60km 小田原城と石垣山一夜城めぐり",
+    "detail": "神奈川県 / 2027-02-11（スポエンCYCLE）",
+    "eventId": "spoen-cycle-108071"
+  },
+  {
+    "id": "portal-add-spoen-cycle-108075-2026-12-07",
+    "date": "2026-12-07",
+    "time": "11:56",
+    "type": "event_added",
+    "title": "新着大会追加: 湘南大磯小田原漁港と小田原城めぐり70kmポタリング",
+    "detail": "神奈川県 / 2027-02-17（スポエンCYCLE）",
+    "eventId": "spoen-cycle-108075"
+  },
+  {
+    "id": "portal-add-spoen-cycle-108090-2026-12-07",
+    "date": "2026-12-07",
+    "time": "11:56",
+    "type": "event_added",
+    "title": "新着大会追加: 湘南大磯小田原漁港と小田原城めぐり70kmポタリング",
+    "detail": "神奈川県 / 2027-03-11（スポエンCYCLE）",
+    "eventId": "spoen-cycle-108090"
+  },
+  {
+    "id": "portal-add-spoen-cycle-108094-2026-12-07",
+    "date": "2026-12-07",
+    "time": "11:56",
+    "type": "event_added",
+    "title": "新着大会追加: 湘南藤沢茅ヶ崎田園ポタリング50km 腰掛狛犬と藍苺の里",
+    "detail": "神奈川県 / 2027-03-17（スポエンCYCLE）",
+    "eventId": "spoen-cycle-108094"
+  },
+  {
+    "id": "deal-add-gear-deal-mxcogub8-jo5o-2026-12-07",
+    "date": "2026-12-07",
+    "time": "11:56",
+    "type": "deal_added",
+    "title": "新着特価ギア発掘: NATHAN ( ネイサン ) |ピナクル プロ 12L JP | 1個入り X",
+    "detail": "実測 30%OFF の特価品を追加・入替しました",
+    "gearId": "gear-deal-mxcogub8-jo5o"
+  },
+  {
+    "id": "deal-add-gear-deal-mxcohby8-olab-2026-12-07",
+    "date": "2026-12-07",
+    "time": "11:56",
+    "type": "deal_added",
+    "title": "新着特価ギア発掘: Goldwin ゴールドウイン C3fit シースリーフィット レディース スポ",
+    "detail": "実測 20%OFF の特価品を追加・入替しました",
+    "gearId": "gear-deal-mxcohby8-olab"
+  },
+  {
     "id": "deal-add-gear-deal-mxbbvib0-vdwf-2026-12-06",
     "date": "2026-12-06",
     "time": "13:15",
@@ -749,147 +893,5 @@
     "title": "新着特価ギア発掘: ワコール CW-X スポーツタイツ レディース ジェネレーターモデル ロング S",
     "detail": "実測 20%OFF の特価品を追加・入替しました",
     "gearId": "gear-deal-mwzj26h3-rcn3"
-  },
-  {
-    "id": "deal-add-gear-deal-mwzizpwn-w56f-2026-11-28",
-    "date": "2026-11-28",
-    "time": "07:03",
-    "type": "deal_added",
-    "title": "新着特価ギア発掘: ザ・ノース・フェイス THE NORTH FACE NP12460 エンライド ",
-    "detail": "実測 33%OFF の特価品を追加・入替しました",
-    "gearId": "gear-deal-mwzizpwn-w56f"
-  },
-  {
-    "id": "price-drop-gear-trail-poles-bd-distance-z-2026-11-28",
-    "date": "2026-11-28",
-    "time": "07:03",
-    "type": "price_drop",
-    "title": "値下げ検知: Black Diamond ディスタンスZ ピューター (高剛性アルミ折畳みポー",
-    "detail": "¥23,870 → ¥14,322",
-    "gearId": "gear-trail-poles-bd-distance-z"
-  },
-  {
-    "id": "price-drop-gear-deal-mwuimcrs-z302-2026-11-28",
-    "date": "2026-11-28",
-    "time": "07:03",
-    "type": "price_drop",
-    "title": "値下げ検知: キャットアイ HL-EL461RC VOLT400 自転車 ライト 充電式 高輝",
-    "detail": "¥7,900 → ¥7,660",
-    "gearId": "gear-deal-mwuimcrs-z302"
-  },
-  {
-    "id": "ev-sync-2026-11-28",
-    "date": "2026-11-28",
-    "time": "06:42",
-    "type": "event_updated",
-    "title": "大会データ定期検証完了（掲載 213 件）",
-    "detail": "開催日修正 0 件 / 終了大会アーカイブ 2 件 / リンク修正 0 件 / ステータス更新 2 件"
-  },
-  {
-    "id": "price-drop-gear-trail-poles-bd-pursuit-2026-11-28",
-    "date": "2026-11-28",
-    "time": "06:42",
-    "type": "price_drop",
-    "title": "値下げ検知: Black Diamond パーシュートカーボンFLZ (長さ調節機能付カーボン",
-    "detail": "¥23,485 → ¥21,820",
-    "gearId": "gear-trail-poles-bd-pursuit"
-  },
-  {
-    "id": "deal-add-gear-deal-mwy3k9r1-ohq3-2026-11-27",
-    "date": "2026-11-27",
-    "time": "07:01",
-    "type": "deal_added",
-    "title": "新着特価ギア発掘: ザ・ノース・フェイス ノースフェイス ベンチャージャケット THE NORTH ",
-    "detail": "実測 30%OFF の特価品を追加・入替しました",
-    "gearId": "gear-deal-mwy3k9r1-ohq3"
-  },
-  {
-    "id": "price-drop-gear-deal-mwxhsj5r-2y1n-2026-11-27",
-    "date": "2026-11-27",
-    "time": "07:01",
-    "type": "price_drop",
-    "title": "値下げ検知: HOKA F26 U SPEEDGOAT 2 BLACK / ASPHALTGR",
-    "detail": "¥27,500 → ¥19,250",
-    "gearId": "gear-deal-mwxhsj5r-2y1n"
-  },
-  {
-    "id": "ev-sync-2026-11-27",
-    "date": "2026-11-27",
-    "time": "06:39",
-    "type": "event_updated",
-    "title": "大会データ定期検証完了（掲載 215 件）",
-    "detail": "開催日修正 0 件 / 終了大会アーカイブ 0 件 / リンク修正 0 件 / ステータス更新 2 件"
-  },
-  {
-    "id": "deal-add-gear-deal-mwxi40k0-mdic-2026-11-26",
-    "date": "2026-11-26",
-    "time": "21:00",
-    "type": "deal_added",
-    "title": "新着特価ギア発掘: ワコール CW-X スポーツタイツ メンズ ジェネレーターモデル ロング S/M",
-    "detail": "実測 20%OFF の特価品を追加・入替しました",
-    "gearId": "gear-deal-mwxi40k0-mdic"
-  },
-  {
-    "id": "deal-add-gear-deal-mwxi378l-3kkk-2026-11-26",
-    "date": "2026-11-26",
-    "time": "21:00",
-    "type": "deal_added",
-    "title": "新着特価ギア発掘: パールイズミ 3455-BL プリント ジャージ 2025年モデル 秋冬 自転車",
-    "detail": "実測 20%OFF の特価品を追加・入替しました",
-    "gearId": "gear-deal-mwxi378l-3kkk"
-  },
-  {
-    "id": "deal-add-gear-deal-mwxhsj5r-2y1n-2026-11-26",
-    "date": "2026-11-26",
-    "time": "20:52",
-    "type": "deal_added",
-    "title": "新着特価ギア発掘: HOKA F26 U SPEEDGOAT 2 BLACK / ASPHALTGR",
-    "detail": "実測 30%OFF の特価品を追加・入替しました",
-    "gearId": "gear-deal-mwxhsj5r-2y1n"
-  },
-  {
-    "id": "deal-add-gear-deal-mwxhsiea-tq7a-2026-11-26",
-    "date": "2026-11-26",
-    "time": "20:52",
-    "type": "deal_added",
-    "title": "新着特価ギア発掘: サロモン ウルトラフロー2 メンズ SALOMON ULTRA FLOW 2 靴",
-    "detail": "実測 30%OFF の特価品を追加・入替しました",
-    "gearId": "gear-deal-mwxhsiea-tq7a"
-  },
-  {
-    "id": "deal-add-gear-deal-mwxhsum7-wq2h-2026-11-26",
-    "date": "2026-11-26",
-    "time": "20:52",
-    "type": "deal_added",
-    "title": "新着特価ギア発掘: 25％OFF ワコール レディース CW-X スポーツタイツ 保温タイプ＜GEN",
-    "detail": "実測 25%OFF の特価品を追加・入替しました",
-    "gearId": "gear-deal-mwxhsum7-wq2h"
-  },
-  {
-    "id": "price-drop-gear-trail-poles-bd-distance-z-2026-11-26",
-    "date": "2026-11-26",
-    "time": "20:52",
-    "type": "price_drop",
-    "title": "値下げ検知: Black Diamond ディスタンスZ ピューター (高剛性アルミ折畳みポー",
-    "detail": "¥17,050 → ¥14,322",
-    "gearId": "gear-trail-poles-bd-distance-z"
-  },
-  {
-    "id": "price-drop-gear-trail-poles-bd-pursuit-2026-11-26",
-    "date": "2026-11-26",
-    "time": "20:52",
-    "type": "price_drop",
-    "title": "値下げ検知: Black Diamond パーシュートカーボンFLZ (長さ調節機能付カーボン",
-    "detail": "¥33,550 → ¥23,485",
-    "gearId": "gear-trail-poles-bd-pursuit"
-  },
-  {
-    "id": "price-drop-gear-deal-mwuili0n-2ety-2026-11-26",
-    "date": "2026-11-26",
-    "time": "20:52",
-    "type": "price_drop",
-    "title": "値下げ検知: セールsale 最大35％OFF ミレー MILLET タンペート ジャケット ",
-    "detail": "¥18,480 → ¥17,178",
-    "gearId": "gear-deal-mwuili0n-2ety"
   }
 ]
