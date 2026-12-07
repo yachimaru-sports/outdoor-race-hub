@@ -148,6 +148,9 @@ export const GearCatalogPage: React.FC<GearCatalogPageProps> = ({
   // 本日のお買い得ハイライト枠の開閉
   const [showDealsSpotlight, setShowDealsSpotlight] = useState<boolean>(true);
 
+  // TOP3以外の通常ラインナップ展開状態
+  const [showOtherNonDeals, setShowOtherNonDeals] = useState<boolean>(false);
+
   // スマホでの表示形式（'rich': 詳細カード / 'compact': 2列比較）
   const [mobileViewMode, setMobileViewMode] = useState<'rich' | 'compact'>('rich');
 
@@ -1003,26 +1006,30 @@ export const GearCatalogPage: React.FC<GearCatalogPageProps> = ({
               )}
             </div>
           </div>
-        ) : (
-          <div
-            className={`grid gap-3 sm:gap-5 ${
-              mobileViewMode === 'compact'
-                ? 'grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4'
-                : 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4'
-            }`}
-          >
-            {sortedGears.map((item, idx) => {
-              const rakutenAlternativeSearchUrl = buildRakutenSearchAffiliateUrl(
-                `${item.brand ? item.brand + ' ' : ''}${item.title}`
-              );
-              const isPartnerItem = item.id.startsWith('gear-runplus-');
-              const isInnerFact = item.id.startsWith('gear-innerfact-');
+        ) : (() => {
+          const isTop3Mode =
+            sortBy === 'recommended' && !onlySuperDeals && !onlyFreshUpdates && !searchQuery.trim();
+          const top3Items = isTop3Mode ? sortedGears.slice(0, 3) : [];
+          const restItems = isTop3Mode ? sortedGears.slice(3) : sortedGears;
+          const extraDiscountItems = isTop3Mode
+            ? restItems.filter((g) => g.discountRate > 0 || g.isPriceDropped || g.isBestDeal)
+            : [];
+          const extraRegularItems = isTop3Mode
+            ? restItems.filter((g) => g.discountRate <= 0 && !g.isPriceDropped && !g.isBestDeal)
+            : [];
 
-              // ランキング順表示のときは順位メダル＆役割ラベルを算出
-              const showRankHeader = sortBy === 'recommended' && idx < 3;
-              const rankMeta = getRankMeta(idx + 1, item.rankRole);
+          const renderGearCard = (item: (typeof sortedGears)[number], idx: number, isTopRankSection: boolean) => {
+            const rakutenAlternativeSearchUrl = buildRakutenSearchAffiliateUrl(
+              `${item.brand ? item.brand + ' ' : ''}${item.title}`
+            );
+            const isPartnerItem = item.id.startsWith('gear-runplus-');
+            const isInnerFact = item.id.startsWith('gear-innerfact-');
 
-              return (
+            // ランキング順表示のときは順位メダル＆役割ラベルを算出
+            const showRankHeader = isTopRankSection && idx < 3;
+            const rankMeta = getRankMeta(idx + 1, item.rankRole);
+
+            return (
                 <div
                   key={item.id}
                   className={`group flex flex-col rounded-2xl transition-all duration-200 overflow-hidden relative ${
@@ -1298,9 +1305,100 @@ export const GearCatalogPage: React.FC<GearCatalogPageProps> = ({
                   </div>
                 </div>
               );
-            })}
-          </div>
-        )}
+          };
+
+          if (isTop3Mode) {
+            return (
+              <div className="space-y-6">
+                {/* 5-A. 人気のTOP3（1位・2位・3位）専用3列グリッド */}
+                <div className="space-y-2.5">
+                  <div className="flex items-center justify-between px-1">
+                    <h3 className="text-xs sm:text-sm font-black text-slate-800 dark:text-slate-100 flex items-center gap-1.5">
+                      <Crown className="w-4 h-4 text-amber-500" />
+                      <span>人気のTOP3（売れ筋・定番セレクト）</span>
+                    </h3>
+                    <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400">
+                      1位〜{top3Items.length}位
+                    </span>
+                  </div>
+                  <div
+                    className={`grid gap-3 sm:gap-5 ${
+                      mobileViewMode === 'compact'
+                        ? 'grid-cols-2 md:grid-cols-3'
+                        : 'grid-cols-1 md:grid-cols-3'
+                    }`}
+                  >
+                    {top3Items.map((item, idx) => renderGearCard(item, idx, true))}
+                  </div>
+                </div>
+
+                {/* 5-B. TOP3以外の割引・お買い得アイテム（該当がある場合のみ追加表示） */}
+                {extraDiscountItems.length > 0 && (
+                  <div className="space-y-2.5 pt-2 border-t border-slate-200/80 dark:border-slate-800">
+                    <div className="flex items-center justify-between px-1">
+                      <h3 className="text-xs sm:text-sm font-black text-rose-700 dark:text-rose-400 flex items-center gap-1.5">
+                        <Flame className="w-4 h-4 text-rose-500 fill-rose-500" />
+                        <span>さらに今お買い得！このカテゴリの割引・特価アイテム（{extraDiscountItems.length}品）</span>
+                      </h3>
+                    </div>
+                    <div
+                      className={`grid gap-3 sm:gap-5 ${
+                        mobileViewMode === 'compact'
+                          ? 'grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4'
+                          : 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4'
+                      }`}
+                    >
+                      {extraDiscountItems.map((item, idx) => renderGearCard(item, idx + 3, false))}
+                    </div>
+                  </div>
+                )}
+
+                {/* 5-C. その他の定番ラインナップ（折りたたみ） */}
+                {extraRegularItems.length > 0 && (
+                  <div className="space-y-3 pt-1">
+                    <button
+                      type="button"
+                      onClick={() => setShowOtherNonDeals((prev) => !prev)}
+                      className="w-full py-2.5 px-4 rounded-xl bg-white/90 dark:bg-slate-900/90 hover:bg-slate-50 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-black text-slate-700 dark:text-slate-200 flex items-center justify-center gap-1.5 shadow-2xs transition-colors cursor-pointer"
+                    >
+                      <span>
+                        {showOtherNonDeals
+                          ? `その他のラインナップを閉じる（${extraRegularItems.length}品）`
+                          : `その他の定番ラインナップも見る（${extraRegularItems.length}品）`}
+                      </span>
+                      {showOtherNonDeals ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
+                    </button>
+                    {showOtherNonDeals && (
+                      <div
+                        className={`grid gap-3 sm:gap-5 ${
+                          mobileViewMode === 'compact'
+                            ? 'grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4'
+                            : 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4'
+                        }`}
+                      >
+                        {extraRegularItems.map((item, idx) =>
+                          renderGearCard(item, idx + 3 + extraDiscountItems.length, false)
+                        )}
+                      </div>
+                    )}
+                  </div>
+                )}
+              </div>
+            );
+          }
+
+          return (
+            <div
+              className={`grid gap-3 sm:gap-5 ${
+                mobileViewMode === 'compact'
+                  ? 'grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4'
+                  : 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4'
+              }`}
+            >
+              {sortedGears.map((item, idx) => renderGearCard(item, idx, sortBy === 'recommended'))}
+            </div>
+          );
+        })()}
 
         {/* 6. ページ下部：楽天市場全品サーチ案内バナー */}
         <section className="bg-gradient-to-r from-slate-900 via-red-950 to-slate-900 rounded-2xl border border-red-500/40 p-4 sm:p-6 text-white space-y-3 shadow-lg">

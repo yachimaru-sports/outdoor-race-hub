@@ -90,7 +90,6 @@ export const DISTANCE_SPLIT_GEAR_TYPES = new Set<string>([
   'トレランザック',
   'ヘッドライト',
   '補給食・エナジージェル',
-  'サポートタイツ',
 ]);
 
 /**

@@ -318,7 +318,8 @@
     "id": "gear-deal-mx10o7k6-ki07",
     "sports": [
       "trail",
-      "adventure"
+      "adventure",
+      "cycling"
     ],
     "gearType": "レインウェア",
     "matchKeywords": [
@@ -354,7 +355,8 @@
     "id": "gear-deal-mwuili0n-2ety",
     "sports": [
       "trail",
-      "adventure"
+      "adventure",
+      "cycling"
     ],
     "gearType": "レインウェア",
     "matchKeywords": [
@@ -522,7 +524,7 @@
     "categoryGroup": "equipment",
     "distanceTier": "long_ultra",
     "rankReason": "COREバッテリー付属でUSB充電可能。赤色光モード搭載で夜間レースの山小屋やテント内でも重宝。",
-    "rank": 1,
+    "rank": 2,
     "rankRole": "長距離王道・迷ったらコレ"
   },
   {
@@ -558,7 +560,7 @@
     "categoryGroup": "equipment",
     "distanceTier": "short_mid",
     "rankReason": "わずか92g。トレラン大会の『予備ヘッドランプ』必携チェックを最も低予算でクリアできる高信頼モデル。",
-    "rank": 3,
+    "rank": 2,
     "rankRole": "専門特化・こだわり派"
   },
   {
@@ -591,7 +593,7 @@
     "categoryGroup": "equipment",
     "distanceTier": "short_mid",
     "rankReason": "水深1.1mに30分耐える完全防水規格IPX8。豪雨や夜間渡渉でも一切トラブルを起こさない堅牢機。",
-    "rank": 2,
+    "rank": 1,
     "rankRole": "実戦派・安定モデル"
   },
   {
@@ -739,7 +741,8 @@
     "sports": [
       "trail",
       "marathon",
-      "adventure"
+      "adventure",
+      "cycling"
     ],
     "gearType": "アンダーウェア",
     "matchKeywords": [
@@ -843,7 +846,8 @@
     "id": "gear-marathon-socks-5toe-grip",
     "sports": [
       "marathon",
-      "trail"
+      "trail",
+      "cycling"
     ],
     "gearType": "ランニングソックス",
     "matchKeywords": [
@@ -878,7 +882,8 @@
     "id": "gear-marathon-socks-injinji-mini",
     "sports": [
       "trail",
-      "marathon"
+      "marathon",
+      "cycling"
     ],
     "gearType": "ランニングソックス",
     "matchKeywords": [
@@ -1044,7 +1049,7 @@
     "categoryGroup": "nutrition",
     "distanceTier": "long_ultra",
     "rankReason": "リンゴ・ブドウ・グレープフルーツ・コーヒーの4フレーバー。美味しく飲みやすい天然果汁配合の急速エネルギー補給。",
-    "rank": 1,
+    "rank": 2,
     "rankRole": "長距離王道・迷ったらコレ"
   },
   {
@@ -1081,7 +1086,7 @@
     "categoryGroup": "nutrition",
     "distanceTier": "short_mid",
     "rankReason": "急速吸収マグネシウム50mg配合。後半の脚攣り予防に必須。",
-    "rank": 2,
+    "rank": 3,
     "rankRole": "実戦派・安定モデル"
   },
   {
@@ -1293,7 +1298,8 @@
     "id": "gear-ar-mapcase-sealline-std",
     "sports": [
       "adventure",
-      "rogaining"
+      "rogaining",
+      "trail"
     ],
     "gearType": "読図・コンパス・マップ",
     "matchKeywords": [
@@ -1327,7 +1333,8 @@
     "id": "gear-ar-compass-suunto-sk8",
     "sports": [
       "adventure",
-      "rogaining"
+      "rogaining",
+      "trail"
     ],
     "gearType": "読図・コンパス・マップ",
     "matchKeywords": [
@@ -1533,7 +1540,7 @@
     "id": "gear-deal-mwxhrnlh-y5ha",
     "sports": [
       "adventure",
-      "trail"
+      "cycling"
     ],
     "gearType": "サイクル用品",
     "matchKeywords": [
@@ -1809,7 +1816,8 @@
     "sports": [
       "trail",
       "marathon",
-      "adventure"
+      "adventure",
+      "cycling"
     ],
     "gearType": "アンダーウェア",
     "matchKeywords": [
@@ -2187,7 +2195,7 @@
     "categoryGroup": "equipment",
     "distanceTier": "short_mid",
     "rankReason": "レッドレンザー公式限定特価モデル。",
-    "rank": 4,
+    "rank": 3,
     "rankRole": "編集部セレクト"
   },
   {
@@ -2370,7 +2378,7 @@
     "id": "gear-deal-mx10nwc0-46ak",
     "sports": [
       "trail",
-      "marathon"
+      "adventure"
     ],
     "gearType": "トレランシューズ",
     "matchKeywords": [
@@ -2434,7 +2442,7 @@
     "priceVerifiedAt": "2026-12-06T22:47:01.016Z",
     "lowest30d": 9900,
     "categoryGroup": "equipment",
-    "distanceTier": "short_mid",
+    "distanceTier": "long_ultra",
     "rankReason": "【公式Webshopセール】レッドレンザー公式限定特価モデル。",
     "rank": 1,
     "rankRole": "短中距離王道・迷ったらコレ"
@@ -2602,7 +2610,8 @@
   {
     "id": "gear-deal-mxcibv6l-kdc6",
     "sports": [
-      "marathon"
+      "marathon",
+      "trail"
     ],
     "gearType": "ランニングシャツ",
     "categoryGroup": "apparel",
@@ -2728,7 +2737,8 @@
   {
     "id": "gear-deal-mxcibxfl-v1rf",
     "sports": [
-      "marathon"
+      "marathon",
+      "trail"
     ],
     "gearType": "ランニングパンツ",
     "categoryGroup": "apparel",
@@ -2761,7 +2771,8 @@
     "sports": [
       "marathon",
       "trail",
-      "adventure"
+      "adventure",
+      "cycling"
     ],
     "gearType": "補給食・エナジージェル",
     "categoryGroup": "nutrition",
@@ -2787,7 +2798,7 @@
     "badge": "定番おすすめ",
     "isBestDeal": false,
     "priceVerifiedAt": "2026-12-07T00:03:33.819Z",
-    "rank": 2
+    "rank": 3
   },
   {
     "id": "gear-deal-mxcic076-mknj",
@@ -2883,5 +2894,201 @@
     "isBestDeal": true,
     "priceVerifiedAt": "2026-12-07T00:03:36.308Z",
     "rank": 1
+  },
+  {
+    "id": "gear-deal-mxciq3vd-e7tm",
+    "sports": [
+      "marathon"
+    ],
+    "gearType": "ランニングシューズ",
+    "categoryGroup": "footwear",
+    "distanceTier": "long_ultra",
+    "rankRole": "長距離王道・安定クッション",
+    "rankReason": "オーバープロネーションを抑える高い安定性と極厚クッション。フルマラソン完走やLSDの強い味方。",
+    "matchKeywords": [
+      "ゲルカヤノ",
+      "安定性",
+      "クッション",
+      "長距離",
+      "フルマラソン"
+    ],
+    "title": "抽選で最大100％Pバック アシックス GEL-KAYANO 33 ゲルカヤノ33 1011C167 メンズ 陸上/ランニング ランニングシューズ 2E : ホワイト×オレンジイエロー asics imbkk",
+    "brand": "ASICS",
+    "standardTitle": "オーバープロネーションを抑える高い安定性と極厚クッション。フルマラソン完走やLSDの強い味方。",
+    "standardUrl": "https://item.rakuten.co.jp/alpen/4303616316",
+    "dealKeyword": "アシックス ゲルカヤノ 31 ランニングシューズ メンズ",
+    "originalPrice": 16200,
+    "price": 16200,
+    "discountRate": 0,
+    "dealUrl": "https://item.rakuten.co.jp/alpen/4303616316",
+    "imageUrl": "https://shop.r10s.jp/alpen/cabinet/img/1059/4303616316_7.jpg",
+    "badge": "定番おすすめ",
+    "isBestDeal": false,
+    "priceVerifiedAt": "2026-12-07T00:14:32.473Z",
+    "rank": 3
+  },
+  {
+    "id": "gear-deal-mxciq4gh-y61n",
+    "sports": [
+      "trail",
+      "adventure"
+    ],
+    "gearType": "トレランザック",
+    "categoryGroup": "carry",
+    "distanceTier": "short_mid",
+    "rankRole": "短中距離王道・揺れない密着",
+    "rankReason": "ソフトフラスク2本付きで身体に吸い付くフィット感。ショート〜ミドルレースで軽快に動ける定番ザック。",
+    "matchKeywords": [
+      "サロモン",
+      "ACTIVE SKIN 4",
+      "4L",
+      "ショートトレイル"
+    ],
+    "title": "サロモン ランニング バックパック アクティブスキン4 ACTIVE SKIN 4 ユニセックス ランニングベスト フラスク付 LC2178200 salomon",
+    "brand": "SALOMON",
+    "standardTitle": "ソフトフラスク2本付きで身体に吸い付くフィット感。ショート〜ミドルレースで軽快に動ける定番ザック。",
+    "standardUrl": "https://item.rakuten.co.jp/himaraya/0000001182166",
+    "dealKeyword": "サロモン トレランザック ACTIVE SKIN 4",
+    "originalPrice": 9900,
+    "price": 9900,
+    "discountRate": 0,
+    "dealUrl": "https://item.rakuten.co.jp/himaraya/0000001182166",
+    "imageUrl": "https://shop.r10s.jp/himaraya/cabinet/0000001182a/0000001182166_r1_01.jpg",
+    "badge": "定番おすすめ",
+    "isBestDeal": false,
+    "priceVerifiedAt": "2026-12-07T00:14:33.233Z",
+    "rank": 3
+  },
+  {
+    "id": "gear-deal-mxciq4y0-mpk0",
+    "sports": [
+      "trail",
+      "adventure"
+    ],
+    "gearType": "トレランザック",
+    "categoryGroup": "carry",
+    "distanceTier": "long_ultra",
+    "rankRole": "長距離王道・日本発の名作",
+    "rankReason": "日本人の体型に合う高重心設計と大容量10L。UTMFなどのロングレース必携品を余裕で収納可能。",
+    "matchKeywords": [
+      "ノースフェイス",
+      "TR10",
+      "10L",
+      "ロングトレイル"
+    ],
+    "title": "抽選で最大100％Pバック ザ・ノースフェイス ランニング バックパック TR 10 ティーアール10 NM62512 トレイルランニング レース : ブラック THE NORTH FACE",
+    "brand": "THE NORTH FACE",
+    "standardTitle": "日本人の体型に合う高重心設計と大容量10L。UTMFなどのロングレース必携品を余裕で収納可能。",
+    "standardUrl": "https://item.rakuten.co.jp/alpen/3842300035",
+    "dealKeyword": "ザ・ノース・フェイス トレランザック TR10",
+    "originalPrice": 18848,
+    "price": 18848,
+    "discountRate": 0,
+    "dealUrl": "https://item.rakuten.co.jp/alpen/3842300035",
+    "imageUrl": "https://shop.r10s.jp/alpen/cabinet/img/839/3842300035_4.jpg",
+    "badge": "定番おすすめ",
+    "isBestDeal": false,
+    "priceVerifiedAt": "2026-12-07T00:14:33.864Z",
+    "rank": 3
+  },
+  {
+    "id": "gear-deal-mxciq77q-deq9",
+    "sports": [
+      "marathon",
+      "trail",
+      "cycling",
+      "adventure"
+    ],
+    "gearType": "補給食・エナジージェル",
+    "categoryGroup": "nutrition",
+    "distanceTier": "long_ultra",
+    "rankRole": "長距離・片手で食べられる固形食",
+    "rankReason": "ジェルに飽きた長距離後半の救世主。片手で押し出せるパッケージと腹持ちの良さでトレイル・ブルベ定番。",
+    "matchKeywords": [
+      "スポーツようかん",
+      "固形補給食",
+      "持久",
+      "片手開封"
+    ],
+    "title": "井村屋 スポーツようかん コーヒー あずき 選べる アソート 10本 20本 30本 スポーツ羊羹 コンパクト スティック ポケット 個包装 携帯 詰め合わせ まとめ買い",
+    "brand": "井村屋",
+    "standardTitle": "ジェルに飽きた長距離後半の救世主。片手で押し出せるパッケージと腹持ちの良さでトレイル・ブルベ定番。",
+    "standardUrl": "https://item.rakuten.co.jp/lifeenrichmentbox/241120-005",
+    "dealKeyword": "井村屋 スポーツようかん あずき カカオ 補給食",
+    "originalPrice": 1220,
+    "price": 1220,
+    "discountRate": 0,
+    "dealUrl": "https://item.rakuten.co.jp/lifeenrichmentbox/241120-005",
+    "imageUrl": "https://shop.r10s.jp/lifeenrichmentbox/cabinet/food/imu/sp/sp_260422-01.jpg",
+    "badge": "定番おすすめ",
+    "isBestDeal": false,
+    "priceVerifiedAt": "2026-12-07T00:14:36.806Z",
+    "rank": 1
+  },
+  {
+    "id": "gear-deal-mxciqdyu-tneh",
+    "sports": [
+      "marathon",
+      "trail",
+      "cycling",
+      "adventure"
+    ],
+    "gearType": "補給食・エナジージェル",
+    "categoryGroup": "nutrition",
+    "distanceTier": "short_mid",
+    "rankRole": "短中距離・素早いエネルギー",
+    "rankReason": "飲みやすいゼリータイプでレース前半〜中盤の素早いエネルギー補給に最適。",
+    "matchKeywords": [
+      "アミノバイタル",
+      "ゼリー",
+      "補給食",
+      "即効"
+    ],
+    "title": "抽選で最大100％Pバック アミノバイタル 完走セット AminoVital",
+    "brand": "アミノバイタル",
+    "standardTitle": "飲みやすいゼリータイプでレース前半〜中盤の素早いエネルギー補給に最適。",
+    "standardUrl": "https://item.rakuten.co.jp/alpen/3414150006",
+    "dealKeyword": "アミノバイタル ゼリー マラソン 補給食",
+    "originalPrice": 2000,
+    "price": 2000,
+    "discountRate": 0,
+    "dealUrl": "https://item.rakuten.co.jp/alpen/3414150006",
+    "imageUrl": "https://shop.r10s.jp/alpen/cabinet/img/1084/3414150006_6.jpg",
+    "badge": "定番おすすめ",
+    "isBestDeal": false,
+    "priceVerifiedAt": "2026-12-07T00:14:45.558Z",
+    "rank": 2
+  },
+  {
+    "id": "gear-deal-mxciqyo8-7ifq",
+    "sports": [
+      "trail",
+      "adventure"
+    ],
+    "gearType": "ヘッドライト",
+    "categoryGroup": "equipment",
+    "distanceTier": "long_ultra",
+    "rankRole": "長距離王道・100マイル定番",
+    "rankReason": "電球色LEDで霧やガスの中でも見やすく、大容量バッテリーで一晩中安心して使える名機。",
+    "matchKeywords": [
+      "マイルストーン",
+      "MS-i1",
+      "ヘッドライト",
+      "100マイル"
+    ],
+    "title": "milestone マイルストーン Endurance Model エンデュランス・モデル クレイ Head Lamp MS-i1",
+    "brand": "milestone",
+    "standardTitle": "電球色LEDで霧やガスの中でも見やすく、大容量バッテリーで一晩中安心して使える名機。",
+    "standardUrl": "https://item.rakuten.co.jp/indies-mc/fjt-ms-i1",
+    "dealKeyword": "マイルストーン ヘッドライト MS-i1",
+    "originalPrice": 12980,
+    "price": 12980,
+    "discountRate": 0,
+    "dealUrl": "https://item.rakuten.co.jp/indies-mc/fjt-ms-i1",
+    "imageUrl": "https://shop.r10s.jp/indies-mc/cabinet/milestone/fjt-ms-i1-01.jpg",
+    "badge": "定番おすすめ",
+    "isBestDeal": false,
+    "priceVerifiedAt": "2026-12-07T00:15:12.392Z",
+    "rank": 3
   }
 ]
