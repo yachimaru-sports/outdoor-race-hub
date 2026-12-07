@@ -72,10 +72,18 @@ export interface RaceEvent {
   schedule_locked?: boolean; // 先行告知スケジュール保護（自動同期での誤アーカイブ・リンク除外を防止）
 }
 
+export type GearCategoryGroupId = 'footwear' | 'apparel' | 'carry' | 'equipment' | 'nutrition';
+export type GearDistanceTier = 'short_mid' | 'long_ultra' | 'all';
+
 export interface GearItem {
   id: string;
   sports: string[];        // ["trail", "adventure", "rogaining"] 等
   gearType: string;        // "レインジャケット", "ベースレイヤー" 等
+  categoryGroup?: GearCategoryGroupId; // 5大分類グループ（未指定時はgearTypeから自動判定）
+  distanceTier?: GearDistanceTier;     // 距離区分（短中距離 / 長距離ウルトラ / 共通）
+  rank?: number;           // カテゴリ内ランキング順位（1, 2, 3...）
+  rankRole?: string;       // ランキングの役割ラベル（例: "王道・迷ったらコレ"）
+  rankReason?: string;     // 選定理由の要約（1〜2行）
   matchKeywords: string[]; // ["レインジャケット", "ゴアテックス", "レインウェア", "雨具"]
   title: string;           // 正式商品名
   brand?: string;          // ブランド
