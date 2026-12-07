@@ -141,9 +141,6 @@ export const GearCatalogPage: React.FC<GearCatalogPageProps> = ({
   // 左サイドバーのアコーディオン展開中の大分類（初期状態はすべて閉じてコンパクト）
   const [expandedSidebarGroup, setExpandedSidebarGroup] = useState<GearCategoryGroupId | null>(null);
 
-  // モバイル用サイドバー開閉
-  const [mobileMenuOpen, setMobileMenuOpen] = useState<boolean>(false);
-
   // セクション単位の「その他定番（4位以降定価）」展開状態
   const [expandedRegularSections, setExpandedRegularSections] = useState<Record<string, boolean>>({});
 
@@ -460,11 +457,9 @@ export const GearCatalogPage: React.FC<GearCatalogPageProps> = ({
     onlyFreshUpdates ||
     sortBy !== 'recommended';
 
-  // 左サイドバーからのカテゴリクリック：必要に応じて該当セクションへジャンプ
   const handleSidebarTypeClick = (groupId: GearCategoryGroupId, gearType: string) => {
     setSelectedGroup(groupId);
     setSelectedGearType(gearType);
-    setMobileMenuOpen(false);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -472,7 +467,6 @@ export const GearCatalogPage: React.FC<GearCatalogPageProps> = ({
     setSelectedSport(sp);
     setSelectedGroup('all');
     setSelectedGearType('all');
-    setMobileMenuOpen(false);
   };
 
   const handleRakutenSearch = (e?: React.FormEvent, customWord?: string) => {
@@ -675,203 +669,213 @@ export const GearCatalogPage: React.FC<GearCatalogPageProps> = ({
         </div>
       )}
 
-      {/* 1. 固定ヘッダー */}
-      <header className="sticky top-0 z-50 bg-slate-950/95 backdrop-blur-md border-b border-amber-500/50 shadow-xl select-none">
-        <div className="max-w-7xl mx-auto px-3 sm:px-4 py-2.5 sm:py-3 flex items-center justify-between gap-2">
-          <div className="flex items-center gap-2 sm:gap-3">
-            <button
-              onClick={onBackToEvents}
-              className="group flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white border border-slate-750 hover:border-teal-400 transition-all text-xs sm:text-sm font-bold cursor-pointer"
-            >
-              <ArrowLeft className="w-4 h-4 text-teal-400 group-hover:-translate-x-1 transition-transform" />
-              <span className="hidden xs:inline">大会一覧へ</span>
-              <span className="xs:hidden">大会へ</span>
-            </button>
+      {/* 1. 固定ヘッダー ＋ スマホ専用1行アイコンナビ（スクロール中も常に上部固定） */}
+      <div className="sticky top-0 z-50 select-none shadow-xl">
+        <header className="bg-slate-950/95 backdrop-blur-md border-b border-amber-500/50">
+          <div className="max-w-7xl mx-auto px-3 sm:px-4 py-2 sm:py-3 flex items-center justify-between gap-2">
+            <div className="flex items-center gap-2 sm:gap-3">
+              <button
+                onClick={onBackToEvents}
+                className="group flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white border border-slate-750 hover:border-teal-400 transition-all text-xs sm:text-sm font-bold cursor-pointer"
+              >
+                <ArrowLeft className="w-4 h-4 text-teal-400 group-hover:-translate-x-1 transition-transform" />
+                <span className="hidden xs:inline">大会一覧へ</span>
+                <span className="xs:hidden">大会へ</span>
+              </button>
 
-            <div className="flex items-center gap-2">
-              <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center shadow-md shrink-0">
-                <Crown className="w-4.5 h-4.5 text-white" />
+              <div className="flex items-center gap-2">
+                <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center shadow-md shrink-0">
+                  <Crown className="w-4 h-4 sm:w-4.5 sm:h-4.5 text-white" />
+                </div>
+                <div>
+                  <h1 className="text-sm sm:text-lg font-black text-white tracking-tight flex items-center gap-1.5">
+                    <span>ギアランキング</span>
+                    <span className="hidden sm:inline-block text-amber-300 text-[11px] font-black px-1.5 py-0.5 rounded bg-amber-400/15 border border-amber-400/35">
+                      競技・距離別TOP3
+                    </span>
+                  </h1>
+                  <p className="text-[10px] text-slate-400 font-bold hidden sm:block">
+                    まずは特価をチェック → 各競技の定番人気TOP3を一覧比較
+                  </p>
+                </div>
               </div>
-              <div>
-                <h1 className="text-sm sm:text-lg font-black text-white tracking-tight flex items-center gap-1.5">
-                  <span>ギアランキング＆底値比較</span>
-                  <span className="hidden sm:inline-block text-amber-300 text-[11px] font-black px-1.5 py-0.5 rounded bg-amber-400/15 border border-amber-400/35">
-                    競技・距離別TOP3
+            </div>
+
+            <div className="flex items-center gap-1.5 sm:gap-2">
+              <div className="flex items-center gap-1 px-2 sm:px-3 py-1 rounded-full bg-emerald-950/80 border border-emerald-500/40 text-[10px] sm:text-xs font-bold text-emerald-200 whitespace-nowrap">
+                <Clock className="w-3 h-3 text-emerald-400 shrink-0" />
+                <span>{updateMetaInfo.timeLabel}</span>
+                <span className="hidden md:inline text-slate-400">・</span>
+                <span className="hidden md:inline text-amber-300">{updateMetaInfo.verifiedCount}品実測済</span>
+              </div>
+
+              <button
+                onClick={onToggleTheme}
+                className="p-1.5 sm:p-2 rounded-xl border border-slate-700 bg-slate-900 hover:bg-slate-800 text-slate-200 transition-colors cursor-pointer"
+                aria-label="テーマ切り替え"
+              >
+                {theme === 'light' ? <Moon className="w-4 h-4" /> : <Sun className="w-4 h-4 text-amber-400" />}
+              </button>
+            </div>
+          </div>
+        </header>
+
+        {/* スマホ専用：1行均等アイコンナビ（全スポーツ＆全カテゴリーを一目で表示・スクロール追従） */}
+        <div className="lg:hidden bg-slate-900/95 backdrop-blur-md border-b border-slate-700/80 px-2 py-1.5 space-y-1.5 text-white">
+          {/* 1行目：スポーツ5種を1行均等に表示 */}
+          <div className="grid grid-cols-5 gap-1">
+            {SPORT_TABS.map((tab) => {
+              const Icon = tab.icon;
+              const active = selectedSport === tab.id;
+              const shortText =
+                tab.id === 'all'
+                  ? '全て'
+                  : tab.id === 'adventure'
+                  ? 'AR'
+                  : tab.label;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => handleJumpToSport(tab.id)}
+                  className={`flex flex-col items-center justify-center py-1 px-0.5 rounded-lg border transition-all cursor-pointer ${
+                    active
+                      ? 'bg-teal-500 text-slate-950 border-teal-400 shadow-xs'
+                      : 'bg-slate-800/90 text-slate-200 border-slate-700/80'
+                  }`}
+                >
+                  <Icon className={`w-4 h-4 ${active ? 'text-slate-950' : 'text-teal-400'}`} />
+                  <span className="text-[10px] font-black leading-tight mt-0.5 truncate max-w-full">
+                    {shortText}
                   </span>
-                </h1>
-                <p className="text-[10px] text-slate-400 font-bold hidden sm:block">
-                  まずは特価をチェック → 各競技の定番人気TOP3を一覧比較
-                </p>
-              </div>
-            </div>
+                </button>
+              );
+            })}
           </div>
 
-          <div className="flex items-center gap-1.5 sm:gap-2">
-            <div className="flex items-center gap-1.5 px-2 sm:px-3 py-1 rounded-full bg-emerald-950/80 border border-emerald-500/40 text-[10px] sm:text-xs font-bold text-emerald-200 whitespace-nowrap">
-              <Clock className="w-3 h-3 text-emerald-400 shrink-0" />
-              <span>{updateMetaInfo.timeLabel}</span>
-              <span className="hidden md:inline text-slate-400">・</span>
-              <span className="hidden md:inline text-amber-300">{updateMetaInfo.verifiedCount}品実測済</span>
-            </div>
-
-            <button
-              onClick={onToggleTheme}
-              className="p-2 rounded-xl border border-slate-700 bg-slate-900 hover:bg-slate-800 text-slate-200 transition-colors cursor-pointer"
-              aria-label="テーマ切り替え"
-            >
-              {theme === 'light' ? <Moon className="w-4 h-4" /> : <Sun className="w-4 h-4 text-amber-400" />}
-            </button>
-          </div>
-        </div>
-      </header>
-
-      {/* モバイル専用：スマホ最適化クイック操作バー（スポーツ・大分類・距離＆特価を即切替） */}
-      <div className="lg:hidden sticky top-[53px] z-40 bg-slate-900/95 text-white backdrop-blur-md border-b border-slate-700 px-3 py-2 shadow-md space-y-2">
-        {/* 1行目：スポーツ切替 */}
-        <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
-          {SPORT_TABS.map((tab) => {
-            const Icon = tab.icon;
-            const active = selectedSport === tab.id;
-            return (
-              <button
-                key={tab.id}
-                type="button"
-                onClick={() => handleJumpToSport(tab.id)}
-                className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-black shrink-0 border transition-all cursor-pointer ${
-                  active
-                    ? 'bg-teal-500 text-slate-950 border-teal-400 shadow-xs'
-                    : 'bg-slate-800 text-slate-200 border-slate-700'
-                }`}
-              >
-                <Icon className="w-3.5 h-3.5" />
-                <span>{tab.label}</span>
-              </button>
-            );
-          })}
-        </div>
-
-        {/* 2行目：カテゴリー（大分類）＋ 距離・特価クイック切替 */}
-        <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
-          <button
-            type="button"
-            onClick={() => {
-              setSelectedGroup('all');
-              setSelectedGearType('all');
-              setMobileMenuOpen(false);
-            }}
-            className={`px-2.5 py-1 rounded-lg text-[11px] font-black shrink-0 border cursor-pointer ${
-              selectedGroup === 'all' && selectedGearType === 'all'
-                ? 'bg-amber-400 text-slate-950 border-amber-400'
-                : 'bg-slate-800 text-slate-300 border-slate-700'
-            }`}
-          >
-            全カテゴリー
-          </button>
-          {sidebarTaxonomyTree.map((grp) => {
-            const active = selectedGroup === grp.id;
-            return (
-              <button
-                key={grp.id}
-                type="button"
-                onClick={() => {
-                  if (active && mobileMenuOpen) {
-                    setMobileMenuOpen(false);
-                  } else {
-                    setSelectedGroup(grp.id);
-                    setSelectedGearType('all');
-                    setMobileMenuOpen(true);
-                  }
-                }}
-                className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-black shrink-0 border cursor-pointer ${
-                  active
-                    ? 'bg-amber-400 text-slate-950 border-amber-400'
-                    : 'bg-slate-800 text-slate-200 border-slate-700'
-                }`}
-              >
-                <span>{grp.shortLabel}</span>
-                <ChevronDown className="w-3 h-3 opacity-80" />
-              </button>
-            );
-          })}
-          <button
-            type="button"
-            onClick={() => setOnlySuperDeals((prev) => !prev)}
-            className={`px-2.5 py-1 rounded-lg text-[11px] font-black shrink-0 border cursor-pointer ${
-              onlySuperDeals
-                ? 'bg-rose-600 text-white border-rose-500'
-                : 'bg-slate-800 text-rose-300 border-rose-800/70'
-            }`}
-          >
-            🔥 40%OFF
-          </button>
-          <button
-            type="button"
-            onClick={() =>
-              setSelectedDistanceTier((prev) =>
-                prev === 'all' ? 'short_mid' : prev === 'short_mid' ? 'long_ultra' : 'all'
-              )
-            }
-            className={`px-2.5 py-1 rounded-lg text-[11px] font-black shrink-0 border cursor-pointer ${
-              selectedDistanceTier !== 'all'
-                ? 'bg-teal-500 text-slate-950 border-teal-400'
-                : 'bg-slate-800 text-slate-200 border-slate-700'
-            }`}
-          >
-            {selectedDistanceTier === 'all'
-              ? '距離: すべて'
-              : selectedDistanceTier === 'short_mid'
-              ? '⚡ 短・中距離'
-              : '🏔️ 長距離'}
-          </button>
-        </div>
-
-        {/* 選択中の大分類の小分類チップ展開 */}
-        {mobileMenuOpen && selectedGroup !== 'all' && (
-          <div className="pt-1.5 border-t border-slate-800 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+          {/* 2行目：カテゴリー大分類6種（全て＋5分類）を1行均等に表示 */}
+          <div className="grid grid-cols-6 gap-1">
             <button
               type="button"
               onClick={() => {
+                setSelectedGroup('all');
                 setSelectedGearType('all');
-                setMobileMenuOpen(false);
               }}
-              className={`px-2.5 py-1 rounded-lg text-[11px] font-black shrink-0 border ${
-                selectedGearType === 'all'
-                  ? 'bg-teal-500 text-slate-950 border-teal-400'
-                  : 'bg-slate-800 text-slate-300 border-slate-700'
+              className={`flex flex-col items-center justify-center py-1 px-0.5 rounded-lg border transition-all cursor-pointer ${
+                selectedGroup === 'all' && selectedGearType === 'all'
+                  ? 'bg-amber-400 text-slate-950 border-amber-300 shadow-xs'
+                  : 'bg-slate-800/90 text-slate-200 border-slate-700/80'
               }`}
             >
-              すべて
+              <Layers
+                className={`w-3.5 h-3.5 ${
+                  selectedGroup === 'all' && selectedGearType === 'all' ? 'text-slate-950' : 'text-amber-400'
+                }`}
+              />
+              <span className="text-[10px] font-black leading-tight mt-0.5">全て</span>
             </button>
-            {sidebarTaxonomyTree
-              .find((g) => g.id === selectedGroup)
-              ?.types.map((t) => (
+            {GEAR_CATEGORY_GROUPS.map((grp) => {
+              const Icon = GROUP_ICONS[grp.id];
+              const active = selectedGroup === grp.id;
+              const iconLabel =
+                grp.id === 'footwear'
+                  ? '靴'
+                  : grp.id === 'apparel'
+                  ? '服'
+                  : grp.id === 'carry'
+                  ? '袋'
+                  : grp.id === 'equipment'
+                  ? 'ギア'
+                  : '補給';
+              return (
                 <button
-                  key={t.type}
+                  key={grp.id}
                   type="button"
-                  onClick={() => handleSidebarTypeClick(selectedGroup, t.type)}
-                  className={`px-2.5 py-1 rounded-lg text-[11px] font-bold shrink-0 border ${
-                    selectedGearType === t.type
-                      ? 'bg-teal-500 text-slate-950 border-teal-400 font-black'
-                      : 'bg-slate-800 text-slate-200 border-slate-700'
+                  onClick={() => {
+                    if (active && selectedGearType === 'all') {
+                      setSelectedGroup('all');
+                    } else {
+                      setSelectedGroup(grp.id);
+                      setSelectedGearType('all');
+                    }
+                  }}
+                  className={`flex flex-col items-center justify-center py-1 px-0.5 rounded-lg border transition-all cursor-pointer ${
+                    active
+                      ? 'bg-amber-400 text-slate-950 border-amber-300 shadow-xs'
+                      : 'bg-slate-800/90 text-slate-200 border-slate-700/80'
                   }`}
                 >
-                  {t.type} ({t.count})
+                  <Icon className={`w-3.5 h-3.5 ${active ? 'text-slate-950' : 'text-amber-400'}`} />
+                  <span className="text-[10px] font-black leading-tight mt-0.5">{iconLabel}</span>
                 </button>
-              ))}
+              );
+            })}
           </div>
-        )}
+
+          {/* 3行目：詳細種別セレクト ＋ 距離切替 ＋ 40%OFF特価 */}
+          <div className="flex items-center gap-1.5">
+            <select
+              value={selectedGearType}
+              onChange={(e) => setSelectedGearType(e.target.value)}
+              aria-label="詳細カテゴリーを選択"
+              className="flex-1 min-w-0 py-1 px-2 rounded-lg bg-slate-800 border border-slate-700 text-[11px] font-bold text-slate-100 cursor-pointer"
+            >
+              <option value="all">詳細種別：すべて</option>
+              {(selectedGroup === 'all'
+                ? sidebarTaxonomyTree.flatMap((g) => g.types)
+                : sidebarTaxonomyTree.find((g) => g.id === selectedGroup)?.types || []
+              ).map((t) => (
+                <option key={t.type} value={t.type}>
+                  {t.type} ({t.count})
+                </option>
+              ))}
+            </select>
+
+            <button
+              type="button"
+              onClick={() =>
+                setSelectedDistanceTier((prev) =>
+                  prev === 'all' ? 'short_mid' : prev === 'short_mid' ? 'long_ultra' : 'all'
+                )
+              }
+              className={`px-2 py-1 rounded-lg text-[11px] font-black shrink-0 border cursor-pointer ${
+                selectedDistanceTier !== 'all'
+                  ? 'bg-teal-500 text-slate-950 border-teal-400'
+                  : 'bg-slate-800 text-slate-200 border-slate-700'
+              }`}
+            >
+              {selectedDistanceTier === 'all'
+                ? '全距離'
+                : selectedDistanceTier === 'short_mid'
+                ? '⚡短中'
+                : '🏔️長距離'}
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setOnlySuperDeals((prev) => !prev)}
+              className={`px-2 py-1 rounded-lg text-[11px] font-black shrink-0 border cursor-pointer ${
+                onlySuperDeals
+                  ? 'bg-rose-600 text-white border-rose-500'
+                  : 'bg-slate-800 text-rose-300 border-rose-800/70'
+              }`}
+            >
+              🔥特価
+            </button>
+          </div>
+        </div>
       </div>
 
       {/* メインコンテナ */}
-      <div className="relative z-10 flex-1 max-w-7xl w-full mx-auto px-3 sm:px-4 py-4 space-y-5">
-        {/* 2. 最上部：まずは特価商品（自動＆手動スライド） */}
+      <div className="relative z-10 flex-1 max-w-7xl w-full mx-auto px-2.5 sm:px-4 py-3 sm:py-4 space-y-4 sm:space-y-5">
+        {/* 2. 最上部：まずは特価商品（PC専用・スマホでは非表示） */}
         {spotlightDeals.length > 0 && (
           <section
             onMouseEnter={() => setIsSpotlightPaused(true)}
             onMouseLeave={() => setIsSpotlightPaused(false)}
             onTouchStart={() => setIsSpotlightPaused(true)}
             onTouchEnd={() => setIsSpotlightPaused(false)}
-            className="bg-slate-950/92 dark:bg-slate-900/95 backdrop-blur-md rounded-2xl border border-amber-500/40 p-3 sm:p-4 shadow-xl text-white"
+            className="hidden lg:block bg-slate-950/92 dark:bg-slate-900/95 backdrop-blur-md rounded-2xl border border-amber-500/40 p-3 sm:p-4 shadow-xl text-white"
           >
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2 min-w-0">
