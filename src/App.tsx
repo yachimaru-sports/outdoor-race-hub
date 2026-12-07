@@ -1278,8 +1278,12 @@ export const App: React.FC = () => {
           />
         </div>
 
-        {/* 5. 大会情報一覧（PC表示 / スマホ表示の自動・手動切替に対応） */}
-        <div id="events-section">
+        {/* 5. 大会情報一覧（PC表示 / スマホ表示の自動・手動切替に対応・条件変更時アニメーション付き） */}
+        <div
+          id="events-section"
+          key={`${filters.category}-${filters.region}-${filters.regionMode || ''}-${filters.prefecture}-${filters.featureTag || ''}-${filters.featureMode || ''}-${filters.entryStatus}-${filters.onlyFavorites}-${filters.monthFilter || ''}-${filters.sortBy}-${viewMode}-${isPcView}-${(filters.selectedCategories || []).join(',')}`}
+          className="animate-list-reveal"
+        >
           {isPcView ? (
             <div>
               {viewMode === 'table' ? (
@@ -1356,7 +1360,9 @@ export const App: React.FC = () => {
 
   return (
     <>
-      {renderRouteContent()}
+      <div key={currentRoute} className="animate-page-enter">
+        {renderRouteContent()}
+      </div>
       <DailyIntroSplash
         bgUrl={dailyBg.url}
         placeLabel={dailyBg.label}

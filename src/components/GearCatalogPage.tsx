@@ -1250,7 +1250,11 @@ export const GearCatalogPage: React.FC<GearCatalogPageProps> = ({
               )}
             </div>
 
-            {/* ランキングセクション群 または フラット一覧 */}
+            {/* ランキングセクション群 または フラット一覧（条件変更時ソフトリビール） */}
+            <div
+              key={`${selectedSport}-${selectedGroup}-${selectedGearType}-${selectedDistanceTier}-${onlySuperDeals}-${onlyFreshUpdates}-${sortBy}`}
+              className="animate-list-reveal"
+            >
             {isFlatFilterMode ? (
               filteredFlatGears.length === 0 ? (
                 <div className="text-center py-12 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 space-y-3">
@@ -1389,6 +1393,7 @@ export const GearCatalogPage: React.FC<GearCatalogPageProps> = ({
                 ))}
               </div>
             )}
+            </div>
 
             {/* 楽天市場全品サーチバナー */}
             <section className="bg-gradient-to-r from-slate-900 via-red-950 to-slate-900 rounded-2xl border border-red-500/40 p-4 sm:p-6 text-white space-y-3 shadow-lg">

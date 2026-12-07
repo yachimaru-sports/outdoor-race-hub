@@ -406,9 +406,41 @@
   }
 }
 
+@keyframes page-fade-slide-in {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes list-soft-reveal {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0) scale(0.995);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.animate-page-enter {
+  animation: page-fade-slide-in 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-list-reveal {
+  animation: list-soft-reveal 0.22s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-map-zoom-land,
-  .animate-map-fade-up {
+  .animate-map-fade-up,
+  .animate-page-enter,
+  .animate-list-reveal {
     animation: none;
   }
 }
