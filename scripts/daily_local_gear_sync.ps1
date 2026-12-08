@@ -25,7 +25,8 @@ $DataFiles = @(
     'src/data/deals.json',
     'src/data/meta.json',
     'src/data/changelog.json',
-    'src/data/events.json'
+    'src/data/events.json',
+    'src/data/gemini_usage.json'
 )
 
 if (-not (Test-Path $LogDir)) {

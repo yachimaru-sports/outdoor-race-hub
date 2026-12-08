@@ -19,6 +19,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import { canUsePaidTier } from './lib/gemini.mjs';
 
 const EVENTS_PATH = 'src/data/events.json';
 const OUT_DIR = 'promo_videos';
@@ -208,6 +209,16 @@ async function main() {
   }
 
   const isDryRun = process.argv.includes('--dry-run');
+  if (!isDryRun) {
+    if (!process.argv.includes('--allow-paid')) {
+      console.error('🛑 安全ガード: 有料動画生成APIの誤実行防止のため --allow-paid フラグが必要です（構成確認は --dry-run）。');
+      process.exit(1);
+    }
+    if (!canUsePaidTier()) {
+      console.error('🛑 Gemini API 有料枠が停止中（月間/日次リミットまたはロック中）のため中止します。');
+      process.exit(1);
+    }
+  }
   const theme = getArgValue('--theme=', 'auto');
   const eventId = getArgValue('--event-id=', '');
   const duration = getArgValue('--duration=', '15s');

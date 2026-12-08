@@ -1045,7 +1045,7 @@ async def _stream_lyria_pcm(api_key: str, spec: dict, target_bytes: int, timeout
 def generate_gemini_sports_bgm(out_wav: Path, duration_sec: float) -> tuple[bool, str]:
     """
     Gemini Lyria RealTime (lyria-realtime-exp) で毎回異なるスポーツ・アドベンチャーBGMを生成。
-    無料枠キー(GEMINI_FREE_API_KEY)を優先し、失敗時は GEMINI_API_KEY を試行。
+    有料課金事故防止のため無料枠キー(GEMINI_FREE_API_KEY)のみ使用し、有料 GEMINI_API_KEY へはフォールバックしない。
     """
     sample_rate = 48000
     channels = 2
@@ -1053,13 +1053,11 @@ def generate_gemini_sports_bgm(out_wav: Path, duration_sec: float) -> tuple[bool
     target_bytes = int((duration_sec + 1.0) * sample_rate * channels * sampwidth)
 
     spec = random.choice(SPORTS_ADVENTURE_PROMPTS)
-    keys = [
-        ("GEMINI_FREE_API_KEY", (os.environ.get("GEMINI_FREE_API_KEY") or "").strip()),
-        ("GEMINI_API_KEY", (os.environ.get("GEMINI_API_KEY") or "").strip()),
-    ]
-    keys = [(name, k) for name, k in keys if k]
+    free_key = (os.environ.get("GEMINI_FREE_API_KEY") or "").strip()
+    paid_key = (os.environ.get("GEMINI_API_KEY") or "").strip()
+    keys = [("GEMINI_FREE_API_KEY", free_key)] if (free_key and free_key != paid_key) else []
     if not keys:
-        print("⚠️ Gemini APIキーが未設定のため、音声なしでエンコードします。")
+        print("ℹ️ 無料枠 GEMINI_FREE_API_KEY が未設定（有料キーフォールバック無効）のため、BGMなしでエンコードします。")
         return False, "none"
 
     for key_name, api_key in keys:

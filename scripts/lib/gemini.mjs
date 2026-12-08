@@ -14,9 +14,10 @@ const RAW_FREE_KEY = (process.env.GEMINI_FREE_API_KEY || '').trim();
 const GEMINI_FREE_API_KEY = RAW_FREE_KEY && RAW_FREE_KEY !== GEMINI_API_KEY ? RAW_FREE_KEY : '';
 const USAGE_PATH = 'src/data/gemini_usage.json';
 
-const DEFAULT_MONTHLY_BUDGET_YEN = 800; // 2サイト合算安全上限¥1,200（絶対上限¥1,500）のうちOutdoor配分¥800
+const DEFAULT_MONTHLY_BUDGET_YEN = 300; // 他プロジェクト合算・請求ラグを考慮した厳格上限 ¥300（絶対上限 ¥1,500）
 const HARD_MAX_YEN = 1500;
-const DEFAULT_DAILY_LIMIT = 40;
+const DEFAULT_DAILY_LIMIT = 3; // 有料枠は1日最大3回まで
+const DEFAULT_DAILY_GROUNDED_LIMIT = 2; // 有料Grounding(検索連動)は1日最大2回まで
 const DEFAULT_USD_TO_JPY = 158.3;
 const RETENTION_DAYS = 35;
 
@@ -63,6 +64,7 @@ function getConfig() {
   return {
     budgetLimitYen: parseEnvNumber('GEMINI_MONTHLY_BUDGET_YEN', DEFAULT_MONTHLY_BUDGET_YEN, 0),
     dailyRequestLimit: parseEnvNumber('GEMINI_DAILY_LIMIT', DEFAULT_DAILY_LIMIT, 0),
+    dailyGroundedLimit: parseEnvNumber('GEMINI_DAILY_GROUNDED_LIMIT', DEFAULT_DAILY_GROUNDED_LIMIT, 0),
     usdToJpy: parseEnvNumber('GEMINI_USD_TO_JPY', DEFAULT_USD_TO_JPY, 1),
   };
 }
@@ -77,7 +79,11 @@ function createEmptyUsage(month, config, isoJst) {
     budgetLimitYen: config.budgetLimitYen,
     hardMaxYen: HARD_MAX_YEN,
     dailyRequestLimit: config.dailyRequestLimit,
+    dailyGroundedLimit: config.dailyGroundedLimit,
     usdToJpy: config.usdToJpy,
+    paidBlockedMonth: null,
+    paidBlockedDate: null,
+    paidBlockedReason: null,
     totalRequests: 0,
     freeRequests: 0,
     paidRequests: 0,
@@ -132,7 +138,11 @@ function loadUsage(now = new Date()) {
     budgetLimitYen: config.budgetLimitYen,
     hardMaxYen: HARD_MAX_YEN,
     dailyRequestLimit: config.dailyRequestLimit,
+    dailyGroundedLimit: config.dailyGroundedLimit,
     usdToJpy: config.usdToJpy,
+    paidBlockedMonth: data.paidBlockedMonth || null,
+    paidBlockedDate: data.paidBlockedDate || null,
+    paidBlockedReason: data.paidBlockedReason || null,
     freeRequests: Number(data.freeRequests) || 0,
     paidRequests: Number(data.paidRequests) || 0,
     dailyRequests: data.dailyRequests || {},
@@ -145,21 +155,21 @@ function saveUsage(usage) {
   fs.writeFileSync(USAGE_PATH, JSON.stringify(usage, null, 2) + '\n', 'utf-8');
 }
 
-/** 日付・モデル別料金表（2026年内特別価格 / 2027年〜標準価格を自動切替） */
+/** 日付・モデル別料金表（有料キーはGrounding無料枠0として保守的に実費計上） */
 function getPricing(model, dateStr) {
   const is2027OrLater = String(dateStr || '') >= '2027-01-01';
   if (model === 'gemini-3.8-flash') {
     return is2027OrLater
-      ? { inputPer1M: 1.50, outputPer1M: 7.50, groundingPer1k: 14.0, freeGroundingMonthly: 5000 }
-      : { inputPer1M: 0.75, outputPer1M: 3.75, groundingPer1k: 14.0, freeGroundingMonthly: 5000 };
+      ? { inputPer1M: 1.50, outputPer1M: 7.50, groundingPer1k: 35.0 }
+      : { inputPer1M: 0.75, outputPer1M: 3.75, groundingPer1k: 35.0 };
   }
   if (model === 'gemini-3.5-flash-lite') {
-    return { inputPer1M: 0.30, outputPer1M: 2.50, groundingPer1k: 14.0, freeGroundingMonthly: 5000 };
+    return { inputPer1M: 0.30, outputPer1M: 2.50, groundingPer1k: 35.0 };
   }
   if (model === 'gemini-3.5-flash') {
-    return { inputPer1M: 0.75, outputPer1M: 3.75, groundingPer1k: 14.0, freeGroundingMonthly: 5000 };
+    return { inputPer1M: 0.75, outputPer1M: 3.75, groundingPer1k: 35.0 };
   }
-  return { inputPer1M: 0.30, outputPer1M: 2.50, groundingPer1k: 35.0, freeGroundingRpd: 1500 };
+  return { inputPer1M: 0.30, outputPer1M: 2.50, groundingPer1k: 35.0 };
 }
 
 function extractTokenCounts(usageMetadata) {
@@ -174,7 +184,7 @@ function extractTokenCounts(usageMetadata) {
   return { inputTokens, billableOutputTokens, thinkingTokens };
 }
 
-function recordUsage({ model, purpose, grounded, tier, usageMetadata }) {
+function recordUsage({ model, purpose, grounded, tier, usageMetadata, searchQueriesCount = 1 }) {
   const now = new Date();
   const { date, isoJst } = getJstNowParts(now);
   const usage = loadUsage(now);
@@ -186,6 +196,7 @@ function recordUsage({ model, purpose, grounded, tier, usageMetadata }) {
     freeRequests: 0,
     paidRequests: 0,
     grounded: 0,
+    paidGrounded: 0,
     inputTokens: 0,
     outputTokens: 0,
     costYen: 0,
@@ -199,24 +210,11 @@ function recordUsage({ model, purpose, grounded, tier, usageMetadata }) {
       (inputTokens / 1_000_000) * pricing.inputPer1M +
       (billableOutputTokens / 1_000_000) * pricing.outputPer1M;
 
-    let groundingUsd = 0;
-    if (grounded) {
-      if (pricing.freeGroundingMonthly) {
-        const nextMonthlyGrounded = (usage.totalGroundedRequests || 0) + 1;
-        if (nextMonthlyGrounded > pricing.freeGroundingMonthly) {
-          groundingUsd = pricing.groundingPer1k / 1000;
-        }
-      } else {
-        const nextPaidGroundedToday = (dayEntry.grounded || 0) + 1;
-        if (nextPaidGroundedToday > (pricing.freeGroundingRpd || 1500)) {
-          groundingUsd = pricing.groundingPer1k / 1000;
-        }
-      }
-    }
-    const worstGroundingUsd = grounded ? pricing.groundingPer1k / 1000 : 0;
+    const queryMultiplier = grounded ? Math.max(1, Number(searchQueriesCount) || 1) : 0;
+    const groundingUsd = grounded ? (pricing.groundingPer1k / 1000) * queryMultiplier : 0;
 
     requestCostYen = (tokenUsd + groundingUsd) * usage.usdToJpy;
-    requestWorstYen = (tokenUsd + worstGroundingUsd) * usage.usdToJpy;
+    requestWorstYen = requestCostYen;
   }
 
   usage.totalRequests += 1;
@@ -233,7 +231,10 @@ function recordUsage({ model, purpose, grounded, tier, usageMetadata }) {
   dayEntry.requests += 1;
   dayEntry.freeRequests = (dayEntry.freeRequests || 0) + (tier === 'free' ? 1 : 0);
   dayEntry.paidRequests = (dayEntry.paidRequests || 0) + (tier === 'paid' ? 1 : 0);
-  if (grounded) dayEntry.grounded += 1;
+  if (grounded) {
+    dayEntry.grounded += 1;
+    if (tier === 'paid') dayEntry.paidGrounded = (dayEntry.paidGrounded || 0) + 1;
+  }
   dayEntry.inputTokens += inputTokens;
   dayEntry.outputTokens += billableOutputTokens;
   dayEntry.costYen = roundYen(dayEntry.costYen + requestCostYen);
@@ -295,21 +296,57 @@ function recordUsage({ model, purpose, grounded, tier, usageMetadata }) {
   sessionStats.byPurpose[pKey] = sp;
 }
 
+export function markPaidBlocked({ reason = 'quota_exhausted', monthly = false } = {}) {
+  const now = new Date();
+  const { date, isoJst } = getJstNowParts(now);
+  const currentMonth = date.slice(0, 7);
+  const usage = loadUsage(now);
+  usage.paidBlockedDate = date;
+  if (monthly) {
+    usage.paidBlockedMonth = currentMonth;
+  }
+  usage.paidBlockedReason = String(reason || '').slice(0, 200);
+  usage.lastUpdatedAt = isoJst;
+  saveUsage(usage);
+  paidQuotaExhausted = true;
+}
+
 export function canUseFreeTier() {
   if (!GEMINI_FREE_API_KEY || freeQuotaExhausted) return false;
   const now = new Date();
   const { date } = getJstNowParts(now);
   const usage = loadUsage(now);
   const todayTotal = usage.dailyRequests[date]?.requests || 0;
-  return todayTotal < usage.dailyRequestLimit * 2;
+  return todayTotal < 20;
 }
 
-export function canUsePaidTier({ silent = false } = {}) {
+export function canUsePaidTier({ silent = false, useSearch = false } = {}) {
   if (!GEMINI_API_KEY || paidQuotaExhausted) return false;
 
   const now = new Date();
   const { date } = getJstNowParts(now);
+  const currentMonth = date.slice(0, 7);
   const usage = loadUsage(now);
+
+  if (usage.paidBlockedMonth && usage.paidBlockedMonth === currentMonth) {
+    if (!silent && !budgetWarned) {
+      budgetWarned = true;
+      console.warn(
+        `🛑 当月(${currentMonth})は有料API利用停止中のためスキップしました（理由: ${usage.paidBlockedReason || '月間リミット到達'}）`
+      );
+    }
+    return false;
+  }
+
+  if (usage.paidBlockedDate && usage.paidBlockedDate === date) {
+    if (!silent && !budgetWarned) {
+      budgetWarned = true;
+      console.warn(
+        `🛑 本日(${date})は有料API停止ロック中のためスキップしました（理由: ${usage.paidBlockedReason || '429クォータ到達'}）`
+      );
+    }
+    return false;
+  }
 
   if (usage.estimatedCostYen >= usage.budgetLimitYen) {
     if (!silent && !budgetWarned) {
@@ -335,15 +372,29 @@ export function canUsePaidTier({ silent = false } = {}) {
     return false;
   }
 
+  if (useSearch) {
+    const todayPaidGrounded = dayEntry?.paidGrounded ?? (dayEntry?.paidRequests ? dayEntry?.grounded : 0) ?? 0;
+    const groundedLimit = usage.dailyGroundedLimit ?? DEFAULT_DAILY_GROUNDED_LIMIT;
+    if (todayPaidGrounded >= groundedLimit) {
+      if (!silent && !budgetWarned) {
+        budgetWarned = true;
+        console.warn(
+          `🛑 本日の有料Grounding上限到達により検索API呼び出しをスキップしました（本日 ${todayPaidGrounded}回 / 上限 ${groundedLimit}回）`
+        );
+      }
+      return false;
+    }
+  }
+
   return true;
 }
 
-export function canCallGemini({ silent = false } = {}) {
-  return canUseFreeTier() || canUsePaidTier({ silent });
+export function canCallGemini({ silent = false, useSearch = false } = {}) {
+  return canUseFreeTier() || canUsePaidTier({ silent, useSearch });
 }
 
-export function hasGeminiKey() {
-  return canCallGemini({ silent: false });
+export function hasGeminiKey({ useSearch = false } = {}) {
+  return canCallGemini({ silent: false, useSearch });
 }
 
 function buildModelQueue(initialModel, useSearch) {
@@ -472,12 +523,15 @@ async function sendSingleTierRaw({
         const grounded = Boolean(
           useSearch || (Array.isArray(payload.tools) && payload.tools.some((t) => t.google_search))
         );
+        const searchQueries = data.candidates?.[0]?.groundingMetadata?.webSearchQueries;
+        const searchQueriesCount = Array.isArray(searchQueries) && searchQueries.length > 0 ? searchQueries.length : 1;
         recordUsage({
           model: activeModel,
           purpose,
           grounded,
           tier,
           usageMetadata: data.usageMetadata,
+          searchQueriesCount,
         });
 
         const parts = data.candidates?.[0]?.content?.parts || [];
@@ -517,7 +571,7 @@ export async function askGeminiRaw(
     purpose = 'custom',
   } = {}
 ) {
-  if (!canCallGemini()) return { ok: false, text: '', status: 0, model };
+  if (!canCallGemini({ useSearch })) return { ok: false, text: '', status: 0, model };
 
   if (canUseFreeTier()) {
     const freeRes = await sendSingleTierRaw({
@@ -536,7 +590,7 @@ export async function askGeminiRaw(
     if (freeRes.status === 429 || freeRes.authOrInvalid) {
       freeQuotaExhausted = true;
       const reason = freeRes.status === 429 ? '無料枠上限到達' : `無料枠キー利用不可(${freeRes.status})`;
-      if (canUsePaidTier({ silent: true })) {
+      if (canUsePaidTier({ silent: true, useSearch })) {
         console.warn(`🔄 ${reason}のため、有料クレジット枠へ自動切替して継続します`);
       } else {
         console.warn(`⚠️ ${reason}です。利用可能な有料枠がないためスキップします`);
@@ -544,14 +598,14 @@ export async function askGeminiRaw(
       }
     } else {
       console.warn(`⚠️ 無料枠API通信エラー (${freeRes.status}): ${freeRes.message}`);
-      if (!canUsePaidTier({ silent: true })) {
+      if (!canUsePaidTier({ silent: true, useSearch })) {
         return { ok: false, text: '', status: freeRes.status, model };
       }
       console.warn('🔄 有料クレジット枠へフォールバックして再試行します');
     }
   }
 
-  if (!canUsePaidTier()) return { ok: false, text: '', status: 0, model };
+  if (!canUsePaidTier({ useSearch })) return { ok: false, text: '', status: 0, model };
 
   const paidRes = await sendSingleTierRaw({
     tier: 'paid',
@@ -566,9 +620,15 @@ export async function askGeminiRaw(
   });
   if (paidRes.ok) return paidRes;
 
-  if (paidRes.status === 429 && paidRes.dailyExhausted) {
-    paidQuotaExhausted = true;
-    console.warn('⚠️ 有料枠APIの1日上限に達したため、以降は他ソースのみで継続します');
+  if (paidRes.status === 429 || paidRes.authOrInvalid) {
+    const isBillingOrQuota = /billing|spending|budget|exceeded your current quota/i.test(paidRes.message || '');
+    markPaidBlocked({
+      reason: `HTTP ${paidRes.status}: ${(paidRes.message || 'quota exhausted').slice(0, 120)}`,
+      monthly: false,
+    });
+    console.warn(
+      `🛑 有料枠APIが上限(${paidRes.status})に達したため本日ロックを保存しました${isBillingOrQuota ? '（クォータ/請求上限）' : ''}。以降は他ソースのみで継続します`
+    );
   } else {
     console.warn(`⚠️ Gemini API エラー (${paidRes.status}): ${paidRes.message}`);
   }

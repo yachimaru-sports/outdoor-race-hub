@@ -74,7 +74,7 @@ GCP_SA_KEY = os.environ.get("GCP_SA_KEY", "").strip()
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
 _RAW_FREE_KEY = os.environ.get("GEMINI_FREE_API_KEY", "").strip()
 GEMINI_FREE_API_KEY = _RAW_FREE_KEY if (_RAW_FREE_KEY and _RAW_FREE_KEY != GEMINI_API_KEY) else ""
-GEMINI_USAGE_PATH = os.path.join(BASE_DIR, "src", "data", "gemini_usage.json")
+GEMINI_USAGE_PATH = os.path.join(DATA_DIR, "gemini_usage.json")
 _FREE_QUOTA_EXHAUSTED = False
 
 # HTTPリクエスト用共通ヘッダー（ボット遮断防止のための実ブラウザUser-Agent）
@@ -550,20 +550,167 @@ def compute_entry_status(date_str: str, deadline_str: str, start_str: str, curre
 # ---------------------------------------------------------------------------
 # Gemini AI (Google Search Grounding) による大会公式URL自動リサーチ
 # ---------------------------------------------------------------------------
-def _is_paid_budget_available() -> bool:
-    if not GEMINI_API_KEY:
-        return False
+def _load_gemini_usage_state() -> dict:
+    today_jst = datetime.now(JST).strftime("%Y-%m-%d")
+    current_month = today_jst[:7]
+    default_state = {
+        "month": current_month,
+        "budgetLimitYen": 300,
+        "hardMaxYen": 1500,
+        "dailyRequestLimit": 3,
+        "dailyGroundedLimit": 2,
+        "usdToJpy": 158.3,
+        "paidBlockedMonth": None,
+        "paidBlockedDate": None,
+        "paidBlockedReason": None,
+        "totalRequests": 0,
+        "freeRequests": 0,
+        "paidRequests": 0,
+        "totalGroundedRequests": 0,
+        "totalInputTokens": 0,
+        "totalOutputTokens": 0,
+        "totalThinkingTokens": 0,
+        "estimatedCostYen": 0,
+        "estimatedWorstCaseYen": 0,
+        "dailyRequests": {},
+        "byPurpose": {},
+        "lastUpdatedAt": datetime.now(JST).strftime("%Y-%m-%dT%H:%M:%S+09:00"),
+    }
     try:
         if os.path.exists(GEMINI_USAGE_PATH):
             with open(GEMINI_USAGE_PATH, "r", encoding="utf-8") as f:
-                usage = json.load(f)
-            limit = float(usage.get("budgetLimitYen", 800))
-            spent = float(usage.get("estimatedCostYen", 0))
-            if spent >= limit:
-                logger.warning(f"🛑 月間予算上限到達のため有料Gemini呼び出しをスキップしました (¥{spent:.2f} / ¥{limit:.0f})")
-                return False
+                data = json.load(f)
+            if isinstance(data, dict) and data.get("month") == current_month:
+                merged = {**default_state, **data}
+                merged["dailyRequests"] = data.get("dailyRequests") or {}
+                merged["byPurpose"] = data.get("byPurpose") or {}
+                return merged
     except Exception:
         pass
+    return default_state
+
+
+def _save_gemini_usage_state(usage: dict) -> None:
+    try:
+        os.makedirs(os.path.dirname(GEMINI_USAGE_PATH), exist_ok=True)
+        with open(GEMINI_USAGE_PATH, "w", encoding="utf-8") as f:
+            json.dump(usage, f, ensure_ascii=False, indent=2)
+            f.write("\n")
+    except Exception as e:
+        logger.warning(f"⚠️ gemini_usage.json 保存失敗: {e}")
+
+
+def _mark_paid_blocked(reason: str) -> None:
+    today_jst = datetime.now(JST).strftime("%Y-%m-%d")
+    usage = _load_gemini_usage_state()
+    usage["paidBlockedDate"] = today_jst
+    usage["paidBlockedReason"] = str(reason or "quota_exhausted")[:200]
+    usage["lastUpdatedAt"] = datetime.now(JST).strftime("%Y-%m-%dT%H:%M:%S+09:00")
+    _save_gemini_usage_state(usage)
+
+
+def _record_sync_hub_usage(model_name: str, tier: str, usage_meta: dict, search_queries_count: int = 1) -> None:
+    today_jst = datetime.now(JST).strftime("%Y-%m-%d")
+    usage = _load_gemini_usage_state()
+    in_tok = int((usage_meta or {}).get("promptTokenCount") or 0)
+    cand_tok = int((usage_meta or {}).get("candidatesTokenCount") or 0)
+    think_tok = int((usage_meta or {}).get("thoughtsTokenCount") or 0)
+    total_tok = int((usage_meta or {}).get("totalTokenCount") or 0)
+    out_tok = max(cand_tok + think_tok, max(0, total_tok - in_tok))
+    usd_to_jpy = float(usage.get("usdToJpy") or 158.3)
+
+    req_yen = 0.0
+    if tier == "paid":
+        in_rate = 1.50 if today_jst >= "2027-01-01" and "3.8" in model_name else 0.75
+        out_rate = 7.50 if today_jst >= "2027-01-01" and "3.8" in model_name else 3.75
+        token_usd = (in_tok / 1_000_000.0) * in_rate + (out_tok / 1_000_000.0) * out_rate
+        grounding_usd = (35.0 / 1000.0) * max(1, search_queries_count)
+        req_yen = round((token_usd + grounding_usd) * usd_to_jpy, 4)
+
+    usage["totalRequests"] = int(usage.get("totalRequests") or 0) + 1
+    if tier == "free":
+        usage["freeRequests"] = int(usage.get("freeRequests") or 0) + 1
+    else:
+        usage["paidRequests"] = int(usage.get("paidRequests") or 0) + 1
+    usage["totalGroundedRequests"] = int(usage.get("totalGroundedRequests") or 0) + 1
+    usage["totalInputTokens"] = int(usage.get("totalInputTokens") or 0) + in_tok
+    usage["totalOutputTokens"] = int(usage.get("totalOutputTokens") or 0) + out_tok
+    usage["totalThinkingTokens"] = int(usage.get("totalThinkingTokens") or 0) + think_tok
+    usage["estimatedCostYen"] = round(float(usage.get("estimatedCostYen") or 0) + req_yen, 4)
+    usage["estimatedWorstCaseYen"] = round(float(usage.get("estimatedWorstCaseYen") or 0) + req_yen, 4)
+
+    daily = usage["dailyRequests"].get(today_jst) or {
+        "requests": 0,
+        "freeRequests": 0,
+        "paidRequests": 0,
+        "grounded": 0,
+        "paidGrounded": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "costYen": 0,
+    }
+    daily["requests"] += 1
+    daily["freeRequests"] = int(daily.get("freeRequests") or 0) + (1 if tier == "free" else 0)
+    daily["paidRequests"] = int(daily.get("paidRequests") or 0) + (1 if tier == "paid" else 0)
+    daily["grounded"] += 1
+    if tier == "paid":
+        daily["paidGrounded"] = int(daily.get("paidGrounded") or 0) + 1
+    daily["inputTokens"] += in_tok
+    daily["outputTokens"] += out_tok
+    daily["costYen"] = round(float(daily.get("costYen") or 0) + req_yen, 4)
+    usage["dailyRequests"][today_jst] = daily
+
+    p_entry = usage["byPurpose"].get("sync_hub_url") or {
+        "requests": 0,
+        "freeRequests": 0,
+        "paidRequests": 0,
+        "grounded": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "thinkingTokens": 0,
+        "costYen": 0,
+    }
+    p_entry["requests"] += 1
+    p_entry["freeRequests"] = int(p_entry.get("freeRequests") or 0) + (1 if tier == "free" else 0)
+    p_entry["paidRequests"] = int(p_entry.get("paidRequests") or 0) + (1 if tier == "paid" else 0)
+    p_entry["grounded"] += 1
+    p_entry["inputTokens"] += in_tok
+    p_entry["outputTokens"] += out_tok
+    p_entry["thinkingTokens"] += think_tok
+    p_entry["costYen"] = round(float(p_entry.get("costYen") or 0) + req_yen, 4)
+    usage["byPurpose"]["sync_hub_url"] = p_entry
+    usage["lastUpdatedAt"] = datetime.now(JST).strftime("%Y-%m-%dT%H:%M:%S+09:00")
+    _save_gemini_usage_state(usage)
+
+
+def _is_paid_budget_available() -> bool:
+    if not GEMINI_API_KEY:
+        return False
+    today_jst = datetime.now(JST).strftime("%Y-%m-%d")
+    current_month = today_jst[:7]
+    usage = _load_gemini_usage_state()
+
+    if usage.get("paidBlockedMonth") == current_month:
+        return False
+    if usage.get("paidBlockedDate") == today_jst:
+        return False
+
+    limit = float(usage.get("budgetLimitYen", 300))
+    spent = float(usage.get("estimatedCostYen", 0))
+    if spent >= limit:
+        logger.warning(f"🛑 月間予算上限到達のため有料Gemini呼び出しをスキップしました (¥{spent:.2f} / ¥{limit:.0f})")
+        return False
+
+    daily = usage.get("dailyRequests", {}).get(today_jst) or {}
+    today_paid = int(daily.get("paidRequests") or 0)
+    daily_limit = int(usage.get("dailyRequestLimit", 3))
+    if today_paid >= daily_limit:
+        return False
+
+    today_grounded = int(daily.get("paidGrounded") or 0)
+    grounded_limit = int(usage.get("dailyGroundedLimit", 2))
+    if today_grounded >= grounded_limit:
+        return False
     return True
 
 
@@ -618,6 +765,13 @@ def search_official_url_with_gemini(title: str, prefecture: str = "", region: st
                     if res.status_code == 200:
                         data = res.json()
                         candidates = data.get("candidates", [])
+                        q_list = (candidates[0].get("groundingMetadata") or {}).get("webSearchQueries") if candidates else None
+                        _record_sync_hub_usage(
+                            model_name,
+                            tier,
+                            data.get("usageMetadata") or {},
+                            len(q_list) if isinstance(q_list, list) and q_list else 1,
+                        )
                         if candidates:
                             parts = candidates[0].get("content", {}).get("parts", [])
                             raw_text = "".join(p.get("text", "") for p in parts)
@@ -635,8 +789,12 @@ def search_official_url_with_gemini(title: str, prefecture: str = "", region: st
                         break
                     if tier == "free" and res.status_code in (400, 401, 403, 429):
                         _FREE_QUOTA_EXHAUSTED = True
-                        logger.warning(f"🔄 無料枠キー上限/利用不可 ({res.status_code}) のため有料枠へ切替します")
+                        logger.warning(f"🔄 無料枠キー上限/利用不可 ({res.status_code}) のため次へ進みます")
                         break
+                    if tier == "paid" and res.status_code in (401, 403, 429):
+                        _mark_paid_blocked(f"sync_hub HTTP {res.status_code}")
+                        logger.warning(f"🛑 有料枠APIが上限({res.status_code})に達したため本日ロックを保存しました")
+                        return {}
                     break
                 except Exception as e:
                     logger.warning(f"⚠️ Gemini公式URL検索失敗 ({title}): {e}")
@@ -717,8 +875,8 @@ def process_events() -> tuple[list[dict], list[list[str]]]:
         raw_official = links.get("official")
         raw_entry = links.get("entry")
 
-        # 公式URLが空でGeminiキーが設定されている場合、AIがWeb検索して自動特定
-        if (not raw_official or raw_official.strip() == "") and (GEMINI_FREE_API_KEY or GEMINI_API_KEY):
+        # 公式URLが空でGeminiキーが利用可能な場合、AIがWeb検索して自動特定（上限ガード付き）
+        if (not raw_official or raw_official.strip() == "") and ((GEMINI_FREE_API_KEY and not _FREE_QUOTA_EXHAUSTED) or _is_paid_budget_available()):
             logger.info(f"🤖 Gemini AI が未登録公式URLを自動検索中: {title}")
             ai_links = search_official_url_with_gemini(title, prefecture, region)
             if ai_links.get("official_url"):
