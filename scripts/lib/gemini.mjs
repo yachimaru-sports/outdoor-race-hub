@@ -316,8 +316,8 @@ export function canUseFreeTier() {
   const now = new Date();
   const { date } = getJstNowParts(now);
   const usage = loadUsage(now);
-  const todayTotal = usage.dailyRequests[date]?.requests || 0;
-  return todayTotal < 20;
+  const todayFree = usage.dailyRequests[date]?.freeRequests || 0;
+  return todayFree < 20;
 }
 
 export function canUsePaidTier({ silent = false, useSearch = false } = {}) {
