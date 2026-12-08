@@ -1,40 +1,78 @@
 {
-  "last_updated_at": "2026-12-07T22:00:57.416Z",
-  "events_count": 280,
-  "deals_count": 38,
-  "gears_count": 91,
+  "last_updated_at": "2026-12-08T07:03:51.460Z",
+  "events_count": 287,
+  "deals_count": 39,
+  "gears_count": 90,
   "sync_source": "Google Sheets & Rakuten API Automated Sync",
   "gear_sync_source": "refresh_gears.mjs (自己修復・在庫/実売価格実測・公式定価厳格照合・画像HTTP200検証済)",
-  "gear_removed": [],
+  "gear_removed": [
+    {
+      "id": "gear-ar-drybag-exped",
+      "status": "sold_out",
+      "reason": "Gemini検索で売り切れ検知 / 代替在庫あり商品が見つからず除外"
+    },
+    {
+      "id": "gear-trail-poles-bd-distance-z",
+      "status": "sold_out",
+      "reason": "Gemini検索で売り切れ検知 / 代替在庫あり商品が見つからず除外"
+    }
+  ],
   "run_summary": {
     "updated_date": "2026-12-08",
-    "updated_time": "07:00",
-    "deals_added": 1,
+    "updated_time": "16:00",
+    "deals_added": 4,
     "price_drops": 0,
-    "gears_checked": 90,
-    "gears_verified_today": 90,
-    "gears_sold_out_removed": 0,
-    "gears_price_updated": 1,
-    "gears_unverified_waf": 0,
+    "gears_checked": 91,
+    "gears_verified_today": 6,
+    "gears_sold_out_removed": 2,
+    "gears_price_updated": 2,
+    "gears_unverified_waf": 83,
     "gear_changes": [
-      "追加/入替: 特典付き 26-27 LEKI レキ WYLDBIRD VARI (20%OFF)"
-    ]
+      "追加/入替: ザ・ノース・フェイス ショートスリーブ フリーラン フラッシュド (30%OFF)",
+      "追加/入替: NATHAN ネイサン リュック トレイルランニング リュック  (50%OFF)",
+      "追加/入替: 20％OFF ゴールドウイン C3fit インパクトエアー ロン (20%OFF)",
+      "追加/入替: LEDLENSER HF6R Core｜126g・最大800lm (60%OFF)"
+    ],
+    "events_added": 8,
+    "events_updated": 8,
+    "event_changes": [
+      "新着大会追加: 富山湾岸サイクリング2027",
+      "新着大会追加: シクロクロスミーティング 2026-2027 第9戦 清里",
+      "新着大会追加: 信州上田／水の旅 別所線ロゲイニング 2027",
+      "新着大会追加: 松本探訪ロゲイニングシリーズ 松本6時間ロゲイニング",
+      "新着: 数馬回峯 2027（東京都） (2027-03-14)",
+      "新着: 多良の森トレイルランニング 2027（長崎県） (2027-04-04)",
+      "新着: 飛騨位山トレイル 2027（岐阜県） (2027-05-15)",
+      "新着: DEEP ECHIZEN TRAIL 2027（福井県） (2027-06-27)"
+    ],
+    "events_date_fixed": 0,
+    "events_archived": 1,
+    "links_fixed": 0,
+    "links_removed": 3
   },
   "daily_hero": {
-    "date": "2026-12-07",
-    "event_id": "nara-marathon-2026",
-    "event_title": "奈良マラソン 2026（奈良・奈良市〜天理市 フルマラソン）",
+    "date": "2026-12-08",
+    "event_id": "trjp-ushimatsuyama-skyrace-winter-2026",
+    "event_title": "牛松山スカイレース冬 2026（京都府）",
     "event_date": "2026-12-13",
-    "place_label": "奈良県（オリジナル風景）",
-    "image": "hero-bg/prefectures/29.webp",
+    "place_label": "京都府（オリジナル風景）",
+    "image": "hero-bg/prefectures/26.webp",
     "source_type": "curated_local",
     "license": "Original",
     "author": "OUTDOOR RACE HUB",
     "source_url": "",
     "ai_verified": true,
     "ai_reason": "ローカルGPU生成済みの47都道府県オリジナル自然風景を使用",
-    "updated_at": "2026-12-07T03:02:14.626Z",
+    "updated_at": "2026-12-08T07:04:00.905Z",
     "recent_history": [
+      {
+        "date": "2026-12-08",
+        "event_id": "trjp-ushimatsuyama-skyrace-winter-2026",
+        "place_label": "京都府（オリジナル風景）",
+        "prefecture": "京都府",
+        "source_url": "",
+        "image": "hero-bg/prefectures/26.webp"
+      },
       {
         "date": "2026-12-07",
         "event_id": "nara-marathon-2026",
@@ -137,14 +175,6 @@
         "place_label": "茨城県・筑波山",
         "prefecture": "茨城県",
         "source_url": "https://commons.wikimedia.org/wiki/File:%E7%AD%91%E6%B3%A2%E5%B1%B1%E5%9B%9B%E9%98%BF%E3%81%8B%E3%82%89%E3%81%AE%E9%A2%A8%E6%99%AF.JPG",
-        "image": "hero-bg/daily-featured.jpg"
-      },
-      {
-        "date": "2026-11-30",
-        "event_id": "trjp-imuta-trail-2026",
-        "place_label": "鹿児島県・藺牟田池",
-        "prefecture": "鹿児島県",
-        "source_url": "https://commons.wikimedia.org/wiki/File:Shiratani_Unsui_Gorge_18.jpg",
         "image": "hero-bg/daily-featured.jpg"
       }
     ]

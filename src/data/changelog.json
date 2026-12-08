@@ -1,5 +1,104 @@
 [
   {
+    "id": "ev-add-2027-faydav-2027-2026-12-08",
+    "date": "2026-12-08",
+    "time": "16:00",
+    "type": "event_added",
+    "title": "新着大会追加: 富山湾岸サイクリング2027",
+    "detail": "富山県 / 2027-05-30（公式・申込ページ実確認済み）",
+    "eventId": "2027-faydav-2027"
+  },
+  {
+    "id": "ev-add-2026-2027-9-m201j1-2027-2026-12-08",
+    "date": "2026-12-08",
+    "time": "16:00",
+    "type": "event_added",
+    "title": "新着大会追加: シクロクロスミーティング 2026-2027 第9戦 清里",
+    "detail": "山梨県 / 2027-01-17（公式・申込ページ実確認済み）",
+    "eventId": "2026-2027-9-m201j1-2027"
+  },
+  {
+    "id": "ev-add-2027-p3ijz0-2027-2026-12-08",
+    "date": "2026-12-08",
+    "time": "16:00",
+    "type": "event_added",
+    "title": "新着大会追加: 信州上田／水の旅 別所線ロゲイニング 2027",
+    "detail": "長野県 / 2027-01-23（公式・申込ページ実確認済み）",
+    "eventId": "2027-p3ijz0-2027"
+  },
+  {
+    "id": "ev-add-6-ti2o9e-2027-2026-12-08",
+    "date": "2026-12-08",
+    "time": "16:00",
+    "type": "event_added",
+    "title": "新着大会追加: 松本探訪ロゲイニングシリーズ 松本6時間ロゲイニング",
+    "detail": "長野県 / 2027-03-20（公式・申込ページ実確認済み）",
+    "eventId": "6-ti2o9e-2027"
+  },
+  {
+    "id": "portal-add-trjp-kazuma-mountain-challenge-2027-2026-12-08",
+    "date": "2026-12-08",
+    "time": "16:00",
+    "type": "event_added",
+    "title": "新着大会追加: 数馬回峯 2027（東京都）",
+    "detail": "東京都 / 2027-03-14（トレイルランナー.JP）",
+    "eventId": "trjp-kazuma-mountain-challenge-2027"
+  },
+  {
+    "id": "portal-add-trjp-tara-forest-trail-2027-2026-12-08",
+    "date": "2026-12-08",
+    "time": "16:00",
+    "type": "event_added",
+    "title": "新着大会追加: 多良の森トレイルランニング 2027（長崎県）",
+    "detail": "長崎県 / 2027-04-04（トレイルランナー.JP）",
+    "eventId": "trjp-tara-forest-trail-2027"
+  },
+  {
+    "id": "portal-add-trjp-hida-kuraiyama-trail-2027-2026-12-08",
+    "date": "2026-12-08",
+    "time": "16:00",
+    "type": "event_added",
+    "title": "新着大会追加: 飛騨位山トレイル 2027（岐阜県）",
+    "detail": "岐阜県 / 2027-05-15（トレイルランナー.JP）",
+    "eventId": "trjp-hida-kuraiyama-trail-2027"
+  },
+  {
+    "id": "portal-add-trjp-deep-echizen-trail-2027-2026-12-08",
+    "date": "2026-12-08",
+    "time": "16:00",
+    "type": "event_added",
+    "title": "新着大会追加: DEEP ECHIZEN TRAIL 2027（福井県）",
+    "detail": "福井県 / 2027-06-27（トレイルランナー.JP）",
+    "eventId": "trjp-deep-echizen-trail-2027"
+  },
+  {
+    "id": "deal-add-gear-deal-mxecnrvu-i66n-2026-12-08",
+    "date": "2026-12-08",
+    "time": "16:00",
+    "type": "deal_added",
+    "title": "新着特価ギア発掘: ザ・ノース・フェイス ショートスリーブ フリーラン フラッシュドライ クルー メ",
+    "detail": "実測 30%OFF の特価品を追加・入替しました",
+    "gearId": "gear-deal-mxecnrvu-i66n"
+  },
+  {
+    "id": "deal-add-gear-deal-mxecliaq-zprk-2026-12-08",
+    "date": "2026-12-08",
+    "time": "16:00",
+    "type": "deal_added",
+    "title": "新着特価ギア発掘: NATHAN ネイサン リュック トレイルランニング リュック トレラン ザック",
+    "detail": "実測 50%OFF の特価品を追加・入替しました",
+    "gearId": "gear-deal-mxecliaq-zprk"
+  },
+  {
+    "id": "deal-add-gear-deal-mxecmf54-hijg-2026-12-08",
+    "date": "2026-12-08",
+    "time": "16:00",
+    "type": "deal_added",
+    "title": "新着特価ギア発掘: 20％OFF ゴールドウイン C3fit インパクトエアー ロングタイツ メンズ",
+    "detail": "実測 20%OFF の特価品を追加・入替しました",
+    "gearId": "gear-deal-mxecmf54-hijg"
+  },
+  {
     "id": "deal-add-gear-deal-mxdtduik-ea4k-2026-12-08",
     "date": "2026-12-08",
     "time": "07:00",
@@ -795,103 +894,5 @@
     "title": "新着大会追加: 高山寺ラウンドトラバース 2027（兵庫県）",
     "detail": "兵庫県 / 2027-03-20（トレイルランナー.JP）",
     "eventId": "trjp-kouzanji-round-traverse-2027"
-  },
-  {
-    "id": "portal-add-trjp-setouchi-island-trail-2027-2026-12-01",
-    "date": "2026-12-01",
-    "time": "06:41",
-    "type": "event_added",
-    "title": "新着大会追加: 瀬戸内アイランドトレイル in 呉・とびしま 2027（広島県）",
-    "detail": "広島県 / 2027-04-18（トレイルランナー.JP）",
-    "eventId": "trjp-setouchi-island-trail-2027"
-  },
-  {
-    "id": "ev-sync-2026-11-30",
-    "date": "2026-11-30",
-    "time": "07:26",
-    "type": "event_updated",
-    "title": "大会データ定期検証完了（掲載 203 件）",
-    "detail": "開催日修正 0 件 / 終了大会アーカイブ 0 件 / リンク修正 0 件 / ステータス更新 1 件"
-  },
-  {
-    "id": "portal-add-trjp-arataki-samurai-trail-2027-2026-11-30",
-    "date": "2026-11-30",
-    "time": "07:26",
-    "type": "event_added",
-    "title": "新着大会追加: 荒滝SAMURAIトレイル 2027（山口県）",
-    "detail": "山口県 / 2027-02-27（トレイルランナー.JP）",
-    "eventId": "trjp-arataki-samurai-trail-2027"
-  },
-  {
-    "id": "deal-add-gear-ledlenser-h8r_se-2026-11-30",
-    "date": "2026-11-30",
-    "time": "07:01",
-    "type": "deal_added",
-    "title": "新着特価ギア発掘: LEDLENSER H8R SE｜158g・交換式18650充電池の公式限定ヘッ",
-    "detail": "実測 25%OFF の特価品を追加・入替しました",
-    "gearId": "gear-ledlenser-h8r_se"
-  },
-  {
-    "id": "price-drop-gear-runplus-tetonbros-windriver-2026-11-29",
-    "date": "2026-11-29",
-    "time": "08:26",
-    "type": "price_drop",
-    "title": "値下げ検知: Teton Bros. Wind River Hoody (超軽量ウィンドシェル",
-    "detail": "¥18,700 → ¥14,960",
-    "gearId": "gear-runplus-tetonbros-windriver"
-  },
-  {
-    "id": "deal-add-gear-deal-mx10o7k6-ki07-2026-11-29",
-    "date": "2026-11-29",
-    "time": "08:03",
-    "type": "deal_added",
-    "title": "新着特価ギア発掘: ザ・ノース・フェイス ノースフェイス ベンチャージャケット THE NORTH ",
-    "detail": "実測 30%OFF の特価品を追加・入替しました",
-    "gearId": "gear-deal-mx10o7k6-ki07"
-  },
-  {
-    "id": "deal-add-gear-deal-mx10o2xl-uso1-2026-11-29",
-    "date": "2026-11-29",
-    "time": "08:03",
-    "type": "deal_added",
-    "title": "新着特価ギア発掘: ワコール CW-X スポーツタイツ メンズ ジェネレーターモデル ロング S/M",
-    "detail": "実測 20%OFF の特価品を追加・入替しました",
-    "gearId": "gear-deal-mx10o2xl-uso1"
-  },
-  {
-    "id": "deal-add-gear-deal-mx10nwc0-46ak-2026-11-29",
-    "date": "2026-11-29",
-    "time": "08:03",
-    "type": "deal_added",
-    "title": "新着特価ギア発掘: サロモン ウルトラフロー2 メンズ SALOMON ULTRA FLOW 2 靴",
-    "detail": "実測 30%OFF の特価品を追加・入替しました",
-    "gearId": "gear-deal-mx10nwc0-46ak"
-  },
-  {
-    "id": "fix-off-trjp-murakuni-100-2026-2026-11-29",
-    "date": "2026-11-29",
-    "time": "06:30",
-    "type": "link_fixed",
-    "title": "公式リンク修正: ムラクニ100 2026（福井県）",
-    "detail": "誤/切れ/旧年度リンクを正規最新ページへ差し替え",
-    "eventId": "trjp-murakuni-100-2026"
-  },
-  {
-    "id": "fix-ent-trjp-nagatoro-alps-trail-race-2026-2026-11-29",
-    "date": "2026-11-29",
-    "time": "06:30",
-    "type": "link_fixed",
-    "title": "申込リンク修正: 長瀞アルプストレイルレース 2026（埼玉県）",
-    "detail": "トップページ/過去ページを最新申込ページへ修正",
-    "eventId": "trjp-nagatoro-alps-trail-race-2026"
-  },
-  {
-    "id": "portal-add-trjp-nagatoro-alps-trail-race-2026-2026-11-29",
-    "date": "2026-11-29",
-    "time": "06:30",
-    "type": "event_added",
-    "title": "新着大会追加: 長瀞アルプストレイルレース 2026（埼玉県）",
-    "detail": "埼玉県 / 2026-12-20（トレイルランナー.JP）",
-    "eventId": "trjp-nagatoro-alps-trail-race-2026"
   }
 ]

@@ -8973,5 +8973,63 @@
     "updated_at": "2026-11-22",
     "archived_at": "2026-12-07",
     "archive_reason": "開催日不一致・公式確認不可のため一時退避"
+  },
+  {
+    "id": "trjp-hida-kuraiyama-trail-2027",
+    "category": "trail",
+    "subCategory": "ロングトレイル（42km以上）",
+    "elements": [
+      "トレック"
+    ],
+    "title": "飛騨位山トレイル 2027（岐阜県）",
+    "date": "2027-05-15",
+    "end_date": "2027-05-16",
+    "month": 5,
+    "region": "東海",
+    "prefecture": "岐阜県",
+    "distance_km": 45,
+    "elevation_m": 0,
+    "entry_fee": "公式サイト参照",
+    "entry_status": "upcoming",
+    "entry_start_date": "2026-12-15",
+    "entry_deadline": "2027-04-15",
+    "links": {
+      "official": null,
+      "entry": null,
+      "review": null,
+      "sns": null,
+      "verified": false,
+      "verified_at": "2026-12-08"
+    },
+    "mandatory_gear": [
+      {
+        "name": "トレイルランニングシューズ・ザック",
+        "category": "ギア"
+      },
+      {
+        "name": "レインジャケット（防風・防水シェル）",
+        "category": "ウェア"
+      },
+      {
+        "name": "水分・行動食・マイカップ",
+        "category": "補給"
+      },
+      {
+        "name": "ファーストエイドキット・携帯電話・保険証",
+        "category": "エイド"
+      }
+    ],
+    "venue": {
+      "name": "高山市位山交流広場（受付・スタート・ゴール、※前回実績）",
+      "mapQuery": "岐阜県 高山市位山交流広場（受付・スタート・ゴール、※前回実績）"
+    },
+    "source": {
+      "portalName": "トレイルランナー.JP",
+      "portalUrl": "https://trailrunner.jp/race-detail-hida-kuraiyama-trail.html"
+    },
+    "added_at": "2026-12-08",
+    "updated_at": "2026-12-08",
+    "archived_at": "2026-12-08",
+    "archive_reason": "有効リンク確認不可のため退避"
   }
 ]
