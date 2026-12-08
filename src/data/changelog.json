@@ -1,5 +1,14 @@
 [
   {
+    "id": "price-drop-gear-deal-mxcibsnb-zjgu-2026-12-09",
+    "date": "2026-12-09",
+    "time": "07:00",
+    "type": "price_drop",
+    "title": "値下げ検知: 8個入り レースビブマグネット ランニングビブホルダー 安全なゼッケン留め ラン",
+    "detail": "¥2,871 → ¥2,865",
+    "gearId": "gear-deal-mxcibsnb-zjgu"
+  },
+  {
     "id": "ev-add-2027-faydav-2027-2026-12-08",
     "date": "2026-12-08",
     "time": "16:00",
@@ -885,14 +894,5 @@
     "title": "新着大会追加: WINTER TAMBA NO MARKING RACE 2027（兵庫県）",
     "detail": "兵庫県 / 2027-02-27（トレイルランナー.JP）",
     "eventId": "trjp-winter-tamba-no-marking-race-2027"
-  },
-  {
-    "id": "portal-add-trjp-kouzanji-round-traverse-2027-2026-12-01",
-    "date": "2026-12-01",
-    "time": "06:41",
-    "type": "event_added",
-    "title": "新着大会追加: 高山寺ラウンドトラバース 2027（兵庫県）",
-    "detail": "兵庫県 / 2027-03-20（トレイルランナー.JP）",
-    "eventId": "trjp-kouzanji-round-traverse-2027"
   }
 ]
