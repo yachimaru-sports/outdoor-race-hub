@@ -14,25 +14,30 @@ import { askGeminiSearch, canCallGemini, extractUrls, formatUsageLog } from './l
 const EVENTS_PATH = 'src/data/events.json';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-function isDefinitelyDead(r) {
+function isDefinitelyDead(r, url = '') {
   if (r.ok) return false;
   if (r.status === 404 || r.status === 410) return true;
+  if (r.status === 403 && /(^|\.)(e-)?moshicom\.com$/i.test(safeHostname(url))) return true;
   const reason = r.reason || '';
   if (/ソフト404|未初期化|ダミー/.test(reason)) return true;
   if (/ENOTFOUND|getaddrinfo|fetch failed/i.test(reason) && r.status === 0 && /ENOTFOUND|getaddrinfo/i.test(reason)) return true;
   return false;
 }
 
+function safeHostname(url) {
+  try { return new URL(url).hostname; } catch { return ''; }
+}
+
 async function confirmDead(url) {
   const first = await checkUrlLive(url);
-  if (!isDefinitelyDead(first)) return { dead: false, result: first };
+  if (!isDefinitelyDead(first, url)) return { dead: false, result: first };
   await sleep(3000);
   const second = await checkUrlLive(url);
-  return { dead: isDefinitelyDead(second), result: second };
+  return { dead: isDefinitelyDead(second, url), result: second };
 }
 
 async function askGemini(ev, type) {
-  if (!canCallGemini()) return '';
+  if (!canCallGemini({ useSearch: true })) return '';
   const label = type === 'entry' ? '申込・エントリーページ' : '公式サイト';
   const prompt = `次の大会の【${label}】の現在有効なURLをGoogle検索で特定し、URLのみを1行で出力してください。説明は不要。見つからなければ空文字。\n大会名: ${ev.title}\n開催日: ${ev.date}\n開催地: ${ev.prefecture || ''} ${ev.region || ''}`;
   const text = await askGeminiSearch(prompt, {

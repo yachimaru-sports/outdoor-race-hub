@@ -25,6 +25,7 @@ const SEARCH_MODEL_FALLBACKS = ['gemini-3.8-flash', 'gemini-3.5-flash', 'gemini-
 const TEXT_MODEL_FALLBACKS = ['gemini-3.5-flash-lite', 'gemini-3.8-flash', 'gemini-2.5-flash'];
 
 let freeQuotaExhausted = false;
+let freeSearchExhausted = false;
 let paidQuotaExhausted = false;
 let budgetWarned = false;
 
@@ -311,8 +312,9 @@ export function markPaidBlocked({ reason = 'quota_exhausted', monthly = false } 
   paidQuotaExhausted = true;
 }
 
-export function canUseFreeTier() {
-  if (!GEMINI_FREE_API_KEY || freeQuotaExhausted) return false;
+export function canUseFreeTier({ useSearch = false } = {}) {
+  if (!GEMINI_FREE_API_KEY) return false;
+  if (useSearch ? freeSearchExhausted : freeQuotaExhausted) return false;
   const now = new Date();
   const { date } = getJstNowParts(now);
   const usage = loadUsage(now);
@@ -390,7 +392,7 @@ export function canUsePaidTier({ silent = false, useSearch = false } = {}) {
 }
 
 export function canCallGemini({ silent = false, useSearch = false } = {}) {
-  return canUseFreeTier() || canUsePaidTier({ silent, useSearch });
+  return canUseFreeTier({ useSearch }) || canUsePaidTier({ silent, useSearch });
 }
 
 export function hasGeminiKey({ useSearch = false } = {}) {
@@ -573,7 +575,7 @@ export async function askGeminiRaw(
 ) {
   if (!canCallGemini({ useSearch })) return { ok: false, text: '', status: 0, model };
 
-  if (canUseFreeTier()) {
+  if (canUseFreeTier({ useSearch })) {
     const freeRes = await sendSingleTierRaw({
       tier: 'free',
       apiKey: GEMINI_FREE_API_KEY,
@@ -588,7 +590,12 @@ export async function askGeminiRaw(
     if (freeRes.ok) return freeRes;
 
     if (freeRes.status === 429 || freeRes.authOrInvalid) {
-      freeQuotaExhausted = true;
+      if (useSearch && !freeRes.authOrInvalid) {
+        freeSearchExhausted = true;
+      } else {
+        freeQuotaExhausted = true;
+        if (freeRes.authOrInvalid) freeSearchExhausted = true;
+      }
       const reason = freeRes.status === 429 ? '無料枠上限到達' : `無料枠キー利用不可(${freeRes.status})`;
       if (canUsePaidTier({ silent: true, useSearch })) {
         console.warn(`🔄 ${reason}のため、有料クレジット枠へ自動切替して継続します`);

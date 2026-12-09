@@ -116,7 +116,7 @@ async function verifyCandidateUrl(ev, rawUrl, type, { requireDate = false } = {}
 
 /** Gemini で大会の正しい公式URL・申込URL・最新情報を検索 */
 async function researchEventLinks(ev, needOfficial, needEntry) {
-  if (!hasGeminiKey()) return {};
+  if (!hasGeminiKey({ useSearch: true })) return {};
   const prompt = [
     `次の日本のスポーツ・アウトドア大会について、現在有効な公式サイトURLと申込ページURL（RUNNET、モシコム、スポーツエントリー等の個別大会ページのみ。トップページは不可）をGoogle検索で特定してください。`,
     `大会名: ${ev.title}`,
@@ -145,7 +145,7 @@ async function researchEventLinks(ev, needOfficial, needEntry) {
 
 /** 既存大会の「実際の開催日・申込期間・開催状況」を Gemini Google検索で事実確認する */
 async function researchEventDateAndInfo(ev, today) {
-  if (!hasGeminiKey()) return null;
+  if (!hasGeminiKey({ useSearch: true })) return null;
   const prompt = [
     `次の日本のスポーツ・アウトドア大会について、本日(${today})時点での「正確な開催日・申込期間・開催状況・公式URL」をGoogle検索で事実確認してください。`,
     `現在サイトに登録されている情報（誤っている可能性があります）:`,
@@ -184,7 +184,7 @@ async function researchEventDateAndInfo(ev, today) {
 
 /** 終了した大会の次回開催を調査して返す（見つからなければ null） */
 async function findNextEdition(ev, today) {
-  if (!hasGeminiKey()) return null;
+  if (!hasGeminiKey({ useSearch: true })) return null;
   const nextYear = Number((ev.date || today).slice(0, 4)) + 1;
   const prompt = [
     `「${coreTitle(ev.title)}」（開催地: ${ev.prefecture}）の次回（${nextYear}年以降、本日${today}より未来）の開催情報が公式に発表されているかGoogle検索してください。`,
@@ -246,7 +246,7 @@ function selectDiscoverArea(today, areaArg = null) {
 
 /** カテゴリ別に最新の大会を地方ローテーションでWebから新規発掘 */
 async function discoverNewEvents(existingEvents, today, maxAdd = 8, areaOverride = null) {
-  if (!hasGeminiKey()) return [];
+  if (!hasGeminiKey({ useSearch: true })) return [];
   const endWindow = addDays(today, 300);
   const area = selectDiscoverArea(today, areaOverride);
   console.log(`🗺️ 新規大会発掘エリア（曜日ローテーション）: ${area.label}（${area.prefs.join('・')}）`);
@@ -424,7 +424,7 @@ async function main() {
       ev.date_verified_at = today;
     } else {
       const needDateVerify = !ev.schedule_locked && (!ev.date_verified_at || ev.date_verified_at <= recheckCutoff || fixAllDates);
-      if (needDateVerify && dateCheckCalls < MAX_DATE_CHECKS && hasGeminiKey()) {
+      if (needDateVerify && dateCheckCalls < MAX_DATE_CHECKS && hasGeminiKey({ useSearch: true })) {
         dateCheckCalls++;
         const info = await researchEventDateAndInfo(ev, today);
         if (info) {
@@ -514,7 +514,7 @@ async function main() {
     const needFixOff = Boolean(!ev.schedule_locked && offUrl && (offJudge.verdict === 'dead' || offJudge.verdict === 'wrong' || isOffStale));
     const needFixEnt = Boolean(!ev.schedule_locked && entUrl && (entJudge.verdict === 'dead' || entJudge.verdict === 'wrong'));
 
-    if ((needFixOff || needFixEnt) && geminiFixCalls < MAX_FIX_CALLS && hasGeminiKey()) {
+    if ((needFixOff || needFixEnt) && geminiFixCalls < MAX_FIX_CALLS && hasGeminiKey({ useSearch: true })) {
       geminiFixCalls++;
       const fixed = await researchEventLinks(ev, needFixOff, needFixEnt);
       if (needFixOff) {

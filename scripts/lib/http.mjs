@@ -65,6 +65,9 @@ export async function fetchPage(url, { tries = 2, timeoutMs = 15000 } = {}) {
       });
       const finalUrl = res.url || url;
       if (res.status === 404 || res.status === 410) return { kind: 'dead', status: res.status, reason: `HTTP ${res.status}`, finalUrl };
+      if (res.status === 403 && /(^|\.)(e-)?moshicom\.com$/i.test(new URL(finalUrl).hostname)) {
+        return { kind: 'dead', status: res.status, reason: `HTTP 403 (モシコム非公開/削除)`, finalUrl };
+      }
       if (res.status >= 400) {
         last = { kind: 'blocked', status: res.status, reason: `HTTP ${res.status}`, finalUrl };
         if (i + 1 < tries) { await sleep(1500); continue; }
