@@ -1,33 +1,22 @@
 {
-  "last_updated_at": "2026-12-09T05:11:47.822Z",
+  "last_updated_at": "2026-12-09T22:00:55.791Z",
   "events_count": 290,
-  "deals_count": 38,
+  "deals_count": 37,
   "gears_count": 90,
   "sync_source": "Google Sheets & Rakuten API Automated Sync",
   "gear_sync_source": "refresh_gears.mjs (自己修復・在庫/実売価格実測・公式定価厳格照合・画像HTTP200検証済)",
   "gear_removed": [],
   "run_summary": {
-    "updated_date": "2026-12-09",
-    "updated_time": "14:10",
+    "updated_date": "2026-12-10",
+    "updated_time": "07:00",
     "deals_added": 0,
     "price_drops": 0,
     "gears_checked": 90,
-    "gears_verified_today": 5,
+    "gears_verified_today": 90,
     "gears_sold_out_removed": 0,
-    "gears_price_updated": 0,
-    "gears_unverified_waf": 85,
-    "gear_changes": [],
-    "events_added": 3,
-    "events_updated": 9,
-    "event_changes": [
-      "新着: 上峰町つばきの森トレイル 2027（佐賀県） (2027-03-20)",
-      "新着: 飛騨位山トレイル 2027（岐阜県） (2027-05-15)",
-      "新着: TOKYO成木の森トレイルラン 2027（東京都） (2027-05-16)"
-    ],
-    "events_date_fixed": 0,
-    "events_archived": 0,
-    "links_fixed": 0,
-    "links_removed": 0
+    "gears_price_updated": 2,
+    "gears_unverified_waf": 0,
+    "gear_changes": []
   },
   "daily_hero": {
     "date": "2026-12-09",
