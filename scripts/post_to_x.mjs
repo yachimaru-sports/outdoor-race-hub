@@ -15,6 +15,7 @@ import crypto from 'node:crypto';
 import { askGeminiText, canCallGemini, formatUsageLog } from './lib/gemini.mjs';
 
 const SITE_URL = 'https://yachimaru-sports.github.io/outdoor-race-hub/';
+const X_SHARE_URL = `${SITE_URL}?utm_source=x&utm_medium=social&utm_campaign=daily_update`;
 const OGP_IMAGE_URL = 'https://yachimaru-sports.github.io/outdoor-race-hub/og-image.jpg';
 const META_PATH = 'src/data/meta.json';
 const CHANGELOG_PATH = 'src/data/changelog.json';
@@ -129,7 +130,7 @@ function buildTweetPayload() {
   }
 
   lines.push('');
-  lines.push(SITE_URL);
+  lines.push(X_SHARE_URL);
   lines.push('#トレラン #マラソン #サイクル #アウトドア');
 
   let text = lines.join('\n');
@@ -141,7 +142,7 @@ function buildTweetPayload() {
       '',
       highlights[0],
       '',
-      SITE_URL,
+      X_SHARE_URL,
       '#トレラン #マラソン #アウトドア',
     ];
     text = fallbackLines.join('\n');
@@ -151,7 +152,7 @@ function buildTweetPayload() {
       lines[0],
       lines[1],
       '',
-      SITE_URL,
+      X_SHARE_URL,
       '#トレラン #マラソン #アウトドア',
     ].join('\n');
   }
@@ -337,7 +338,7 @@ async function enhanceTweetWithAi(payload) {
     priceDrop ? `値下げギア: ${priceDrop.title} (${priceDrop.detail || ''})` : '',
     !priceDrop && dealAdded ? `新着特価ギア: ${dealAdded.title} (${dealAdded.detail || ''})` : '',
     featuredDeal ? `注目ギア: ${featuredDeal.title} (${featuredDeal.discount_rate}%OFF ¥${featuredDeal.price})` : '',
-    `必須URL: ${SITE_URL}`,
+    `必須URL: ${X_SHARE_URL}`,
   ]
     .filter(Boolean)
     .join('\n');
@@ -346,7 +347,7 @@ async function enhanceTweetWithAi(payload) {
     'あなたはアウトドア・トレラン・マラソン情報アカウント（@yachimaru000）の運用担当です。',
     '以下の本日の更新データをもとに、X（Twitter）に投稿する日本語ポスト本文を1つだけ作成してください。',
     '厳守ルール:',
-    `1. 本文の中に必ず「${SITE_URL}」をそのまま含めること。`,
+    `1. 本文の中に必ず「${X_SHARE_URL}」をそのまま含めること。`,
     '2. 全角換算で120文字以内（URL除く）に収め、合計280ウェイト未満にすること。',
     '3. 末尾に「#トレラン #マラソン #アウトドア」などのハッシュタグを2〜3個だけ付けること。',
     '4. 誇張やデータにない価格・日付は絶対に書かない。前置きや囲み記号（```）不要で本文のみ出力。',
@@ -363,7 +364,7 @@ async function enhanceTweetWithAi(payload) {
 
   const candidate = aiRaw.replace(/^```[\s\S]*?\n|```$/g, '').trim();
   const weight = calcTweetWeight(candidate);
-  if (candidate.length >= 50 && candidate.includes(SITE_URL) && weight <= 280) {
+  if (candidate.length >= 50 && candidate.includes(X_SHARE_URL) && weight <= 280) {
     console.log('✨ AIによるX投稿文ブラッシュアップを適用しました');
     return {
       ...payload,

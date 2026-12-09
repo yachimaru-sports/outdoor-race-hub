@@ -65,6 +65,29 @@ const SCHEMA_AVAILABILITY = {
   closed: 'https://schema.org/SoldOut',
 };
 
+/** YYYY-MM-DD を日本語表記（例: 2027年5月23日）へ変換 */
+function formatDateJp(dateStr) {
+  const m = String(dateStr || '').match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if (!m) return String(dateStr || '');
+  return `${m[1]}年${Number(m[2])}月${Number(m[3])}日`;
+}
+
+/** タイトル用の短縮開催日表記（既に年号がタイトルにあれば月日のみ） */
+function formatTitleDateBadge(ev) {
+  const m = String(ev.date || '').match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if (!m) return String(ev.date || '');
+  const hasYear = String(ev.title || '').includes(m[1]);
+  return hasYear ? `${Number(m[2])}月${Number(m[3])}日` : `${m[1]}年${Number(m[2])}月${Number(m[3])}日`;
+}
+
+/** 掲載データから主要な対象年ラベル（例: 2026・2027年）を生成 */
+function buildYearRangeLabel(list) {
+  const years = [...new Set(list.map((e) => String(e.date || '').slice(0, 4)).filter((y) => /^20\d{2}$/.test(y)))].sort();
+  if (years.length === 0) return '';
+  if (years.length === 1) return `${years[0]}年`;
+  return `${years[0]}・${years[years.length - 1]}年`;
+}
+
 function esc(s) {
   return String(s ?? '')
     .replace(/&/g, '&amp;')
@@ -167,9 +190,11 @@ function main() {
     const catTipHtml = seoGuide?.categoryTips?.[cat]
       ? `<div class="card" style="margin:14px 0;"><h2>今週の${esc(info.short)}注目トレンド（${esc(seoGuide.weekLabel || '週次')}更新）</h2><p><strong>${esc(seoGuide.weeklyHeadline || '')}</strong></p><p>${esc(seoGuide.categoryTips[cat])}</p></div>`
       : '';
+    const catYearLabel = buildYearRangeLabel(list);
+    const catYearPrefix = catYearLabel ? `【${catYearLabel}】` : '';
     const html = layoutHtml({
-      title: `${info.label}｜アウトドアレースハブ（OUTDOOR RACE HUB）`,
-      description: `${info.label}（${list.length}件）。毎朝6時に公式・申込リンクと開催日程を自動検証・更新。`,
+      title: `${catYearPrefix}${info.label}（${list.length}件）｜開催日・エントリー｜アウトドアレースハブ`,
+      description: `${catYearLabel ? `${catYearLabel}開催の` : ''}${info.label}（全${list.length}件）。開催日程・エントリー状況・距離・獲得標高・必携装備を毎朝6時に自動検証＆更新。`,
       canonical,
       jsonLd: {
         '@context': 'https://schema.org',
@@ -320,9 +345,19 @@ function main() {
     const regionTipHtml = regionTipKey
       ? `<div class="card" style="margin:14px 0;"><h2>${esc(regionName)}の今週の攻略ポイント（${esc(seoGuide.weekLabel || '週次')}更新）</h2><p>${esc(seoGuide.regionTips[regionTipKey])}</p></div>`
       : '';
+    const areaYearLabel = buildYearRangeLabel(list);
+    const areaYearPrefix = areaYearLabel ? `【${areaYearLabel}】` : '';
+    const areaPrefs = [...new Set(list.map((e) => e.prefecture).filter(Boolean))];
+    const areaCats = Object.entries(CAT_INFO)
+      .map(([c, ci]) => {
+        const cnt = list.filter((e) => e.category === c).length;
+        return cnt > 0 ? `${ci.short}(${cnt}件)` : '';
+      })
+      .filter(Boolean)
+      .join('・');
     const html = layoutHtml({
-      title: `${areaTitle}｜アウトドアレースハブ（OUTDOOR RACE HUB）`,
-      description: `${regionName}で開催されるトレイルランニング・マラソン・サイクリング・アドベンチャーレース（${list.length}件）の最新開催日程とエントリー情報。`,
+      title: `${areaYearPrefix}${areaTitle}（${list.length}件）｜開催日・エントリー｜アウトドアレースハブ`,
+      description: `${areaYearLabel ? `${areaYearLabel}の` : ''}${regionName}（${areaPrefs.slice(0, 6).join('・')}等）で開催される${areaCats || 'アウトドアレース'}全${list.length}件の最新日程・エントリー状況・必携装備まとめ。`,
       canonical,
       jsonLd: {
         '@context': 'https://schema.org',
@@ -403,11 +438,17 @@ function main() {
     urls.push(canonical);
     const catInfo = CAT_INFO[ev.category] || { label: '大会一覧', short: ev.category };
     const startDate = (ev.date || '').split(/[~〜]/)[0];
+    const dateJp = formatDateJp(ev.date);
+    const titleDateBadge = formatTitleDateBadge(ev);
+    const statusText = STATUS_LABEL[ev.entry_status] || ev.entry_status || '開催予定';
+    const deadlineText = ev.entry_deadline ? `（〜${ev.entry_deadline}）` : '';
     const mandatoryList = Array.isArray(ev.mandatory_gear) ? ev.mandatory_gear : [];
     const gearSummary = mandatoryList.length > 0
-      ? `必携装備: ${mandatoryList.slice(0, 6).map((g) => g.name).join('・')}`
+      ? `必携装備：${mandatoryList.slice(0, 5).map((g) => g.name).join('・')}。`
       : '';
-    const desc = `${ev.title}（${ev.date}／${ev.prefecture}）の開催日・距離(${ev.distance_km ? `${ev.distance_km}km` : '公式確認'})・参加費(${ev.entry_fee || '公式確認'})・申込期間・公式リンクまとめ。${gearSummary}`;
+    const distPart = ev.distance_km ? `${ev.distance_km}km` : '距離は公式確認';
+    const elevPart = ev.elevation_m ? `／獲得標高${ev.elevation_m}m` : '';
+    const desc = `【${statusText}${ev.entry_status === 'open' || ev.entry_status === 'closing_soon' ? deadlineText : ''}】${ev.title}の大会情報。${dateJp}に${ev.prefecture}で開催（${distPart}${elevPart}／参加費${ev.entry_fee || '公式確認'}）。申込期間・公式リンク・${gearSummary || '必携品'}を毎日検証更新。`;
 
     const priceNum = extractPriceNumber(ev.entry_fee);
     const offerUrl = ev.links?.entry || ev.links?.official || canonical;
@@ -466,7 +507,7 @@ function main() {
       : '';
 
     const html = layoutHtml({
-      title: `${ev.title}｜開催日・エントリー・必携装備｜アウトドアレースハブ（OUTDOOR RACE HUB）`,
+      title: `${ev.title}【${titleDateBadge}・${statusText}】開催日・エントリー・必携装備｜アウトドアレースハブ`,
       description: desc,
       canonical,
       jsonLd,
