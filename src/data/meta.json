@@ -1,6 +1,6 @@
 {
-  "last_updated_at": "2026-12-08T22:00:53.675Z",
-  "events_count": 287,
+  "last_updated_at": "2026-12-09T05:11:47.822Z",
+  "events_count": 290,
   "deals_count": 38,
   "gears_count": 90,
   "sync_source": "Google Sheets & Rakuten API Automated Sync",
@@ -8,33 +8,50 @@
   "gear_removed": [],
   "run_summary": {
     "updated_date": "2026-12-09",
-    "updated_time": "07:00",
+    "updated_time": "14:10",
     "deals_added": 0,
-    "price_drops": 1,
+    "price_drops": 0,
     "gears_checked": 90,
-    "gears_verified_today": 90,
+    "gears_verified_today": 5,
     "gears_sold_out_removed": 0,
-    "gears_price_updated": 1,
-    "gears_unverified_waf": 0,
-    "gear_changes": [
-      "値下げ: 8個入り レースビブマグネット ランニングビブホルダー  (¥2,871→¥2,865)"
-    ]
+    "gears_price_updated": 0,
+    "gears_unverified_waf": 85,
+    "gear_changes": [],
+    "events_added": 3,
+    "events_updated": 9,
+    "event_changes": [
+      "新着: 上峰町つばきの森トレイル 2027（佐賀県） (2027-03-20)",
+      "新着: 飛騨位山トレイル 2027（岐阜県） (2027-05-15)",
+      "新着: TOKYO成木の森トレイルラン 2027（東京都） (2027-05-16)"
+    ],
+    "events_date_fixed": 0,
+    "events_archived": 0,
+    "links_fixed": 0,
+    "links_removed": 0
   },
   "daily_hero": {
-    "date": "2026-12-08",
-    "event_id": "trjp-ushimatsuyama-skyrace-winter-2026",
-    "event_title": "牛松山スカイレース冬 2026（京都府）",
-    "event_date": "2026-12-13",
-    "place_label": "京都府（オリジナル風景）",
-    "image": "hero-bg/prefectures/26.webp",
+    "date": "2026-12-09",
+    "event_id": "trjp-imuta-trail-2026",
+    "event_title": "藺牟田池外輪山トレイル 2026（鹿児島県）",
+    "event_date": "2026-12-19",
+    "place_label": "鹿児島県（オリジナル風景）",
+    "image": "hero-bg/prefectures/46.webp",
     "source_type": "curated_local",
     "license": "Original",
     "author": "OUTDOOR RACE HUB",
     "source_url": "",
     "ai_verified": true,
     "ai_reason": "ローカルGPU生成済みの47都道府県オリジナル自然風景を使用",
-    "updated_at": "2026-12-08T07:04:00.905Z",
+    "updated_at": "2026-12-09T05:11:55.499Z",
     "recent_history": [
+      {
+        "date": "2026-12-09",
+        "event_id": "trjp-imuta-trail-2026",
+        "place_label": "鹿児島県（オリジナル風景）",
+        "prefecture": "鹿児島県",
+        "source_url": "",
+        "image": "hero-bg/prefectures/46.webp"
+      },
       {
         "date": "2026-12-08",
         "event_id": "trjp-ushimatsuyama-skyrace-winter-2026",
@@ -138,14 +155,6 @@
         "prefecture": "埼玉県",
         "source_url": "",
         "image": "hero-bg/winter-trail.webp"
-      },
-      {
-        "date": "2026-12-01",
-        "event_id": "trjp-hitachinokuni-yakiimo-trail-2026",
-        "place_label": "茨城県・筑波山",
-        "prefecture": "茨城県",
-        "source_url": "https://commons.wikimedia.org/wiki/File:%E7%AD%91%E6%B3%A2%E5%B1%B1%E5%9B%9B%E9%98%BF%E3%81%8B%E3%82%89%E3%81%AE%E9%A2%A8%E6%99%AF.JPG",
-        "image": "hero-bg/daily-featured.jpg"
       }
     ]
   }

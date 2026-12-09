@@ -1,5 +1,40 @@
 [
   {
+    "id": "ev-sync-2026-12-09",
+    "date": "2026-12-09",
+    "time": "14:10",
+    "type": "event_updated",
+    "title": "大会データ定期検証完了（掲載 290 件）",
+    "detail": "開催日修正 0 件 / 終了大会アーカイブ 0 件 / リンク修正 0 件 / ステータス更新 4 件"
+  },
+  {
+    "id": "portal-add-trjp-kamimine-tsubaki-trail-2027-2026-12-09",
+    "date": "2026-12-09",
+    "time": "14:10",
+    "type": "event_added",
+    "title": "新着大会追加: 上峰町つばきの森トレイル 2027（佐賀県）",
+    "detail": "佐賀県 / 2027-03-20（トレイルランナー.JP）",
+    "eventId": "trjp-kamimine-tsubaki-trail-2027"
+  },
+  {
+    "id": "portal-add-trjp-hida-kuraiyama-trail-2027-2026-12-09",
+    "date": "2026-12-09",
+    "time": "14:10",
+    "type": "event_added",
+    "title": "新着大会追加: 飛騨位山トレイル 2027（岐阜県）",
+    "detail": "岐阜県 / 2027-05-15（トレイルランナー.JP）",
+    "eventId": "trjp-hida-kuraiyama-trail-2027"
+  },
+  {
+    "id": "portal-add-trjp-tokyo-nariki-forest-trail-run-2027-2026-12-09",
+    "date": "2026-12-09",
+    "time": "14:10",
+    "type": "event_added",
+    "title": "新着大会追加: TOKYO成木の森トレイルラン 2027（東京都）",
+    "detail": "東京都 / 2027-05-16（トレイルランナー.JP）",
+    "eventId": "trjp-tokyo-nariki-forest-trail-run-2027"
+  },
+  {
     "id": "price-drop-gear-deal-mxcibsnb-zjgu-2026-12-09",
     "date": "2026-12-09",
     "time": "07:00",
@@ -859,40 +894,5 @@
     "title": "値下げ検知: Black Diamond ディスタンスZ ピューター (高剛性アルミ折畳みポー",
     "detail": "¥17,050 → ¥14,322",
     "gearId": "gear-trail-poles-bd-distance-z"
-  },
-  {
-    "id": "ev-sync-2026-12-01",
-    "date": "2026-12-01",
-    "time": "06:41",
-    "type": "event_updated",
-    "title": "大会データ定期検証完了（掲載 206 件）",
-    "detail": "開催日修正 0 件 / 終了大会アーカイブ 2 件 / リンク修正 0 件 / ステータス更新 9 件"
-  },
-  {
-    "id": "portal-add-trjp-shioya-sanzan-100mile-2027-2026-12-01",
-    "date": "2026-12-01",
-    "time": "06:41",
-    "type": "event_added",
-    "title": "新着大会追加: 塩屋三山100mile by NOT12 2027（兵庫県）",
-    "detail": "兵庫県 / 2027-01-16（トレイルランナー.JP）",
-    "eventId": "trjp-shioya-sanzan-100mile-2027"
-  },
-  {
-    "id": "portal-add-trjp-super-ashidajo-2027-2026-12-01",
-    "date": "2026-12-01",
-    "time": "06:41",
-    "type": "event_added",
-    "title": "新着大会追加: 超芦田城 2027（兵庫県）",
-    "detail": "兵庫県 / 2027-01-09（トレイルランナー.JP）",
-    "eventId": "trjp-super-ashidajo-2027"
-  },
-  {
-    "id": "portal-add-trjp-winter-tamba-no-marking-race-2027-2026-12-01",
-    "date": "2026-12-01",
-    "time": "06:41",
-    "type": "event_added",
-    "title": "新着大会追加: WINTER TAMBA NO MARKING RACE 2027（兵庫県）",
-    "detail": "兵庫県 / 2027-02-27（トレイルランナー.JP）",
-    "eventId": "trjp-winter-tamba-no-marking-race-2027"
   }
 ]
