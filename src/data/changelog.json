@@ -1,5 +1,14 @@
 [
   {
+    "id": "price-drop-gear-deal-mxcibwg7-ik27-2026-12-11",
+    "date": "2026-12-11",
+    "time": "07:01",
+    "type": "price_drop",
+    "title": "値下げ検知: アシックス マルチポケット7インチショーツ ランニングウェア メンズ ｜ランニン",
+    "detail": "¥7,150 → ¥5,000",
+    "gearId": "gear-deal-mxcibwg7-ik27"
+  },
+  {
     "id": "ev-sync-2026-12-10",
     "date": "2026-12-10",
     "time": "18:05",
@@ -884,14 +893,5 @@
     "title": "新着特価ギア発掘: LEDLENSER HF8R Signature RGB｜最大2,000lm・ア",
     "detail": "実測 50%OFF の特価品を追加・入替しました",
     "gearId": "gear-ledlenser-hf8r-signature"
-  },
-  {
-    "id": "deal-add-gear-deal-mx3tbx9b-z3me-2026-12-01",
-    "date": "2026-12-01",
-    "time": "07:01",
-    "type": "deal_added",
-    "title": "新着特価ギア発掘: セールsale 最大30％OFF ザ・ノース・フェイス メンズ レディース ラン",
-    "detail": "実測 30%OFF の特価品を追加・入替しました",
-    "gearId": "gear-deal-mx3tbx9b-z3me"
   }
 ]
