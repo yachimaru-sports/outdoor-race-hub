@@ -580,132 +580,144 @@ export const GearCatalogPage: React.FC<GearCatalogPageProps> = ({
     return (
       <div
         key={item.id}
-        className={`group relative flex flex-col md:flex-row md:items-center gap-3.5 md:gap-5 p-3.5 sm:p-4 md:p-5 rounded-2xl border transition-all duration-150 ${
+        className={`group relative flex flex-col md:flex-row md:items-center gap-2.5 md:gap-5 p-2.5 sm:p-4 md:p-5 rounded-2xl border transition-all duration-150 ${
           isTopRank && rankNumber === 1
             ? 'bg-gradient-to-r from-amber-50/80 via-white to-white dark:from-amber-950/30 dark:via-slate-900 dark:to-slate-900 border-2 border-amber-400 shadow-md'
             : 'bg-white dark:bg-slate-900 border-slate-300/90 dark:border-slate-800 hover:border-amber-400/80 dark:hover:border-amber-500/60 shadow-xs hover:shadow-lg'
         }`}
       >
-        {/* 左（スマホは上部）：順位バッジ ＋ 大きく魅力的な商品写真 */}
-        <div className="flex flex-col md:flex-row md:items-center gap-3 shrink-0">
-          {/* 順位ブロック（スマホは横長バー、PCは左端メダル列） */}
-          <div className="flex md:flex-col items-center justify-between md:justify-center md:w-16 shrink-0 pb-2 md:pb-0 border-b md:border-b-0 border-slate-100 dark:border-slate-800">
-            {isTopRank && rankNumber <= 3 ? (
-              <div className="flex md:flex-col items-center gap-1.5 md:gap-0.5">
-                <span className="text-2xl sm:text-3xl leading-none">{rankMeta.medal}</span>
-                <span
-                  className={`text-base sm:text-lg font-black tracking-tight ${
-                    rankNumber === 1
-                      ? 'text-amber-600 dark:text-amber-400'
-                      : rankNumber === 2
-                      ? 'text-slate-700 dark:text-slate-200'
-                      : 'text-orange-700 dark:text-orange-400'
-                  }`}
-                >
-                  {rankNumber}位
+        {/* 上部エリア（スマホは「左：写真 / 右：商品情報」のコンパクト横並び、PCは3列構成） */}
+        <div className="flex flex-row md:items-center gap-2.5 md:gap-5 flex-1 min-w-0">
+          {/* 左：順位バッジ（PCのみ独立列） ＋ サムネイル（スマホ: 96px角 / PC: 160〜176px角） */}
+          <div className="flex flex-col md:flex-row md:items-center gap-1.5 md:gap-3 shrink-0">
+            {/* PC用 順位列 */}
+            <div className="hidden md:flex flex-col items-center justify-center w-16 shrink-0">
+              {isTopRank && rankNumber <= 3 ? (
+                <div className="flex flex-col items-center gap-0.5">
+                  <span className="text-3xl leading-none">{rankMeta.medal}</span>
+                  <span
+                    className={`text-lg font-black tracking-tight ${
+                      rankNumber === 1
+                        ? 'text-amber-600 dark:text-amber-400'
+                        : rankNumber === 2
+                        ? 'text-slate-700 dark:text-slate-200'
+                        : 'text-orange-700 dark:text-orange-400'
+                    }`}
+                  >
+                    {rankNumber}位
+                  </span>
+                </div>
+              ) : (
+                <span className="px-2.5 py-1 rounded-lg bg-rose-600 text-white text-xs font-black">
+                  {item.discountRate > 0 ? '特価' : `${rankNumber}位`}
                 </span>
-              </div>
-            ) : (
-              <span className="px-2.5 py-1 rounded-lg bg-rose-600 text-white text-xs font-black">
-                {item.discountRate > 0 ? '特価' : `${rankNumber}位`}
-              </span>
-            )}
-            <span className="md:hidden text-xs font-black text-slate-600 dark:text-slate-300">
-              {item.brand || '厳選ギア'}
-            </span>
-          </div>
-
-          {/* 大きな統一白枠サムネイル（スマホ: h-48全幅 / PC: 160〜176px角） */}
-          <a
-            href={item.affiliateUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="relative w-full h-48 sm:h-52 md:w-40 md:h-40 lg:w-44 lg:h-44 rounded-xl bg-white border border-slate-200 dark:border-slate-700 p-3 flex items-center justify-center shrink-0 overflow-hidden"
-          >
-            <img
-              src={item.imageUrl}
-              alt={item.title}
-              onError={(e) => handleImageError(e, item.gearType)}
-              className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-200"
-              loading="lazy"
-            />
-            {item.discountRate > 0 && (
-              <span className="absolute top-2 left-2 bg-rose-600 text-white font-black text-xs px-2 py-0.5 rounded-md shadow-md">
-                {item.discountRate}% OFF
-              </span>
-            )}
-          </a>
-        </div>
-
-        {/* 中央：役割・ブランド・商品名・選定ポイント（文字大きめ・高可読性） */}
-        <div className="flex-1 min-w-0 space-y-2">
-          <div className="flex flex-wrap items-center gap-1.5">
-            {isTopRank && rankNumber <= 3 && (
-              <span
-                className={`text-xs font-black px-2.5 py-0.5 rounded-full ${
-                  rankNumber === 1
-                    ? 'bg-amber-500 text-slate-950'
-                    : 'bg-slate-800 text-white dark:bg-slate-700'
-                }`}
-              >
-                {rankMeta.roleLabel}
-              </span>
-            )}
-            <span className="hidden md:inline-block text-xs font-black px-2.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200">
-              {item.brand || '厳選ギア'}
-            </span>
-            {(isPartnerItem || isInnerFact) && (
-              <span className="text-xs font-black px-2.5 py-0.5 rounded bg-teal-50 dark:bg-teal-950/60 text-teal-800 dark:text-teal-300 border border-teal-300 dark:border-teal-800">
-                {isInnerFact ? 'INNER FACT 公式' : '提携店 RUNPLUS'}
-              </span>
-            )}
-            {item.isPriceDropped && (
-              <span className="text-xs font-black px-2 py-0.5 rounded bg-rose-600 text-white">
-                本日値下げ
-              </span>
-            )}
-          </div>
-
-          <a
-            href={item.affiliateUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="block text-base sm:text-lg font-black text-slate-900 dark:text-slate-100 hover:text-amber-600 dark:hover:text-amber-400 leading-snug line-clamp-2 transition-colors"
-          >
-            {item.title}
-          </a>
-
-          <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-200 font-medium leading-relaxed line-clamp-3 flex items-start gap-1.5 bg-slate-100/80 dark:bg-slate-800/70 p-2.5 rounded-xl border border-slate-200/80 dark:border-slate-700/80">
-            <Zap className="w-4 h-4 text-amber-500 fill-amber-500 shrink-0 mt-0.5" />
-            <span>{item.rankReason || item.standardTitle}</span>
-          </p>
-        </div>
-
-        {/* 右（スマホは下部全幅）：大きな価格 ＋ 押しやすい購入CTA */}
-        <div className="md:w-52 shrink-0 flex flex-col sm:flex-row md:flex-col items-stretch sm:items-center md:items-end justify-between gap-2.5 pt-2.5 md:pt-0 border-t md:border-t-0 border-slate-200 dark:border-slate-800">
-          <div className="flex sm:flex-col items-baseline sm:items-start md:items-end justify-between gap-2">
-            <div className="text-2xl sm:text-3xl font-black font-mono text-rose-600 dark:text-amber-400 tracking-tight">
-              {formatPrice(item.price)}
+              )}
             </div>
-            {item.originalPrice > item.price ? (
-              <div className="flex items-center gap-1.5 text-xs font-mono">
-                <span className="text-slate-400 line-through">{formatPrice(item.originalPrice)}</span>
-                <span className="text-rose-600 dark:text-rose-400 font-black flex items-center gap-0.5">
-                  <TrendingDown className="w-3.5 h-3.5" />
-                  ¥{item.savedAmount.toLocaleString()}引
-                </span>
-              </div>
-            ) : (
-              <div className="text-xs text-slate-500 dark:text-slate-400 font-bold">税込・実測確認済</div>
-            )}
-          </div>
 
-          <div className="flex flex-col gap-1.5 w-full sm:w-auto md:w-full">
+            {/* 商品サムネイル */}
             <a
               href={item.affiliateUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className={`w-full inline-flex items-center justify-center gap-1.5 px-4 py-3 md:py-2.5 rounded-xl font-black text-sm shadow-sm hover:shadow-md transition-all whitespace-nowrap ${
+              className="relative w-24 h-24 md:w-40 md:h-40 lg:w-44 lg:h-44 rounded-xl bg-white border border-slate-200 dark:border-slate-700 p-1.5 md:p-3 flex items-center justify-center shrink-0 overflow-hidden"
+            >
+              <img
+                src={item.imageUrl}
+                alt={item.title}
+                onError={(e) => handleImageError(e, item.gearType)}
+                className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-200"
+                loading="lazy"
+              />
+              {/* スマホ用 順位バッジ（写真左上） */}
+              <span
+                className={`md:hidden absolute top-1 left-1 px-1.5 py-0.5 rounded-md text-[10px] font-black shadow-sm ${
+                  isTopRank && rankNumber <= 3
+                    ? rankNumber === 1
+                      ? 'bg-amber-400 text-slate-950'
+                      : 'bg-slate-900/90 text-white'
+                    : 'bg-rose-600 text-white'
+                }`}
+              >
+                {isTopRank && rankNumber <= 3 ? `${rankMeta.medal}${rankNumber}位` : item.discountRate > 0 ? '特価' : `${rankNumber}位`}
+              </span>
+              {item.discountRate > 0 && (
+                <span className="absolute bottom-1 right-1 md:bottom-auto md:right-auto md:top-2 md:left-2 bg-rose-600 text-white font-black text-[10px] md:text-xs px-1.5 md:px-2 py-0.5 rounded-md shadow-md">
+                  {item.discountRate}% OFF
+                </span>
+              )}
+            </a>
+          </div>
+
+          {/* 中央：役割・ブランド・商品名・選定ポイント */}
+          <div className="flex-1 min-w-0 space-y-1 md:space-y-2">
+            <div className="flex flex-wrap items-center gap-1 md:gap-1.5">
+              {isTopRank && rankNumber <= 3 && (
+                <span
+                  className={`text-[10px] md:text-xs font-black px-2 md:px-2.5 py-0.5 rounded-full ${
+                    rankNumber === 1
+                      ? 'bg-amber-500 text-slate-950'
+                      : 'bg-slate-800 text-white dark:bg-slate-700'
+                  }`}
+                >
+                  {rankMeta.roleLabel}
+                </span>
+              )}
+              <span className="inline-block text-[10px] md:text-xs font-black px-1.5 md:px-2.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200">
+                {item.brand || '厳選ギア'}
+              </span>
+              {(isPartnerItem || isInnerFact) && (
+                <span className="text-[10px] md:text-xs font-black px-1.5 md:px-2.5 py-0.5 rounded bg-teal-50 dark:bg-teal-950/60 text-teal-800 dark:text-teal-300 border border-teal-300 dark:border-teal-800">
+                  {isInnerFact ? 'INNER FACT 公式' : '提携店 RUNPLUS'}
+                </span>
+              )}
+              {item.isPriceDropped && (
+                <span className="text-[10px] md:text-xs font-black px-1.5 md:px-2 py-0.5 rounded bg-rose-600 text-white">
+                  本日値下げ
+                </span>
+              )}
+            </div>
+
+            <a
+              href={item.affiliateUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="block text-[13px] md:text-lg font-black text-slate-900 dark:text-slate-100 hover:text-amber-600 dark:hover:text-amber-400 leading-snug line-clamp-2 transition-colors"
+            >
+              {item.title}
+            </a>
+
+            <p className="text-[11px] md:text-sm text-slate-700 dark:text-slate-200 font-medium leading-snug md:leading-relaxed line-clamp-2 md:line-clamp-3 flex items-start gap-1 md:gap-1.5 bg-slate-100/80 dark:bg-slate-800/70 px-2 py-1 md:p-2.5 rounded-lg md:rounded-xl border border-slate-200/80 dark:border-slate-700/80">
+              <Zap className="w-3.5 h-3.5 md:w-4 md:h-4 text-amber-500 fill-amber-500 shrink-0 mt-0.5" />
+              <span>{item.rankReason || item.standardTitle}</span>
+            </p>
+          </div>
+        </div>
+
+        {/* 右（スマホは下部横並びコンパクトバー）：価格 ＋ 購入CTA */}
+        <div className="md:w-52 shrink-0 flex flex-row md:flex-col items-center md:items-end justify-between gap-2 pt-2 md:pt-0 border-t md:border-t-0 border-slate-200 dark:border-slate-800">
+          <div className="flex flex-col items-start md:items-end">
+            <div className="text-lg sm:text-xl md:text-3xl font-black font-mono text-rose-600 dark:text-amber-400 tracking-tight leading-none">
+              {formatPrice(item.price)}
+            </div>
+            {item.originalPrice > item.price ? (
+              <div className="flex items-center gap-1 text-[10px] md:text-xs font-mono mt-0.5">
+                <span className="text-slate-400 line-through">{formatPrice(item.originalPrice)}</span>
+                <span className="text-rose-600 dark:text-rose-400 font-black flex items-center gap-0.5">
+                  <TrendingDown className="w-3 h-3 md:w-3.5 md:h-3.5" />
+                  ¥{item.savedAmount.toLocaleString()}引
+                </span>
+              </div>
+            ) : (
+              <div className="text-[10px] md:text-xs text-slate-500 dark:text-slate-400 font-bold mt-0.5">税込・実測確認済</div>
+            )}
+          </div>
+
+          <div className="flex flex-row md:flex-col items-center gap-1.5 shrink-0 md:w-full">
+            <a
+              href={item.affiliateUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`md:w-full inline-flex items-center justify-center gap-1 px-3 py-2 md:px-4 md:py-2.5 rounded-xl font-black text-xs md:text-sm shadow-sm hover:shadow-md transition-all whitespace-nowrap ${
                 isPartnerItem
                   ? 'bg-gradient-to-r from-teal-500 to-emerald-500 text-slate-950 hover:from-teal-400'
                   : 'bg-gradient-to-r from-amber-500 to-orange-500 text-slate-950 hover:from-amber-400'
@@ -719,7 +731,7 @@ export const GearCatalogPage: React.FC<GearCatalogPageProps> = ({
                 href={rakutenAltUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full inline-flex items-center justify-center gap-1 px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold text-xs transition-colors"
+                className="hidden md:inline-flex w-full items-center justify-center gap-1 px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold text-xs transition-colors"
               >
                 <Search className="w-3 h-3" />
                 <span>他サイズ・最安検索</span>
@@ -752,23 +764,24 @@ export const GearCatalogPage: React.FC<GearCatalogPageProps> = ({
       {/* 1. 固定ヘッダー ＋ スマホ専用1行アイコンナビ（スクロール中も常に上部固定） */}
       <div className="sticky top-0 z-50 select-none shadow-xl">
         <header className="bg-slate-950/95 backdrop-blur-md border-b border-amber-500/50">
-          <div className="max-w-7xl mx-auto px-3 sm:px-4 py-2 sm:py-3 flex items-center justify-between gap-2">
-            <div className="flex items-center gap-2 sm:gap-3">
+          <div className="max-w-7xl mx-auto px-2 sm:px-4 py-1.5 sm:py-3 flex items-center justify-between gap-1.5 sm:gap-2">
+            <div className="flex items-center gap-1.5 sm:gap-3 min-w-0">
               <button
                 onClick={onBackToEvents}
-                className="group flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white border border-slate-750 hover:border-teal-400 transition-all text-xs sm:text-sm font-bold cursor-pointer"
+                className="group flex items-center gap-1 px-2 sm:px-3 py-1 sm:py-1.5 rounded-lg sm:rounded-xl bg-slate-900 hover:bg-slate-800 text-white border border-slate-750 hover:border-teal-400 transition-all text-[11px] sm:text-sm font-bold cursor-pointer whitespace-nowrap shrink-0"
               >
-                <ArrowLeft className="w-4 h-4 text-teal-400 group-hover:-translate-x-1 transition-transform" />
-                <span className="hidden xs:inline">大会一覧へ</span>
-                <span className="xs:hidden">大会へ</span>
+                <ArrowLeft className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-teal-400 group-hover:-translate-x-1 transition-transform shrink-0" />
+                <span className="hidden sm:inline">大会一覧へ</span>
+                <span className="sm:hidden">大会へ</span>
               </button>
 
-              <div className="flex items-center gap-2">
-                <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center shadow-md shrink-0">
-                  <Crown className="w-4 h-4 sm:w-4.5 sm:h-4.5 text-white" />
+              <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
+                <div className="hidden sm:flex w-8 h-8 rounded-lg bg-gradient-to-br from-amber-500 to-orange-600 items-center justify-center shadow-md shrink-0">
+                  <Crown className="w-4.5 h-4.5 text-white" />
                 </div>
-                <div>
-                  <h1 className="text-sm sm:text-lg font-black text-white tracking-tight flex items-center gap-1.5">
+                <div className="min-w-0">
+                  <h1 className="text-[13px] sm:text-lg font-black text-white tracking-tight flex items-center gap-1.5 whitespace-nowrap">
+                    <Crown className="w-3.5 h-3.5 text-amber-400 sm:hidden shrink-0" />
                     <span>ギアランキング</span>
                     <span className="hidden sm:inline-block text-amber-300 text-[11px] font-black px-1.5 py-0.5 rounded bg-amber-400/15 border border-amber-400/35">
                       競技・距離別TOP3
@@ -781,9 +794,9 @@ export const GearCatalogPage: React.FC<GearCatalogPageProps> = ({
               </div>
             </div>
 
-            <div className="flex items-center gap-1.5 sm:gap-2">
-              <div className="flex items-center gap-1 px-2 sm:px-3 py-1 rounded-full bg-emerald-950/80 border border-emerald-500/40 text-[10px] sm:text-xs font-bold text-emerald-200 whitespace-nowrap">
-                <Clock className="w-3 h-3 text-emerald-400 shrink-0" />
+            <div className="flex items-center gap-1 sm:gap-2 shrink-0">
+              <div className="flex items-center gap-1 px-2 sm:px-3 py-0.5 sm:py-1 rounded-full bg-emerald-950/80 border border-emerald-500/40 text-[10px] sm:text-xs font-bold text-emerald-200 whitespace-nowrap">
+                <Clock className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-emerald-400 shrink-0" />
                 <span>{updateMetaInfo.timeLabel}</span>
                 <span className="hidden md:inline text-slate-400">・</span>
                 <span className="hidden md:inline text-amber-300">{updateMetaInfo.verifiedCount}品実測済</span>
@@ -791,10 +804,10 @@ export const GearCatalogPage: React.FC<GearCatalogPageProps> = ({
 
               <button
                 onClick={onToggleTheme}
-                className="p-1.5 sm:p-2 rounded-xl border border-slate-700 bg-slate-900 hover:bg-slate-800 text-slate-200 transition-colors cursor-pointer"
+                className="p-1 sm:p-2 rounded-lg sm:rounded-xl border border-slate-700 bg-slate-900 hover:bg-slate-800 text-slate-200 transition-colors cursor-pointer shrink-0"
                 aria-label="テーマ切り替え"
               >
-                {theme === 'light' ? <Moon className="w-4 h-4" /> : <Sun className="w-4 h-4 text-amber-400" />}
+                {theme === 'light' ? <Moon className="w-3.5 h-3.5 sm:w-4 sm:h-4" /> : <Sun className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-amber-400" />}
               </button>
             </div>
           </div>
