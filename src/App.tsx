@@ -8,6 +8,7 @@ import { INITIAL_FILTERS } from './utils/presets';
 import { isEventClosingSoon } from './utils/helpers';
 import { getDailySeasonalBackground } from './utils/seasonalBg';
 import { getRakutenPointEventToday } from './utils/rakutenPointEvent';
+import { PREF_SVG_PATHS, NATIONAL_VIEWBOX } from './data/japanPrefPaths';
 import { DealsTicker } from './components/DealsTicker';
 import { ToretoreBanner } from './components/ToretoreBanner';
 import { FilterSection } from './components/FilterSection';
@@ -21,7 +22,7 @@ import { ScrollToTopButton } from './components/ScrollToTopButton';
 import { MyRaceCountdownBanner } from './components/MyRaceCountdownBanner';
 import { DailyIntroSplash } from './components/DailyIntroSplash';
 import { trackEvent, trackPageView } from './utils/analytics';
-import { ShoppingBag, ChevronRight, HelpCircle, X, Map as MapIcon, Play, Sparkles, Flame } from 'lucide-react';
+import { ShoppingBag, ChevronRight, HelpCircle, X, Map as MapIcon, Play, Sparkles, Flame, TrainFront, ExternalLink } from 'lucide-react';
 
 const GearCatalogPage = React.lazy(() =>
   import('./components/GearCatalogPage').then((m) => ({ default: m.GearCatalogPage }))
@@ -1156,48 +1157,70 @@ export const App: React.FC = () => {
             </div>
           );
         })()}
-        {/* ★ 全国マップ ＆ おすすめ商品専用カタログへの2列並列クイックジャンプバナー */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 sm:gap-3.5">
-          {/* 左バナー：全国レースマップ */}
+        {/* ★ 全国マップ ＆ おすすめ商品カタログ ＆ 交通情報（3列クイックジャンプバナー） */}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-2.5 sm:gap-3">
+          {/* 1. 左バナー：全国レースマップ（背景にリアル日本地図シルエット＋ピンを表示） */}
           <div
             onClick={() => navigateTo('map')}
-            className="group relative overflow-hidden rounded-xl sm:rounded-2xl bg-gradient-to-r from-teal-700 via-emerald-600 to-teal-700 dark:from-teal-800 dark:via-emerald-800 dark:to-teal-900 px-3 py-2.5 sm:p-4 text-white shadow-md hover:shadow-xl hover:scale-[1.008] transition-all cursor-pointer border border-teal-400/70 dark:border-teal-500/60 select-none"
+            className="group relative overflow-hidden rounded-xl sm:rounded-2xl bg-gradient-to-r from-teal-700 via-emerald-600 to-teal-700 dark:from-teal-800 dark:via-emerald-800 dark:to-teal-900 px-3 py-2.5 sm:p-3.5 text-white shadow-md hover:shadow-xl hover:scale-[1.008] transition-all cursor-pointer border border-teal-400/70 dark:border-teal-500/60 select-none"
           >
-            <div className="flex flex-row items-center justify-between gap-2 sm:gap-3">
-              <div className="flex items-center gap-2 sm:gap-3 min-w-0">
-                <div className="w-8 h-8 sm:w-11 sm:h-11 rounded-lg sm:rounded-xl bg-slate-950/90 text-teal-300 flex items-center justify-center shadow-md shrink-0 group-hover:scale-110 transition-transform">
-                  <MapIcon className="w-4 h-4 sm:w-6 sm:h-6" />
+            {/* 背景装飾：本物の日本地図シルエットSVG＋開催地ピン */}
+            <svg
+              aria-hidden="true"
+              viewBox={`${NATIONAL_VIEWBOX.x} ${NATIONAL_VIEWBOX.y} ${NATIONAL_VIEWBOX.w} ${NATIONAL_VIEWBOX.h}`}
+              className="pointer-events-none absolute -right-4 -top-5 w-44 h-44 sm:w-52 sm:h-52 opacity-25 group-hover:opacity-35 group-hover:scale-105 transition-all duration-300"
+            >
+              {Object.entries(PREF_SVG_PATHS).map(([code, pref]) => (
+                <path
+                  key={code}
+                  d={pref.d}
+                  fill="#ffffff"
+                  stroke="#0f766e"
+                  strokeWidth="1.5"
+                />
+              ))}
+              <circle cx="486" cy="148" r="14" fill="#fde047" />
+              <circle cx="512" cy="495" r="14" fill="#fde047" />
+              <circle cx="302" cy="530" r="14" fill="#fde047" />
+              <circle cx="186" cy="548" r="12" fill="#fde047" />
+              <circle cx="98" cy="676" r="12" fill="#fde047" />
+            </svg>
+
+            <div className="relative z-10 flex flex-row items-center justify-between gap-2 min-w-0">
+              <div className="flex items-center gap-2 sm:gap-2.5 min-w-0 flex-1">
+                <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-slate-950/90 text-teal-300 flex items-center justify-center shadow-md shrink-0 group-hover:scale-110 transition-transform">
+                  <MapIcon className="w-4 h-4 sm:w-5 sm:h-5" />
                 </div>
                 <div className="min-w-0">
-                  <div className="hidden sm:flex items-center gap-1.5 flex-wrap">
-                    <span className="px-2 py-0.5 rounded bg-slate-950 text-teal-300 text-[10px] font-black tracking-wider uppercase">
-                      NEW 地図検索
+                  <div className="hidden sm:flex items-center gap-1 flex-wrap">
+                    <span className="px-1.5 py-0.5 rounded bg-slate-950 text-teal-300 text-[10px] font-black tracking-wider uppercase whitespace-nowrap">
+                      MAP検索
                     </span>
-                    <span className="text-[11px] font-black text-slate-950 bg-white/90 px-2 py-0.5 rounded shadow-2xs">
-                      全国→地方→県内ピン 3段階ズーム
+                    <span className="text-[10px] font-black text-slate-950 bg-white/90 px-1.5 py-0.5 rounded shadow-2xs whitespace-nowrap">
+                      3段階ズーム
                     </span>
                   </div>
-                  <h2 className="text-xs sm:text-base font-black tracking-tight text-white sm:mt-0.5 truncate sm:whitespace-normal">
-                    <span className="sm:hidden">🗺️ 全国{totalEvents}大会を日本地図から探す</span>
-                    <span className="hidden sm:inline">全国{totalEvents}大会を日本地図から探す（県内開催地ピン対応）</span>
+                  <h2 className="text-xs sm:text-[15px] font-black tracking-tight text-white sm:mt-0.5 truncate">
+                    <span className="sm:hidden">🗺️ 全国{totalEvents}大会を地図から探す</span>
+                    <span className="hidden sm:inline">全国{totalEvents}大会を地図から探す</span>
                   </h2>
-                  <p className="text-[11px] text-teal-50/95 font-bold hidden sm:block">
-                    9地方・47都道府県＆海外の大会開催地を視覚的にズームして絞り込み！
+                  <p className="text-[11px] text-teal-50/95 font-bold hidden sm:block truncate">
+                    9地方・47都道府県＆開催地ピン対応
                   </p>
                 </div>
               </div>
 
-              <div className="flex items-center gap-1 px-2.5 py-1 sm:px-3.5 sm:py-2 rounded-lg sm:rounded-xl bg-slate-950 text-white font-black text-[11px] sm:text-xs shadow-md group-hover:bg-slate-900 transition-colors whitespace-nowrap shrink-0">
+              <div className="flex items-center gap-1 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-lg sm:rounded-xl bg-slate-950 text-white font-black text-[11px] sm:text-xs shadow-md group-hover:bg-slate-900 transition-colors whitespace-nowrap shrink-0">
                 <span>地図を開く</span>
                 <ChevronRight className="w-3.5 h-3.5 text-teal-400 group-hover:translate-x-1 transition-transform" />
               </div>
             </div>
           </div>
 
-          {/* 右バナー：おすすめ商品専用カタログ（楽天ポイント高還元デー・特定日は特別演出） */}
+          {/* 2. 中央バナー：おすすめ商品専用カタログ（楽天ポイント高還元デー・特定日は特別演出） */}
           <div
             onClick={() => navigateTo('gears')}
-            className={`group relative overflow-hidden rounded-xl sm:rounded-2xl px-3 py-2.5 sm:p-4 text-slate-950 transition-all cursor-pointer select-none ${
+            className={`group relative overflow-hidden rounded-xl sm:rounded-2xl px-3 py-2.5 sm:p-3.5 text-slate-950 transition-all cursor-pointer select-none ${
               rakutenPointEvent.isSpecialDay
                 ? 'bg-gradient-to-r from-amber-400 via-orange-500 to-rose-500 dark:from-amber-500 dark:via-orange-600 dark:to-rose-600 border-2 border-yellow-200 ring-2 ring-amber-300/80 shadow-[0_0_24px_rgba(251,191,36,0.55)] hover:shadow-[0_0_32px_rgba(251,191,36,0.75)] hover:scale-[1.01]'
                 : 'bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 dark:from-amber-600 dark:via-orange-600 dark:to-amber-700 border border-amber-300 dark:border-amber-500 shadow-md hover:shadow-xl hover:scale-[1.008]'
@@ -1211,68 +1234,68 @@ export const App: React.FC = () => {
               />
             )}
 
-            <div className="relative z-10 flex flex-row items-center justify-between gap-2 sm:gap-3">
-              <div className="flex items-center gap-2 sm:gap-3 min-w-0 flex-1">
+            <div className="relative z-10 flex flex-row items-center justify-between gap-2 min-w-0">
+              <div className="flex items-center gap-2 sm:gap-2.5 min-w-0 flex-1">
                 <div
-                  className={`w-8 h-8 sm:w-11 sm:h-11 rounded-lg sm:rounded-xl bg-slate-950 text-amber-400 flex items-center justify-center shadow-md shrink-0 group-hover:scale-110 transition-transform ${
+                  className={`w-8 h-8 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-slate-950 text-amber-400 flex items-center justify-center shadow-md shrink-0 group-hover:scale-110 transition-transform ${
                     rakutenPointEvent.isSpecialDay ? 'ring-2 ring-yellow-200' : ''
                   }`}
                 >
-                  <ShoppingBag className="w-4 h-4 sm:w-6 sm:h-6" />
+                  <ShoppingBag className="w-4 h-4 sm:w-5 sm:h-5" />
                 </div>
                 <div className="min-w-0">
-                  <div className="hidden sm:flex items-center gap-1.5 flex-wrap">
+                  <div className="hidden sm:flex items-center gap-1 flex-wrap">
                     {rakutenPointEvent.isSpecialDay ? (
                       <>
-                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-slate-950 text-amber-300 text-[10px] font-black tracking-wider border border-amber-300/60 shadow-xs">
-                          <Sparkles className="w-3 h-3 text-yellow-300" />
-                          <span>{rakutenPointEvent.badgeLabel}</span>
+                        <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-slate-950 text-amber-300 text-[10px] font-black tracking-wider border border-amber-300/60 shadow-xs whitespace-nowrap">
+                          <Sparkles className="w-2.5 h-2.5 text-yellow-300" />
+                          <span>{rakutenPointEvent.stampText}</span>
                         </span>
-                        <span className="text-[11px] font-black text-slate-950 bg-yellow-200/95 px-2 py-0.5 rounded shadow-xs">
-                          最大{maxDiscountRate}%OFF（{gearDealsCount}品特価）
+                        <span className="text-[10px] font-black text-slate-950 bg-yellow-200/95 px-1.5 py-0.5 rounded shadow-xs whitespace-nowrap">
+                          最大{maxDiscountRate}%OFF
                         </span>
                       </>
                     ) : (
                       <>
-                        <span className="px-2 py-0.5 rounded bg-slate-950 text-white text-[10px] font-black tracking-wider uppercase">
-                          専用ページOPEN
+                        <span className="px-1.5 py-0.5 rounded bg-slate-950 text-white text-[10px] font-black tracking-wider uppercase whitespace-nowrap">
+                          ギア特集
                         </span>
-                        <span className="text-[11px] font-black text-slate-900 bg-white/80 px-2 py-0.5 rounded shadow-2xs">
-                          最大{maxDiscountRate}%OFF セール連動
+                        <span className="text-[10px] font-black text-slate-900 bg-white/80 px-1.5 py-0.5 rounded shadow-2xs whitespace-nowrap">
+                          最大{maxDiscountRate}%OFF
                         </span>
                       </>
                     )}
                   </div>
-                  <h2 className="text-xs sm:text-base font-black tracking-tight text-slate-950 sm:mt-0.5 truncate sm:whitespace-normal flex items-center gap-1.5">
-                    <span className="sm:hidden truncate">
+                  <h2 className="text-xs sm:text-[15px] font-black tracking-tight text-slate-950 sm:mt-0.5 truncate">
+                    <span className="sm:hidden">
                       {rakutenPointEvent.isSpecialDay
                         ? `🔥${rakutenPointEvent.stampText} ギア特集(最大${maxDiscountRate}%OFF)`
                         : `必携品・おすすめギア特集（最大${maxDiscountRate}%OFF）`}
                     </span>
-                    <span className="hidden sm:inline">大会必携品・おすすめギア攻略カタログ</span>
+                    <span className="hidden sm:inline">必携品・おすすめギアカタログ</span>
                   </h2>
                   <p
-                    className={`text-[11px] font-bold hidden sm:block ${
+                    className={`text-[11px] font-bold hidden sm:block truncate ${
                       rakutenPointEvent.isSpecialDay ? 'text-slate-950' : 'text-slate-900'
                     }`}
                   >
                     {rakutenPointEvent.isSpecialDay
-                      ? rakutenPointEvent.subMessage
-                      : 'トレイル・サイクル・AR・ウルトラ必須装備を競技区分・種別ごとに徹底比較！'}
+                      ? `${rakutenPointEvent.badgeLabel}・${gearDealsCount}品特価`
+                      : '競技・距離別TOP3＆毎日実測特価を比較！'}
                   </p>
                 </div>
               </div>
 
-              {/* 特定日限定：ボタン左側の余白に配置する二重枠ハンコ風スタンプ */}
+              {/* 特定日限定：目立つ二重枠スタンプ */}
               {rakutenPointEvent.isSpecialDay && (
-                <div className="hidden sm:flex items-center justify-center shrink-0 mr-1">
-                  <div className="relative px-3 py-1 rounded-lg bg-red-600/95 text-white border-2 border-yellow-200 shadow-lg animate-stamp-pulse">
-                    <div className="border border-dashed border-yellow-200/80 rounded px-2 py-0.5 flex flex-col items-center leading-tight">
-                      <span className="text-[9px] font-black tracking-widest text-yellow-200 uppercase flex items-center gap-0.5">
-                        <Flame className="w-2.5 h-2.5 fill-yellow-200 text-yellow-200" />
-                        RAKUTEN SPECIAL
+                <div className="hidden xl:flex items-center justify-center shrink-0">
+                  <div className="px-2 py-0.5 rounded-lg bg-red-600/95 text-white border-2 border-yellow-200 shadow-lg animate-stamp-pulse">
+                    <div className="border border-dashed border-yellow-200/80 rounded px-1.5 py-0.5 flex flex-col items-center leading-none">
+                      <span className="text-[8px] font-black tracking-widest text-yellow-200 uppercase flex items-center gap-0.5">
+                        <Flame className="w-2 h-2 fill-yellow-200 text-yellow-200" />
+                        SPECIAL
                       </span>
-                      <span className="text-xs font-black tracking-tight text-white whitespace-nowrap">
+                      <span className="text-[10px] font-black text-white whitespace-nowrap mt-0.5">
                         {rakutenPointEvent.stampText}
                       </span>
                     </div>
@@ -1281,18 +1304,73 @@ export const App: React.FC = () => {
               )}
 
               <div
-                className={`flex items-center gap-1 px-2.5 py-1 sm:px-3.5 sm:py-2 rounded-lg sm:rounded-xl bg-slate-950 font-black text-[11px] sm:text-xs shadow-md group-hover:bg-slate-900 transition-colors whitespace-nowrap shrink-0 ${
+                className={`flex items-center gap-1 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-lg sm:rounded-xl bg-slate-950 font-black text-[11px] sm:text-xs shadow-md group-hover:bg-slate-900 transition-colors whitespace-nowrap shrink-0 ${
                   rakutenPointEvent.isSpecialDay
                     ? 'text-amber-300 ring-1 ring-yellow-300/70'
                     : 'text-white'
                 }`}
               >
                 <span className="sm:hidden">開く</span>
-                <span className="hidden sm:inline">カタログを開く</span>
+                <span className="hidden sm:inline">商品を見る</span>
                 <ChevronRight className="w-3.5 h-3.5 text-amber-400 group-hover:translate-x-1 transition-transform" />
               </div>
             </div>
           </div>
+
+          {/* 3. 右バナー：交通情報・遠征アクセスルート比較（TRAVEL ROUTE HUB） */}
+          <a
+            href="https://yachimaru-sports.github.io/travel-route-hub/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group relative overflow-hidden rounded-xl sm:rounded-2xl bg-gradient-to-r from-sky-600 via-blue-600 to-indigo-700 dark:from-sky-700 dark:via-blue-700 dark:to-indigo-800 px-3 py-2.5 sm:p-3.5 text-white shadow-md hover:shadow-xl hover:scale-[1.008] transition-all cursor-pointer border border-sky-300/70 dark:border-sky-500/60 select-none block"
+          >
+            {/* 背景装飾：遠征ルート線シルエット */}
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 240 120"
+              className="pointer-events-none absolute -right-2 -bottom-2 w-40 h-24 opacity-20 group-hover:opacity-30 transition-opacity"
+            >
+              <path
+                d="M 20 95 Q 95 20 195 35"
+                fill="none"
+                stroke="#ffffff"
+                strokeWidth="3"
+                strokeDasharray="6 6"
+              />
+              <circle cx="20" cy="95" r="6" fill="#fde047" />
+              <circle cx="195" cy="35" r="7" fill="#fde047" />
+            </svg>
+
+            <div className="relative z-10 flex flex-row items-center justify-between gap-2 min-w-0">
+              <div className="flex items-center gap-2 sm:gap-2.5 min-w-0 flex-1">
+                <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-slate-950/90 text-sky-300 flex items-center justify-center shadow-md shrink-0 group-hover:scale-110 transition-transform">
+                  <TrainFront className="w-4 h-4 sm:w-5 sm:h-5" />
+                </div>
+                <div className="min-w-0">
+                  <div className="hidden sm:flex items-center gap-1 flex-wrap">
+                    <span className="px-1.5 py-0.5 rounded bg-slate-950 text-sky-300 text-[10px] font-black tracking-wider uppercase whitespace-nowrap">
+                      遠征アクセス
+                    </span>
+                    <span className="text-[10px] font-black text-slate-950 bg-white/90 px-1.5 py-0.5 rounded shadow-2xs whitespace-nowrap">
+                      交通・宿を比較
+                    </span>
+                  </div>
+                  <h2 className="text-xs sm:text-[15px] font-black tracking-tight text-white sm:mt-0.5 truncate">
+                    <span className="sm:hidden">🚆 大会会場への交通情報・ルート比較</span>
+                    <span className="hidden sm:inline">大会会場への交通情報・アクセス</span>
+                  </h2>
+                  <p className="text-[11px] text-sky-50/95 font-bold hidden sm:block truncate">
+                    新幹線・飛行機・車・高速バスの最安ルートを比較！
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-1 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-lg sm:rounded-xl bg-slate-950 text-white font-black text-[11px] sm:text-xs shadow-md group-hover:bg-slate-900 transition-colors whitespace-nowrap shrink-0">
+                <span>交通を調べる</span>
+                <ExternalLink className="w-3 h-3 text-sky-400 shrink-0" />
+              </div>
+            </div>
+          </a>
         </div>
 
         {/* 2. 注目の競技カテゴリー・主要大会クイック抽出 */}
