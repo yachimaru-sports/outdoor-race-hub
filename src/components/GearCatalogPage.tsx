@@ -458,10 +458,33 @@ export const GearCatalogPage: React.FC<GearCatalogPageProps> = ({
               : [selectedDistanceTier]
             : ['all'];
 
+          // 全距離表示で短中/長距離の2区分に分ける場合、汎用('all')商品が両方に重複表示されないよう
+          // アイテム数が少ない方の区分へ1回だけ振り分ける
+          const allocatedByTier = new Map<GearDistanceTier, typeof gtItems>();
+          if (isDistSplit && selectedDistanceTier === 'all') {
+            const shortList = gtItems.filter((g) => g.resolvedDistanceTier === 'short_mid');
+            const longList = gtItems.filter((g) => g.resolvedDistanceTier === 'long_ultra');
+            const flexibleList = gtItems.filter((g) => g.resolvedDistanceTier === 'all');
+            for (const item of flexibleList) {
+              if (shortList.length <= longList.length) {
+                shortList.push(item);
+              } else {
+                longList.push(item);
+              }
+            }
+            allocatedByTier.set('short_mid', shortList);
+            allocatedByTier.set('long_ultra', longList);
+          }
+
           for (const tier of tiersToBuild) {
-            const tierItems = gtItems
-              .filter((g) => (tier === 'all' ? true : matchesDistanceFilter(g.resolvedDistanceTier, tier)))
-              .sort((a, b) => (a.rank ?? 999) - (b.rank ?? 999) || a.title.localeCompare(b.title, 'ja'));
+            const rawTierItems = allocatedByTier.has(tier)
+              ? allocatedByTier.get(tier)!
+              : gtItems.filter((g) =>
+                  tier === 'all' ? true : matchesDistanceFilter(g.resolvedDistanceTier, tier)
+                );
+            const tierItems = [...rawTierItems].sort(
+              (a, b) => (a.rank ?? 999) - (b.rank ?? 999) || a.title.localeCompare(b.title, 'ja')
+            );
 
             if (tierItems.length === 0) continue;
 
