@@ -182,7 +182,7 @@ export function getRankMeta(rank: number, explicitRole?: string): {
   };
 }
 
-export const SPORT_DISPLAY_ORDER = ['marathon', 'trail', 'cycling', 'adventure'] as const;
+export const SPORT_DISPLAY_ORDER = ['trail', 'marathon', 'cycling', 'adventure'] as const;
 export type SportKey = (typeof SPORT_DISPLAY_ORDER)[number];
 
 export const SPORT_LABELS: Record<SportKey, string> = {

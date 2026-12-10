@@ -39,6 +39,9 @@ import {
   ChevronUp,
   ChevronLeft,
   ChevronRight,
+  ArrowUp,
+  ArrowDown,
+  SlidersHorizontal,
   Layers,
   ShieldCheck,
   Backpack,
@@ -74,17 +77,38 @@ const POPULAR_SEARCH_TAGS = [
   'トレランシューズ',
 ];
 
+const SPORT_ORDER_STORAGE_KEY = 'outdoor_race_hub_sport_order_v1';
+
 const SPORT_TABS: Array<{
   id: 'all' | SportKey;
   label: string;
   icon: React.ComponentType<{ className?: string }>;
 }> = [
   { id: 'all', label: '全スポーツ', icon: Sparkles },
-  { id: 'marathon', label: 'マラソン', icon: Footprints },
   { id: 'trail', label: 'トレラン', icon: Mountain },
+  { id: 'marathon', label: 'マラソン', icon: Footprints },
   { id: 'cycling', label: 'サイクル', icon: Bike },
   { id: 'adventure', label: 'アドベンチャー', icon: Compass },
 ];
+
+function loadSavedSportOrder(): SportKey[] {
+  const fallback = [...SPORT_DISPLAY_ORDER];
+  if (typeof window === 'undefined') return fallback;
+  try {
+    const raw = window.localStorage.getItem(SPORT_ORDER_STORAGE_KEY);
+    if (!raw) return fallback;
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return fallback;
+    const valid = parsed.filter((x): x is SportKey =>
+      (SPORT_DISPLAY_ORDER as readonly string[]).includes(x)
+    );
+    const unique = Array.from(new Set(valid));
+    const missing = SPORT_DISPLAY_ORDER.filter((s) => !unique.includes(s));
+    return [...unique, ...missing];
+  } catch {
+    return fallback;
+  }
+}
 
 const GROUP_ICONS: Record<GearCategoryGroupId, React.ComponentType<{ className?: string }>> = {
   footwear: Footprints,
@@ -140,6 +164,39 @@ export const GearCatalogPage: React.FC<GearCatalogPageProps> = ({
 
   // 左サイドバーのアコーディオン展開中の大分類（初期状態はすべて閉じてコンパクト）
   const [expandedSidebarGroup, setExpandedSidebarGroup] = useState<GearCategoryGroupId | null>(null);
+
+  // 個人別スポーツ表示順（localStorageに保存）
+  const [sportOrder, setSportOrder] = useState<SportKey[]>(() => loadSavedSportOrder());
+  const [isEditingSportOrder, setIsEditingSportOrder] = useState<boolean>(false);
+
+  const orderedSportTabs = useMemo(() => {
+    const allTab = SPORT_TABS.find((t) => t.id === 'all')!;
+    const byId = new Map(SPORT_TABS.map((t) => [t.id, t]));
+    const sportItems = sportOrder.map((id) => byId.get(id)).filter((t): t is (typeof SPORT_TABS)[number] => Boolean(t));
+    return [allTab, ...sportItems];
+  }, [sportOrder]);
+
+  const updateSportOrder = (next: SportKey[]) => {
+    setSportOrder(next);
+    try {
+      window.localStorage.setItem(SPORT_ORDER_STORAGE_KEY, JSON.stringify(next));
+    } catch {
+      // ignore storage errors
+    }
+  };
+
+  const moveSportOrder = (sportId: SportKey, direction: -1 | 1) => {
+    const idx = sportOrder.indexOf(sportId);
+    const targetIdx = idx + direction;
+    if (idx < 0 || targetIdx < 0 || targetIdx >= sportOrder.length) return;
+    const next = [...sportOrder];
+    [next[idx], next[targetIdx]] = [next[targetIdx], next[idx]];
+    updateSportOrder(next);
+  };
+
+  const resetSportOrder = () => {
+    updateSportOrder([...SPORT_DISPLAY_ORDER]);
+  };
 
   // セクション単位の「その他定番（4位以降定価）」展開状態
   const [expandedRegularSections, setExpandedRegularSections] = useState<Record<string, boolean>>({});
@@ -366,7 +423,7 @@ export const GearCatalogPage: React.FC<GearCatalogPageProps> = ({
   // セクション型表示用：スポーツ → 小分類 → 距離区分 の階層データ構築
   const sportRankingBlocks = useMemo(() => {
     const sportsToRender: SportKey[] =
-      selectedSport === 'all' ? [...SPORT_DISPLAY_ORDER] : [selectedSport];
+      selectedSport === 'all' ? [...sportOrder] : [selectedSport];
 
     return sportsToRender
       .map((sp) => {
@@ -724,7 +781,7 @@ export const GearCatalogPage: React.FC<GearCatalogPageProps> = ({
         <div className="lg:hidden bg-slate-900/95 backdrop-blur-md border-b border-slate-700/80 px-2 py-1.5 space-y-1.5 text-white">
           {/* 1行目：スポーツ5種を1行均等に表示 */}
           <div className="grid grid-cols-5 gap-1">
-            {SPORT_TABS.map((tab) => {
+            {orderedSportTabs.map((tab) => {
               const Icon = tab.icon;
               const active = selectedSport === tab.id;
               const shortText =
@@ -989,32 +1046,96 @@ export const GearCatalogPage: React.FC<GearCatalogPageProps> = ({
           <aside className="hidden lg:block w-72 shrink-0 sticky top-[76px] max-h-[calc(100vh-92px)] overflow-y-auto no-scrollbar space-y-3.5">
             {/* 1. スポーツ切替パネル */}
             <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-300/90 dark:border-slate-800 overflow-hidden shadow-sm">
-              <div className="bg-slate-900 dark:bg-slate-950 text-white px-3.5 py-2.5 text-[13px] font-black tracking-wide flex items-center justify-between">
-                <span>1. スポーツで切り替え</span>
+              <div className="bg-slate-900 dark:bg-slate-950 text-white px-3.5 py-2.5 text-[13px] font-black tracking-wide flex items-center justify-between gap-2">
+                <span className="whitespace-nowrap">1. スポーツで切り替え</span>
+                <button
+                  type="button"
+                  onClick={() => setIsEditingSportOrder((prev) => !prev)}
+                  title="スポーツの表示順を個人用にカスタマイズ"
+                  className={`flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-bold transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+                    isEditingSportOrder
+                      ? 'bg-amber-400 text-slate-950'
+                      : 'bg-slate-800 text-slate-200 hover:bg-slate-700'
+                  }`}
+                >
+                  <SlidersHorizontal className="w-3 h-3" />
+                  <span>{isEditingSportOrder ? '完了' : '並び替え'}</span>
+                </button>
               </div>
               <div className="p-2.5 space-y-1">
-                {SPORT_TABS.map((tab) => {
-                  const Icon = tab.icon;
-                  const active = selectedSport === tab.id;
-                  return (
+                {isEditingSportOrder ? (
+                  <div className="space-y-1.5">
+                    <p className="text-xs font-bold text-slate-500 dark:text-slate-400 px-1">
+                      よく見る競技を上に移動（自動保存）
+                    </p>
+                    {sportOrder.map((spId, idx) => {
+                      const tab = orderedSportTabs.find((t) => t.id === spId);
+                      if (!tab) return null;
+                      const Icon = tab.icon;
+                      return (
+                        <div
+                          key={spId}
+                          className="flex items-center justify-between px-2.5 py-1.5 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700"
+                        >
+                          <span className="flex items-center gap-2 text-sm font-black text-slate-800 dark:text-slate-100 whitespace-nowrap">
+                            <Icon className="w-4 h-4 text-teal-600 dark:text-teal-400 shrink-0" />
+                            <span>{tab.label}</span>
+                          </span>
+                          <span className="flex items-center gap-1 shrink-0">
+                            <button
+                              type="button"
+                              onClick={() => moveSportOrder(spId, -1)}
+                              disabled={idx === 0}
+                              aria-label={`${tab.label}を上に移動`}
+                              className="p-1 rounded-lg bg-white dark:bg-slate-700 border border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-200 hover:bg-teal-50 disabled:opacity-30 cursor-pointer disabled:cursor-not-allowed"
+                            >
+                              <ArrowUp className="w-3.5 h-3.5" />
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => moveSportOrder(spId, 1)}
+                              disabled={idx === sportOrder.length - 1}
+                              aria-label={`${tab.label}を下に移動`}
+                              className="p-1 rounded-lg bg-white dark:bg-slate-700 border border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-200 hover:bg-teal-50 disabled:opacity-30 cursor-pointer disabled:cursor-not-allowed"
+                            >
+                              <ArrowDown className="w-3.5 h-3.5" />
+                            </button>
+                          </span>
+                        </div>
+                      );
+                    })}
                     <button
-                      key={tab.id}
                       type="button"
-                      onClick={() => handleJumpToSport(tab.id)}
-                      className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-sm font-black transition-all cursor-pointer whitespace-nowrap ${
-                        active
-                          ? 'bg-teal-700 text-white shadow-xs'
-                          : 'text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800'
-                      }`}
+                      onClick={resetSportOrder}
+                      className="w-full py-1.5 text-xs font-bold text-slate-600 dark:text-slate-300 hover:text-teal-700 dark:hover:text-teal-300 hover:underline cursor-pointer"
                     >
-                      <span className="flex items-center gap-2.5">
-                        <Icon className={`w-4 h-4 shrink-0 ${active ? 'text-white' : 'text-teal-600 dark:text-teal-400'}`} />
-                        <span>{tab.label}</span>
-                      </span>
-                      {active && <ChevronRight className="w-4 h-4 shrink-0 opacity-85" />}
+                      初期順（トレラン先頭）に戻す
                     </button>
-                  );
-                })}
+                  </div>
+                ) : (
+                  orderedSportTabs.map((tab) => {
+                    const Icon = tab.icon;
+                    const active = selectedSport === tab.id;
+                    return (
+                      <button
+                        key={tab.id}
+                        type="button"
+                        onClick={() => handleJumpToSport(tab.id)}
+                        className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-sm font-black transition-all cursor-pointer whitespace-nowrap ${
+                          active
+                            ? 'bg-teal-700 text-white shadow-xs'
+                            : 'text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800'
+                        }`}
+                      >
+                        <span className="flex items-center gap-2.5">
+                          <Icon className={`w-4 h-4 shrink-0 ${active ? 'text-white' : 'text-teal-600 dark:text-teal-400'}`} />
+                          <span>{tab.label}</span>
+                        </span>
+                        {active && <ChevronRight className="w-4 h-4 shrink-0 opacity-85" />}
+                      </button>
+                    );
+                  })
+                )}
               </div>
             </div>
 
