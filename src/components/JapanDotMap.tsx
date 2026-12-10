@@ -163,8 +163,12 @@ type ZoomingTarget =
   | { kind: 'region-direct'; regionId: 'hokkaido' | 'okinawa'; box: RegionViewBox }
   | null;
 
-function easeInOutCubic(t: number): number {
-  return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+function easeInOutQuart(t: number): number {
+  return t < 0.5 ? 8 * t * t * t * t : 1 - Math.pow(-2 * t + 2, 4) / 2;
+}
+
+function formatViewBox(box: RegionViewBox): string {
+  return `${box.x.toFixed(2)} ${box.y.toFixed(2)} ${Math.max(10, box.w).toFixed(2)} ${Math.max(10, box.h).toFixed(2)}`;
 }
 
 function resolveStartBoxFromPref(prefName?: string | null): RegionViewBox | null {
@@ -204,6 +208,7 @@ export const JapanDotMap: React.FC<JapanDotMapProps> = ({
 
   // SVGコンテナの実測サイズ（ResizeObserverでスマホ・PC双方の物理px基準スケーリングを実現）
   const svgWrapRef = useRef<HTMLDivElement>(null);
+  const svgRef = useRef<SVGSVGElement>(null);
   const [svgSize, setSvgSize] = useState<{ width: number; height: number }>(() => {
     if (typeof window !== 'undefined' && window.innerWidth < 640) {
       return { width: Math.max(300, window.innerWidth - 24), height: 420 };
@@ -284,13 +289,14 @@ export const JapanDotMap: React.FC<JapanDotMapProps> = ({
     return selectedRegionId ? REGION_VIEWBOXES[selectedRegionId] : baseNationalBox;
   }, [zoomingTarget, selectedRegionId, baseNationalBox]);
 
-  // 目標 viewBox が変わるたびに requestAnimationFrame で滑らかにカメラズーム補間
+  // 目標 viewBox が変わるたびに requestAnimationFrame で直接DOMを更新し、60fpsの滑らかなカメラズームを実現
   useEffect(() => {
     const from = currentBoxRef.current;
     const to = targetBox;
 
     if (boxesNearlyEqual(from, to)) {
       currentBoxRef.current = to;
+      if (svgRef.current) svgRef.current.setAttribute('viewBox', formatViewBox(to));
       setAnimatedBox(to);
       if (zoomingTarget) {
         if (zoomingTarget.kind === 'pref') {
@@ -309,6 +315,7 @@ export const JapanDotMap: React.FC<JapanDotMapProps> = ({
 
     if (prefersReduced) {
       currentBoxRef.current = to;
+      if (svgRef.current) svgRef.current.setAttribute('viewBox', formatViewBox(to));
       setAnimatedBox(to);
       if (zoomingTarget) {
         if (zoomingTarget.kind === 'pref') {
@@ -326,14 +333,14 @@ export const JapanDotMap: React.FC<JapanDotMapProps> = ({
     }
 
     const token = ++animTokenRef.current;
-    const duration = zoomingTarget ? 380 : 500;
+    const duration = zoomingTarget ? 420 : 640;
     const startTime = performance.now();
 
     const step = (now: number) => {
       if (animTokenRef.current !== token) return;
       const elapsed = now - startTime;
       const rawT = Math.min(1, elapsed / duration);
-      const t = easeInOutCubic(rawT);
+      const t = easeInOutQuart(rawT);
 
       const next: RegionViewBox = {
         x: from.x + (to.x - from.x) * t,
@@ -342,13 +349,19 @@ export const JapanDotMap: React.FC<JapanDotMapProps> = ({
         h: from.h + (to.h - from.h) * t,
       };
       currentBoxRef.current = next;
-      setAnimatedBox(next);
+      // アニメーション中はReactの再レンダリングを発生させず、SVG属性を直接書き換えて60fpsを維持
+      if (svgRef.current) {
+        svgRef.current.setAttribute('viewBox', formatViewBox(next));
+      }
 
       if (rawT < 1) {
         rafIdRef.current = requestAnimationFrame(step);
       } else {
         rafIdRef.current = null;
         currentBoxRef.current = to;
+        if (svgRef.current) {
+          svgRef.current.setAttribute('viewBox', formatViewBox(to));
+        }
         setAnimatedBox(to);
         if (zoomingTarget) {
           if (zoomingTarget.kind === 'pref') {
@@ -709,7 +722,8 @@ export const JapanDotMap: React.FC<JapanDotMapProps> = ({
 
         {/* 単一統合SVGキャンバス（県ズーム時はふわっとクロスフェードしつつ拡大） */}
         <svg
-          viewBox={`${animatedBox.x.toFixed(2)} ${animatedBox.y.toFixed(2)} ${Math.max(10, animatedBox.w).toFixed(2)} ${Math.max(10, animatedBox.h).toFixed(2)}`}
+          ref={svgRef}
+          viewBox={formatViewBox(animatedBox)}
           preserveAspectRatio="xMidYMid meet"
           className={`w-full h-[390px] xs:h-[430px] sm:h-[600px] lg:h-[680px] select-none block touch-manipulation transition-opacity duration-300 ${
             zoomingTarget ? 'opacity-25' : 'opacity-100'
