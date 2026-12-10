@@ -22,13 +22,16 @@ import { ScrollToTopButton } from './components/ScrollToTopButton';
 import { MyRaceCountdownBanner } from './components/MyRaceCountdownBanner';
 import { DailyIntroSplash } from './components/DailyIntroSplash';
 import { trackEvent, trackPageView } from './utils/analytics';
-import { ShoppingBag, ChevronRight, HelpCircle, X, Map as MapIcon, Play, Sparkles, Flame, TrainFront, ExternalLink } from 'lucide-react';
+import { ShoppingBag, ChevronRight, HelpCircle, X, Map as MapIcon, Play, Sparkles, Flame, TrainFront } from 'lucide-react';
 
 const GearCatalogPage = React.lazy(() =>
   import('./components/GearCatalogPage').then((m) => ({ default: m.GearCatalogPage }))
 );
 const RaceMapPage = React.lazy(() =>
   import('./components/RaceMapPage').then((m) => ({ default: m.RaceMapPage }))
+);
+const TravelRoutePage = React.lazy(() =>
+  import('./components/TravelRoutePage').then((m) => ({ default: m.TravelRoutePage }))
 );
 const HowToUseModal = React.lazy(() =>
   import('./components/HowToUseModal').then((m) => ({ default: m.HowToUseModal }))
@@ -110,12 +113,13 @@ export const App: React.FC = () => {
     return { maxDiscountRate: maxD, gearDealsCount: list.length };
   }, []);
 
-  // 画面ルーティング管理 ('events': 大会一覧, 'gears': おすすめ商品専用ページ, 'map': 全国レースマップ)
-  const [currentRoute, setCurrentRoute] = useState<'events' | 'gears' | 'map'>(() => {
+  // 画面ルーティング管理 ('events': 大会一覧, 'gears': おすすめ商品専用ページ, 'map': 全国レースマップ, 'travel': 交通情報)
+  const [currentRoute, setCurrentRoute] = useState<'events' | 'gears' | 'map' | 'travel'>(() => {
     if (typeof window !== 'undefined') {
       const hash = window.location.hash.toLowerCase();
       if (hash.includes('gear')) return 'gears';
       if (hash.includes('map')) return 'map';
+      if (hash.includes('travel')) return 'travel';
     }
     return 'events';
   });
@@ -127,6 +131,8 @@ export const App: React.FC = () => {
         setCurrentRoute('gears');
       } else if (hash.includes('map')) {
         setCurrentRoute('map');
+      } else if (hash.includes('travel')) {
+        setCurrentRoute('travel');
       } else {
         setCurrentRoute('events');
       }
@@ -135,18 +141,20 @@ export const App: React.FC = () => {
     return () => window.removeEventListener('hashchange', handleHashChange);
   }, []);
 
-  // ページ切り替え（大会一覧 / 商品一覧 / 全国マップ）をGA4で計測
+  // ページ切り替え（大会一覧 / 商品一覧 / 全国マップ / 交通情報）をGA4で計測
   useEffect(() => {
     trackPageView(currentRoute);
   }, [currentRoute]);
 
-  const navigateTo = (route: 'events' | 'gears' | 'map') => {
+  const navigateTo = (route: 'events' | 'gears' | 'map' | 'travel') => {
     setCurrentRoute(route);
     if (route === 'gears') {
       window.location.hash = '#/gears';
     } else if (route === 'map') {
       window.location.hash = '#/map';
       trackEvent('map_open', { source: 'navigation' });
+    } else if (route === 'travel') {
+      window.location.hash = '#/travel';
     } else {
       window.location.hash = '#/';
     }
@@ -996,6 +1004,23 @@ export const App: React.FC = () => {
     );
   }
 
+  if (currentRoute === 'travel') {
+    return (
+      <>
+        <Suspense fallback={<RouteLoadingFallback />}>
+          <TravelRoutePage
+            events={events}
+            theme={theme}
+            onToggleTheme={toggleTheme}
+            onBackToEvents={() => navigateTo('events')}
+            dailyBgUrl={dailyBg.url}
+          />
+        </Suspense>
+        <ScrollToTopButton />
+      </>
+    );
+  }
+
   return (
     <div className="relative min-h-screen flex flex-col bg-slate-100 dark:bg-[#0b0f19] text-slate-900 dark:text-slate-100 transition-colors duration-150 w-full overflow-x-clip">
       {/* 季節感・開催地の自然を感じる日替わり背景（視認性を損なわない範囲ではっきりと美しく表示） */}
@@ -1317,12 +1342,10 @@ export const App: React.FC = () => {
             </div>
           </div>
 
-          {/* 3. 右バナー：交通情報・遠征アクセスルート比較（TRAVEL ROUTE HUB） */}
-          <a
-            href="https://yachimaru-sports.github.io/travel-route-hub/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group relative overflow-hidden rounded-xl sm:rounded-2xl bg-gradient-to-r from-sky-600 via-blue-600 to-indigo-700 dark:from-sky-700 dark:via-blue-700 dark:to-indigo-800 px-3 py-2.5 sm:p-3.5 text-white shadow-md hover:shadow-xl hover:scale-[1.008] transition-all cursor-pointer border border-sky-300/70 dark:border-sky-500/60 select-none block"
+          {/* 3. 右バナー：交通情報・遠征アクセスルート比較（同一ウィンドウ専用ページへ遷移） */}
+          <div
+            onClick={() => navigateTo('travel')}
+            className="group relative overflow-hidden rounded-xl sm:rounded-2xl bg-gradient-to-r from-sky-600 via-blue-600 to-indigo-700 dark:from-sky-700 dark:via-blue-700 dark:to-indigo-800 px-3 py-2.5 sm:p-3.5 text-white shadow-md hover:shadow-xl hover:scale-[1.008] transition-all cursor-pointer border border-sky-300/70 dark:border-sky-500/60 select-none"
           >
             {/* 背景装飾：遠征ルート線シルエット */}
             <svg
@@ -1367,10 +1390,10 @@ export const App: React.FC = () => {
 
               <div className="flex items-center gap-1 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-lg sm:rounded-xl bg-slate-950 text-white font-black text-[11px] sm:text-xs shadow-md group-hover:bg-slate-900 transition-colors whitespace-nowrap shrink-0">
                 <span>交通を調べる</span>
-                <ExternalLink className="w-3 h-3 text-sky-400 shrink-0" />
+                <ChevronRight className="w-3.5 h-3.5 text-sky-400 group-hover:translate-x-1 transition-transform" />
               </div>
             </div>
-          </a>
+          </div>
         </div>
 
         {/* 2. 注目の競技カテゴリー・主要大会クイック抽出 */}

@@ -35,8 +35,8 @@ export const trackEvent = (
   }
 };
 
-// SPAのページ切り替え（大会一覧 / 商品一覧 / 全国マップ）をGA4のページビューとして計測
-export const trackPageView = (route: 'events' | 'gears' | 'map') => {
+// SPAのページ切り替え（大会一覧 / 商品一覧 / 全国マップ / 交通情報）をGA4のページビューとして計測
+export const trackPageView = (route: 'events' | 'gears' | 'map' | 'travel') => {
   if (typeof window !== 'undefined' && typeof window.gtag === 'function') {
     try {
       const pagePath =
@@ -44,12 +44,16 @@ export const trackPageView = (route: 'events' | 'gears' | 'map') => {
           ? '/outdoor-race-hub/#/gears'
           : route === 'map'
           ? '/outdoor-race-hub/#/map'
+          : route === 'travel'
+          ? '/outdoor-race-hub/#/travel'
           : '/outdoor-race-hub/';
       const pageTitle =
         route === 'gears'
           ? 'おすすめ商品・特価ギア | アウトドアレースハブ（OUTDOOR RACE HUB）'
           : route === 'map'
           ? '全国レースマップ | アウトドアレースハブ（OUTDOOR RACE HUB）'
+          : route === 'travel'
+          ? '交通情報・遠征ルート | アウトドアレースハブ（OUTDOOR RACE HUB）'
           : '大会一覧 | アウトドアレースハブ（OUTDOOR RACE HUB）';
 
       window.gtag('event', 'page_view', {
