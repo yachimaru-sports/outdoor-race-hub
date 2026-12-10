@@ -985,11 +985,11 @@ export const GearCatalogPage: React.FC<GearCatalogPageProps> = ({
 
         {/* 3. 左サイドバー（sticky）＋ 右メインランキングエリア 2カラム */}
         <div className="flex flex-col lg:flex-row lg:items-start gap-5">
-          {/* 左端ナビゲーション（PC：常時追従 sticky・コンパクト設計） */}
-          <aside className="hidden lg:block w-64 shrink-0 sticky top-[76px] max-h-[calc(100vh-92px)] overflow-y-auto no-scrollbar space-y-3">
+          {/* 左端ナビゲーション（PC：常時追従 sticky・高視認性1行レイアウト） */}
+          <aside className="hidden lg:block w-72 shrink-0 sticky top-[76px] max-h-[calc(100vh-92px)] overflow-y-auto no-scrollbar space-y-3.5">
             {/* 1. スポーツ切替パネル */}
             <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-300/90 dark:border-slate-800 overflow-hidden shadow-sm">
-              <div className="bg-slate-900 dark:bg-slate-950 text-white px-3 py-2 text-[11px] font-black tracking-wide flex items-center justify-between">
+              <div className="bg-slate-900 dark:bg-slate-950 text-white px-3.5 py-2.5 text-[13px] font-black tracking-wide flex items-center justify-between">
                 <span>1. スポーツで切り替え</span>
               </div>
               <div className="p-2.5 space-y-1">
@@ -1001,17 +1001,17 @@ export const GearCatalogPage: React.FC<GearCatalogPageProps> = ({
                       key={tab.id}
                       type="button"
                       onClick={() => handleJumpToSport(tab.id)}
-                      className={`w-full flex items-center justify-between px-2.5 py-1.5 rounded-xl text-xs font-black transition-all cursor-pointer ${
+                      className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-sm font-black transition-all cursor-pointer whitespace-nowrap ${
                         active
                           ? 'bg-teal-700 text-white shadow-xs'
                           : 'text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800'
                       }`}
                     >
-                      <span className="flex items-center gap-2">
-                        <Icon className={`w-4 h-4 ${active ? 'text-white' : 'text-teal-600 dark:text-teal-400'}`} />
+                      <span className="flex items-center gap-2.5">
+                        <Icon className={`w-4 h-4 shrink-0 ${active ? 'text-white' : 'text-teal-600 dark:text-teal-400'}`} />
                         <span>{tab.label}</span>
                       </span>
-                      {active && <ChevronRight className="w-3.5 h-3.5 opacity-80" />}
+                      {active && <ChevronRight className="w-4 h-4 shrink-0 opacity-85" />}
                     </button>
                   );
                 })}
@@ -1020,15 +1020,15 @@ export const GearCatalogPage: React.FC<GearCatalogPageProps> = ({
 
             {/* 2. 距離・特価フィルター（上部に配置） */}
             <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-300/90 dark:border-slate-800 overflow-hidden shadow-sm">
-              <div className="bg-slate-900 dark:bg-slate-950 text-white px-3 py-2 text-[11px] font-black tracking-wide">
+              <div className="bg-slate-900 dark:bg-slate-950 text-white px-3.5 py-2.5 text-[13px] font-black tracking-wide">
                 2. 距離・特価フィルター
               </div>
               <div className="p-2.5 space-y-2">
-                <div className="grid grid-cols-3 gap-1">
+                <div className="grid grid-cols-3 gap-1.5">
                   {(
                     [
                       { id: 'all', label: '全距離' },
-                      { id: 'short_mid', label: '⚡短中' },
+                      { id: 'short_mid', label: '⚡短・中' },
                       { id: 'long_ultra', label: '🏔️長距離' },
                     ] as const
                   ).map((d) => (
@@ -1036,7 +1036,7 @@ export const GearCatalogPage: React.FC<GearCatalogPageProps> = ({
                       key={d.id}
                       type="button"
                       onClick={() => setSelectedDistanceTier(d.id)}
-                      className={`py-1.5 rounded-lg text-[10px] font-black border cursor-pointer transition-colors ${
+                      className={`py-2 px-1 rounded-lg text-xs font-black border cursor-pointer transition-colors whitespace-nowrap ${
                         selectedDistanceTier === d.id
                           ? 'bg-slate-900 text-white border-slate-900 dark:bg-amber-500 dark:text-slate-950 dark:border-amber-500'
                           : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-700 hover:bg-slate-200'
@@ -1048,42 +1048,42 @@ export const GearCatalogPage: React.FC<GearCatalogPageProps> = ({
                 </div>
 
                 <label
-                  className={`flex items-center justify-between px-2.5 py-1.5 rounded-xl border text-[11px] font-black cursor-pointer transition-colors ${
+                  className={`flex items-center justify-between px-3 py-2 rounded-xl border text-[13px] font-black cursor-pointer transition-colors whitespace-nowrap ${
                     onlySuperDeals
                       ? 'bg-red-600 text-white border-red-600'
                       : 'bg-red-50 dark:bg-red-950/40 text-red-900 dark:text-red-200 border-red-300 dark:border-red-900/50 hover:bg-red-100'
                   }`}
                 >
-                  <span className="flex items-center gap-1.5">
+                  <span className="flex items-center gap-2">
                     <input
                       type="checkbox"
                       checked={onlySuperDeals}
                       onChange={(e) => setOnlySuperDeals(e.target.checked)}
-                      className="rounded w-3 h-3"
+                      className="rounded w-4 h-4 shrink-0"
                     />
                     <span>🔥 40%OFF特価</span>
                   </span>
-                  <span>{superDealsCount}</span>
+                  <span className="text-xs font-black tabular-nums">{superDealsCount}</span>
                 </label>
 
                 {freshUpdatesCount > 0 && (
                   <label
-                    className={`flex items-center justify-between px-2.5 py-1.5 rounded-xl border text-[11px] font-black cursor-pointer transition-colors ${
+                    className={`flex items-center justify-between px-3 py-2 rounded-xl border text-[13px] font-black cursor-pointer transition-colors whitespace-nowrap ${
                       onlyFreshUpdates
                         ? 'bg-emerald-600 text-white border-emerald-600'
                         : 'bg-amber-50 dark:bg-amber-950/40 text-amber-900 dark:text-amber-200 border-amber-300 dark:border-amber-800 hover:bg-amber-100'
                     }`}
                   >
-                    <span className="flex items-center gap-1.5">
+                    <span className="flex items-center gap-2">
                       <input
                         type="checkbox"
                         checked={onlyFreshUpdates}
                         onChange={(e) => setOnlyFreshUpdates(e.target.checked)}
-                        className="rounded w-3 h-3"
+                        className="rounded w-4 h-4 shrink-0"
                       />
                       <span>🆕 本日新着・値下げ</span>
                     </span>
-                    <span>{freshUpdatesCount}</span>
+                    <span className="text-xs font-black tabular-nums">{freshUpdatesCount}</span>
                   </label>
                 )}
               </div>
@@ -1091,9 +1091,9 @@ export const GearCatalogPage: React.FC<GearCatalogPageProps> = ({
 
             {/* 3. カテゴリーで絞り込み（アコーディオン式：最初は大分類のみ） */}
             <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-300/90 dark:border-slate-800 overflow-hidden shadow-sm">
-              <div className="bg-slate-900 dark:bg-slate-950 text-white px-3 py-2 flex items-center justify-between">
-                <span className="text-[11px] font-black tracking-wide flex items-center gap-1">
-                  <Layers className="w-3 h-3 text-amber-400" />
+              <div className="bg-slate-900 dark:bg-slate-950 text-white px-3.5 py-2.5 flex items-center justify-between gap-2">
+                <span className="text-[13px] font-black tracking-wide flex items-center gap-1.5 whitespace-nowrap">
+                  <Layers className="w-4 h-4 text-amber-400 shrink-0" />
                   <span>3. カテゴリーで絞り込み</span>
                 </span>
                 {(selectedGroup !== 'all' || selectedGearType !== 'all') && (
@@ -1104,7 +1104,7 @@ export const GearCatalogPage: React.FC<GearCatalogPageProps> = ({
                       setSelectedGearType('all');
                       setExpandedSidebarGroup(null);
                     }}
-                    className="text-[10px] font-bold text-amber-300 hover:underline cursor-pointer"
+                    className="text-xs font-bold text-amber-300 hover:underline cursor-pointer whitespace-nowrap shrink-0"
                   >
                     全表示
                   </button>
@@ -1131,7 +1131,7 @@ export const GearCatalogPage: React.FC<GearCatalogPageProps> = ({
                             window.scrollTo({ top: 0, behavior: 'smooth' });
                           }
                         }}
-                        className={`w-full flex items-center justify-between px-2.5 py-1.5 rounded-xl text-[11px] font-black transition-colors cursor-pointer ${
+                        className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-[13.5px] font-black transition-colors cursor-pointer whitespace-nowrap ${
                           isGrpActive
                             ? 'bg-amber-500 text-slate-950 shadow-2xs'
                             : isExpanded
@@ -1139,18 +1139,18 @@ export const GearCatalogPage: React.FC<GearCatalogPageProps> = ({
                             : 'text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800'
                         }`}
                       >
-                        <span className="flex items-center gap-1.5 min-w-0">
-                          <Icon className={`w-3.5 h-3.5 shrink-0 ${isGrpActive ? 'text-slate-950' : 'text-amber-600 dark:text-amber-400'}`} />
+                        <span className="flex items-center gap-2 min-w-0">
+                          <Icon className={`w-4 h-4 shrink-0 ${isGrpActive ? 'text-slate-950' : 'text-amber-600 dark:text-amber-400'}`} />
                           <span className="truncate">{grp.label}</span>
                         </span>
-                        <span className="flex items-center gap-1 shrink-0 text-[10px] opacity-75">
+                        <span className="flex items-center gap-1.5 shrink-0 text-xs opacity-80 tabular-nums">
                           <span>{grp.count}</span>
-                          {isExpanded ? <ChevronUp className="w-3 h-3" /> : <ChevronDown className="w-3 h-3" />}
+                          {isExpanded ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
                         </span>
                       </button>
 
                       {isExpanded && (
-                        <div className="pl-3 space-y-0.5 border-l-2 border-amber-400/60 ml-2.5 py-0.5">
+                        <div className="pl-3 space-y-0.5 border-l-2 border-amber-400/60 ml-3 py-0.5">
                           {grp.types.map((t) => {
                             const isTypeActive = selectedGearType === t.type;
                             return (
@@ -1158,14 +1158,14 @@ export const GearCatalogPage: React.FC<GearCatalogPageProps> = ({
                                 key={t.type}
                                 type="button"
                                 onClick={() => handleSidebarTypeClick(grp.id, isTypeActive ? 'all' : t.type)}
-                                className={`w-full flex items-center justify-between px-2 py-1 rounded-md text-[11px] font-bold transition-colors cursor-pointer text-left ${
+                                className={`w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg text-[13px] font-bold transition-colors cursor-pointer text-left whitespace-nowrap ${
                                   isTypeActive
                                     ? 'bg-teal-700 text-white font-black'
                                     : 'text-slate-700 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800'
                                 }`}
                               >
                                 <span className="truncate">{t.type}</span>
-                                <span className="text-[10px] opacity-70 shrink-0">{t.count}</span>
+                                <span className="text-xs opacity-75 shrink-0 tabular-nums">{t.count}</span>
                               </button>
                             );
                           })}
@@ -1178,30 +1178,30 @@ export const GearCatalogPage: React.FC<GearCatalogPageProps> = ({
             </div>
 
             {/* 提携ショップリンク */}
-            <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-300/90 dark:border-slate-800 p-2.5 shadow-sm flex flex-col gap-1.5">
+            <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-300/90 dark:border-slate-800 p-2.5 shadow-sm flex flex-col gap-2">
               <a
                 href="https://inner-fact.co.jp/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-amber-50 dark:bg-amber-950/40 border border-amber-300 dark:border-amber-800 text-[11px] font-black text-amber-900 dark:text-amber-200 hover:bg-amber-100"
+                className="flex items-center justify-between px-3 py-2 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-300 dark:border-amber-800 text-sm font-black text-amber-900 dark:text-amber-200 hover:bg-amber-100 whitespace-nowrap"
               >
-                <span className="flex items-center gap-1.5">
-                  <Globe className="w-3.5 h-3.5 text-amber-600" />
+                <span className="flex items-center gap-2">
+                  <Globe className="w-4 h-4 text-amber-600 shrink-0" />
                   <span>INNER FACT 公式</span>
                 </span>
-                <ExternalLink className="w-3 h-3 opacity-60" />
+                <ExternalLink className="w-3.5 h-3.5 opacity-60 shrink-0" />
               </a>
               <a
                 href="https://runplus.shopselect.net/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-teal-50 dark:bg-teal-950/40 border border-teal-300 dark:border-teal-800 text-[11px] font-black text-teal-900 dark:text-teal-200 hover:bg-teal-100"
+                className="flex items-center justify-between px-3 py-2 rounded-xl bg-teal-50 dark:bg-teal-950/40 border border-teal-300 dark:border-teal-800 text-sm font-black text-teal-900 dark:text-teal-200 hover:bg-teal-100 whitespace-nowrap"
               >
-                <span className="flex items-center gap-1.5">
-                  <Store className="w-3.5 h-3.5 text-teal-600" />
+                <span className="flex items-center gap-2">
+                  <Store className="w-4 h-4 text-teal-600 shrink-0" />
                   <span>RUNPLUS 公式通販</span>
                 </span>
-                <ExternalLink className="w-3 h-3 opacity-60" />
+                <ExternalLink className="w-3.5 h-3.5 opacity-60 shrink-0" />
               </a>
             </div>
           </aside>
