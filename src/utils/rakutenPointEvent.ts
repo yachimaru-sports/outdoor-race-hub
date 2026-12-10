@@ -37,8 +37,8 @@ export function getRakutenPointEventToday(now: Date = new Date()): RakutenPointE
       isSpecialDay: true,
       isDoubleEvent: true,
       badgeLabel: `楽天スーパーSALE × ${pointDayLabel}`,
-      stampText: 'ポイント激アツ!',
-      subMessage: 'スーパーSALE＆ポイントUP重複日！装備まとめ買いの大チャンス',
+      stampText: 'スーパーSALE×5と0!',
+      subMessage: '楽天スーパーSALE＆5と0のつく日重複！装備まとめ買いの大チャンス',
     };
   }
 
@@ -47,19 +47,24 @@ export function getRakutenPointEventToday(now: Date = new Date()): RakutenPointE
       isSpecialDay: true,
       isDoubleEvent: true,
       badgeLabel: isSuperSaleLastDay ? '楽天スーパーSALE 最終日' : '楽天スーパーSALE開催中',
-      stampText: isSuperSaleLastDay ? '本日最終日!' : '大型セール中!',
+      stampText: isSuperSaleLastDay ? 'スーパーSALE最終日!' : 'スーパーSALE開催中!',
       subMessage: isSuperSaleLastDay
-        ? 'スーパーSALE最終日！買い回りポイントUP＆特価装備をチェック'
-        : '楽天スーパーSALE連動！買い回りポイントUP＆大幅値引き装備を更新中',
+        ? '楽天スーパーSALE最終日！買い回りポイントUP＆特価装備をチェック'
+        : '楽天スーパーSALE開催中！買い回りポイントUP＆大幅値引き装備を更新中',
     };
   }
 
   if (pointDayLabel) {
+    const shortStamp = isFiveOrZeroDay
+      ? '5と0のつく日!'
+      : isWonderfulDay
+      ? 'ワンダフルデー!'
+      : 'いちばの日!';
     return {
       isSpecialDay: true,
       isDoubleEvent: false,
       badgeLabel: `${pointDayLabel} ポイントUP`,
-      stampText: '本日ポイントUP!',
+      stampText: shortStamp,
       subMessage: `${pointDayLabel}は楽天カード利用＆エントリーでポイント高還元デー！`,
     };
   }
