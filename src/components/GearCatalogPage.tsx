@@ -905,23 +905,18 @@ export const GearCatalogPage: React.FC<GearCatalogPageProps> = ({
             })}
           </div>
 
-          {/* 3行目：詳細種別セレクト ＋ 距離切替 ＋ 40%OFF特価 */}
+          {/* 3行目：並べ替えセレクト ＋ 距離切替 ＋ 40%OFF特価 */}
           <div className="flex items-center gap-1.5">
             <select
-              value={selectedGearType}
-              onChange={(e) => setSelectedGearType(e.target.value)}
-              aria-label="詳細カテゴリーを選択"
+              value={sortBy}
+              onChange={(e) => setSortBy(e.target.value as SortOption)}
+              aria-label="並べ替え"
               className="flex-1 min-w-0 py-1 px-2 rounded-lg bg-slate-800 border border-slate-700 text-[11px] font-bold text-slate-100 cursor-pointer"
             >
-              <option value="all">詳細種別：すべて</option>
-              {(selectedGroup === 'all'
-                ? sidebarTaxonomyTree.flatMap((g) => g.types)
-                : sidebarTaxonomyTree.find((g) => g.id === selectedGroup)?.types || []
-              ).map((t) => (
-                <option key={t.type} value={t.type}>
-                  {t.type} ({t.count})
-                </option>
-              ))}
+              <option value="recommended">👑 競技・区分別TOP3表示</option>
+              <option value="discount_desc">🔥 割引率が高い順（一覧）</option>
+              <option value="price_asc">💴 価格が安い順（一覧）</option>
+              <option value="price_desc">💎 価格が高い順（一覧）</option>
             </select>
 
             <button
@@ -1365,9 +1360,9 @@ export const GearCatalogPage: React.FC<GearCatalogPageProps> = ({
 
           {/* 右メインコンテンツ */}
           <main className="flex-1 min-w-0 space-y-5">
-            {/* 検索・並び替え・パンくずバー（スマホでは検索窓を非表示にし、上部区分ナビを優先） */}
-            <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-300/90 dark:border-slate-800 p-2.5 sm:p-3 shadow-sm flex flex-wrap items-center justify-between lg:justify-start gap-2">
-              <div className="hidden lg:block relative flex-1 min-w-[200px]">
+            {/* 検索・並び替え・パンくずバー（PC専用：スマホでは上部ナビへ統合し商品エリアを最大化） */}
+            <div className="hidden lg:flex bg-white dark:bg-slate-900 rounded-2xl border border-slate-300/90 dark:border-slate-800 p-3 shadow-sm flex-wrap items-center gap-2">
+              <div className="relative flex-1 min-w-[200px]">
                 <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
                 <input
                   type="text"
