@@ -1,5 +1,32 @@
 [
   {
+    "id": "deal-add-gear-deal-mxi4d2kp-apbs-2026-12-11",
+    "date": "2026-12-11",
+    "time": "07:19",
+    "type": "deal_added",
+    "title": "新着特価ギア発掘: ミレー ユニセックス TEMPETE JKT / タンペート ジャケット MIV",
+    "detail": "実測 20%OFF の特価品を追加・入替しました",
+    "gearId": "gear-deal-mxi4d2kp-apbs"
+  },
+  {
+    "id": "deal-add-gear-deal-mxi4d37t-aerz-2026-12-11",
+    "date": "2026-12-11",
+    "time": "07:19",
+    "type": "deal_added",
+    "title": "新着特価ギア発掘: 送料無料 ザ・ノース・フェイス レインジャケット GORE-TEX メンズ TH",
+    "detail": "実測 25%OFF の特価品を追加・入替しました",
+    "gearId": "gear-deal-mxi4d37t-aerz"
+  },
+  {
+    "id": "deal-add-gear-deal-mxi4dga0-bo3a-2026-12-11",
+    "date": "2026-12-11",
+    "time": "07:19",
+    "type": "deal_added",
+    "title": "新着特価ギア発掘: サロモン ソランフィビアン メンズ SALOMON SOLAMPHIBIAN サ",
+    "detail": "実測 30%OFF の特価品を追加・入替しました",
+    "gearId": "gear-deal-mxi4dga0-bo3a"
+  },
+  {
     "id": "price-drop-gear-deal-mxcibwg7-ik27-2026-12-11",
     "date": "2026-12-11",
     "time": "07:01",
@@ -866,32 +893,5 @@
     "title": "新着大会追加: 自転車散歩inいぬやま2027withレレレ",
     "detail": "愛知県 / 2027-03-07（スポエンCYCLE）",
     "eventId": "spoen-cycle-107977"
-  },
-  {
-    "id": "portal-add-spoen-cycle-107952-2026-12-03",
-    "date": "2026-12-03",
-    "time": "01:34",
-    "type": "event_added",
-    "title": "新着大会追加: 2027BRM（AJ静岡）",
-    "detail": "静岡県 / 2027-01-01（スポエンCYCLE）",
-    "eventId": "spoen-cycle-107952"
-  },
-  {
-    "id": "deal-add-gear-deal-mx58qpsj-xgei-2026-12-02",
-    "date": "2026-12-02",
-    "time": "07:00",
-    "type": "deal_added",
-    "title": "新着特価ギア発掘: 25％OFF ワコール レディース CW-X スポーツタイツ 保温タイプ＜GEN",
-    "detail": "実測 25%OFF の特価品を追加・入替しました",
-    "gearId": "gear-deal-mx58qpsj-xgei"
-  },
-  {
-    "id": "deal-add-gear-ledlenser-hf8r-signature-2026-12-02",
-    "date": "2026-12-02",
-    "time": "07:00",
-    "type": "deal_added",
-    "title": "新着特価ギア発掘: LEDLENSER HF8R Signature RGB｜最大2,000lm・ア",
-    "detail": "実測 50%OFF の特価品を追加・入替しました",
-    "gearId": "gear-ledlenser-hf8r-signature"
   }
 ]

@@ -21,7 +21,14 @@ import gc
 import json
 import os
 import re
+import sys
 import urllib.request
+
+# Windowsタスクスケジューラ等（cp932環境）での絵文字・日本語出力エラーを防止
+if hasattr(sys.stdout, 'reconfigure'):
+    sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+if hasattr(sys.stderr, 'reconfigure'):
+    sys.stderr.reconfigure(encoding='utf-8', errors='replace')
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import urljoin, urlparse

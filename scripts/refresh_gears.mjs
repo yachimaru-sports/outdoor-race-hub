@@ -536,9 +536,19 @@ export async function scrapeItem(url) {
 }
 
 /** 1. 楽天モール検索スクレイピング（APIキー完全不要・デフォルトはレビュー件数順 s=4 で人気商品を抽出） */
-export async function searchRakutenDirect(keyword, sortMode = 'popular') {
-  const sortParam = sortMode === 'popular' ? '?s=4' : '';
-  const url = `https://search.rakuten.co.jp/search/mall/${encodeURIComponent(keyword)}/${sortParam}`;
+export async function searchRakutenDirect(keyword, sortMode = 'popular', page = 1) {
+  const sortMap = {
+    popular: '4',
+    review: '5',
+    new: '1',
+    price_asc: '2',
+    price_desc: '3',
+  };
+  const params = new URLSearchParams();
+  if (sortMap[sortMode]) params.set('s', sortMap[sortMode]);
+  if (page > 1) params.set('p', String(page));
+  const qs = params.toString();
+  const url = `https://search.rakuten.co.jp/search/mall/${encodeURIComponent(keyword)}/${qs ? `?${qs}` : ''}`;
   try {
     const res = await fetchRetry(url, {}, 2);
     if (!res || !res.ok) return [];
@@ -1500,11 +1510,14 @@ async function discoverAndRotateDeals(currentGears) {
   // 0. メーカー公式Webshop（Ledlenser Black Friday 等）のセール自動探索
   addedCount += await discoverOfficialStoreSales(gears, existingUrls, existingKeys);
 
-  // 日替わりで探索ターゲットの順番をローテーション（毎日違う順番で全ターゲット巡回）
-  const daySeed = Math.floor(Date.now() / 86400000) % DISCOVERY_TARGETS.length;
+  // 日替わりで探索ターゲットの順番・ソート順・検索ページをローテーション
+  const epochDays = Math.floor(Date.now() / 86400000);
+  const daySeed = epochDays % DISCOVERY_TARGETS.length;
   const rotatedTargets = [...DISCOVERY_TARGETS.slice(daySeed), ...DISCOVERY_TARGETS.slice(0, daySeed)];
+  const sortModes = ['popular', 'review', 'new'];
 
-  for (const target of rotatedTargets) {
+  for (let tIdx = 0; tIdx < rotatedTargets.length; tIdx++) {
+    const target = rotatedTargets[tIdx];
     const catOps = perCategoryOps.get(target.category) || 0;
     if (catOps >= 2) continue;
 
@@ -1519,7 +1532,9 @@ async function discoverAndRotateDeals(currentGears) {
       const geminiItemMap = new Map();
 
       if (!(isCI && ciRakutenBlockedCount >= 3)) {
-        const directUrls = await searchRakutenDirect(target.keyword);
+        const mode = sortModes[(epochDays + tIdx) % sortModes.length];
+        const page = ((epochDays + tIdx) % 2) + 1;
+        const directUrls = await searchRakutenDirect(target.keyword, mode, page);
         candUrls.push(...directUrls.map((u) => normUrl(u)));
       }
       if (RAKUTEN_APP_ID && RAKUTEN_ACCESS_KEY) {
@@ -1542,14 +1557,15 @@ async function discoverAndRotateDeals(currentGears) {
         }
       }
 
-      candUrls = [...new Set(candUrls)];
+      // 既に登録済みのURLを除外した上で、未登録候補を最大10件までチェック
+      candUrls = [...new Set(candUrls)].filter((u) => u && !existingUrls.has(normUrl(u)));
       if (candUrls.length === 0) {
         if (!(isCI && ciRakutenBlockedCount >= 3)) consecutiveBlocked++;
         continue;
       }
       consecutiveBlocked = 0;
 
-      for (const u of candUrls.slice(0, 3)) {
+      for (const u of candUrls.slice(0, 10)) {
         const cleanU = normUrl(u);
         if (existingUrls.has(cleanU)) continue;
 

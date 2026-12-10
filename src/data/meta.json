@@ -1,23 +1,28 @@
 {
-  "last_updated_at": "2026-12-10T22:01:00.855Z",
+  "last_updated_at": "2026-12-10T22:19:35.453Z",
   "events_count": 290,
-  "deals_count": 36,
-  "gears_count": 90,
+  "deals_count": 43,
+  "gears_count": 92,
   "sync_source": "Google Sheets & Rakuten API Automated Sync",
   "gear_sync_source": "refresh_gears.mjs (自己修復・在庫/実売価格実測・公式定価厳格照合・画像HTTP200検証済)",
   "gear_removed": [],
   "run_summary": {
     "updated_date": "2026-12-11",
-    "updated_time": "07:01",
-    "deals_added": 0,
-    "price_drops": 1,
+    "updated_time": "07:19",
+    "deals_added": 7,
+    "price_drops": 0,
     "gears_checked": 90,
     "gears_verified_today": 90,
     "gears_sold_out_removed": 0,
-    "gears_price_updated": 5,
+    "gears_price_updated": 0,
     "gears_unverified_waf": 0,
     "gear_changes": [
-      "値下げ: アシックス マルチポケット7インチショーツ ランニングウ (¥7,150→¥5,000)"
+      "追加/入替: ミレー ユニセックス TEMPETE JKT / タンペート ジ (20%OFF)",
+      "追加/入替: 送料無料 ザ・ノース・フェイス レインジャケット GORE-TE (25%OFF)",
+      "追加/入替: サロモン ソランフィビアン メンズ SALOMON SOLAMP (30%OFF)",
+      "追加/入替: 25%OFF ワコール CW-X スポーツ メンズ ジェネレータ (25%OFF)",
+      "追加/入替: Goldwin ゴールドウィン 日本正規品 C3fit ( シー (20%OFF)",
+      "追加/入替: LEKI レキ スキー ポール ストック メンズ レディース ＜ (20%OFF)"
     ]
   },
   "daily_hero": {
