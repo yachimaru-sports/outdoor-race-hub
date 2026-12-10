@@ -1212,10 +1212,10 @@ export const App: React.FC = () => {
             )}
 
             <div className="relative z-10 flex flex-row items-center justify-between gap-2 sm:gap-3">
-              <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+              <div className="flex items-center gap-2 sm:gap-3 min-w-0 flex-1">
                 <div
                   className={`w-8 h-8 sm:w-11 sm:h-11 rounded-lg sm:rounded-xl bg-slate-950 text-amber-400 flex items-center justify-center shadow-md shrink-0 group-hover:scale-110 transition-transform ${
-                    rakutenPointEvent.isSpecialDay ? 'ring-2 ring-yellow-200 animate-pulse' : ''
+                    rakutenPointEvent.isSpecialDay ? 'ring-2 ring-yellow-200' : ''
                   }`}
                 >
                   <ShoppingBag className="w-4 h-4 sm:w-6 sm:h-6" />
@@ -1225,7 +1225,7 @@ export const App: React.FC = () => {
                     {rakutenPointEvent.isSpecialDay ? (
                       <>
                         <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-slate-950 text-amber-300 text-[10px] font-black tracking-wider border border-amber-300/60 shadow-xs">
-                          <Sparkles className="w-3 h-3 text-yellow-300 animate-pulse" />
+                          <Sparkles className="w-3 h-3 text-yellow-300" />
                           <span>{rakutenPointEvent.badgeLabel}</span>
                         </span>
                         <span className="text-[11px] font-black text-slate-950 bg-yellow-200/95 px-2 py-0.5 rounded shadow-xs">
@@ -1263,25 +1263,33 @@ export const App: React.FC = () => {
                 </div>
               </div>
 
-              <div className="flex flex-col items-end gap-1 shrink-0">
-                {/* 特定日限定：目立つ点滅スタンプバッジ */}
-                {rakutenPointEvent.isSpecialDay && (
-                  <span className="hidden sm:inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-red-600 text-white text-[10px] font-black tracking-wide border-2 border-yellow-200 animate-stamp-pulse shadow-md whitespace-nowrap">
-                    <Flame className="w-3 h-3 text-yellow-300 fill-yellow-300" />
-                    <span>{rakutenPointEvent.stampText}</span>
-                  </span>
-                )}
-                <div
-                  className={`flex items-center gap-1 px-2.5 py-1 sm:px-3.5 sm:py-2 rounded-lg sm:rounded-xl bg-slate-950 font-black text-[11px] sm:text-xs shadow-md group-hover:bg-slate-900 transition-colors whitespace-nowrap ${
-                    rakutenPointEvent.isSpecialDay
-                      ? 'text-amber-300 ring-1 ring-yellow-300/70'
-                      : 'text-white'
-                  }`}
-                >
-                  <span className="sm:hidden">開く</span>
-                  <span className="hidden sm:inline">カタログを開く</span>
-                  <ChevronRight className="w-3.5 h-3.5 text-amber-400 group-hover:translate-x-1 transition-transform" />
+              {/* 特定日限定：ボタン左側の余白に配置する二重枠ハンコ風スタンプ */}
+              {rakutenPointEvent.isSpecialDay && (
+                <div className="hidden sm:flex items-center justify-center shrink-0 mr-1">
+                  <div className="relative px-3 py-1 rounded-lg bg-red-600/95 text-white border-2 border-yellow-200 shadow-lg animate-stamp-pulse">
+                    <div className="border border-dashed border-yellow-200/80 rounded px-2 py-0.5 flex flex-col items-center leading-tight">
+                      <span className="text-[9px] font-black tracking-widest text-yellow-200 uppercase flex items-center gap-0.5">
+                        <Flame className="w-2.5 h-2.5 fill-yellow-200 text-yellow-200" />
+                        RAKUTEN SPECIAL
+                      </span>
+                      <span className="text-xs font-black tracking-tight text-white whitespace-nowrap">
+                        {rakutenPointEvent.stampText}
+                      </span>
+                    </div>
+                  </div>
                 </div>
+              )}
+
+              <div
+                className={`flex items-center gap-1 px-2.5 py-1 sm:px-3.5 sm:py-2 rounded-lg sm:rounded-xl bg-slate-950 font-black text-[11px] sm:text-xs shadow-md group-hover:bg-slate-900 transition-colors whitespace-nowrap shrink-0 ${
+                  rakutenPointEvent.isSpecialDay
+                    ? 'text-amber-300 ring-1 ring-yellow-300/70'
+                    : 'text-white'
+                }`}
+              >
+                <span className="sm:hidden">開く</span>
+                <span className="hidden sm:inline">カタログを開く</span>
+                <ChevronRight className="w-3.5 h-3.5 text-amber-400 group-hover:translate-x-1 transition-transform" />
               </div>
             </div>
           </div>
