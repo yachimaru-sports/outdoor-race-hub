@@ -1352,9 +1352,9 @@ export const GearCatalogPage: React.FC<GearCatalogPageProps> = ({
 
           {/* 右メインコンテンツ */}
           <main className="flex-1 min-w-0 space-y-5">
-            {/* 検索・並び替え・パンくずバー */}
-            <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-300/90 dark:border-slate-800 p-3 shadow-sm flex flex-wrap items-center gap-2">
-              <div className="relative flex-1 min-w-[200px]">
+            {/* 検索・並び替え・パンくずバー（スマホでは検索窓を非表示にし、上部区分ナビを優先） */}
+            <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-300/90 dark:border-slate-800 p-2.5 sm:p-3 shadow-sm flex flex-wrap items-center justify-between lg:justify-start gap-2">
+              <div className="hidden lg:block relative flex-1 min-w-[200px]">
                 <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
                 <input
                   type="text"
