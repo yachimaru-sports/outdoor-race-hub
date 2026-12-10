@@ -7,6 +7,7 @@ import { RaceEvent, DealItem, GearItem, FilterState, ViewMode } from './types';
 import { INITIAL_FILTERS } from './utils/presets';
 import { isEventClosingSoon } from './utils/helpers';
 import { getDailySeasonalBackground } from './utils/seasonalBg';
+import { getRakutenPointEventToday } from './utils/rakutenPointEvent';
 import { DealsTicker } from './components/DealsTicker';
 import { ToretoreBanner } from './components/ToretoreBanner';
 import { FilterSection } from './components/FilterSection';
@@ -20,7 +21,7 @@ import { ScrollToTopButton } from './components/ScrollToTopButton';
 import { MyRaceCountdownBanner } from './components/MyRaceCountdownBanner';
 import { DailyIntroSplash } from './components/DailyIntroSplash';
 import { trackEvent, trackPageView } from './utils/analytics';
-import { ShoppingBag, ChevronRight, HelpCircle, X, Map as MapIcon, Play } from 'lucide-react';
+import { ShoppingBag, ChevronRight, HelpCircle, X, Map as MapIcon, Play, Sparkles, Flame } from 'lucide-react';
 
 const GearCatalogPage = React.lazy(() =>
   import('./components/GearCatalogPage').then((m) => ({ default: m.GearCatalogPage }))
@@ -94,6 +95,19 @@ export const App: React.FC = () => {
 
   // 専門ギアマスター（定番おすすめ＆特価セール情報）
   const gears = useMemo(() => gearsData as GearItem[], []);
+
+  // 本日（JST）の楽天ポイント高還元デー・大型セール判定 ＆ 実測最大割引率
+  const rakutenPointEvent = useMemo(() => getRakutenPointEventToday(), []);
+  const { maxDiscountRate, gearDealsCount } = useMemo(() => {
+    const list = dealsData as DealItem[];
+    let maxD = 25;
+    for (const d of list) {
+      if (typeof d.discount_rate === 'number' && d.discount_rate > maxD) {
+        maxD = d.discount_rate;
+      }
+    }
+    return { maxDiscountRate: maxD, gearDealsCount: list.length };
+  }, []);
 
   // 画面ルーティング管理 ('events': 大会一覧, 'gears': おすすめ商品専用ページ, 'map': 全国レースマップ)
   const [currentRoute, setCurrentRoute] = useState<'events' | 'gears' | 'map'>(() => {
@@ -1180,39 +1194,94 @@ export const App: React.FC = () => {
             </div>
           </div>
 
-          {/* 右バナー：おすすめ商品専用カタログ */}
+          {/* 右バナー：おすすめ商品専用カタログ（楽天ポイント高還元デー・特定日は特別演出） */}
           <div
             onClick={() => navigateTo('gears')}
-            className="group relative overflow-hidden rounded-xl sm:rounded-2xl bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 dark:from-amber-600 dark:via-orange-600 dark:to-amber-700 px-3 py-2.5 sm:p-4 text-slate-950 shadow-md hover:shadow-xl hover:scale-[1.008] transition-all cursor-pointer border border-amber-300 dark:border-amber-500 select-none"
+            className={`group relative overflow-hidden rounded-xl sm:rounded-2xl px-3 py-2.5 sm:p-4 text-slate-950 transition-all cursor-pointer select-none ${
+              rakutenPointEvent.isSpecialDay
+                ? 'bg-gradient-to-r from-amber-400 via-orange-500 to-rose-500 dark:from-amber-500 dark:via-orange-600 dark:to-rose-600 border-2 border-yellow-200 ring-2 ring-amber-300/80 shadow-[0_0_24px_rgba(251,191,36,0.55)] hover:shadow-[0_0_32px_rgba(251,191,36,0.75)] hover:scale-[1.01]'
+                : 'bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 dark:from-amber-600 dark:via-orange-600 dark:to-amber-700 border border-amber-300 dark:border-amber-500 shadow-md hover:shadow-xl hover:scale-[1.008]'
+            }`}
           >
-            <div className="flex flex-row items-center justify-between gap-2 sm:gap-3">
+            {/* 特定日限定：斜めに走る光沢シマー演出 */}
+            {rakutenPointEvent.isSpecialDay && (
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/40 to-transparent animate-promo-shimmer"
+              />
+            )}
+
+            <div className="relative z-10 flex flex-row items-center justify-between gap-2 sm:gap-3">
               <div className="flex items-center gap-2 sm:gap-3 min-w-0">
-                <div className="w-8 h-8 sm:w-11 sm:h-11 rounded-lg sm:rounded-xl bg-slate-950 text-amber-400 flex items-center justify-center shadow-md shrink-0 group-hover:scale-110 transition-transform">
+                <div
+                  className={`w-8 h-8 sm:w-11 sm:h-11 rounded-lg sm:rounded-xl bg-slate-950 text-amber-400 flex items-center justify-center shadow-md shrink-0 group-hover:scale-110 transition-transform ${
+                    rakutenPointEvent.isSpecialDay ? 'ring-2 ring-yellow-200 animate-pulse' : ''
+                  }`}
+                >
                   <ShoppingBag className="w-4 h-4 sm:w-6 sm:h-6" />
                 </div>
                 <div className="min-w-0">
                   <div className="hidden sm:flex items-center gap-1.5 flex-wrap">
-                    <span className="px-2 py-0.5 rounded bg-slate-950 text-white text-[10px] font-black tracking-wider uppercase">
-                      専用ページOPEN
-                    </span>
-                    <span className="text-[11px] font-black text-slate-900 bg-white/80 px-2 py-0.5 rounded shadow-2xs">
-                      最大25%OFF セール連動
-                    </span>
+                    {rakutenPointEvent.isSpecialDay ? (
+                      <>
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-slate-950 text-amber-300 text-[10px] font-black tracking-wider border border-amber-300/60 shadow-xs">
+                          <Sparkles className="w-3 h-3 text-yellow-300 animate-pulse" />
+                          <span>{rakutenPointEvent.badgeLabel}</span>
+                        </span>
+                        <span className="text-[11px] font-black text-slate-950 bg-yellow-200/95 px-2 py-0.5 rounded shadow-xs">
+                          最大{maxDiscountRate}%OFF（{gearDealsCount}品特価）
+                        </span>
+                      </>
+                    ) : (
+                      <>
+                        <span className="px-2 py-0.5 rounded bg-slate-950 text-white text-[10px] font-black tracking-wider uppercase">
+                          専用ページOPEN
+                        </span>
+                        <span className="text-[11px] font-black text-slate-900 bg-white/80 px-2 py-0.5 rounded shadow-2xs">
+                          最大{maxDiscountRate}%OFF セール連動
+                        </span>
+                      </>
+                    )}
                   </div>
-                  <h2 className="text-xs sm:text-base font-black tracking-tight text-slate-950 sm:mt-0.5 truncate sm:whitespace-normal">
-                    <span className="sm:hidden">必携品・おすすめギア特集（最大25%OFF）</span>
+                  <h2 className="text-xs sm:text-base font-black tracking-tight text-slate-950 sm:mt-0.5 truncate sm:whitespace-normal flex items-center gap-1.5">
+                    <span className="sm:hidden truncate">
+                      {rakutenPointEvent.isSpecialDay
+                        ? `🔥${rakutenPointEvent.stampText} ギア特集(最大${maxDiscountRate}%OFF)`
+                        : `必携品・おすすめギア特集（最大${maxDiscountRate}%OFF）`}
+                    </span>
                     <span className="hidden sm:inline">大会必携品・おすすめギア攻略カタログ</span>
                   </h2>
-                  <p className="text-[11px] text-slate-900 font-bold hidden sm:block">
-                    トレイル・サイクル・AR・ウルトラ必須装備を競技区分・種別ごとに徹底比較！
+                  <p
+                    className={`text-[11px] font-bold hidden sm:block ${
+                      rakutenPointEvent.isSpecialDay ? 'text-slate-950' : 'text-slate-900'
+                    }`}
+                  >
+                    {rakutenPointEvent.isSpecialDay
+                      ? rakutenPointEvent.subMessage
+                      : 'トレイル・サイクル・AR・ウルトラ必須装備を競技区分・種別ごとに徹底比較！'}
                   </p>
                 </div>
               </div>
 
-              <div className="flex items-center gap-1 px-2.5 py-1 sm:px-3.5 sm:py-2 rounded-lg sm:rounded-xl bg-slate-950 text-white font-black text-[11px] sm:text-xs shadow-md group-hover:bg-slate-900 transition-colors whitespace-nowrap shrink-0">
-                <span className="sm:hidden">開く</span>
-                <span className="hidden sm:inline">カタログを開く</span>
-                <ChevronRight className="w-3.5 h-3.5 text-amber-400 group-hover:translate-x-1 transition-transform" />
+              <div className="flex flex-col items-end gap-1 shrink-0">
+                {/* 特定日限定：目立つ点滅スタンプバッジ */}
+                {rakutenPointEvent.isSpecialDay && (
+                  <span className="hidden sm:inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-red-600 text-white text-[10px] font-black tracking-wide border-2 border-yellow-200 animate-stamp-pulse shadow-md whitespace-nowrap">
+                    <Flame className="w-3 h-3 text-yellow-300 fill-yellow-300" />
+                    <span>{rakutenPointEvent.stampText}</span>
+                  </span>
+                )}
+                <div
+                  className={`flex items-center gap-1 px-2.5 py-1 sm:px-3.5 sm:py-2 rounded-lg sm:rounded-xl bg-slate-950 font-black text-[11px] sm:text-xs shadow-md group-hover:bg-slate-900 transition-colors whitespace-nowrap ${
+                    rakutenPointEvent.isSpecialDay
+                      ? 'text-amber-300 ring-1 ring-yellow-300/70'
+                      : 'text-white'
+                  }`}
+                >
+                  <span className="sm:hidden">開く</span>
+                  <span className="hidden sm:inline">カタログを開く</span>
+                  <ChevronRight className="w-3.5 h-3.5 text-amber-400 group-hover:translate-x-1 transition-transform" />
+                </div>
               </div>
             </div>
           </div>

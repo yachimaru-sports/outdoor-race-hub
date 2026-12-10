@@ -432,11 +432,41 @@
   animation: list-soft-reveal 0.13s ease-out both;
 }
 
+@keyframes promo-shimmer {
+  0% {
+    transform: translateX(-120%) skewX(-20deg);
+  }
+  45%, 100% {
+    transform: translateX(220%) skewX(-20deg);
+  }
+}
+
+@keyframes stamp-pulse {
+  0%, 100% {
+    transform: rotate(-4deg) scale(1);
+    box-shadow: 0 0 0 0 rgba(254, 240, 138, 0.75);
+  }
+  50% {
+    transform: rotate(-2deg) scale(1.06);
+    box-shadow: 0 0 14px 3px rgba(254, 240, 138, 0.9);
+  }
+}
+
+.animate-promo-shimmer {
+  animation: promo-shimmer 3.8s ease-in-out infinite;
+}
+
+.animate-stamp-pulse {
+  animation: stamp-pulse 1.6s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-map-zoom-land,
   .animate-map-fade-up,
   .animate-page-enter,
-  .animate-list-reveal {
+  .animate-list-reveal,
+  .animate-promo-shimmer,
+  .animate-stamp-pulse {
     animation: none;
   }
 }
