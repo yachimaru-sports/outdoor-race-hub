@@ -9031,5 +9031,63 @@
     "updated_at": "2026-12-08",
     "archived_at": "2026-12-08",
     "archive_reason": "有効リンク確認不可のため退避"
+  },
+  {
+    "id": "spoen-cycle-107415",
+    "category": "cycling",
+    "subCategory": "ロングライド (50km以上)",
+    "elements": [
+      "ロングライド"
+    ],
+    "title": "湘南大磯小田原漁港と小田原城めぐり70kmポタリング",
+    "date": "2026-12-09",
+    "month": 12,
+    "region": "関東",
+    "prefecture": "神奈川県",
+    "distance_km": 70,
+    "elevation_m": 0,
+    "entry_status": "closed",
+    "entry_fee": "詳細はエントリーページを確認",
+    "links": {
+      "official": "https://www.sportsentry.ne.jp/event/t/107415",
+      "entry": "https://www.sportsentry.ne.jp/event/t/107415",
+      "review": null,
+      "sns": null,
+      "verified": true,
+      "verified_at": "2026-12-09"
+    },
+    "mandatory_gear": [
+      {
+        "name": "JCF公認ヘルメット＆グローブ",
+        "category": "ギア"
+      },
+      {
+        "name": "前後ライト（フロント・テール）・リフレクター",
+        "category": "ライト"
+      },
+      {
+        "name": "携帯工具・パンク修理キット・ボトル",
+        "category": "ギア"
+      },
+      {
+        "name": "防寒ウインドブレーカー・レインウェア",
+        "category": "ウェア"
+      }
+    ],
+    "venue": {
+      "name": "神奈川県 藤沢市鵠沼海岸1丁目6",
+      "address": "神奈川県",
+      "mapQuery": "神奈川県 湘南大磯小田原漁港と小田原城めぐり70kmポタリング",
+      "lat": 35.31503,
+      "lng": 139.47481,
+      "coordPrecision": "exact"
+    },
+    "source": {
+      "portalName": "スポエンCYCLE",
+      "portalUrl": "https://cycle.spoen.jp/"
+    },
+    "added_at": "2026-11-20",
+    "date_verified_at": "2026-12-07",
+    "archived_at": "2026-12-10"
   }
 ]

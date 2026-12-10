@@ -1,5 +1,5 @@
 {
-  "last_updated_at": "2026-12-09T22:00:55.791Z",
+  "last_updated_at": "2026-12-10T09:06:32.884Z",
   "events_count": 290,
   "deals_count": 37,
   "gears_count": 90,
@@ -8,31 +8,48 @@
   "gear_removed": [],
   "run_summary": {
     "updated_date": "2026-12-10",
-    "updated_time": "07:00",
+    "updated_time": "18:05",
     "deals_added": 0,
     "price_drops": 0,
     "gears_checked": 90,
-    "gears_verified_today": 90,
+    "gears_verified_today": 5,
     "gears_sold_out_removed": 0,
-    "gears_price_updated": 2,
-    "gears_unverified_waf": 0,
-    "gear_changes": []
+    "gears_price_updated": 0,
+    "gears_unverified_waf": 85,
+    "gear_changes": [],
+    "events_added": 1,
+    "events_updated": 10,
+    "event_changes": [
+      "新着: 立野・二重の峠トレイルラン 2027（熊本県） (2027-01-30)"
+    ],
+    "events_date_fixed": 0,
+    "events_archived": 1,
+    "links_fixed": 0,
+    "links_removed": 0
   },
   "daily_hero": {
-    "date": "2026-12-09",
-    "event_id": "trjp-imuta-trail-2026",
-    "event_title": "藺牟田池外輪山トレイル 2026（鹿児島県）",
+    "date": "2026-12-10",
+    "event_id": "trjp-minamiaso-caldera-trail-2026",
+    "event_title": "南阿蘇カルデラトレイル 2026（熊本県）",
     "event_date": "2026-12-19",
-    "place_label": "鹿児島県（オリジナル風景）",
-    "image": "hero-bg/prefectures/46.webp",
+    "place_label": "熊本県（オリジナル風景）",
+    "image": "hero-bg/prefectures/43.webp",
     "source_type": "curated_local",
     "license": "Original",
     "author": "OUTDOOR RACE HUB",
     "source_url": "",
     "ai_verified": true,
     "ai_reason": "ローカルGPU生成済みの47都道府県オリジナル自然風景を使用",
-    "updated_at": "2026-12-09T05:11:55.499Z",
+    "updated_at": "2026-12-10T09:06:37.381Z",
     "recent_history": [
+      {
+        "date": "2026-12-10",
+        "event_id": "trjp-minamiaso-caldera-trail-2026",
+        "place_label": "熊本県（オリジナル風景）",
+        "prefecture": "熊本県",
+        "source_url": "",
+        "image": "hero-bg/prefectures/43.webp"
+      },
       {
         "date": "2026-12-09",
         "event_id": "trjp-imuta-trail-2026",
@@ -136,14 +153,6 @@
         "prefecture": "千葉県",
         "source_url": "",
         "image": "hero-bg/spring-trail.webp"
-      },
-      {
-        "date": "2026-12-03",
-        "event_id": "trjp-nagatoro-alps-trail-race-2026",
-        "place_label": "埼玉県（冬の朝焼けと雪山稜線（冬））",
-        "prefecture": "埼玉県",
-        "source_url": "",
-        "image": "hero-bg/winter-trail.webp"
       }
     ]
   }
