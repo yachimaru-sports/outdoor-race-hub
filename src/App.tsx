@@ -1236,7 +1236,7 @@ export const App: React.FC = () => {
               </div>
 
               <div className="flex items-center gap-1 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-lg sm:rounded-xl bg-slate-950 text-white font-black text-[11px] sm:text-xs shadow-md group-hover:bg-slate-900 transition-colors whitespace-nowrap shrink-0">
-                <span>地図を開く</span>
+                <span>地図情報</span>
                 <ChevronRight className="w-3.5 h-3.5 text-teal-400 group-hover:translate-x-1 transition-transform" />
               </div>
             </div>
@@ -1335,8 +1335,7 @@ export const App: React.FC = () => {
                     : 'text-white'
                 }`}
               >
-                <span className="sm:hidden">開く</span>
-                <span className="hidden sm:inline">商品を見る</span>
+                <span>商品情報</span>
                 <ChevronRight className="w-3.5 h-3.5 text-amber-400 group-hover:translate-x-1 transition-transform" />
               </div>
             </div>
@@ -1389,7 +1388,7 @@ export const App: React.FC = () => {
               </div>
 
               <div className="flex items-center gap-1 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-lg sm:rounded-xl bg-slate-950 text-white font-black text-[11px] sm:text-xs shadow-md group-hover:bg-slate-900 transition-colors whitespace-nowrap shrink-0">
-                <span>交通を調べる</span>
+                <span>交通情報</span>
                 <ChevronRight className="w-3.5 h-3.5 text-sky-400 group-hover:translate-x-1 transition-transform" />
               </div>
             </div>
