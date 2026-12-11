@@ -1,5 +1,32 @@
 [
   {
+    "id": "deal-add-gear-deal-mxjkzwv1-ztsg-2026-12-12",
+    "date": "2026-12-12",
+    "time": "07:53",
+    "type": "deal_added",
+    "title": "新着特価ギア発掘: ミレー(Millet) インテンス ウィンドブレーカー ジャケット MIV103",
+    "detail": "実測 30%OFF の特価品を追加・入替しました",
+    "gearId": "gear-deal-mxjkzwv1-ztsg"
+  },
+  {
+    "id": "deal-add-gear-deal-mxjl0asz-x083-2026-12-12",
+    "date": "2026-12-12",
+    "time": "07:53",
+    "type": "deal_added",
+    "title": "新着特価ギア発掘: ミレー(Millet) インテンス エッセンシャル ショートスリーブ Tシャツ ",
+    "detail": "実測 30%OFF の特価品を追加・入替しました",
+    "gearId": "gear-deal-mxjl0asz-x083"
+  },
+  {
+    "id": "deal-add-gear-deal-mxjl0eug-q1qj-2026-12-12",
+    "date": "2026-12-12",
+    "time": "07:53",
+    "type": "deal_added",
+    "title": "新着特価ギア発掘: 12月限定！最大全額ポイント還元※要エントリー サロモン salomon ランニ",
+    "detail": "実測 20%OFF の特価品を追加・入替しました",
+    "gearId": "gear-deal-mxjl0eug-q1qj"
+  },
+  {
     "id": "ev-sync-2026-12-11",
     "date": "2026-12-11",
     "time": "20:44",
@@ -865,32 +892,5 @@
     "title": "新着大会追加: 有度山（日本平）ロゲイニング2027（県民オリエンテーリング大会）",
     "detail": "静岡県 / 2027-01-24（公式・申込ページ実確認済み）",
     "eventId": "2027-vqw1cw-2027"
-  },
-  {
-    "id": "ev-add-3-in-clhx6p-2027-2026-12-03",
-    "date": "2026-12-03",
-    "time": "01:34",
-    "type": "event_added",
-    "title": "新着大会追加: 第3回 フォトロゲイニング in わこう ～光英科学研究所 杯～",
-    "detail": "埼玉県 / 2027-02-07（公式・申込ページ実確認済み）",
-    "eventId": "3-in-clhx6p-2027"
-  },
-  {
-    "id": "fix-off-trjp-aya-kunitomi-twin-peaks-2027-2026-12-03",
-    "date": "2026-12-03",
-    "time": "01:34",
-    "type": "link_fixed",
-    "title": "公式リンク修正: 綾・国富ツインピークス 2027（宮崎県）",
-    "detail": "誤/切れ/旧年度リンクを正規最新ページへ差し替え",
-    "eventId": "trjp-aya-kunitomi-twin-peaks-2027"
-  },
-  {
-    "id": "ev-datefix-trjp-boso-nokogiriyama-trail-run-2027-2026-12-03",
-    "date": "2026-12-03",
-    "time": "01:34",
-    "type": "event_updated",
-    "title": "開催日を公式情報へ修正: 房総鋸山トレイルラン 2027（千葉県）",
-    "detail": "2027-02-21 → 2026-12-20（2027年シリーズ第1弾として12/20開催）",
-    "eventId": "trjp-boso-nokogiriyama-trail-run-2027"
   }
 ]

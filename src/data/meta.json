@@ -1,34 +1,29 @@
 {
-  "last_updated_at": "2026-12-11T11:45:10.461Z",
+  "last_updated_at": "2026-12-11T22:53:10.627Z",
   "events_count": 293,
-  "deals_count": 43,
-  "gears_count": 92,
+  "deals_count": 44,
+  "gears_count": 93,
   "sync_source": "Google Sheets & Rakuten API Automated Sync",
   "gear_sync_source": "refresh_gears.mjs (自己修復・在庫/実売価格実測・公式定価厳格照合・画像HTTP200検証済)",
   "gear_removed": [],
   "run_summary": {
-    "updated_date": "2026-12-11",
-    "updated_time": "20:44",
-    "deals_added": 0,
+    "updated_date": "2026-12-12",
+    "updated_time": "07:53",
+    "deals_added": 7,
     "price_drops": 0,
     "gears_checked": 92,
-    "gears_verified_today": 5,
+    "gears_verified_today": 92,
     "gears_sold_out_removed": 0,
-    "gears_price_updated": 0,
-    "gears_unverified_waf": 87,
-    "gear_changes": [],
-    "events_added": 4,
-    "events_updated": 6,
-    "event_changes": [
-      "新着: いいづなトレイルランニングレース 2027（長野県） (2027-05-01)",
-      "新着: たかやしろトレイルランニングレース 2027（長野県） (2027-05-23)",
-      "新着: スカイライントレイル菅平 アンダーアーマーカップ 2027（長野県） (2027-05-23)",
-      "新着: トレイルランナーズカップ櫛形31K 2027（新潟県） (2027-07-11)"
-    ],
-    "events_date_fixed": 0,
-    "events_archived": 0,
-    "links_fixed": 0,
-    "links_removed": 4
+    "gears_price_updated": 7,
+    "gears_unverified_waf": 0,
+    "gear_changes": [
+      "追加/入替: ミレー(Millet) インテンス ウィンドブレーカー ジャケッ (30%OFF)",
+      "追加/入替: ミレー(Millet) インテンス エッセンシャル ショートスリ (30%OFF)",
+      "追加/入替: 12月限定！最大全額ポイント還元※要エントリー サロモン sal (20%OFF)",
+      "追加/入替: ホカ HOKA トレラン シューズ トレイル ランニング 靴 ス (20%OFF)",
+      "追加/入替: Goldwin ゴールドウィン C3fit シースリーフィット  (20%OFF)",
+      "追加/入替: ワコール CW-X スポーツタイツ メンズ ジェネレーターモデル (20%OFF)"
+    ]
   },
   "daily_hero": {
     "date": "2026-12-11",
