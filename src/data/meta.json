@@ -1,6 +1,6 @@
 {
-  "last_updated_at": "2026-12-10T22:19:35.453Z",
-  "events_count": 290,
+  "last_updated_at": "2026-12-11T11:45:10.461Z",
+  "events_count": 293,
   "deals_count": 43,
   "gears_count": 92,
   "sync_source": "Google Sheets & Rakuten API Automated Sync",
@@ -8,38 +8,51 @@
   "gear_removed": [],
   "run_summary": {
     "updated_date": "2026-12-11",
-    "updated_time": "07:19",
-    "deals_added": 7,
+    "updated_time": "20:44",
+    "deals_added": 0,
     "price_drops": 0,
-    "gears_checked": 90,
-    "gears_verified_today": 90,
+    "gears_checked": 92,
+    "gears_verified_today": 5,
     "gears_sold_out_removed": 0,
     "gears_price_updated": 0,
-    "gears_unverified_waf": 0,
-    "gear_changes": [
-      "追加/入替: ミレー ユニセックス TEMPETE JKT / タンペート ジ (20%OFF)",
-      "追加/入替: 送料無料 ザ・ノース・フェイス レインジャケット GORE-TE (25%OFF)",
-      "追加/入替: サロモン ソランフィビアン メンズ SALOMON SOLAMP (30%OFF)",
-      "追加/入替: 25%OFF ワコール CW-X スポーツ メンズ ジェネレータ (25%OFF)",
-      "追加/入替: Goldwin ゴールドウィン 日本正規品 C3fit ( シー (20%OFF)",
-      "追加/入替: LEKI レキ スキー ポール ストック メンズ レディース ＜ (20%OFF)"
-    ]
+    "gears_unverified_waf": 87,
+    "gear_changes": [],
+    "events_added": 4,
+    "events_updated": 6,
+    "event_changes": [
+      "新着: いいづなトレイルランニングレース 2027（長野県） (2027-05-01)",
+      "新着: たかやしろトレイルランニングレース 2027（長野県） (2027-05-23)",
+      "新着: スカイライントレイル菅平 アンダーアーマーカップ 2027（長野県） (2027-05-23)",
+      "新着: トレイルランナーズカップ櫛形31K 2027（新潟県） (2027-07-11)"
+    ],
+    "events_date_fixed": 0,
+    "events_archived": 0,
+    "links_fixed": 0,
+    "links_removed": 4
   },
   "daily_hero": {
-    "date": "2026-12-10",
-    "event_id": "trjp-minamiaso-caldera-trail-2026",
-    "event_title": "南阿蘇カルデラトレイル 2026（熊本県）",
-    "event_date": "2026-12-19",
-    "place_label": "熊本県（オリジナル風景）",
-    "image": "hero-bg/prefectures/43.webp",
+    "date": "2026-12-11",
+    "event_id": "mie-matsusaka-marathon-2026",
+    "event_title": "みえ松阪マラソン 2026（三重・松阪市 フルマラソン）",
+    "event_date": "2026-12-20",
+    "place_label": "三重県（オリジナル風景）",
+    "image": "hero-bg/prefectures/24.webp",
     "source_type": "curated_local",
     "license": "Original",
     "author": "OUTDOOR RACE HUB",
     "source_url": "",
     "ai_verified": true,
     "ai_reason": "ローカルGPU生成済みの47都道府県オリジナル自然風景を使用",
-    "updated_at": "2026-12-10T09:06:37.381Z",
+    "updated_at": "2026-12-11T11:45:15.022Z",
     "recent_history": [
+      {
+        "date": "2026-12-11",
+        "event_id": "mie-matsusaka-marathon-2026",
+        "place_label": "三重県（オリジナル風景）",
+        "prefecture": "三重県",
+        "source_url": "",
+        "image": "hero-bg/prefectures/24.webp"
+      },
       {
         "date": "2026-12-10",
         "event_id": "trjp-minamiaso-caldera-trail-2026",
@@ -143,14 +156,6 @@
         "prefecture": "滋賀県",
         "source_url": "",
         "image": "hero-bg/winter-trail.webp"
-      },
-      {
-        "date": "2026-12-03",
-        "event_id": "trjp-nokogiriyama-trail-run-dec-2026",
-        "place_label": "千葉県（新緑の山岳トレイル（春））",
-        "prefecture": "千葉県",
-        "source_url": "",
-        "image": "hero-bg/spring-trail.webp"
       }
     ]
   }

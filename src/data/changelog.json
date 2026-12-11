@@ -1,5 +1,49 @@
 [
   {
+    "id": "ev-sync-2026-12-11",
+    "date": "2026-12-11",
+    "time": "20:44",
+    "type": "event_updated",
+    "title": "大会データ定期検証完了（掲載 293 件）",
+    "detail": "開催日修正 0 件 / 終了大会アーカイブ 0 件 / リンク修正 0 件 / ステータス更新 1 件"
+  },
+  {
+    "id": "portal-add-trjp-iizuna-trail-2027-2026-12-11",
+    "date": "2026-12-11",
+    "time": "20:44",
+    "type": "event_added",
+    "title": "新着大会追加: いいづなトレイルランニングレース 2027（長野県）",
+    "detail": "長野県 / 2027-05-01（トレイルランナー.JP）",
+    "eventId": "trjp-iizuna-trail-2027"
+  },
+  {
+    "id": "portal-add-trjp-takayashiro-trail-2027-2026-12-11",
+    "date": "2026-12-11",
+    "time": "20:44",
+    "type": "event_added",
+    "title": "新着大会追加: たかやしろトレイルランニングレース 2027（長野県）",
+    "detail": "長野県 / 2027-05-23（トレイルランナー.JP）",
+    "eventId": "trjp-takayashiro-trail-2027"
+  },
+  {
+    "id": "portal-add-trjp-skyline-trail-sugadaira-2027-2026-12-11",
+    "date": "2026-12-11",
+    "time": "20:44",
+    "type": "event_added",
+    "title": "新着大会追加: スカイライントレイル菅平 アンダーアーマーカップ 2027（長野県）",
+    "detail": "長野県 / 2027-05-23（トレイルランナー.JP）",
+    "eventId": "trjp-skyline-trail-sugadaira-2027"
+  },
+  {
+    "id": "portal-add-trjp-trailrunners-cup-kushigata-2027-2026-12-11",
+    "date": "2026-12-11",
+    "time": "20:44",
+    "type": "event_added",
+    "title": "新着大会追加: トレイルランナーズカップ櫛形31K 2027（新潟県）",
+    "detail": "新潟県 / 2027-07-11（トレイルランナー.JP）",
+    "eventId": "trjp-trailrunners-cup-kushigata-2027"
+  },
+  {
     "id": "deal-add-gear-deal-mxi4d2kp-apbs-2026-12-11",
     "date": "2026-12-11",
     "time": "07:19",
@@ -848,50 +892,5 @@
     "title": "開催日を公式情報へ修正: 房総鋸山トレイルラン 2027（千葉県）",
     "detail": "2027-02-21 → 2026-12-20（2027年シリーズ第1弾として12/20開催）",
     "eventId": "trjp-boso-nokogiriyama-trail-run-2027"
-  },
-  {
-    "id": "fix-off-matsusaka-kahadakyo-trail-2027-2026-12-03",
-    "date": "2026-12-03",
-    "time": "01:34",
-    "type": "link_fixed",
-    "title": "公式リンク修正: 第4回 まつさか香肌峡トレイルラン大会 2027（三重・14km）",
-    "detail": "誤/切れ/旧年度リンクを正規最新ページへ差し替え",
-    "eventId": "matsusaka-kahadakyo-trail-2027"
-  },
-  {
-    "id": "portal-add-trjp-fudo-no-mori-trail-run-2027-2026-12-03",
-    "date": "2026-12-03",
-    "time": "01:34",
-    "type": "event_added",
-    "title": "新着大会追加: ふどうの森トレイルラン 2027（岐阜県）",
-    "detail": "岐阜県 / 2027-05-09（トレイルランナー.JP）",
-    "eventId": "trjp-fudo-no-mori-trail-run-2027"
-  },
-  {
-    "id": "portal-add-trjp-ome-takamizu-trail-2027-2026-12-03",
-    "date": "2026-12-03",
-    "time": "01:34",
-    "type": "event_added",
-    "title": "新着大会追加: 青梅高水パラチノース国際トレイルラン 2027（東京都）",
-    "detail": "東京都 / 2027-04-04（トレイルランナー.JP）",
-    "eventId": "trjp-ome-takamizu-trail-2027"
-  },
-  {
-    "id": "portal-add-trjp-da-monde-trail-challenge-spring-2027-2026-12-03",
-    "date": "2026-12-03",
-    "time": "01:34",
-    "type": "event_added",
-    "title": "新着大会追加: DA MONDE TRAIL Challenge Spring 2027（愛知県）",
-    "detail": "愛知県 / 2027-05-16（トレイルランナー.JP）",
-    "eventId": "trjp-da-monde-trail-challenge-spring-2027"
-  },
-  {
-    "id": "portal-add-spoen-cycle-107977-2026-12-03",
-    "date": "2026-12-03",
-    "time": "01:34",
-    "type": "event_added",
-    "title": "新着大会追加: 自転車散歩inいぬやま2027withレレレ",
-    "detail": "愛知県 / 2027-03-07（スポエンCYCLE）",
-    "eventId": "spoen-cycle-107977"
   }
 ]

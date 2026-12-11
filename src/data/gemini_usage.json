@@ -8,12 +8,12 @@
   "paidBlockedMonth": "2026-12",
   "paidBlockedDate": "2026-12-08",
   "paidBlockedReason": "2026-12月分の上限到達により当月中は有料API停止（2027-01からリミッター付きで自動再開）",
-  "totalRequests": 252,
-  "freeRequests": 23,
+  "totalRequests": 253,
+  "freeRequests": 24,
   "paidRequests": 229,
   "totalGroundedRequests": 229,
-  "totalInputTokens": 73549,
-  "totalOutputTokens": 48901,
+  "totalInputTokens": 74627,
+  "totalOutputTokens": 49350,
   "totalThinkingTokens": 938,
   "estimatedCostYen": 30.8656,
   "estimatedWorstCaseYen": 538.3754,
@@ -91,6 +91,16 @@
       "inputTokens": 1075,
       "outputTokens": 496,
       "costYen": 0
+    },
+    "2026-12-11": {
+      "requests": 1,
+      "freeRequests": 1,
+      "paidRequests": 0,
+      "grounded": 0,
+      "paidGrounded": 0,
+      "inputTokens": 1078,
+      "outputTokens": 449,
+      "costYen": 0
     }
   },
   "byPurpose": {
@@ -135,12 +145,12 @@
       "costYen": 22.2416
     },
     "deal_comment": {
-      "requests": 12,
-      "freeRequests": 12,
+      "requests": 13,
+      "freeRequests": 13,
       "paidRequests": 0,
       "grounded": 0,
-      "inputTokens": 12293,
-      "outputTokens": 5603,
+      "inputTokens": 13371,
+      "outputTokens": 6052,
       "thinkingTokens": 0,
       "costYen": 0
     },
@@ -165,5 +175,5 @@
       "costYen": 0
     }
   },
-  "lastUpdatedAt": "2026-12-10T18:06:35+09:00"
+  "lastUpdatedAt": "2026-12-11T20:45:12+09:00"
 }
