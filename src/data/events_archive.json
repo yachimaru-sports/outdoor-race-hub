@@ -9089,5 +9089,61 @@
     "added_at": "2026-11-20",
     "date_verified_at": "2026-12-07",
     "archived_at": "2026-12-10"
+  },
+  {
+    "id": "trjp-noda-raijinyama-trail-run-2027",
+    "category": "trail",
+    "subCategory": "トレイルランニング",
+    "elements": [
+      "トレック"
+    ],
+    "title": "のだ雷神山トレイルラン 2027（岩手県）",
+    "date": "2027-01-02",
+    "month": 1,
+    "region": "東北",
+    "prefecture": "岩手県",
+    "distance_km": 15,
+    "elevation_m": 0,
+    "entry_fee": "公式サイト参照",
+    "entry_status": "closing_soon",
+    "entry_deadline": "2027-01-02",
+    "links": {
+      "official": null,
+      "entry": null,
+      "review": null,
+      "sns": null,
+      "verified": false,
+      "verified_at": "2026-12-12"
+    },
+    "mandatory_gear": [
+      {
+        "name": "トレイルランニングシューズ・ザック",
+        "category": "ギア"
+      },
+      {
+        "name": "レインジャケット（防風・防水シェル）",
+        "category": "ウェア"
+      },
+      {
+        "name": "水分・行動食・マイカップ",
+        "category": "補給"
+      },
+      {
+        "name": "ファーストエイドキット・携帯電話・保険証",
+        "category": "エイド"
+      }
+    ],
+    "venue": {
+      "name": "道の駅のだ（ぱあぷる）（岩手県九戸郡野田村野田25-3-1）",
+      "mapQuery": "岩手県 道の駅のだ（ぱあぷる）（岩手県九戸郡野田村野田25-3-1）"
+    },
+    "source": {
+      "portalName": "トレイルランナー.JP",
+      "portalUrl": "https://trailrunner.jp/race-detail-noda-raijinyama-trail-run.html"
+    },
+    "added_at": "2026-12-12",
+    "updated_at": "2026-12-12",
+    "archived_at": "2026-12-12",
+    "archive_reason": "有効リンク確認不可のため退避"
   }
 ]

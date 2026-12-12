@@ -1,5 +1,31 @@
 [
   {
+    "id": "ev-sync-2026-12-12",
+    "date": "2026-12-12",
+    "time": "20:57",
+    "type": "event_updated",
+    "title": "大会データ定期検証完了（掲載 293 件）",
+    "detail": "開催日修正 0 件 / 終了大会アーカイブ 1 件 / リンク修正 0 件 / ステータス更新 3 件"
+  },
+  {
+    "id": "portal-add-trjp-noda-raijinyama-trail-run-2027-2026-12-12",
+    "date": "2026-12-12",
+    "time": "20:57",
+    "type": "event_added",
+    "title": "新着大会追加: のだ雷神山トレイルラン 2027（岩手県）",
+    "detail": "岩手県 / 2027-01-02（トレイルランナー.JP）",
+    "eventId": "trjp-noda-raijinyama-trail-run-2027"
+  },
+  {
+    "id": "portal-add-trjp-hida-kuraiyama-trail-2027-2026-12-12",
+    "date": "2026-12-12",
+    "time": "20:57",
+    "type": "event_added",
+    "title": "新着大会追加: 飛騨位山トレイル 2027（岐阜県）",
+    "detail": "岐阜県 / 2027-05-15（トレイルランナー.JP）",
+    "eventId": "trjp-hida-kuraiyama-trail-2027"
+  },
+  {
     "id": "deal-add-gear-deal-mxjkzwv1-ztsg-2026-12-12",
     "date": "2026-12-12",
     "time": "07:53",
@@ -865,32 +891,5 @@
     "title": "新着大会追加: かすみがうらマラソン兼国際ブラインドマラソン2027",
     "detail": "茨城県 / 2027-04-18（公式・申込ページ実確認済み）",
     "eventId": "2027-f1v4-2027"
-  },
-  {
-    "id": "ev-add-presents-2027-ia1hwu-2027-2026-12-03",
-    "date": "2026-12-03",
-    "time": "01:34",
-    "type": "event_added",
-    "title": "新着大会追加: 味の素株式会社presents グラン・ツール・せとうち2027",
-    "detail": "広島県 / 2027-04-11（公式・申込ページ実確認済み）",
-    "eventId": "presents-2027-ia1hwu-2027"
-  },
-  {
-    "id": "ev-add-23-mt-42shda-2027-2026-12-03",
-    "date": "2026-12-03",
-    "time": "01:34",
-    "type": "event_added",
-    "title": "新着大会追加: 「富士の国やまなし」第23回 Mt.富士ヒルクライム",
-    "detail": "山梨県 / 2027-06-06（公式・申込ページ実確認済み）",
-    "eventId": "23-mt-42shda-2027"
-  },
-  {
-    "id": "ev-add-2027-vqw1cw-2027-2026-12-03",
-    "date": "2026-12-03",
-    "time": "01:34",
-    "type": "event_added",
-    "title": "新着大会追加: 有度山（日本平）ロゲイニング2027（県民オリエンテーリング大会）",
-    "detail": "静岡県 / 2027-01-24（公式・申込ページ実確認済み）",
-    "eventId": "2027-vqw1cw-2027"
   }
 ]

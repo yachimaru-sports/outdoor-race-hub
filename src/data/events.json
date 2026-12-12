@@ -25,7 +25,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -83,7 +83,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -141,7 +141,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -202,7 +202,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -263,7 +263,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -324,7 +324,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -385,7 +385,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -446,7 +446,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -507,7 +507,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -568,7 +568,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -601,7 +601,7 @@
     },
     "added_at": "2026-11-19",
     "updated_at": "2026-12-01",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "spoen-cycle-106237",
@@ -627,7 +627,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -687,7 +687,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -721,7 +721,7 @@
     "source": {
       "portalName": "大会公式"
     },
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "trjp-takeda-no-mori-trail-running-2026",
@@ -747,7 +747,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -780,7 +780,7 @@
     },
     "added_at": "2026-11-16",
     "updated_at": "2026-11-16",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "trjp-mitake-mountain-race-2026",
@@ -807,7 +807,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -866,7 +866,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -899,7 +899,7 @@
     },
     "added_at": "2026-11-16",
     "updated_at": "2026-12-07",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "spoen-cycle-107268",
@@ -925,7 +925,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -985,7 +985,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -1016,7 +1016,7 @@
       "portalName": "大会公式"
     },
     "added_at": "2026-12-03",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "mt-fuji-marathon-2026",
@@ -1042,7 +1042,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -1073,7 +1073,7 @@
       "portalName": "大会公式"
     },
     "added_at": "2026-12-03",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "aoshima-taiheiyo-marathon-2026",
@@ -1099,7 +1099,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -1154,7 +1154,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -1211,7 +1211,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -1270,7 +1270,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -1329,7 +1329,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -1388,7 +1388,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -1447,7 +1447,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -1507,7 +1507,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -1540,7 +1540,7 @@
     },
     "added_at": "2026-11-16",
     "updated_at": "2026-11-16",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "trjp-nokogiriyama-trail-run-dec-2026",
@@ -1566,7 +1566,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -1599,7 +1599,7 @@
     },
     "added_at": "2026-11-16",
     "updated_at": "2026-11-19",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "trjp-hachioji-jinba-trail-2026",
@@ -1625,7 +1625,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -1658,7 +1658,7 @@
     },
     "added_at": "2026-11-16",
     "updated_at": "2026-11-16",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "trjp-funtrails-idaten-hanno-2026",
@@ -1684,7 +1684,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -1717,7 +1717,7 @@
     },
     "added_at": "2026-11-16",
     "updated_at": "2026-11-16",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "trjp-nagatoro-alps-trail-race-2026",
@@ -1743,7 +1743,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -1776,7 +1776,7 @@
     },
     "added_at": "2026-11-29",
     "updated_at": "2026-11-29",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "trjp-boso-nokogiriyama-trail-run-2027",
@@ -1801,7 +1801,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -1836,7 +1836,7 @@
     "updated_at": "2026-12-03",
     "end_date": "2026-12-20",
     "entry_start_date": "2026-09-01",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "mie-matsusaka-marathon-2026",
@@ -1862,7 +1862,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -1893,7 +1893,7 @@
       "portalName": "大会公式"
     },
     "added_at": "2026-12-03",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "9-100k-ub77hc-2026",
@@ -1919,7 +1919,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -1947,7 +1947,7 @@
     },
     "added_at": "2026-12-05",
     "updated_at": "2026-12-05",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "6-pc4ytc-2026",
@@ -1973,7 +1973,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -2001,7 +2001,7 @@
     },
     "added_at": "2026-12-07",
     "updated_at": "2026-12-07",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "trjp-tengu100-2026",
@@ -2028,7 +2028,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -2061,7 +2061,7 @@
     },
     "added_at": "2026-11-16",
     "updated_at": "2026-12-06",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "trjp-kyoto-great-round-2026",
@@ -2089,7 +2089,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -2122,7 +2122,7 @@
     },
     "added_at": "2026-11-16",
     "updated_at": "2026-11-16",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "trjp-rising-of-the-dead-2026",
@@ -2148,7 +2148,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -2181,7 +2181,7 @@
     },
     "added_at": "2026-11-16",
     "updated_at": "2026-12-05",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "spoen-cycle-107718",
@@ -2209,7 +2209,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -2270,7 +2270,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -2327,7 +2327,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -2390,7 +2390,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -2423,7 +2423,7 @@
     },
     "added_at": "2026-11-16",
     "updated_at": "2026-11-27",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "trjp-super-ashidajo-2027",
@@ -2450,7 +2450,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -2483,7 +2483,7 @@
     },
     "added_at": "2026-12-01",
     "updated_at": "2026-12-01",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "spoen-cycle-108048",
@@ -2507,7 +2507,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -2568,7 +2568,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -2628,7 +2628,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -2659,7 +2659,7 @@
       "portalName": "大会公式"
     },
     "added_at": "2026-12-03",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "yakushima-ultra-2027",
@@ -2686,7 +2686,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -2717,7 +2717,7 @@
       "portalName": "大会公式"
     },
     "added_at": "2026-12-04",
-    "date_verified_at": "2026-12-11",
+    "date_verified_at": "2026-12-12",
     "updated_at": "2026-12-04"
   },
   {
@@ -2744,7 +2744,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -2777,7 +2777,7 @@
     },
     "added_at": "2026-11-16",
     "updated_at": "2026-12-09",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "spoen-cycle-108052",
@@ -2801,7 +2801,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -2860,7 +2860,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -2893,7 +2893,7 @@
     },
     "added_at": "2026-11-16",
     "updated_at": "2026-11-30",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "trjp-tochigi-training-trail-mikamoyama-2027",
@@ -2918,7 +2918,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -2951,7 +2951,7 @@
     },
     "added_at": "2026-11-16",
     "updated_at": "2026-11-16",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "trjp-jungle-guruguru-zero-2027",
@@ -2977,7 +2977,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -3011,7 +3011,7 @@
     "added_at": "2026-11-16",
     "updated_at": "2026-11-16",
     "entry_start_date": "2026-11-16",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "trjp-shioya-sanzan-100mile-2027",
@@ -3039,7 +3039,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -3072,7 +3072,7 @@
     },
     "added_at": "2026-12-01",
     "updated_at": "2026-12-01",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "race-81ntyt-2027",
@@ -3098,7 +3098,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -3152,7 +3152,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -3185,7 +3185,7 @@
     },
     "added_at": "2026-11-16",
     "updated_at": "2026-11-16",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "trjp-shodai-adventure-mountain-2027",
@@ -3211,7 +3211,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11",
+      "verified_at": "2026-12-12",
       "official_stale": true
     },
     "mandatory_gear": [
@@ -3245,7 +3245,7 @@
     },
     "added_at": "2026-11-16",
     "updated_at": "2026-11-28",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "spoen-cycle-107712",
@@ -3271,7 +3271,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -3330,7 +3330,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -3387,7 +3387,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -3418,7 +3418,7 @@
       "portalName": "大会公式"
     },
     "added_at": "2026-12-03",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "2026-27-4-okti25-2027",
@@ -3444,7 +3444,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -3498,7 +3498,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -3526,7 +3526,7 @@
     },
     "added_at": "2026-12-08",
     "updated_at": "2026-12-08",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "nxpd-mini-plus-onomichi-2027",
@@ -3557,7 +3557,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -3623,7 +3623,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -3682,7 +3682,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -3715,7 +3715,7 @@
     },
     "added_at": "2026-11-16",
     "updated_at": "2026-12-10",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "2027-p3ijz0-2027",
@@ -3741,7 +3741,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -3769,7 +3769,7 @@
     },
     "added_at": "2026-12-08",
     "updated_at": "2026-12-08",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "bitchu-totomichi-trail-2027",
@@ -3798,7 +3798,7 @@
       "review": "",
       "sns": "",
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -3890,7 +3890,7 @@
       "portalName": "RUNNET",
       "portalUrl": "https://runnet.jp/"
     },
-    "date_verified_at": "2026-12-11",
+    "date_verified_at": "2026-12-12",
     "updated_at": "2026-11-29"
   },
   {
@@ -3917,7 +3917,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -3948,8 +3948,8 @@
       "portalName": "人力企画",
       "portalUrl": "https://www.outdoor-sports.info/races-events"
     },
-    "updated_at": "2026-12-11",
-    "date_verified_at": "2026-12-11"
+    "updated_at": "2026-12-12",
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "trjp-hakuba-snow-harp-snowshoeing-race-2027",
@@ -3975,7 +3975,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -4008,7 +4008,7 @@
     },
     "added_at": "2026-11-16",
     "updated_at": "2026-11-16",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "2027-vqw1cw-2027",
@@ -4034,7 +4034,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -4088,7 +4088,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -4116,7 +4116,7 @@
     },
     "added_at": "2026-12-05",
     "updated_at": "2026-12-05",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "spoen-cycle-108060",
@@ -4140,7 +4140,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -4201,7 +4201,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -4229,7 +4229,7 @@
     },
     "added_at": "2026-12-07",
     "updated_at": "2026-12-07",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "spoen-cycle-108062",
@@ -4253,7 +4253,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -4315,7 +4315,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -4348,7 +4348,7 @@
     },
     "added_at": "2026-11-16",
     "updated_at": "2026-11-16",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "11-t3528r-2027",
@@ -4374,7 +4374,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -4406,7 +4406,7 @@
     },
     "added_at": "2026-12-05",
     "updated_at": "2026-12-05",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "trjp-tateno-futae-no-toge-trail-2027",
@@ -4432,7 +4432,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -4465,7 +4465,7 @@
     },
     "added_at": "2026-12-10",
     "updated_at": "2026-12-10",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "trjp-kamigoto-trail-2027",
@@ -4490,7 +4490,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -4523,7 +4523,7 @@
     },
     "added_at": "2026-11-16",
     "updated_at": "2026-11-16",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "spoen-cycle-107645",
@@ -4549,7 +4549,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -4608,7 +4608,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -4639,7 +4639,7 @@
       "portalName": "大会公式"
     },
     "added_at": "2026-12-03",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "tateyama-wakashio-marathon-2027",
@@ -4665,7 +4665,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -4696,7 +4696,7 @@
       "portalName": "大会公式"
     },
     "added_at": "2026-12-03",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "2027-vwy23q-2027",
@@ -4722,7 +4722,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -4750,7 +4750,7 @@
     },
     "added_at": "2026-12-05",
     "updated_at": "2026-12-05",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "spoen-cycle-107678",
@@ -4778,7 +4778,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -4839,7 +4839,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -4901,7 +4901,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -4963,7 +4963,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -4994,7 +4994,7 @@
     "source": "https://kasadojima-islandtrail.com/vertical-race",
     "added_at": "2026-11-14",
     "updated_at": "2026-12-07",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "trjp-ikoma-winter-trail-2027",
@@ -5019,7 +5019,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -5052,7 +5052,7 @@
     },
     "added_at": "2026-11-16",
     "updated_at": "2026-11-16",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "trjp-ogawa-trail-festival-2027",
@@ -5079,7 +5079,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -5112,7 +5112,7 @@
     },
     "added_at": "2026-11-16",
     "updated_at": "2026-12-10",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "ise-toba-shima-cycle-2027",
@@ -5139,7 +5139,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -5167,7 +5167,7 @@
       "portalName": "スポーツエントリー",
       "portalUrl": "https://www.sportsentry.ne.jp/"
     },
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "kasadojima-island-trail-2027",
@@ -5196,7 +5196,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -5233,7 +5233,7 @@
       "portalUrl": "https://runnet.jp/"
     },
     "updated_at": "2026-12-04",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "kagawa-marugame-half-2027",
@@ -5259,7 +5259,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -5286,7 +5286,7 @@
       "portalName": "大会公式"
     },
     "updated_at": "2026-11-16",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "ehime-marathon-2027",
@@ -5312,7 +5312,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -5338,7 +5338,7 @@
     "source": {
       "portalName": "大会公式"
     },
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "trjp-iouzan-snowshoe-race-2027",
@@ -5364,7 +5364,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -5397,7 +5397,7 @@
     },
     "added_at": "2026-11-16",
     "updated_at": "2026-11-16",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "trjp-kanmuridake-trail-2027",
@@ -5423,7 +5423,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -5482,7 +5482,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -5536,7 +5536,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -5567,7 +5567,7 @@
       "portalName": "大会公式"
     },
     "added_at": "2026-12-03",
-    "date_verified_at": "2026-12-11",
+    "date_verified_at": "2026-12-12",
     "updated_at": "2026-12-08"
   },
   {
@@ -5595,7 +5595,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -5626,7 +5626,7 @@
       "portalName": "大会公式"
     },
     "added_at": "2026-12-04",
-    "date_verified_at": "2026-12-11",
+    "date_verified_at": "2026-12-12",
     "updated_at": "2026-12-08"
   },
   {
@@ -5653,7 +5653,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -5685,7 +5685,7 @@
     },
     "added_at": "2026-12-07",
     "updated_at": "2026-12-07",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "2027-fav2lf-2027",
@@ -5711,7 +5711,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -5763,7 +5763,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -5822,7 +5822,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -5887,7 +5887,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -5921,7 +5921,7 @@
     "source": {
       "portalName": "モシコム"
     },
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "trjp-onjuku-ocean-trail-2027",
@@ -5947,7 +5947,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -5980,7 +5980,7 @@
     },
     "added_at": "2026-11-16",
     "updated_at": "2026-11-16",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "mariko-alps-trail-2027",
@@ -6008,7 +6008,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -6042,7 +6042,7 @@
     "source": {
       "portalName": "RUNNET"
     },
-    "date_verified_at": "2026-12-11",
+    "date_verified_at": "2026-12-12",
     "updated_at": "2026-12-01"
   },
   {
@@ -6070,7 +6070,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -6102,8 +6102,8 @@
       "portalUrl": "https://www.outdoor-sports.info/races-events"
     },
     "added_at": "2026-11-16",
-    "updated_at": "2026-12-11",
-    "date_verified_at": "2026-12-11"
+    "updated_at": "2026-12-12",
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "trjp-nagasaki-round-trail-2027",
@@ -6128,7 +6128,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -6161,7 +6161,7 @@
     },
     "added_at": "2026-11-16",
     "updated_at": "2026-11-16",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "trjp-betsukai-ice-marathon-2027",
@@ -6187,7 +6187,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -6220,7 +6220,7 @@
     },
     "added_at": "2026-11-16",
     "updated_at": "2026-11-16",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "trjp-gokayama-taira-snowshoeing-race-2027",
@@ -6246,7 +6246,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -6279,7 +6279,7 @@
     },
     "added_at": "2026-11-16",
     "updated_at": "2026-11-16",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "trjp-aya-kunitomi-twin-peaks-2027",
@@ -6304,7 +6304,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -6364,7 +6364,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -6395,7 +6395,7 @@
       "portalName": "大会公式"
     },
     "added_at": "2026-12-03",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "spoen-cycle-108075",
@@ -6419,7 +6419,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -6482,7 +6482,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -6516,7 +6516,7 @@
     "source": {
       "portalName": "大会公式"
     },
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "trjp-daimonji-100-2027",
@@ -6543,7 +6543,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -6576,7 +6576,7 @@
     },
     "added_at": "2026-11-16",
     "updated_at": "2026-11-16",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "kochi-ryoma-marathon-2027",
@@ -6602,7 +6602,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -6628,7 +6628,7 @@
     "source": {
       "portalName": "大会公式"
     },
-    "date_verified_at": "2026-12-11",
+    "date_verified_at": "2026-12-12",
     "updated_at": "2026-11-22"
   },
   {
@@ -6658,7 +6658,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -6700,7 +6700,7 @@
     "source": {
       "portalName": "モシコム"
     },
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "trjp-umenosato-trail-run-2027",
@@ -6726,7 +6726,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -6759,7 +6759,7 @@
     },
     "added_at": "2026-11-16",
     "updated_at": "2026-11-16",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "trjp-inuyama-momotaro-trail-2027",
@@ -6784,7 +6784,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -6817,7 +6817,7 @@
     },
     "added_at": "2026-11-16",
     "updated_at": "2026-11-16",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "trjp-awagatake-trail-race-2027",
@@ -6842,7 +6842,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -6875,7 +6875,7 @@
     },
     "added_at": "2026-11-16",
     "updated_at": "2026-11-16",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "spoen-cycle-107264",
@@ -6901,7 +6901,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -6961,7 +6961,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -7018,7 +7018,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -7049,7 +7049,7 @@
       "portalName": "大会公式"
     },
     "added_at": "2026-12-03",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "kitakyushu-marathon-2027",
@@ -7075,7 +7075,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -7106,7 +7106,7 @@
       "portalName": "大会公式"
     },
     "added_at": "2026-12-03",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "okinawa-marathon-2027",
@@ -7132,7 +7132,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -7163,7 +7163,7 @@
       "portalName": "大会公式"
     },
     "added_at": "2026-12-03",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "zentsuji-gogaku-2027",
@@ -7189,7 +7189,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -7215,7 +7215,7 @@
     "source": {
       "portalName": "モシコム"
     },
-    "date_verified_at": "2026-12-11",
+    "date_verified_at": "2026-12-12",
     "updated_at": "2026-11-26"
   },
   {
@@ -7242,7 +7242,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -7275,7 +7275,7 @@
     },
     "added_at": "2026-11-16",
     "updated_at": "2026-11-16",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "trjp-gokayama-sefuri-cross-trail-2027",
@@ -7301,7 +7301,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -7361,7 +7361,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -7419,7 +7419,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -7453,7 +7453,7 @@
     "added_at": "2026-11-30",
     "updated_at": "2026-11-30",
     "entry_start_date": "2026-11-01",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "trjp-winter-tamba-no-marking-race-2027",
@@ -7480,7 +7480,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -7513,7 +7513,7 @@
     },
     "added_at": "2026-12-01",
     "updated_at": "2026-12-01",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "matsusaka-kahadakyo-trail-2027",
@@ -7540,7 +7540,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -7572,7 +7572,7 @@
       "portalName": "RUNNET",
       "portalUrl": "https://runnet.jp/"
     },
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "soja-kibiji-marathon-2027",
@@ -7598,7 +7598,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -7650,7 +7650,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -7683,7 +7683,7 @@
     },
     "added_at": "2026-11-16",
     "updated_at": "2026-11-16",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "osaka-marathon-2027",
@@ -7709,7 +7709,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -7740,7 +7740,7 @@
       "portalName": "大会公式"
     },
     "added_at": "2026-12-03",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "iwaki-sunshine-marathon-2027",
@@ -7766,7 +7766,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -7797,7 +7797,7 @@
       "portalName": "大会公式"
     },
     "added_at": "2026-12-03",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "goto-tsubaki-marathon-2027",
@@ -7823,7 +7823,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -7854,7 +7854,7 @@
       "portalName": "大会公式"
     },
     "added_at": "2026-12-04",
-    "date_verified_at": "2026-12-11",
+    "date_verified_at": "2026-12-12",
     "updated_at": "2026-12-04"
   },
   {
@@ -7881,7 +7881,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -7912,7 +7912,7 @@
       "portalName": "大会公式"
     },
     "added_at": "2026-12-04",
-    "date_verified_at": "2026-12-11",
+    "date_verified_at": "2026-12-12",
     "updated_at": "2026-12-04"
   },
   {
@@ -7940,7 +7940,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -8001,7 +8001,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -8059,7 +8059,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -8092,7 +8092,7 @@
     },
     "added_at": "2026-11-16",
     "updated_at": "2026-11-16",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "nxpd-white-2027",
@@ -8121,7 +8121,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -8167,7 +8167,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -8195,7 +8195,7 @@
     },
     "added_at": "2026-12-05",
     "updated_at": "2026-12-05",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "arws-tierra-indomita-vulcania-2027",
@@ -8228,7 +8228,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -8258,7 +8258,7 @@
     "source": {
       "portalName": "ARWS公式"
     },
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "jinriki-takabagamori-skyrace-2027",
@@ -8285,7 +8285,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -8317,8 +8317,8 @@
       "portalUrl": "https://www.outdoor-sports.info/races-events"
     },
     "added_at": "2026-11-16",
-    "updated_at": "2026-12-11",
-    "date_verified_at": "2026-12-11"
+    "updated_at": "2026-12-12",
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "trjp-soja-takatakiyama-trail-2027",
@@ -8343,7 +8343,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -8376,7 +8376,7 @@
     },
     "added_at": "2026-11-16",
     "updated_at": "2026-11-16",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "trjp-kohechi-trail-journey-totsukawa-2027",
@@ -8402,7 +8402,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -8435,7 +8435,7 @@
     },
     "added_at": "2026-11-16",
     "updated_at": "2026-11-16",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "spoen-cycle-107863",
@@ -8459,7 +8459,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -8518,7 +8518,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -8577,7 +8577,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -8605,7 +8605,7 @@
     },
     "added_at": "2026-12-03",
     "updated_at": "2026-12-03",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "tokyo-marathon-2027",
@@ -8631,7 +8631,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -8662,7 +8662,7 @@
       "portalName": "大会公式"
     },
     "added_at": "2026-12-03",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "kagoshima-marathon-2027",
@@ -8688,7 +8688,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -8719,7 +8719,7 @@
       "portalName": "大会公式"
     },
     "added_at": "2026-12-03",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "spoen-cycle-108090",
@@ -8743,7 +8743,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -8811,7 +8811,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -8841,7 +8841,7 @@
     "source": {
       "portalName": "ARWS公式"
     },
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "hiei-international-trail-2027",
@@ -8871,7 +8871,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -8909,7 +8909,7 @@
     "source": {
       "portalName": "大会公式"
     },
-    "date_verified_at": "2026-12-11",
+    "date_verified_at": "2026-12-12",
     "updated_at": "2026-12-01"
   },
   {
@@ -8936,7 +8936,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -8969,7 +8969,7 @@
     },
     "added_at": "2026-11-16",
     "updated_at": "2026-11-16",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "17-200k-igfpwl-2027",
@@ -8995,7 +8995,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -9023,7 +9023,7 @@
     },
     "added_at": "2026-12-07",
     "updated_at": "2026-12-07",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "ibaraki-100k-ultra-2027",
@@ -9051,7 +9051,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -9080,7 +9080,7 @@
       "portalUrl": "https://runnet.jp/"
     },
     "updated_at": "2026-11-24",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "tottori-marathon-2027",
@@ -9098,7 +9098,7 @@
     "prefecture": "鳥取県",
     "distance_km": 42,
     "elevation_m": 204,
-    "entry_status": "closing_soon",
+    "entry_status": "closed",
     "entry_start_date": "2026-10-14",
     "entry_deadline": "2026-12-11",
     "entry_fee": "13,000円",
@@ -9108,7 +9108,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -9134,8 +9134,8 @@
     "source": {
       "portalName": "大会公式"
     },
-    "date_verified_at": "2026-12-11",
-    "updated_at": "2026-11-20"
+    "date_verified_at": "2026-12-12",
+    "updated_at": "2026-12-12"
   },
   {
     "id": "jinriki-symboltower-stairclimbing-2027",
@@ -9162,7 +9162,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -9186,8 +9186,8 @@
       "portalUrl": "https://www.outdoor-sports.info/races-events"
     },
     "added_at": "2026-11-16",
-    "updated_at": "2026-12-11",
-    "date_verified_at": "2026-12-11"
+    "updated_at": "2026-12-12",
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "trjp-coast-to-coast-boso-2027",
@@ -9213,7 +9213,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -9246,7 +9246,7 @@
     },
     "added_at": "2026-11-16",
     "updated_at": "2026-11-16",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "tokushima-marathon-2027",
@@ -9272,7 +9272,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -9298,7 +9298,7 @@
     "source": {
       "portalName": "大会公式"
     },
-    "date_verified_at": "2026-12-11",
+    "date_verified_at": "2026-12-12",
     "updated_at": "2026-12-04"
   },
   {
@@ -9325,7 +9325,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -9356,7 +9356,7 @@
       "portalName": "大会公式"
     },
     "added_at": "2026-12-03",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "biwako-marathon-2027",
@@ -9382,7 +9382,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -9413,7 +9413,7 @@
       "portalName": "大会公式"
     },
     "added_at": "2026-12-03",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "shizuoka-marathon-2027",
@@ -9439,7 +9439,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -9495,7 +9495,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -9528,7 +9528,7 @@
     },
     "added_at": "2026-12-04",
     "updated_at": "2026-12-04",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "trjp-kazuma-mountain-challenge-2027",
@@ -9554,7 +9554,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -9587,7 +9587,7 @@
     },
     "added_at": "2026-12-08",
     "updated_at": "2026-12-08",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "spoen-cycle-108094",
@@ -9611,7 +9611,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -9670,7 +9670,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -9733,7 +9733,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -9791,7 +9791,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -9824,7 +9824,7 @@
     },
     "added_at": "2026-11-16",
     "updated_at": "2026-11-16",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "trjp-kouzanji-round-traverse-2027",
@@ -9851,7 +9851,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -9884,7 +9884,7 @@
     },
     "added_at": "2026-12-01",
     "updated_at": "2026-12-01",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "6-ti2o9e-2027",
@@ -9910,7 +9910,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -9938,7 +9938,7 @@
     },
     "added_at": "2026-12-08",
     "updated_at": "2026-12-08",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "trjp-kamimine-tsubaki-trail-2027",
@@ -9964,7 +9964,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -9997,7 +9997,7 @@
     },
     "added_at": "2026-12-09",
     "updated_at": "2026-12-09",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "trjp-trail-running-fes-okazaki-2027",
@@ -10022,7 +10022,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -10055,7 +10055,7 @@
     },
     "added_at": "2026-11-16",
     "updated_at": "2026-11-16",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "trjp-atgtrail-2027",
@@ -10080,7 +10080,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -10113,7 +10113,7 @@
     },
     "added_at": "2026-11-16",
     "updated_at": "2026-11-16",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "itabashi-city-marathon-2027",
@@ -10139,7 +10139,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -10170,7 +10170,7 @@
       "portalName": "大会公式"
     },
     "added_at": "2026-12-03",
-    "date_verified_at": "2026-12-11",
+    "date_verified_at": "2026-12-12",
     "updated_at": "2026-12-05"
   },
   {
@@ -10197,7 +10197,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -10228,7 +10228,7 @@
       "portalName": "大会公式"
     },
     "added_at": "2026-12-03",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "kagawa-marathon-2027",
@@ -10254,7 +10254,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -10285,7 +10285,7 @@
       "portalName": "大会公式"
     },
     "added_at": "2026-12-04",
-    "date_verified_at": "2026-12-11",
+    "date_verified_at": "2026-12-12",
     "updated_at": "2026-12-04"
   },
   {
@@ -10316,7 +10316,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -10370,7 +10370,7 @@
     "source": {
       "portalName": "RUNNET"
     },
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "spoen-cycle-108101",
@@ -10394,7 +10394,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -10457,7 +10457,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -10525,7 +10525,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -10558,7 +10558,7 @@
       "portalUrl": "https://moshicom.com/157713"
     },
     "added_at": "2026-11-20",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "fukui-sakura-marathon-2027",
@@ -10584,7 +10584,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -10641,7 +10641,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -10672,7 +10672,7 @@
       "portalName": "大会公式"
     },
     "added_at": "2026-12-04",
-    "date_verified_at": "2026-12-11",
+    "date_verified_at": "2026-12-12",
     "updated_at": "2026-12-04"
   },
   {
@@ -10698,7 +10698,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -10731,7 +10731,7 @@
     },
     "added_at": "2026-12-05",
     "updated_at": "2026-12-05",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "kakamigahara-alps-panorama-trail-2027",
@@ -10758,7 +10758,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -10790,7 +10790,7 @@
       "portalName": "スポーツエントリー",
       "portalUrl": "https://www.sportsentry.ne.jp/"
     },
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "10-nkjhof-2027",
@@ -10816,7 +10816,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -10844,7 +10844,7 @@
     },
     "added_at": "2026-12-06",
     "updated_at": "2026-12-06",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "trjp-ayabe-suigen-no-sato-trail-run-2027",
@@ -10869,7 +10869,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -10902,7 +10902,7 @@
     },
     "added_at": "2026-11-16",
     "updated_at": "2026-11-16",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "trjp-haru-ninja-trail-run-2027",
@@ -10927,7 +10927,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -10960,7 +10960,7 @@
     },
     "added_at": "2026-11-16",
     "updated_at": "2026-11-16",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "trjp-nakayama-hokusetsu-trainic-stage-2027",
@@ -10985,7 +10985,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -11018,7 +11018,7 @@
     },
     "added_at": "2026-11-24",
     "updated_at": "2026-11-24",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "trjp-ome-takamizu-trail-2027",
@@ -11044,7 +11044,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -11077,7 +11077,7 @@
     },
     "added_at": "2026-12-03",
     "updated_at": "2026-12-03",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "trjp-tara-forest-trail-2027",
@@ -11103,7 +11103,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11",
+      "verified_at": "2026-12-12",
       "official_stale": true
     },
     "mandatory_gear": [
@@ -11167,7 +11167,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -11254,7 +11254,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -11287,7 +11287,7 @@
     },
     "added_at": "2026-11-16",
     "updated_at": "2026-11-16",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "trjp-kaga-seaside-trail-run-2027",
@@ -11312,7 +11312,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -11371,7 +11371,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -11404,7 +11404,7 @@
     },
     "added_at": "2026-11-16",
     "updated_at": "2026-11-16",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "trjp-otaki-sengoku-extremes-2027",
@@ -11429,7 +11429,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -11462,7 +11462,7 @@
     },
     "added_at": "2026-11-16",
     "updated_at": "2026-11-16",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "spoen-cycle-107732",
@@ -11488,7 +11488,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -11547,7 +11547,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -11600,7 +11600,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -11633,7 +11633,7 @@
     },
     "added_at": "2026-11-16",
     "updated_at": "2026-11-16",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "trjp-aso-trail-jogakuin-2027",
@@ -11658,7 +11658,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -11691,7 +11691,7 @@
     },
     "added_at": "2026-12-04",
     "updated_at": "2026-12-04",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "challenger-fuji-5lakes-ultra-2027",
@@ -11718,7 +11718,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -11764,7 +11764,7 @@
     "source": {
       "portalName": "大会公式"
     },
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "2027-b8mw9c-2027",
@@ -11792,7 +11792,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -11824,7 +11824,7 @@
     },
     "added_at": "2026-11-13",
     "updated_at": "2026-11-13",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "trjp-trailrunners-cup-echigo-2027",
@@ -11850,7 +11850,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -11883,7 +11883,7 @@
     },
     "added_at": "2026-11-16",
     "updated_at": "2026-11-16",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "trjp-yogoko-isshu-trail-2027",
@@ -11909,7 +11909,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -11942,7 +11942,7 @@
     },
     "added_at": "2026-11-16",
     "updated_at": "2026-11-16",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "trjp-okumusashi-moroyama-trail-run-2027",
@@ -11967,7 +11967,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -12000,7 +12000,7 @@
     },
     "added_at": "2026-11-20",
     "updated_at": "2026-11-20",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "trjp-sakura-orochi-trail-running-race-2027",
@@ -12025,7 +12025,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -12058,7 +12058,7 @@
     },
     "added_at": "2026-11-24",
     "updated_at": "2026-11-24",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "trjp-setouchi-island-trail-2027",
@@ -12084,7 +12084,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -12117,7 +12117,7 @@
     },
     "added_at": "2026-12-01",
     "updated_at": "2026-12-01",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "2027-f1v4-2027",
@@ -12143,7 +12143,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -12171,7 +12171,7 @@
     },
     "added_at": "2026-12-03",
     "updated_at": "2026-12-03",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "nagano-marathon-2027",
@@ -12197,7 +12197,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -12228,7 +12228,7 @@
       "portalName": "大会公式"
     },
     "added_at": "2026-12-03",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "aomori-sakura-marathon-2027",
@@ -12254,7 +12254,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -12311,7 +12311,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -12342,7 +12342,7 @@
       "portalName": "大会公式"
     },
     "added_at": "2026-12-03",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "tsuyama-kamogo-marathon-2027",
@@ -12368,7 +12368,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -12399,7 +12399,7 @@
       "portalName": "大会公式"
     },
     "added_at": "2026-12-04",
-    "date_verified_at": "2026-12-11",
+    "date_verified_at": "2026-12-12",
     "updated_at": "2026-12-04"
   },
   {
@@ -12427,7 +12427,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -12487,7 +12487,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -12550,7 +12550,7 @@
       "portalName": "大会公式"
     },
     "updated_at": "2026-11-16",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "arws-bimbache-morocco-2027",
@@ -12583,7 +12583,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -12613,7 +12613,7 @@
     "source": {
       "portalName": "ARWS公式"
     },
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "trjp-stage-race-sanriku-srs200-100-2027",
@@ -12640,7 +12640,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -12673,7 +12673,7 @@
     },
     "added_at": "2026-11-16",
     "updated_at": "2026-11-16",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "trjp-iizuna-trail-2027",
@@ -12698,7 +12698,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11",
+      "verified_at": "2026-12-12",
       "official_stale": true
     },
     "mandatory_gear": [
@@ -12758,7 +12758,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -12791,7 +12791,7 @@
     },
     "added_at": "2026-11-16",
     "updated_at": "2026-11-16",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "trjp-yarikan-2027",
@@ -12818,7 +12818,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -12851,7 +12851,7 @@
     },
     "added_at": "2026-11-16",
     "updated_at": "2026-11-16",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "trjp-ueda-vertical-race-2027",
@@ -12878,7 +12878,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -12941,7 +12941,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -12972,7 +12972,7 @@
       "portalName": "大会公式"
     },
     "added_at": "2026-12-04",
-    "date_verified_at": "2026-12-11",
+    "date_verified_at": "2026-12-12",
     "updated_at": "2026-12-04"
   },
   {
@@ -13001,7 +13001,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -13029,8 +13029,8 @@
       "portalUrl": "https://www.outdoor-sports.info/races-events"
     },
     "added_at": "2026-11-16",
-    "updated_at": "2026-12-11",
-    "date_verified_at": "2026-12-11"
+    "updated_at": "2026-12-12",
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "trjp-aso-volcano-trail-2027",
@@ -13057,7 +13057,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -13090,7 +13090,7 @@
     },
     "added_at": "2026-11-16",
     "updated_at": "2026-11-16",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "trjp-iwate-coastal-trail-100km-2027",
@@ -13118,7 +13118,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -13151,7 +13151,7 @@
     },
     "added_at": "2026-11-16",
     "updated_at": "2026-11-16",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "trjp-takaoka-futagamiyama-trail-2027",
@@ -13176,7 +13176,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -13209,7 +13209,7 @@
     },
     "added_at": "2026-11-16",
     "updated_at": "2026-11-16",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "trjp-nose-myokenzan-power-trail-run-2027",
@@ -13234,7 +13234,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -13267,7 +13267,7 @@
     },
     "added_at": "2026-11-16",
     "updated_at": "2026-11-16",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "trjp-fudo-no-mori-trail-run-2027",
@@ -13293,7 +13293,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -13326,7 +13326,7 @@
     },
     "added_at": "2026-12-03",
     "updated_at": "2026-12-03",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "6-funtrails-round-50k-30k-tjvz7k-2027",
@@ -13352,7 +13352,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -13384,7 +13384,7 @@
     },
     "added_at": "2026-12-07",
     "updated_at": "2026-12-07",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "trjp-sainokuni-100mile-2027",
@@ -13412,7 +13412,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -13445,7 +13445,7 @@
     },
     "added_at": "2026-11-16",
     "updated_at": "2026-11-16",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "yatsugatake-nobeyama-ultra-2027",
@@ -13473,7 +13473,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -13505,7 +13505,7 @@
       "portalName": "RUNNET",
       "portalUrl": "https://runnet.jp/"
     },
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "trjp-saba-kaido-ultra-marathon-2027",
@@ -13530,7 +13530,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -13563,7 +13563,7 @@
     },
     "added_at": "2026-11-16",
     "updated_at": "2026-11-16",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "trjp-trailrunners-cup-ishikawa-okuradake-2027",
@@ -13588,7 +13588,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -13621,7 +13621,7 @@
     },
     "added_at": "2026-11-16",
     "updated_at": "2026-11-16",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "trjp-da-monde-trail-challenge-spring-2027",
@@ -13646,7 +13646,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -13706,7 +13706,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -13737,7 +13737,7 @@
       "portalName": "大会公式"
     },
     "added_at": "2026-12-04",
-    "date_verified_at": "2026-12-11",
+    "date_verified_at": "2026-12-12",
     "updated_at": "2026-12-04"
   },
   {
@@ -13764,7 +13764,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -13797,7 +13797,7 @@
     },
     "added_at": "2026-12-09",
     "updated_at": "2026-12-09",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "arws-raid-gallaecia-2027",
@@ -13830,7 +13830,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -13860,7 +13860,7 @@
     "source": {
       "portalName": "ARWS公式"
     },
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "trjp-tokyo-grand-trail-2027",
@@ -13888,7 +13888,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -13921,7 +13921,7 @@
     },
     "added_at": "2026-11-19",
     "updated_at": "2026-11-19",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "nxpd-mini-niseko-2027",
@@ -13950,7 +13950,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -13995,7 +13995,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -14028,7 +14028,7 @@
     },
     "added_at": "2026-11-16",
     "updated_at": "2026-11-16",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "trjp-komono-four-peaks-trail-2027",
@@ -14054,7 +14054,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -14087,7 +14087,7 @@
     },
     "added_at": "2026-11-16",
     "updated_at": "2026-11-16",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "trjp-amagi-attack-35-2027",
@@ -14112,7 +14112,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -14145,7 +14145,7 @@
     },
     "added_at": "2026-11-16",
     "updated_at": "2026-11-16",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "kurobe-meisui-marathon-2027",
@@ -14171,7 +14171,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -14202,7 +14202,7 @@
       "portalName": "大会公式"
     },
     "added_at": "2026-12-03",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "trjp-takayashiro-trail-2027",
@@ -14228,7 +14228,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11",
+      "verified_at": "2026-12-12",
       "official_stale": true
     },
     "mandatory_gear": [
@@ -14286,7 +14286,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -14319,7 +14319,7 @@
     },
     "added_at": "2026-12-11",
     "updated_at": "2026-12-11",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "chase-the-sun-japan-2027",
@@ -14347,7 +14347,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -14379,7 +14379,7 @@
       "portalName": "スポーツエントリー",
       "portalUrl": "https://www.sportsentry.ne.jp/"
     },
-    "date_verified_at": "2026-12-11",
+    "date_verified_at": "2026-12-12",
     "updated_at": "2026-11-22"
   },
   {
@@ -14406,7 +14406,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -14439,7 +14439,7 @@
     },
     "added_at": "2026-11-16",
     "updated_at": "2026-11-16",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "the-peaks-r20-myoko2-2027",
@@ -14466,7 +14466,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -14525,7 +14525,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -14558,7 +14558,7 @@
     },
     "added_at": "2026-11-16",
     "updated_at": "2026-11-16",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "nara-ultra-marathon-2027",
@@ -14584,7 +14584,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -14615,7 +14615,7 @@
       "portalName": "大会公式"
     },
     "added_at": "2026-12-03",
-    "date_verified_at": "2026-12-11",
+    "date_verified_at": "2026-12-12",
     "updated_at": "2026-12-04"
   },
   {
@@ -14643,7 +14643,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -14674,7 +14674,7 @@
       "portalName": "大会公式"
     },
     "added_at": "2026-12-04",
-    "date_verified_at": "2026-12-11",
+    "date_verified_at": "2026-12-12",
     "updated_at": "2026-12-04"
   },
   {
@@ -14702,7 +14702,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -14733,7 +14733,7 @@
       "portalName": "大会公式"
     },
     "added_at": "2026-12-04",
-    "date_verified_at": "2026-12-11",
+    "date_verified_at": "2026-12-12",
     "updated_at": "2026-12-04"
   },
   {
@@ -14760,7 +14760,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -14788,7 +14788,7 @@
     },
     "added_at": "2026-12-08",
     "updated_at": "2026-12-08",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "trjp-tamba100-adventure-trail-2027",
@@ -14815,7 +14815,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -14848,7 +14848,7 @@
     },
     "added_at": "2026-11-16",
     "updated_at": "2026-11-22",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "trjp-okushinano100-2027",
@@ -14875,7 +14875,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11",
+      "verified_at": "2026-12-12",
       "official_stale": true
     },
     "mandatory_gear": [
@@ -14935,7 +14935,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -14968,7 +14968,7 @@
     },
     "added_at": "2026-11-16",
     "updated_at": "2026-11-16",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "23-mt-42shda-2027",
@@ -14994,7 +14994,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -15022,7 +15022,7 @@
     },
     "added_at": "2026-12-03",
     "updated_at": "2026-12-03",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "kuman100-2027",
@@ -15050,7 +15050,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -15096,7 +15096,7 @@
     "source": {
       "portalName": "モシコム"
     },
-    "date_verified_at": "2026-12-11",
+    "date_verified_at": "2026-12-12",
     "updated_at": "2026-11-22"
   },
   {
@@ -15122,7 +15122,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -15155,7 +15155,7 @@
     },
     "added_at": "2026-11-16",
     "updated_at": "2026-11-16",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "hidatakayama-ultra-2027",
@@ -15181,7 +15181,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -15212,7 +15212,7 @@
       "portalName": "大会公式"
     },
     "added_at": "2026-12-03",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "iwate-ginga-ultra-2027",
@@ -15239,7 +15239,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -15270,7 +15270,7 @@
       "portalName": "大会公式"
     },
     "added_at": "2026-12-04",
-    "date_verified_at": "2026-12-11",
+    "date_verified_at": "2026-12-12",
     "updated_at": "2026-12-04"
   },
   {
@@ -15297,7 +15297,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -15328,7 +15328,7 @@
       "portalName": "大会公式"
     },
     "added_at": "2026-12-04",
-    "date_verified_at": "2026-12-11",
+    "date_verified_at": "2026-12-12",
     "updated_at": "2026-12-04"
   },
   {
@@ -15354,7 +15354,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -15387,7 +15387,7 @@
     },
     "added_at": "2026-11-16",
     "updated_at": "2026-11-16",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "trjp-kaga-spa-trail-endurance-100-by-utmb-2027",
@@ -15413,7 +15413,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -15472,7 +15472,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -15505,7 +15505,7 @@
     },
     "added_at": "2026-11-24",
     "updated_at": "2026-11-24",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "arws-expedition-wild-west-2027",
@@ -15537,7 +15537,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -15567,7 +15567,7 @@
     "source": {
       "portalName": "ARWS公式"
     },
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "trjp-deep-japan-ultra-100-niigata-2027",
@@ -15595,7 +15595,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -15628,7 +15628,7 @@
     },
     "added_at": "2026-11-20",
     "updated_at": "2026-11-20",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "trjp-hachimoriyama-otakane-trail-festa-2027",
@@ -15654,7 +15654,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -15687,7 +15687,7 @@
     },
     "added_at": "2026-11-16",
     "updated_at": "2026-11-16",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "hakodate-marathon-2027",
@@ -15713,7 +15713,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -15744,7 +15744,7 @@
       "portalName": "大会公式"
     },
     "added_at": "2026-12-04",
-    "date_verified_at": "2026-12-11",
+    "date_verified_at": "2026-12-12",
     "updated_at": "2026-12-04"
   },
   {
@@ -15770,7 +15770,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11",
+      "verified_at": "2026-12-12",
       "official_stale": true
     },
     "mandatory_gear": [
@@ -15836,7 +15836,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -15867,7 +15867,7 @@
       "portalName": "ARWS公式"
     },
     "updated_at": "2026-11-15",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "trjp-kaizukiyama-hakuryu-trail-run-2027",
@@ -15892,7 +15892,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -15925,7 +15925,7 @@
     },
     "added_at": "2026-11-16",
     "updated_at": "2026-11-16",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "trjp-tsurugi-sanroku-trail-du-kamiichi-2027",
@@ -15950,7 +15950,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -16010,7 +16010,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11",
+      "verified_at": "2026-12-12",
       "official_stale": true
     },
     "mandatory_gear": [
@@ -16069,7 +16069,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -16102,7 +16102,7 @@
     },
     "added_at": "2026-11-16",
     "updated_at": "2026-11-16",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "trjp-trailrunners-cup-kushigata-2027",
@@ -16128,7 +16128,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -16161,7 +16161,7 @@
     },
     "added_at": "2026-12-11",
     "updated_at": "2026-12-11",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "trjp-osj-ontake100-2027",
@@ -16189,7 +16189,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -16248,7 +16248,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -16281,7 +16281,7 @@
     },
     "added_at": "2026-11-19",
     "updated_at": "2026-11-19",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "arws-endurance-quest-saimaa-2027",
@@ -16314,7 +16314,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -16344,7 +16344,7 @@
     "source": {
       "portalName": "ARWS公式"
     },
-    "date_verified_at": "2026-12-11",
+    "date_verified_at": "2026-12-12",
     "updated_at": "2026-12-01"
   },
   {
@@ -16370,7 +16370,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -16403,7 +16403,7 @@
     },
     "added_at": "2026-11-16",
     "updated_at": "2026-11-16",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "nxpd-niseko-expedition-2027",
@@ -16436,7 +16436,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -16481,7 +16481,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -16514,7 +16514,7 @@
     },
     "added_at": "2026-11-16",
     "updated_at": "2026-11-16",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "tsurui-2027-hxc1wt-2027",
@@ -16540,7 +16540,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -16568,7 +16568,7 @@
     },
     "added_at": "2026-12-06",
     "updated_at": "2026-12-06",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "trjp-kyoto-grand-traverse-2027",
@@ -16594,7 +16594,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -16627,7 +16627,7 @@
     },
     "added_at": "2026-11-19",
     "updated_at": "2026-11-19",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "nxpd-jeanne-niseko-2027",
@@ -16656,7 +16656,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -16701,7 +16701,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -16734,7 +16734,7 @@
     },
     "added_at": "2026-11-16",
     "updated_at": "2026-11-16",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "trjp-furano-trail-run-2027",
@@ -16759,7 +16759,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -16792,7 +16792,7 @@
     },
     "added_at": "2026-11-20",
     "updated_at": "2026-11-20",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "nxpd-mini-taiki-2027",
@@ -16821,7 +16821,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -16867,7 +16867,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11",
+      "verified_at": "2026-12-12",
       "official_stale": true
     },
     "mandatory_gear": [
@@ -16901,7 +16901,7 @@
     },
     "added_at": "2026-11-16",
     "updated_at": "2026-11-16",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "spoen-cycle-107140",
@@ -16927,7 +16927,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -16987,7 +16987,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -17020,7 +17020,7 @@
     },
     "added_at": "2026-11-16",
     "updated_at": "2026-11-16",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "trjp-kyoto-isshu-trail-run-2027",
@@ -17045,7 +17045,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -17078,7 +17078,7 @@
     },
     "added_at": "2026-11-16",
     "updated_at": "2026-11-16",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "trjp-matsudaira-tenka-trailrun-2027",
@@ -17103,7 +17103,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -17136,7 +17136,7 @@
     },
     "added_at": "2026-11-16",
     "updated_at": "2026-11-16",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "trjp-diamond-trail-run-2027",
@@ -17161,7 +17161,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -17194,7 +17194,7 @@
     },
     "added_at": "2026-11-20",
     "updated_at": "2026-11-20",
-    "date_verified_at": "2026-12-11"
+    "date_verified_at": "2026-12-12"
   },
   {
     "id": "nxpd-jeanne-ichikawamisato-2027",
@@ -17223,7 +17223,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11"
+      "verified_at": "2026-12-12"
     },
     "mandatory_gear": [
       {
@@ -17268,7 +17268,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-11",
+      "verified_at": "2026-12-12",
       "official_stale": true
     },
     "mandatory_gear": [
