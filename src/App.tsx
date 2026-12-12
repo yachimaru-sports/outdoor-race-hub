@@ -1163,19 +1163,19 @@ export const App: React.FC = () => {
             </div>
           );
         })()}
-        {/* ★ 全国マップ ＆ おすすめ商品カタログ ＆ 交通情報（PC・スマホ共通 横3列×縦長クイックジャンプカード） */}
-        <div className="grid grid-cols-3 gap-2 sm:gap-3.5 lg:gap-4">
+        {/* ★ 全国マップ ＆ おすすめ商品カタログ ＆ 交通情報（PC・スマホ共通 横3列・コンパクト縦長カード） */}
+        <div className="grid grid-cols-3 gap-2 sm:gap-3 lg:gap-3.5">
           {/* 1. 左カード：全国レースマップ（日本列島全体＋開催地ピンを大きく表示） */}
           <div
             onClick={() => navigateTo('map')}
-            className="group relative overflow-hidden rounded-xl sm:rounded-2xl bg-gradient-to-br from-teal-700 via-emerald-600 to-teal-800 dark:from-teal-800 dark:via-emerald-800 dark:to-teal-950 p-2.5 sm:p-4 lg:p-5 text-white shadow-md hover:shadow-xl hover:scale-[1.01] transition-all cursor-pointer border border-teal-400/70 dark:border-teal-500/60 select-none min-h-[176px] sm:min-h-[214px] lg:min-h-[228px] flex flex-col justify-between"
+            className="group relative overflow-hidden rounded-xl sm:rounded-2xl bg-gradient-to-br from-teal-700 via-emerald-600 to-teal-800 dark:from-teal-800 dark:via-emerald-800 dark:to-teal-950 p-2 sm:p-3 lg:p-3.5 text-white shadow-md hover:shadow-xl hover:scale-[1.01] transition-all cursor-pointer border border-teal-400/70 dark:border-teal-500/60 select-none min-h-[136px] sm:min-h-[152px] lg:min-h-[162px] flex flex-col justify-between"
           >
-            {/* 背景装飾：日本列島全体SVG＋開催地ピン（縦長カードに合わせて全体表示） */}
+            {/* 背景装飾：日本列島全体SVG＋開催地ピン（コンパクトカードに合わせて全体表示） */}
             <svg
               aria-hidden="true"
               viewBox={`${NATIONAL_VIEWBOX.x} ${NATIONAL_VIEWBOX.y} ${NATIONAL_VIEWBOX.w} ${NATIONAL_VIEWBOX.h}`}
               preserveAspectRatio="xMidYMid meet"
-              className="pointer-events-none absolute -bottom-1 sm:bottom-1 right-0 sm:right-1 w-[96%] sm:w-[78%] h-[60%] sm:h-[78%] opacity-30 group-hover:opacity-45 group-hover:scale-105 transition-all duration-300"
+              className="pointer-events-none absolute bottom-0.5 sm:bottom-1 right-0 sm:right-2 w-[86%] sm:w-[56%] h-[62%] sm:h-[88%] opacity-30 group-hover:opacity-45 group-hover:scale-105 transition-all duration-300"
             >
               {Object.entries(PREF_SVG_PATHS).map(([code, pref]) => (
                 <path
@@ -1195,10 +1195,10 @@ export const App: React.FC = () => {
               <circle cx="98" cy="676" r="14" fill="#fde047" />
             </svg>
 
-            <div className="relative z-10 space-y-1.5 sm:space-y-2 min-w-0">
-              <div className="flex items-center gap-1.5 flex-wrap">
-                <div className="w-7 h-7 sm:w-9 sm:h-9 rounded-lg sm:rounded-xl bg-slate-950/90 text-teal-300 flex items-center justify-center shadow-md shrink-0 group-hover:scale-110 transition-transform">
-                  <MapIcon className="w-3.5 h-3.5 sm:w-4.5 sm:h-4.5" />
+            <div className="relative z-10 space-y-1 sm:space-y-1.5 min-w-0">
+              <div className="flex items-center gap-1 sm:gap-1.5 flex-wrap">
+                <div className="w-6 h-6 sm:w-7 sm:h-7 rounded-lg bg-slate-950/90 text-teal-300 flex items-center justify-center shadow-md shrink-0 group-hover:scale-110 transition-transform">
+                  <MapIcon className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                 </div>
                 <span className="px-1.5 py-0.5 rounded bg-slate-950 text-teal-300 text-[9px] sm:text-[10px] font-black tracking-wider uppercase whitespace-nowrap">
                   MAP検索
@@ -1209,22 +1209,22 @@ export const App: React.FC = () => {
               </div>
 
               <div className="min-w-0">
-                <h2 className="text-[12px] sm:text-[15px] lg:text-base font-black tracking-tight text-white leading-snug">
+                <h2 className="text-[11px] sm:text-sm lg:text-[15px] font-black tracking-tight text-white leading-tight">
                   <span className="sm:hidden">
                     全国{totalEvents}大会<br />地図から探す
                   </span>
                   <span className="hidden sm:inline">
-                    全国{totalEvents}大会を<br />地図から探す
+                    全国{totalEvents}大会を地図から探す
                   </span>
                 </h2>
-                <p className="text-[11px] text-teal-50/95 font-bold hidden sm:block mt-1 leading-relaxed">
+                <p className="text-[10px] lg:text-[11px] text-teal-50/95 font-bold hidden sm:block mt-0.5 leading-snug">
                   9地方・47都道府県＆開催地ピン対応
                 </p>
               </div>
             </div>
 
-            <div className="relative z-10 pt-2">
-              <div className="w-full sm:w-auto inline-flex items-center justify-center sm:justify-start gap-1 px-2 py-1.5 sm:px-3.5 sm:py-1.5 rounded-lg sm:rounded-xl bg-slate-950 text-white font-black text-[10px] sm:text-xs shadow-md group-hover:bg-slate-900 transition-colors whitespace-nowrap">
+            <div className="relative z-10 pt-1.5">
+              <div className="w-full sm:w-auto inline-flex items-center justify-center sm:justify-start gap-1 px-2 py-1 sm:px-3 sm:py-1.5 rounded-lg sm:rounded-xl bg-slate-950 text-white font-black text-[10px] sm:text-xs shadow-md group-hover:bg-slate-900 transition-colors whitespace-nowrap">
                 <span>地図情報</span>
                 <ChevronRight className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-teal-400 group-hover:translate-x-1 transition-transform shrink-0" />
               </div>
@@ -1234,7 +1234,7 @@ export const App: React.FC = () => {
           {/* 2. 中央カード：おすすめ商品専用カタログ（楽天ポイント高還元デー・特定日は特別演出） */}
           <div
             onClick={() => navigateTo('gears')}
-            className={`group relative overflow-hidden rounded-xl sm:rounded-2xl p-2.5 sm:p-4 lg:p-5 text-slate-950 transition-all cursor-pointer select-none min-h-[176px] sm:min-h-[214px] lg:min-h-[228px] flex flex-col justify-between ${
+            className={`group relative overflow-hidden rounded-xl sm:rounded-2xl p-2 sm:p-3 lg:p-3.5 text-slate-950 transition-all cursor-pointer select-none min-h-[136px] sm:min-h-[152px] lg:min-h-[162px] flex flex-col justify-between ${
               rakutenPointEvent.isSpecialDay
                 ? 'bg-gradient-to-br from-amber-400 via-orange-500 to-rose-500 dark:from-amber-500 dark:via-orange-600 dark:to-rose-600 border-2 border-yellow-200 ring-2 ring-amber-300/80 shadow-[0_0_24px_rgba(251,191,36,0.55)] hover:shadow-[0_0_32px_rgba(251,191,36,0.75)] hover:scale-[1.01]'
                 : 'bg-gradient-to-br from-amber-400 via-orange-500 to-amber-600 dark:from-amber-600 dark:via-orange-600 dark:to-amber-700 border border-amber-300 dark:border-amber-500 shadow-md hover:shadow-xl hover:scale-[1.01]'
@@ -1253,7 +1253,7 @@ export const App: React.FC = () => {
               aria-hidden="true"
               viewBox="0 0 220 150"
               preserveAspectRatio="xMidYMid meet"
-              className="pointer-events-none absolute bottom-1 right-1 w-[84%] sm:w-[70%] h-[52%] sm:h-[68%] opacity-25 group-hover:opacity-35 group-hover:scale-105 transition-all duration-300"
+              className="pointer-events-none absolute bottom-0.5 right-1 w-[72%] sm:w-[54%] h-[54%] sm:h-[76%] opacity-25 group-hover:opacity-35 group-hover:scale-105 transition-all duration-300"
             >
               {/* トレランザック（バックパック本体） */}
               <g transform="translate(88, 18)">
@@ -1312,15 +1312,15 @@ export const App: React.FC = () => {
               </g>
             </svg>
 
-            <div className="relative z-10 space-y-1.5 sm:space-y-2 min-w-0">
+            <div className="relative z-10 space-y-1 sm:space-y-1.5 min-w-0">
               <div className="flex items-center justify-between gap-1 flex-wrap">
-                <div className="flex items-center gap-1.5 flex-wrap">
+                <div className="flex items-center gap-1 sm:gap-1.5 flex-wrap">
                   <div
-                    className={`w-7 h-7 sm:w-9 sm:h-9 rounded-lg sm:rounded-xl bg-slate-950 text-amber-400 flex items-center justify-center shadow-md shrink-0 group-hover:scale-110 transition-transform ${
+                    className={`w-6 h-6 sm:w-7 sm:h-7 rounded-lg bg-slate-950 text-amber-400 flex items-center justify-center shadow-md shrink-0 group-hover:scale-110 transition-transform ${
                       rakutenPointEvent.isSpecialDay ? 'ring-2 ring-yellow-200' : ''
                     }`}
                   >
-                    <ShoppingBag className="w-3.5 h-3.5 sm:w-4.5 sm:h-4.5" />
+                    <ShoppingBag className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                   </div>
                   {rakutenPointEvent.isSpecialDay ? (
                     <>
@@ -1363,18 +1363,18 @@ export const App: React.FC = () => {
               </div>
 
               <div className="min-w-0">
-                <h2 className="text-[12px] sm:text-[15px] lg:text-base font-black tracking-tight text-slate-950 leading-snug">
+                <h2 className="text-[11px] sm:text-sm lg:text-[15px] font-black tracking-tight text-slate-950 leading-tight">
                   <span className="sm:hidden">
                     {rakutenPointEvent.isSpecialDay
                       ? '🔥限定特価\nおすすめギア'
                       : '必携品・\nおすすめギア'}
                   </span>
                   <span className="hidden sm:inline">
-                    必携品・おすすめ<br />ギアカタログ
+                    必携品・おすすめギアカタログ
                   </span>
                 </h2>
                 <p
-                  className={`text-[11px] font-bold hidden sm:block mt-1 leading-relaxed ${
+                  className={`text-[10px] lg:text-[11px] font-bold hidden sm:block mt-0.5 leading-snug ${
                     rakutenPointEvent.isSpecialDay ? 'text-slate-950' : 'text-slate-900'
                   }`}
                 >
@@ -1385,9 +1385,9 @@ export const App: React.FC = () => {
               </div>
             </div>
 
-            <div className="relative z-10 pt-2">
+            <div className="relative z-10 pt-1.5">
               <div
-                className={`w-full sm:w-auto inline-flex items-center justify-center sm:justify-start gap-1 px-2 py-1.5 sm:px-3.5 sm:py-1.5 rounded-lg sm:rounded-xl bg-slate-950 font-black text-[10px] sm:text-xs shadow-md group-hover:bg-slate-900 transition-colors whitespace-nowrap ${
+                className={`w-full sm:w-auto inline-flex items-center justify-center sm:justify-start gap-1 px-2 py-1 sm:px-3 sm:py-1.5 rounded-lg sm:rounded-xl bg-slate-950 font-black text-[10px] sm:text-xs shadow-md group-hover:bg-slate-900 transition-colors whitespace-nowrap ${
                   rakutenPointEvent.isSpecialDay
                     ? 'text-amber-300 ring-1 ring-yellow-300/70'
                     : 'text-white'
@@ -1402,14 +1402,14 @@ export const App: React.FC = () => {
           {/* 3. 右カード：交通情報・遠征アクセスルート比較（新幹線＋飛行機＋信号機ビジュアルへ刷新） */}
           <div
             onClick={() => navigateTo('travel')}
-            className="group relative overflow-hidden rounded-xl sm:rounded-2xl bg-gradient-to-br from-sky-600 via-blue-600 to-indigo-700 dark:from-sky-700 dark:via-blue-700 dark:to-indigo-900 p-2.5 sm:p-4 lg:p-5 text-white shadow-md hover:shadow-xl hover:scale-[1.01] transition-all cursor-pointer border border-sky-300/70 dark:border-sky-500/60 select-none min-h-[176px] sm:min-h-[214px] lg:min-h-[228px] flex flex-col justify-between"
+            className="group relative overflow-hidden rounded-xl sm:rounded-2xl bg-gradient-to-br from-sky-600 via-blue-600 to-indigo-700 dark:from-sky-700 dark:via-blue-700 dark:to-indigo-900 p-2 sm:p-3 lg:p-3.5 text-white shadow-md hover:shadow-xl hover:scale-[1.01] transition-all cursor-pointer border border-sky-300/70 dark:border-sky-500/60 select-none min-h-[136px] sm:min-h-[152px] lg:min-h-[162px] flex flex-col justify-between"
           >
             {/* 背景装飾：一目で交通・遠征が伝わるカスタムSVG（新幹線＋飛行機＋信号機・道路） */}
             <svg
               aria-hidden="true"
               viewBox="0 0 240 150"
               preserveAspectRatio="xMidYMid meet"
-              className="pointer-events-none absolute bottom-1 right-1 w-[92%] sm:w-[78%] h-[54%] sm:h-[72%] opacity-30 group-hover:opacity-45 group-hover:scale-105 transition-all duration-300"
+              className="pointer-events-none absolute bottom-0.5 right-1 w-[80%] sm:w-[60%] h-[56%] sm:h-[80%] opacity-30 group-hover:opacity-45 group-hover:scale-105 transition-all duration-300"
             >
               {/* 上空の飛行機＆航路 */}
               <path
@@ -1466,10 +1466,10 @@ export const App: React.FC = () => {
               </g>
             </svg>
 
-            <div className="relative z-10 space-y-1.5 sm:space-y-2 min-w-0">
-              <div className="flex items-center gap-1.5 flex-wrap">
-                <div className="w-7 h-7 sm:w-9 sm:h-9 rounded-lg sm:rounded-xl bg-slate-950/90 text-sky-300 flex items-center justify-center shadow-md shrink-0 group-hover:scale-110 transition-transform">
-                  <TrainFront className="w-3.5 h-3.5 sm:w-4.5 sm:h-4.5" />
+            <div className="relative z-10 space-y-1 sm:space-y-1.5 min-w-0">
+              <div className="flex items-center gap-1 sm:gap-1.5 flex-wrap">
+                <div className="w-6 h-6 sm:w-7 sm:h-7 rounded-lg bg-slate-950/90 text-sky-300 flex items-center justify-center shadow-md shrink-0 group-hover:scale-110 transition-transform">
+                  <TrainFront className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                 </div>
                 <span className="px-1.5 py-0.5 rounded bg-slate-950 text-sky-300 text-[9px] sm:text-[10px] font-black tracking-wider uppercase whitespace-nowrap">
                   遠征アクセス
@@ -1480,22 +1480,22 @@ export const App: React.FC = () => {
               </div>
 
               <div className="min-w-0">
-                <h2 className="text-[12px] sm:text-[15px] lg:text-base font-black tracking-tight text-white leading-snug">
+                <h2 className="text-[11px] sm:text-sm lg:text-[15px] font-black tracking-tight text-white leading-tight">
                   <span className="sm:hidden">
                     会場への<br />交通・アクセス
                   </span>
                   <span className="hidden sm:inline">
-                    大会会場への<br />交通情報・アクセス
+                    大会会場への交通情報・アクセス
                   </span>
                 </h2>
-                <p className="text-[11px] text-sky-50/95 font-bold hidden sm:block mt-1 leading-relaxed">
+                <p className="text-[10px] lg:text-[11px] text-sky-50/95 font-bold hidden sm:block mt-0.5 leading-snug">
                   新幹線・飛行機・車・高速バスの最安ルートを比較！
                 </p>
               </div>
             </div>
 
-            <div className="relative z-10 pt-2">
-              <div className="w-full sm:w-auto inline-flex items-center justify-center sm:justify-start gap-1 px-2 py-1.5 sm:px-3.5 sm:py-1.5 rounded-lg sm:rounded-xl bg-slate-950 text-white font-black text-[10px] sm:text-xs shadow-md group-hover:bg-slate-900 transition-colors whitespace-nowrap">
+            <div className="relative z-10 pt-1.5">
+              <div className="w-full sm:w-auto inline-flex items-center justify-center sm:justify-start gap-1 px-2 py-1 sm:px-3 sm:py-1.5 rounded-lg sm:rounded-xl bg-slate-950 text-white font-black text-[10px] sm:text-xs shadow-md group-hover:bg-slate-900 transition-colors whitespace-nowrap">
                 <span>交通情報</span>
                 <ChevronRight className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-sky-400 group-hover:translate-x-1 transition-transform shrink-0" />
               </div>

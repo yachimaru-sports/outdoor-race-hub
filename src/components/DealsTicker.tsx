@@ -456,21 +456,18 @@ export const DealsTicker: React.FC<DealsTickerProps> = ({
 
           {/* 右端（PC表示のみ）：2段構成（上段：運営チームバッジ ＋ 累計アクセス数 / 下段：＜ ＞ 使い方マニュアル 月マーク） */}
           <div className="hidden md:flex flex-col items-end justify-center gap-1 shrink-0">
-            {/* 上段：アドベンチャーチーム Bけもの道 運営バッジ ＋ アクセス数 */}
+            {/* 上段：Bけもの道 運営バッジ（コンパクト表記） ＋ アクセス数 */}
             <div className="flex items-center gap-1.5">
               {onOpenTeamInfo && (
                 <button
                   type="button"
                   onClick={onOpenTeamInfo}
-                  className="group inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-gradient-to-r from-emerald-950/95 via-teal-900/90 to-slate-900 hover:from-emerald-900 hover:via-teal-800 hover:to-slate-800 text-emerald-100 font-bold text-[11px] shadow-md hover:shadow-lg transition-all cursor-pointer whitespace-nowrap border border-emerald-400/55 hover:border-emerald-300"
+                  className="group inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-gradient-to-r from-emerald-950/95 via-teal-900/90 to-slate-900 hover:from-emerald-900 hover:via-teal-800 hover:to-slate-800 text-emerald-100 font-black text-[11px] shadow-md hover:shadow-lg transition-all cursor-pointer whitespace-nowrap border border-emerald-400/55 hover:border-emerald-300"
                   title="アドベンチャーチーム Bけもの道の活動紹介・応援方法を見る"
                 >
                   <Compass className="w-3.5 h-3.5 text-emerald-300 shrink-0 group-hover:rotate-12 transition-transform" />
-                  <span>運営：アドベンチャーチーム Bけもの道</span>
-                  <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded bg-emerald-400/20 border border-emerald-300/40 text-emerald-200 text-[9px] font-black">
-                    <Heart className="w-2.5 h-2.5 text-rose-400 fill-rose-400 shrink-0" />
-                    <span>応援・紹介</span>
-                  </span>
+                  <span>運営：Bけもの道</span>
+                  <Heart className="w-3 h-3 text-rose-400 fill-rose-400 shrink-0" />
                 </button>
               )}
               <AccessCounter variant="compact" />
