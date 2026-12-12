@@ -1,5 +1,5 @@
 import React from 'react';
-import { Mountain, ShieldCheck, Compass, ExternalLink, ShoppingBag, ChevronRight, HelpCircle, Map as MapIcon } from 'lucide-react';
+import { Mountain, ShieldCheck, Compass, ExternalLink, ShoppingBag, ChevronRight, HelpCircle, Map as MapIcon, Heart } from 'lucide-react';
 
 interface DailyBgCredit {
   label: string;
@@ -12,6 +12,7 @@ interface FooterProps {
   onOpenCatalog?: () => void;
   onOpenMap?: () => void;
   onOpenGuide?: () => void;
+  onOpenTeamInfo?: () => void;
   dailyBgCredit?: DailyBgCredit;
 }
 import { AccessCounter } from './AccessCounter';
@@ -20,6 +21,7 @@ export const Footer: React.FC<FooterProps> = ({
   onOpenCatalog,
   onOpenMap,
   onOpenGuide,
+  onOpenTeamInfo,
   dailyBgCredit,
 }) => {
   return (
@@ -71,16 +73,26 @@ export const Footer: React.FC<FooterProps> = ({
                 <ChevronRight className="w-3.5 h-3.5" />
               </button>
             )}
-            <span className="text-slate-500 dark:text-slate-400 font-bold">関連コミュニティ・活動リンク:</span>
+            <span className="text-slate-500 dark:text-slate-400 font-bold">運営チーム・関連リンク:</span>
+            {onOpenTeamInfo && (
+              <button
+                type="button"
+                onClick={onOpenTeamInfo}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-50 dark:bg-emerald-950/50 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 text-emerald-900 dark:text-emerald-200 border border-emerald-300 dark:border-emerald-700 font-black transition-colors cursor-pointer whitespace-nowrap"
+              >
+                <Heart className="w-3.5 h-3.5 text-rose-500 fill-rose-500 shrink-0" />
+                <span>Bけもの道を応援・活動紹介</span>
+              </button>
+            )}
             <a
               href="https://kochi-navigms.com/"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800/80 hover:bg-teal-50 dark:hover:bg-teal-950/40 text-slate-800 dark:text-slate-200 hover:text-teal-800 dark:hover:text-teal-300 border border-slate-300 dark:border-slate-700 font-bold transition-colors"
             >
-              <Compass className="w-3.5 h-3.5 text-teal-700 dark:text-teal-400" />
-              <span>ナビゲーションゲーム (kochi-navigms.com)</span>
-              <ExternalLink className="w-3 h-3 text-slate-400" />
+              <Compass className="w-3.5 h-3.5 text-teal-700 dark:text-teal-400 shrink-0" />
+              <span>運営：アドベンチャーチーム Bけもの道（高知ナビゲーションゲーム）</span>
+              <ExternalLink className="w-3 h-3 text-slate-400 shrink-0" />
             </a>
 
             <a
@@ -150,7 +162,7 @@ export const Footer: React.FC<FooterProps> = ({
 
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 pt-2 border-t border-slate-250 dark:border-slate-800">
             <div className="font-semibold">
-              © {new Date().getFullYear()} アウトドアレースハブ（OUTDOOR RACE HUB）. All rights reserved.
+              © {new Date().getFullYear()} アウトドアレースハブ（OUTDOOR RACE HUB）｜運営：アドベンチャーチーム Bけもの道
             </div>
             <div className="flex items-center gap-1.5 text-slate-500 dark:text-slate-400 font-medium">
               <ShieldCheck className="w-3.5 h-3.5 text-teal-700 dark:text-teal-400" />

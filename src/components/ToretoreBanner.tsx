@@ -1,18 +1,174 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import { Compass, ExternalLink, Bike, ArrowRight, Mountain, Sparkles, Crown, Check, X, Globe, Ban } from 'lucide-react';
-import { FilterState } from '../types';
+import { FilterState, RaceEvent } from '../types';
 
 interface ToretoreBannerProps {
+  events?: RaceEvent[];
   filters?: FilterState;
   onFilterAdventure: () => void;
   onFilterFeature?: (category: string, featureTag: string, region?: string) => void;
 }
 
+const isArwsEvent = (e: RaceEvent): boolean =>
+  Boolean(
+    e.elements?.some((x) => /arws|arwc|世界選手権|ワールドシリーズ/i.test(x)) ||
+      /arws|arwc|magnificent|qualifier/i.test(e.title) ||
+      e.id.startsWith('arws-') ||
+      e.id.startsWith('arwc-')
+  );
+
+const isToretoreEvent = (e: RaceEvent): boolean =>
+  Boolean(e.id.startsWith('toretore-') || e.id.includes('rogaining') || e.category === 'adventure');
+
+const is100MileEvent = (e: RaceEvent): boolean =>
+  Boolean(e.elements?.includes('100マイル') || e.distance_km >= 155);
+
+/** 大会タイトルからカード表示用の簡潔な大会名を抽出 */
+function formatShortRaceName(title: string, maxLen = 22): string {
+  let s = title
+    .replace(/[（(][^）)]*[）)]/g, '')
+    .replace(/~[^~]+~/g, '')
+    .replace(/第\d+回\s*/g, '')
+    .replace(/トレニックワールド\s*100mile\s*&\s*100km\s*in\s*/gi, '')
+    .replace(/Adventure\s*Race/gi, '')
+    .replace(/\s*by\s*UTMB®?/gi, ' UTMB')
+    .replace(/Ultra-Trail\s+UTMB/gi, 'UTMB')
+    .replace(/トレイルランニングレース|トレイルラン大会|トレイルラン|フルマラソン全国大会|国際ハーフマラソン/g, '')
+    .replace(/\b20\d{2}\b/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+  if (s.length > maxLen) {
+    s = `${s.slice(0, maxLen - 1).trim()}…`;
+  }
+  return s || title.slice(0, maxLen);
+}
+
+/** 優先パターンに合致する順に代表大会を選択 */
+function pickFeaturedEvents(list: RaceEvent[], priorityPatterns: RegExp[], limit: number): RaceEvent[] {
+  const picked: RaceEvent[] = [];
+  const usedIds = new Set<string>();
+
+  for (const pat of priorityPatterns) {
+    if (picked.length >= limit) break;
+    const found = list.find((e) => !usedIds.has(e.id) && pat.test(e.title));
+    if (found) {
+      picked.push(found);
+      usedIds.add(found.id);
+    }
+  }
+  for (const e of list) {
+    if (picked.length >= limit) break;
+    if (!usedIds.has(e.id)) {
+      picked.push(e);
+      usedIds.add(e.id);
+    }
+  }
+  return picked;
+}
+
 export const ToretoreBanner: React.FC<ToretoreBannerProps> = ({
+  events = [],
   filters,
   onFilterAdventure,
   onFilterFeature,
 }) => {
+  // 最新の events.json 登録情報をもとに4区分の件数・代表大会を動的集計
+  const summary = useMemo(() => {
+    const arAll = events.filter(isToretoreEvent);
+    const domesticAr = arAll.filter((e) => !isArwsEvent(e));
+    const arPicked = pickFeaturedEvents(
+      domesticAr,
+      [
+        /とれとれ/,
+        /NXPD\s*MiNi\s*\+/i,
+        /NXPD\s*WHITE/i,
+        /やんばる/,
+        /白石マウンテンマラソン/,
+        /城崎温泉/,
+        /NXPD\s*2027/i,
+        /別所線/,
+      ],
+      6
+    );
+    const arNames = Array.from(new Set(arPicked.map((e) => formatShortRaceName(e.title, 18)))).slice(0, 5);
+
+    const mileAll = events.filter(is100MileEvent);
+    const trail100All = mileAll.filter((e) => e.category === 'trail');
+    const milePicked = pickFeaturedEvents(
+      trail100All.length > 0 ? trail100All : mileAll,
+      [
+        /Mt\.FUJI/i,
+        /Hiroshima/i,
+        /TAMBA100/i,
+        /DEEP JAPAN/i,
+        /ONTAKE100/i,
+        /LAKE BIWA/i,
+        /彩の国/,
+        /クマン100/,
+        /奥信濃100/,
+        /塩屋三山/,
+      ],
+      8
+    );
+    const mileShortNames = Array.from(new Set(milePicked.map((e) => formatShortRaceName(e.title, 18))));
+    const mileHeadingNames = mileShortNames.slice(0, 3);
+    const mileBodyNames = mileShortNames.slice(3, 8);
+
+    const chugokuAll = events.filter((e) => e.region === '中国');
+    const shikokuAll = events.filter((e) => e.region === '四国');
+    const chugokuPicked = pickFeaturedEvents(
+      chugokuAll,
+      [/Hiroshima/i, /クマン100/, /鳥取マラソン/, /WAKE ALPS/i, /やまなみ街道/, /備中とと道/],
+      4
+    );
+    const shikokuPicked = pickFeaturedEvents(
+      shikokuAll,
+      [/千羽海崖/, /高知龍馬/, /善通寺五岳山/, /とくしまマラソン/, /愛媛マラソン/, /鷹羽ヶ森/],
+      4
+    );
+    const chushikokuNames = Array.from(
+      new Set([
+        ...chugokuPicked.slice(0, 3).map((e) => formatShortRaceName(e.title, 15)),
+        ...shikokuPicked.slice(0, 3).map((e) => formatShortRaceName(e.title, 15)),
+      ])
+    );
+
+    const arwsAll = events.filter(isArwsEvent);
+    const arwsNames = arwsAll.slice(0, 5).map((e) => {
+      const name = formatShortRaceName(e.title, 18);
+      return e.prefecture ? `${name}(${e.prefecture})` : name;
+    });
+
+    return {
+      arTotalCount: arAll.length,
+      domesticArCount: domesticAr.length,
+      arBodyText:
+        arNames.length > 0
+          ? `${arNames.join('・')} 等、国内${domesticAr.length}件＋世界戦を収録！`
+          : 'とれとれバイク・NXPD・ロゲイニングなど国内外のアドベンチャー大会を網羅。',
+      mileAllCount: mileAll.length,
+      trail100Count: trail100All.length,
+      mileHeadingText:
+        mileHeadingNames.length > 0
+          ? `${mileHeadingNames.join('・')} ほか`
+          : 'Mt.FUJI100・Hiroshima UTMB・TAMBA100 ほか',
+      mileBodyText:
+        mileBodyNames.length > 0
+          ? `${mileBodyNames.join('・')} 等、全${mileAll.length}件（トレイル${trail100All.length}件）を収録！`
+          : `国内主要100マイル＆超長距離レース全${mileAll.length}件を網羅！`,
+      chugokuCount: chugokuAll.length,
+      shikokuCount: shikokuAll.length,
+      chushikokuBodyText:
+        chushikokuNames.length > 0
+          ? `${chushikokuNames.join('・')}など、中国${chugokuAll.length}件・四国${shikokuAll.length}件を網羅。`
+          : '中国地方・四国地方のトレイル＆マラソン主要大会を網羅。',
+      arwsCount: arwsAll.length,
+      arwsBodyText:
+        arwsNames.length > 0
+          ? `${arwsNames.join('・')} ほか4日以上の極限遠征全${arwsAll.length}戦！`
+          : '世界最高峰ARWSワールドシリーズ＆ARWC世界選手権の4日以上遠征レースを収録！',
+    };
+  }, [events]);
   // 4つのカードの3ステート判定（通常 ➔ 抽出 ➔ 除外）
   // 1. とれとれ・AR
   const isAdventureInclude =
@@ -195,7 +351,7 @@ export const ToretoreBanner: React.FC<ToretoreBannerProps> = ({
           }`}
         >
           <span className={`font-black text-[11px] truncate ${isAdventureExclude ? 'line-through opacity-85' : ''}`}>
-            🧭 とれとれ・AR
+            🧭 とれとれ・AR ({summary.arTotalCount})
           </span>
           <span className="text-[10px] font-black shrink-0 ml-1">
             {isAdventureInclude ? '✓' : isAdventureExclude ? '✕' : '→'}
@@ -215,7 +371,7 @@ export const ToretoreBanner: React.FC<ToretoreBannerProps> = ({
           }`}
         >
           <span className={`font-black text-[11px] truncate ${is100MileExclude ? 'line-through opacity-85' : ''}`}>
-            👑 国内100マイル
+            👑 国内100マイル ({summary.trail100Count})
           </span>
           <span className="text-[10px] font-black shrink-0 ml-1">
             {is100MileInclude ? '✓' : is100MileExclude ? '✕' : '→'}
@@ -235,7 +391,7 @@ export const ToretoreBanner: React.FC<ToretoreBannerProps> = ({
           }`}
         >
           <span className={`text-[11px] font-black truncate ${isChugokuExclude ? 'line-through' : ''}`}>
-            ⛰️ 中国5県
+            ⛰️ 中国5県 ({summary.chugokuCount})
           </span>
           <span className="text-[10px] font-black shrink-0 ml-1">
             {isChugokuInclude ? '✓' : isChugokuExclude ? '✕' : '→'}
@@ -255,7 +411,7 @@ export const ToretoreBanner: React.FC<ToretoreBannerProps> = ({
           }`}
         >
           <span className={`text-[11px] font-black truncate ${isShikokuExclude ? 'line-through' : ''}`}>
-            ⛰️ 四国4県
+            ⛰️ 四国4県 ({summary.shikokuCount})
           </span>
           <span className="text-[10px] font-black shrink-0 ml-1">
             {isShikokuInclude ? '✓' : isShikokuExclude ? '✕' : '→'}
@@ -275,7 +431,7 @@ export const ToretoreBanner: React.FC<ToretoreBannerProps> = ({
           }`}
         >
           <span className={`font-black text-[11px] truncate ${isArwsExclude ? 'line-through opacity-85' : ''}`}>
-            🌍 ARWS・ARWC 世界最高峰（4日以上・遠征型）
+            🌍 ARWS・ARWC 世界最高峰（全{summary.arwsCount}戦）
           </span>
           <span className="text-[10px] font-black shrink-0 ml-2">
             {isArwsInclude ? '✓ 抽出中' : isArwsExclude ? '✕ 除外中' : '抽出 →'}
@@ -335,7 +491,7 @@ export const ToretoreBanner: React.FC<ToretoreBannerProps> = ({
                   <span>② 除外中（次:元通り）</span>
                 </span>
               ) : (
-                <span className="text-[11px] font-mono text-amber-300 font-extrabold">2.5万図必携</span>
+                <span className="text-[11px] font-mono text-amber-300 font-extrabold">2.5万図・全{summary.arTotalCount}件</span>
               )}
             </div>
 
@@ -344,7 +500,7 @@ export const ToretoreBanner: React.FC<ToretoreBannerProps> = ({
             </h3>
 
             <p className="text-[12px] text-slate-200 font-medium mt-1.5 line-clamp-2 leading-relaxed">
-              上山棚田・保津峡・奈良吉野川・富栖・レイドオブシディアン・まんのう等を完全網羅。
+              {summary.arBodyText}
             </p>
           </div>
 
@@ -432,16 +588,16 @@ export const ToretoreBanner: React.FC<ToretoreBannerProps> = ({
                   <span>② 除外中（次:元通り）</span>
                 </span>
               ) : (
-                <span className="text-[11px] font-mono text-rose-300 font-extrabold">160km級</span>
+                <span className="text-[11px] font-mono text-rose-300 font-extrabold">160km級・{summary.trail100Count}件</span>
               )}
             </div>
 
             <h3 className={`text-sm sm:text-base font-black text-white group-hover:text-rose-300 transition-colors leading-snug ${is100MileExclude ? 'line-through opacity-75' : ''}`}>
-              Mt.FUJI 100・Hiroshima UTMB・信越五岳・FTR ほか
+              {summary.mileHeadingText}
             </h3>
 
             <p className="text-[12px] text-slate-200 font-medium mt-1.5 line-clamp-2 leading-relaxed">
-              全国の主要100マイラー憧れの舞台から、彩の国・KOUMI100・DEEP JAPANまで完全収録！
+              {summary.mileBodyText}
             </p>
           </div>
 
@@ -501,7 +657,7 @@ export const ToretoreBanner: React.FC<ToretoreBannerProps> = ({
                   <span>四国除外中</span>
                 </span>
               ) : (
-                <span className="text-[11px] font-mono text-emerald-300 font-extrabold">中四国密着</span>
+                <span className="text-[11px] font-mono text-emerald-300 font-extrabold">中国{summary.chugokuCount}・四国{summary.shikokuCount}</span>
               )}
             </div>
 
@@ -510,7 +666,7 @@ export const ToretoreBanner: React.FC<ToretoreBannerProps> = ({
             </h3>
 
             <p className="text-[12px] text-slate-200 font-medium mt-1.5 line-clamp-2 leading-relaxed">
-              恐羅漢・比婆山・もみじ・那岐・秋吉台・石鎚山・千羽海崖・四万十川などを網羅。
+              {summary.chushikokuBodyText}
             </p>
           </div>
 
@@ -537,7 +693,7 @@ export const ToretoreBanner: React.FC<ToretoreBannerProps> = ({
                 <Mountain className="w-3 h-3" />
               )}
               <span>
-                {isChugokuInclude ? '中国:除外へ' : isChugokuExclude ? '中国:解除' : '中国地方'}
+                {isChugokuInclude ? '中国:除外へ' : isChugokuExclude ? '中国:解除' : `中国地方 (${summary.chugokuCount})`}
               </span>
             </button>
 
@@ -563,7 +719,7 @@ export const ToretoreBanner: React.FC<ToretoreBannerProps> = ({
                 <Mountain className="w-3 h-3" />
               )}
               <span>
-                {isShikokuInclude ? '四国:除外へ' : isShikokuExclude ? '四国:解除' : '四国地方'}
+                {isShikokuInclude ? '四国:除外へ' : isShikokuExclude ? '四国:解除' : `四国地方 (${summary.shikokuCount})`}
               </span>
             </button>
           </div>
@@ -619,7 +775,7 @@ export const ToretoreBanner: React.FC<ToretoreBannerProps> = ({
                   <span>② 除外中（次:元通り）</span>
                 </span>
               ) : (
-                <span className="text-[11px] font-mono text-indigo-300 font-extrabold">4日以上・世界戦</span>
+                <span className="text-[11px] font-mono text-indigo-300 font-extrabold">4日以上・全{summary.arwsCount}戦</span>
               )}
             </div>
 
@@ -628,7 +784,7 @@ export const ToretoreBanner: React.FC<ToretoreBannerProps> = ({
             </h3>
 
             <p className="text-[12px] text-slate-200 font-medium mt-1.5 line-clamp-2 leading-relaxed">
-              MAGNIficent(NZ)・パタゴニア・クロアチア世界選手権など4日以上の極限遠征レース！
+              {summary.arwsBodyText}
             </p>
           </div>
 

@@ -6,16 +6,14 @@ import {
   ChevronLeft,
   ChevronRight,
   Clock,
+  Compass,
   ExternalLink,
   Flame,
+  Heart,
   Mountain,
-  ShoppingBag,
   Sun,
   Moon,
-  Monitor,
-  Smartphone,
   HelpCircle,
-  Map as MapIcon,
   RefreshCw,
 } from 'lucide-react';
 import { formatPrice } from '../utils/helpers';
@@ -27,11 +25,8 @@ interface DealsTickerProps {
   lastUpdated?: string;
   theme?: 'light' | 'dark';
   onToggleTheme?: () => void;
-  onOpenCatalog?: () => void;
-  onOpenMap?: () => void;
   onOpenGuide?: () => void;
-  isPcView?: boolean;
-  onToggleDisplayMode?: () => void;
+  onOpenTeamInfo?: () => void;
   pausedExternally?: boolean;
 }
 
@@ -57,11 +52,8 @@ export const DealsTicker: React.FC<DealsTickerProps> = ({
   lastUpdated = '2026.10.31 10:30',
   theme = 'light',
   onToggleTheme,
-  onOpenCatalog,
-  onOpenMap,
   onOpenGuide,
-  isPcView,
-  onToggleDisplayMode,
+  onOpenTeamInfo,
   pausedExternally = false,
 }) => {
   const trackRef = useRef<HTMLDivElement>(null);
@@ -374,25 +366,6 @@ export const DealsTicker: React.FC<DealsTickerProps> = ({
 
             {/* スマホ表示時の右上コントロール（はみ出しゼロ） */}
             <div className="flex md:hidden items-center gap-1 shrink-0">
-              {onToggleDisplayMode && (
-                <button
-                  onClick={onToggleDisplayMode}
-                  className="inline-flex items-center gap-1 px-2 py-1 rounded-lg border border-slate-700 bg-slate-900 hover:bg-slate-800 text-slate-200 text-[10px] font-bold transition-colors cursor-pointer whitespace-nowrap"
-                  aria-label="PC表示とスマホ表示の切り替え"
-                >
-                  {isPcView ? (
-                    <>
-                      <Smartphone className="w-3 h-3 text-teal-400 shrink-0" />
-                      <span>スマホ</span>
-                    </>
-                  ) : (
-                    <>
-                      <Monitor className="w-3 h-3 text-amber-400 shrink-0" />
-                      <span>PC</span>
-                    </>
-                  )}
-                </button>
-              )}
               <AccessCounter variant="compact" />
               {onOpenGuide && (
                 <button
@@ -421,7 +394,7 @@ export const DealsTicker: React.FC<DealsTickerProps> = ({
             </div>
           </div>
 
-          {/* スマホ2段目：最新情報日時（ワンタップ更新） ＋ 全国マップ ＋ おすすめ商品専用ページボタン（見切れゼロ） */}
+          {/* スマホ2段目：最新情報日時（ワンタップ更新） ＋ 運営チームバッジ（見切れゼロ） */}
           <div className="flex md:hidden items-center justify-between gap-1.5 w-full">
             <button
               type="button"
@@ -435,27 +408,18 @@ export const DealsTicker: React.FC<DealsTickerProps> = ({
               <span className="text-white font-mono font-black truncate">{lastUpdated}</span>
               <RefreshCw className="w-2.5 h-2.5 text-emerald-300 shrink-0" />
             </button>
-            <div className="flex items-center gap-1 shrink-0">
-              {onOpenMap && (
-                <button
-                  onClick={onOpenMap}
-                  className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-gradient-to-r from-teal-500 to-emerald-500 text-slate-950 font-black text-[10px] shadow-sm cursor-pointer whitespace-nowrap border border-teal-300 shrink-0"
-                >
-                  <MapIcon className="w-3 h-3 text-slate-950 shrink-0" />
-                  <span>全国マップ</span>
-                </button>
-              )}
-              {onOpenCatalog && (
-                <button
-                  onClick={onOpenCatalog}
-                  className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-gradient-to-r from-amber-400 via-orange-400 to-amber-500 text-slate-950 font-black text-[10px] shadow-sm cursor-pointer whitespace-nowrap border border-amber-300 shrink-0"
-                >
-                  <ShoppingBag className="w-3 h-3 text-slate-950 shrink-0" />
-                  <span>ギア特集</span>
-                  <ChevronRight className="w-3 h-3 shrink-0" />
-                </button>
-              )}
-            </div>
+            {onOpenTeamInfo && (
+              <button
+                type="button"
+                onClick={onOpenTeamInfo}
+                className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-gradient-to-r from-emerald-950/90 via-teal-900/90 to-slate-900 hover:from-emerald-900 hover:to-teal-800 text-emerald-100 font-black text-[10px] shadow-sm cursor-pointer whitespace-nowrap border border-emerald-400/50 shrink-0 transition-colors"
+                title="アドベンチャーチーム Bけもの道の活動紹介・応援方法を見る"
+              >
+                <Compass className="w-3 h-3 text-emerald-300 shrink-0" />
+                <span>運営：Bけもの道</span>
+                <Heart className="w-2.5 h-2.5 text-rose-400 fill-rose-400 shrink-0" />
+              </button>
+            )}
           </div>
 
           {/* 中央：ネイティブCSS @keyframes 無限スライド 楽天特価ギアカルーセル */}
@@ -490,35 +454,29 @@ export const DealsTicker: React.FC<DealsTickerProps> = ({
             </div>
           </div>
 
-          {/* 右端（PC表示のみ）：2段構成（上段：累計アクセス数 / 下段：＜ ＞ 月マーク） */}
+          {/* 右端（PC表示のみ）：2段構成（上段：運営チームバッジ ＋ 累計アクセス数 / 下段：＜ ＞ 使い方マニュアル 月マーク） */}
           <div className="hidden md:flex flex-col items-end justify-center gap-1 shrink-0">
-            {/* 上段：全国マップ ＋ ギア特集 ＋ アクセス数 */}
+            {/* 上段：アドベンチャーチーム Bけもの道 運営バッジ ＋ アクセス数 */}
             <div className="flex items-center gap-1.5">
-              {onOpenMap && (
+              {onOpenTeamInfo && (
                 <button
-                  onClick={onOpenMap}
-                  className="group inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-gradient-to-r from-teal-500 to-emerald-500 hover:from-teal-400 hover:to-emerald-400 text-slate-950 font-black text-[11px] sm:text-xs shadow-md hover:shadow-lg transition-all cursor-pointer whitespace-nowrap border border-teal-300"
-                  title="日本地図から大会を探す（全国→地方→県内ピン）"
+                  type="button"
+                  onClick={onOpenTeamInfo}
+                  className="group inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-gradient-to-r from-emerald-950/95 via-teal-900/90 to-slate-900 hover:from-emerald-900 hover:via-teal-800 hover:to-slate-800 text-emerald-100 font-bold text-[11px] shadow-md hover:shadow-lg transition-all cursor-pointer whitespace-nowrap border border-emerald-400/55 hover:border-emerald-300"
+                  title="アドベンチャーチーム Bけもの道の活動紹介・応援方法を見る"
                 >
-                  <MapIcon className="w-3 h-3 text-slate-950 shrink-0" />
-                  <span>🗺️ 全国マップ</span>
-                </button>
-              )}
-              {onOpenCatalog && (
-                <button
-                  onClick={onOpenCatalog}
-                  className="group inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1 rounded-lg bg-gradient-to-r from-amber-400 via-orange-400 to-amber-500 hover:from-amber-300 hover:to-orange-300 text-slate-950 font-black text-[11px] sm:text-xs shadow-md hover:shadow-lg transition-all cursor-pointer whitespace-nowrap border border-amber-300"
-                  title="おすすめ商品・必携品専用カタログページを開く"
-                >
-                  <ShoppingBag className="w-3 h-3 text-slate-950 shrink-0" />
-                  <span>🎒 おすすめ商品専用ページ</span>
-                  <ChevronRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform shrink-0" />
+                  <Compass className="w-3.5 h-3.5 text-emerald-300 shrink-0 group-hover:rotate-12 transition-transform" />
+                  <span>運営：アドベンチャーチーム Bけもの道</span>
+                  <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded bg-emerald-400/20 border border-emerald-300/40 text-emerald-200 text-[9px] font-black">
+                    <Heart className="w-2.5 h-2.5 text-rose-400 fill-rose-400 shrink-0" />
+                    <span>応援・紹介</span>
+                  </span>
                 </button>
               )}
               <AccessCounter variant="compact" />
             </div>
 
-            {/* 下段：＜ ＞ 月マーク */}
+            {/* 下段：＜ ＞ 使い方マニュアル 月マーク */}
             <div className="flex items-center gap-1">
               <button
                 onClick={() => handleManualScroll('left')}
@@ -536,28 +494,6 @@ export const DealsTicker: React.FC<DealsTickerProps> = ({
               >
                 <ChevronRight className="w-3 h-3" />
               </button>
-
-              {/* PC表示 / スマホ表示 切り替えボタン */}
-              {onToggleDisplayMode && (
-                <button
-                  onClick={onToggleDisplayMode}
-                  className="inline-flex items-center gap-1 px-1.5 py-1 rounded border border-slate-700 bg-slate-900 hover:bg-slate-800 text-slate-200 text-[10px] font-bold transition-colors shadow-2xs cursor-pointer whitespace-nowrap"
-                  aria-label="PC表示とスマホ表示の切り替え"
-                  title={isPcView ? 'スマホ用画面に切り替え' : 'PC用画面に切り替え'}
-                >
-                  {isPcView ? (
-                    <>
-                      <Smartphone className="w-3 h-3 text-teal-400 shrink-0" />
-                      <span>スマホ</span>
-                    </>
-                  ) : (
-                    <>
-                      <Monitor className="w-3 h-3 text-amber-400 shrink-0" />
-                      <span>PC</span>
-                    </>
-                  )}
-                </button>
-              )}
 
               {/* 使い方マニュアルボタン（明るく視認性を高めた常設配置） */}
               {onOpenGuide && (

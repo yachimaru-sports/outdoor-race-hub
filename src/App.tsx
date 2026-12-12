@@ -36,6 +36,9 @@ const TravelRoutePage = React.lazy(() =>
 const HowToUseModal = React.lazy(() =>
   import('./components/HowToUseModal').then((m) => ({ default: m.HowToUseModal }))
 );
+const TeamAboutModal = React.lazy(() =>
+  import('./components/TeamAboutModal').then((m) => ({ default: m.TeamAboutModal }))
+);
 
 const RouteLoadingFallback: React.FC = () => (
   <div className="min-h-screen flex items-center justify-center bg-slate-100 dark:bg-[#0b0f19] text-slate-600 dark:text-slate-300">
@@ -267,15 +270,7 @@ export const App: React.FC = () => {
     setTheme((prev) => (prev === 'light' ? 'dark' : 'light'));
   };
 
-  // PC用画面 / スマホ用画面の切り替え管理（'auto': 画面幅自動 / 'pc': 強制PC版 / 'mobile': 強制スマホ版）
-  const [displayMode, setDisplayMode] = useState<'auto' | 'pc' | 'mobile'>(() => {
-    try {
-      const saved = localStorage.getItem('race_hub_display_mode');
-      return saved === 'pc' || saved === 'mobile' ? saved : 'auto';
-    } catch {
-      return 'auto';
-    }
-  });
+  // 画面幅に基づく自動レスポンシブ管理（手動PC/スマホ切替は廃止）
   const [isNarrowScreen, setIsNarrowScreen] = useState<boolean>(() =>
     typeof window !== 'undefined' ? window.innerWidth < 768 : false
   );
@@ -286,30 +281,18 @@ export const App: React.FC = () => {
     return () => window.removeEventListener('resize', onResize);
   }, []);
 
-  const isPcView = displayMode === 'pc' || (displayMode === 'auto' && !isNarrowScreen);
-
   useEffect(() => {
     try {
-      localStorage.setItem('race_hub_display_mode', displayMode);
+      localStorage.removeItem('race_hub_display_mode');
     } catch {}
     const vp = document.querySelector('meta[name="viewport"]');
     if (vp) {
-      vp.setAttribute(
-        'content',
-        displayMode === 'pc'
-          ? 'width=1280'
-          : 'width=device-width, initial-scale=1.0'
-      );
+      vp.setAttribute('content', 'width=device-width, initial-scale=1.0');
     }
-  }, [displayMode]);
+  }, []);
 
-  const toggleDisplayMode = () => {
-    setDisplayMode((prev) => {
-      if (prev === 'pc') return 'mobile';
-      if (prev === 'mobile') return 'pc';
-      return isNarrowScreen ? 'pc' : 'mobile';
-    });
-  };
+  const isPcView = !isNarrowScreen;
+  const [isTeamModalOpen, setIsTeamModalOpen] = useState(false);
 
   // フィルター状態（前回の表示条件を localStorage から復元し、変更時に自動保存）
   const [filters, setFilters] = useState<FilterState>(() => {
@@ -943,9 +926,9 @@ export const App: React.FC = () => {
               favoriteIds={favoriteIds}
               theme={theme}
               isPcView={isPcView}
-              showDisplayModeToggle={isNarrowScreen || displayMode !== 'auto'}
+              showDisplayModeToggle={false}
               onToggleTheme={toggleTheme}
-              onToggleDisplayMode={toggleDisplayMode}
+              onToggleDisplayMode={() => {}}
               onToggleFavorite={handleToggleFavorite}
               onSelectEvent={setSelectedEvent}
               onBackToEvents={() => navigateTo('events')}
@@ -959,6 +942,7 @@ export const App: React.FC = () => {
             onOpenCatalog={() => navigateTo('gears')}
             onOpenMap={() => navigateTo('map')}
             onOpenGuide={() => handleOpenGuide('footer')}
+            onOpenTeamInfo={() => setIsTeamModalOpen(true)}
             dailyBgCredit={dailyBgCredit}
           />
           {selectedEvent && (
@@ -1046,11 +1030,8 @@ export const App: React.FC = () => {
             lastUpdated={lastUpdated}
             theme={theme}
             onToggleTheme={toggleTheme}
-            onOpenCatalog={() => navigateTo('gears')}
-            onOpenMap={() => navigateTo('map')}
             onOpenGuide={() => handleOpenGuide('header')}
-            isPcView={isPcView}
-            onToggleDisplayMode={isNarrowScreen || displayMode !== 'auto' ? toggleDisplayMode : undefined}
+            onOpenTeamInfo={() => setIsTeamModalOpen(true)}
             pausedExternally={isIntroActive}
           />
         </div>
@@ -1182,18 +1163,19 @@ export const App: React.FC = () => {
             </div>
           );
         })()}
-        {/* ★ 全国マップ ＆ おすすめ商品カタログ ＆ 交通情報（3列クイックジャンプバナー） */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-2.5 sm:gap-3">
-          {/* 1. 左バナー：全国レースマップ（背景にリアル日本地図シルエット＋ピンを表示） */}
+        {/* ★ 全国マップ ＆ おすすめ商品カタログ ＆ 交通情報（PC・スマホ共通 横3列×縦長クイックジャンプカード） */}
+        <div className="grid grid-cols-3 gap-2 sm:gap-3.5 lg:gap-4">
+          {/* 1. 左カード：全国レースマップ（日本列島全体＋開催地ピンを大きく表示） */}
           <div
             onClick={() => navigateTo('map')}
-            className="group relative overflow-hidden rounded-xl sm:rounded-2xl bg-gradient-to-r from-teal-700 via-emerald-600 to-teal-700 dark:from-teal-800 dark:via-emerald-800 dark:to-teal-900 px-3 py-2.5 sm:p-3.5 text-white shadow-md hover:shadow-xl hover:scale-[1.008] transition-all cursor-pointer border border-teal-400/70 dark:border-teal-500/60 select-none"
+            className="group relative overflow-hidden rounded-xl sm:rounded-2xl bg-gradient-to-br from-teal-700 via-emerald-600 to-teal-800 dark:from-teal-800 dark:via-emerald-800 dark:to-teal-950 p-2.5 sm:p-4 lg:p-5 text-white shadow-md hover:shadow-xl hover:scale-[1.01] transition-all cursor-pointer border border-teal-400/70 dark:border-teal-500/60 select-none min-h-[176px] sm:min-h-[214px] lg:min-h-[228px] flex flex-col justify-between"
           >
-            {/* 背景装飾：本物の日本地図シルエットSVG＋開催地ピン */}
+            {/* 背景装飾：日本列島全体SVG＋開催地ピン（縦長カードに合わせて全体表示） */}
             <svg
               aria-hidden="true"
               viewBox={`${NATIONAL_VIEWBOX.x} ${NATIONAL_VIEWBOX.y} ${NATIONAL_VIEWBOX.w} ${NATIONAL_VIEWBOX.h}`}
-              className="pointer-events-none absolute -right-4 -top-5 w-44 h-44 sm:w-52 sm:h-52 opacity-25 group-hover:opacity-35 group-hover:scale-105 transition-all duration-300"
+              preserveAspectRatio="xMidYMid meet"
+              className="pointer-events-none absolute -bottom-1 sm:bottom-1 right-0 sm:right-1 w-[96%] sm:w-[78%] h-[60%] sm:h-[78%] opacity-30 group-hover:opacity-45 group-hover:scale-105 transition-all duration-300"
             >
               {Object.entries(PREF_SVG_PATHS).map(([code, pref]) => (
                 <path
@@ -1204,51 +1186,58 @@ export const App: React.FC = () => {
                   strokeWidth="1.5"
                 />
               ))}
-              <circle cx="486" cy="148" r="14" fill="#fde047" />
-              <circle cx="512" cy="495" r="14" fill="#fde047" />
-              <circle cx="302" cy="530" r="14" fill="#fde047" />
-              <circle cx="186" cy="548" r="12" fill="#fde047" />
-              <circle cx="98" cy="676" r="12" fill="#fde047" />
+              <circle cx="486" cy="148" r="15" fill="#fde047" />
+              <circle cx="545" cy="320" r="13" fill="#fde047" />
+              <circle cx="512" cy="495" r="15" fill="#fde047" />
+              <circle cx="425" cy="445" r="13" fill="#fde047" />
+              <circle cx="302" cy="530" r="15" fill="#fde047" />
+              <circle cx="186" cy="548" r="14" fill="#fde047" />
+              <circle cx="98" cy="676" r="14" fill="#fde047" />
             </svg>
 
-            <div className="relative z-10 flex flex-row items-center justify-between gap-2 min-w-0">
-              <div className="flex items-center gap-2 sm:gap-2.5 min-w-0 flex-1">
-                <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-slate-950/90 text-teal-300 flex items-center justify-center shadow-md shrink-0 group-hover:scale-110 transition-transform">
-                  <MapIcon className="w-4 h-4 sm:w-5 sm:h-5" />
+            <div className="relative z-10 space-y-1.5 sm:space-y-2 min-w-0">
+              <div className="flex items-center gap-1.5 flex-wrap">
+                <div className="w-7 h-7 sm:w-9 sm:h-9 rounded-lg sm:rounded-xl bg-slate-950/90 text-teal-300 flex items-center justify-center shadow-md shrink-0 group-hover:scale-110 transition-transform">
+                  <MapIcon className="w-3.5 h-3.5 sm:w-4.5 sm:h-4.5" />
                 </div>
-                <div className="min-w-0">
-                  <div className="hidden sm:flex items-center gap-1 flex-wrap">
-                    <span className="px-1.5 py-0.5 rounded bg-slate-950 text-teal-300 text-[10px] font-black tracking-wider uppercase whitespace-nowrap">
-                      MAP検索
-                    </span>
-                    <span className="text-[10px] font-black text-slate-950 bg-white/90 px-1.5 py-0.5 rounded shadow-2xs whitespace-nowrap">
-                      3段階ズーム
-                    </span>
-                  </div>
-                  <h2 className="text-xs sm:text-[15px] font-black tracking-tight text-white sm:mt-0.5 truncate">
-                    <span className="sm:hidden">🗺️ 全国{totalEvents}大会を地図から探す</span>
-                    <span className="hidden sm:inline">全国{totalEvents}大会を地図から探す</span>
-                  </h2>
-                  <p className="text-[11px] text-teal-50/95 font-bold hidden sm:block truncate">
-                    9地方・47都道府県＆開催地ピン対応
-                  </p>
-                </div>
+                <span className="px-1.5 py-0.5 rounded bg-slate-950 text-teal-300 text-[9px] sm:text-[10px] font-black tracking-wider uppercase whitespace-nowrap">
+                  MAP検索
+                </span>
+                <span className="hidden sm:inline-block text-[10px] font-black text-slate-950 bg-white/90 px-1.5 py-0.5 rounded shadow-2xs whitespace-nowrap">
+                  3段階ズーム
+                </span>
               </div>
 
-              <div className="flex items-center gap-1 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-lg sm:rounded-xl bg-slate-950 text-white font-black text-[11px] sm:text-xs shadow-md group-hover:bg-slate-900 transition-colors whitespace-nowrap shrink-0">
+              <div className="min-w-0">
+                <h2 className="text-[12px] sm:text-[15px] lg:text-base font-black tracking-tight text-white leading-snug">
+                  <span className="sm:hidden">
+                    全国{totalEvents}大会<br />地図から探す
+                  </span>
+                  <span className="hidden sm:inline">
+                    全国{totalEvents}大会を<br />地図から探す
+                  </span>
+                </h2>
+                <p className="text-[11px] text-teal-50/95 font-bold hidden sm:block mt-1 leading-relaxed">
+                  9地方・47都道府県＆開催地ピン対応
+                </p>
+              </div>
+            </div>
+
+            <div className="relative z-10 pt-2">
+              <div className="w-full sm:w-auto inline-flex items-center justify-center sm:justify-start gap-1 px-2 py-1.5 sm:px-3.5 sm:py-1.5 rounded-lg sm:rounded-xl bg-slate-950 text-white font-black text-[10px] sm:text-xs shadow-md group-hover:bg-slate-900 transition-colors whitespace-nowrap">
                 <span>地図情報</span>
-                <ChevronRight className="w-3.5 h-3.5 text-teal-400 group-hover:translate-x-1 transition-transform" />
+                <ChevronRight className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-teal-400 group-hover:translate-x-1 transition-transform shrink-0" />
               </div>
             </div>
           </div>
 
-          {/* 2. 中央バナー：おすすめ商品専用カタログ（楽天ポイント高還元デー・特定日は特別演出） */}
+          {/* 2. 中央カード：おすすめ商品専用カタログ（楽天ポイント高還元デー・特定日は特別演出） */}
           <div
             onClick={() => navigateTo('gears')}
-            className={`group relative overflow-hidden rounded-xl sm:rounded-2xl px-3 py-2.5 sm:p-3.5 text-slate-950 transition-all cursor-pointer select-none ${
+            className={`group relative overflow-hidden rounded-xl sm:rounded-2xl p-2.5 sm:p-4 lg:p-5 text-slate-950 transition-all cursor-pointer select-none min-h-[176px] sm:min-h-[214px] lg:min-h-[228px] flex flex-col justify-between ${
               rakutenPointEvent.isSpecialDay
-                ? 'bg-gradient-to-r from-amber-400 via-orange-500 to-rose-500 dark:from-amber-500 dark:via-orange-600 dark:to-rose-600 border-2 border-yellow-200 ring-2 ring-amber-300/80 shadow-[0_0_24px_rgba(251,191,36,0.55)] hover:shadow-[0_0_32px_rgba(251,191,36,0.75)] hover:scale-[1.01]'
-                : 'bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 dark:from-amber-600 dark:via-orange-600 dark:to-amber-700 border border-amber-300 dark:border-amber-500 shadow-md hover:shadow-xl hover:scale-[1.008]'
+                ? 'bg-gradient-to-br from-amber-400 via-orange-500 to-rose-500 dark:from-amber-500 dark:via-orange-600 dark:to-rose-600 border-2 border-yellow-200 ring-2 ring-amber-300/80 shadow-[0_0_24px_rgba(251,191,36,0.55)] hover:shadow-[0_0_32px_rgba(251,191,36,0.75)] hover:scale-[1.01]'
+                : 'bg-gradient-to-br from-amber-400 via-orange-500 to-amber-600 dark:from-amber-600 dark:via-orange-600 dark:to-amber-700 border border-amber-300 dark:border-amber-500 shadow-md hover:shadow-xl hover:scale-[1.01]'
             }`}
           >
             {/* 特定日限定：斜めに走る光沢シマー演出 */}
@@ -1259,137 +1248,256 @@ export const App: React.FC = () => {
               />
             )}
 
-            <div className="relative z-10 flex flex-row items-center justify-between gap-2 min-w-0">
-              <div className="flex items-center gap-2 sm:gap-2.5 min-w-0 flex-1">
-                <div
-                  className={`w-8 h-8 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-slate-950 text-amber-400 flex items-center justify-center shadow-md shrink-0 group-hover:scale-110 transition-transform ${
-                    rakutenPointEvent.isSpecialDay ? 'ring-2 ring-yellow-200' : ''
-                  }`}
-                >
-                  <ShoppingBag className="w-4 h-4 sm:w-5 sm:h-5" />
-                </div>
-                <div className="min-w-0">
-                  <div className="hidden sm:flex items-center gap-1 flex-wrap">
-                    {rakutenPointEvent.isSpecialDay ? (
-                      <>
-                        <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-slate-950 text-amber-300 text-[10px] font-black tracking-wider border border-amber-300/60 shadow-xs whitespace-nowrap">
-                          <Sparkles className="w-2.5 h-2.5 text-yellow-300" />
-                          <span>{rakutenPointEvent.stampText}</span>
-                        </span>
-                        <span className="text-[10px] font-black text-slate-950 bg-yellow-200/95 px-1.5 py-0.5 rounded shadow-xs whitespace-nowrap">
-                          最大{maxDiscountRate}%OFF
-                        </span>
-                      </>
-                    ) : (
-                      <>
-                        <span className="px-1.5 py-0.5 rounded bg-slate-950 text-white text-[10px] font-black tracking-wider uppercase whitespace-nowrap">
-                          ギア特集
-                        </span>
-                        <span className="text-[10px] font-black text-slate-900 bg-white/80 px-1.5 py-0.5 rounded shadow-2xs whitespace-nowrap">
-                          最大{maxDiscountRate}%OFF
-                        </span>
-                      </>
-                    )}
-                  </div>
-                  <h2 className="text-xs sm:text-[15px] font-black tracking-tight text-slate-950 sm:mt-0.5 truncate">
-                    <span className="sm:hidden">
-                      {rakutenPointEvent.isSpecialDay
-                        ? `🔥${rakutenPointEvent.stampText} ギア特集(最大${maxDiscountRate}%OFF)`
-                        : `必携品・おすすめギア特集（最大${maxDiscountRate}%OFF）`}
-                    </span>
-                    <span className="hidden sm:inline">必携品・おすすめギアカタログ</span>
-                  </h2>
-                  <p
-                    className={`text-[11px] font-bold hidden sm:block truncate ${
-                      rakutenPointEvent.isSpecialDay ? 'text-slate-950' : 'text-slate-900'
+            {/* 背景装飾：トレランザック＋シューズ＋ヘッドライトのアウトドア装備シルエットSVG */}
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 220 150"
+              preserveAspectRatio="xMidYMid meet"
+              className="pointer-events-none absolute bottom-1 right-1 w-[84%] sm:w-[70%] h-[52%] sm:h-[68%] opacity-25 group-hover:opacity-35 group-hover:scale-105 transition-all duration-300"
+            >
+              {/* トレランザック（バックパック本体） */}
+              <g transform="translate(88, 18)">
+                <path
+                  d="M28 8 C28 0, 52 0, 52 8"
+                  fill="none"
+                  stroke="#0f172a"
+                  strokeWidth="4"
+                  strokeLinecap="round"
+                />
+                <rect
+                  x="14"
+                  y="10"
+                  width="52"
+                  height="74"
+                  rx="16"
+                  fill="#ffffff"
+                  stroke="#0f172a"
+                  strokeWidth="3"
+                />
+                <path
+                  d="M24 12 L20 76 M56 12 L60 76"
+                  stroke="#0f172a"
+                  strokeWidth="2.5"
+                  strokeLinecap="round"
+                  opacity="0.55"
+                />
+                <rect x="26" y="34" width="28" height="22" rx="5" fill="#0f172a" opacity="0.22" />
+                <line x1="28" y1="26" x2="52" y2="26" stroke="#0f172a" strokeWidth="3" strokeLinecap="round" />
+                {/* フロントフラスクイメージ */}
+                <rect x="17" y="42" width="8" height="20" rx="4" fill="#fde047" />
+                <rect x="55" y="42" width="8" height="20" rx="4" fill="#fde047" />
+              </g>
+              {/* トレランシューズ */}
+              <g transform="translate(12, 82)">
+                <path
+                  d="M8 28 L24 12 L42 18 L58 26 C68 29, 74 35, 72 42 L8 42 C4 42, 4 32, 8 28 Z"
+                  fill="#ffffff"
+                  stroke="#0f172a"
+                  strokeWidth="2.5"
+                  strokeLinejoin="round"
+                />
+                <path
+                  d="M6 42 L74 42 L70 48 L10 48 Z"
+                  fill="#0f172a"
+                />
+                <line x1="30" y1="16" x2="36" y2="24" stroke="#0f172a" strokeWidth="2" />
+                <line x1="38" y1="19" x2="43" y2="26" stroke="#0f172a" strokeWidth="2" />
+              </g>
+              {/* ヘッドライト＆照射光 */}
+              <g transform="translate(154, 72)">
+                <path d="M12 18 C22 10, 36 10, 44 18" fill="none" stroke="#0f172a" strokeWidth="3" />
+                <rect x="6" y="14" width="16" height="14" rx="4" fill="#ffffff" stroke="#0f172a" strokeWidth="2.5" />
+                <circle cx="12" cy="21" r="4" fill="#fde047" />
+                <path d="M4 16 L-14 8 L-14 34 L4 26 Z" fill="#fde047" opacity="0.7" />
+              </g>
+            </svg>
+
+            <div className="relative z-10 space-y-1.5 sm:space-y-2 min-w-0">
+              <div className="flex items-center justify-between gap-1 flex-wrap">
+                <div className="flex items-center gap-1.5 flex-wrap">
+                  <div
+                    className={`w-7 h-7 sm:w-9 sm:h-9 rounded-lg sm:rounded-xl bg-slate-950 text-amber-400 flex items-center justify-center shadow-md shrink-0 group-hover:scale-110 transition-transform ${
+                      rakutenPointEvent.isSpecialDay ? 'ring-2 ring-yellow-200' : ''
                     }`}
                   >
-                    {rakutenPointEvent.isSpecialDay
-                      ? `${rakutenPointEvent.badgeLabel}・${gearDealsCount}品特価`
-                      : '競技・距離別TOP3＆毎日実測特価を比較！'}
-                  </p>
+                    <ShoppingBag className="w-3.5 h-3.5 sm:w-4.5 sm:h-4.5" />
+                  </div>
+                  {rakutenPointEvent.isSpecialDay ? (
+                    <>
+                      <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded bg-slate-950 text-amber-300 text-[9px] sm:text-[10px] font-black tracking-wider border border-amber-300/60 shadow-xs whitespace-nowrap">
+                        <Sparkles className="w-2.5 h-2.5 text-yellow-300 shrink-0" />
+                        <span>{rakutenPointEvent.stampText}</span>
+                      </span>
+                      <span className="hidden sm:inline-block text-[10px] font-black text-slate-950 bg-yellow-200/95 px-1.5 py-0.5 rounded shadow-xs whitespace-nowrap">
+                        最大{maxDiscountRate}%OFF
+                      </span>
+                    </>
+                  ) : (
+                    <>
+                      <span className="px-1.5 py-0.5 rounded bg-slate-950 text-white text-[9px] sm:text-[10px] font-black tracking-wider uppercase whitespace-nowrap">
+                        ギア特集
+                      </span>
+                      <span className="hidden sm:inline-block text-[10px] font-black text-slate-900 bg-white/85 px-1.5 py-0.5 rounded shadow-2xs whitespace-nowrap">
+                        最大{maxDiscountRate}%OFF
+                      </span>
+                    </>
+                  )}
                 </div>
-              </div>
 
-              {/* 特定日限定：目立つ二重枠スタンプ */}
-              {rakutenPointEvent.isSpecialDay && (
-                <div className="hidden xl:flex items-center justify-center shrink-0">
-                  <div className="px-2 py-0.5 rounded-lg bg-red-600/95 text-white border-2 border-yellow-200 shadow-lg animate-stamp-pulse">
-                    <div className="border border-dashed border-yellow-200/80 rounded px-1.5 py-0.5 flex flex-col items-center leading-none">
-                      <span className="text-[8px] font-black tracking-widest text-yellow-200 uppercase flex items-center gap-0.5">
-                        <Flame className="w-2 h-2 fill-yellow-200 text-yellow-200" />
-                        SPECIAL
-                      </span>
-                      <span className="text-[10px] font-black text-white whitespace-nowrap mt-0.5">
-                        {rakutenPointEvent.stampText}
-                      </span>
+                {/* 特定日限定：目立つ二重枠スタンプ（PCのみ） */}
+                {rakutenPointEvent.isSpecialDay && (
+                  <div className="hidden xl:flex items-center justify-center shrink-0">
+                    <div className="px-1.5 py-0.5 rounded-lg bg-red-600/95 text-white border-2 border-yellow-200 shadow-lg animate-stamp-pulse">
+                      <div className="border border-dashed border-yellow-200/80 rounded px-1.5 py-0.5 flex flex-col items-center leading-none">
+                        <span className="text-[7px] font-black tracking-widest text-yellow-200 uppercase flex items-center gap-0.5">
+                          <Flame className="w-2 h-2 fill-yellow-200 text-yellow-200" />
+                          SPECIAL
+                        </span>
+                        <span className="text-[9px] font-black text-white whitespace-nowrap mt-0.5">
+                          {rakutenPointEvent.stampText}
+                        </span>
+                      </div>
                     </div>
                   </div>
-                </div>
-              )}
+                )}
+              </div>
 
+              <div className="min-w-0">
+                <h2 className="text-[12px] sm:text-[15px] lg:text-base font-black tracking-tight text-slate-950 leading-snug">
+                  <span className="sm:hidden">
+                    {rakutenPointEvent.isSpecialDay
+                      ? '🔥限定特価\nおすすめギア'
+                      : '必携品・\nおすすめギア'}
+                  </span>
+                  <span className="hidden sm:inline">
+                    必携品・おすすめ<br />ギアカタログ
+                  </span>
+                </h2>
+                <p
+                  className={`text-[11px] font-bold hidden sm:block mt-1 leading-relaxed ${
+                    rakutenPointEvent.isSpecialDay ? 'text-slate-950' : 'text-slate-900'
+                  }`}
+                >
+                  {rakutenPointEvent.isSpecialDay
+                    ? `${rakutenPointEvent.badgeLabel}・${gearDealsCount}品特価`
+                    : '競技・距離別TOP3＆毎日実測特価を比較！'}
+                </p>
+              </div>
+            </div>
+
+            <div className="relative z-10 pt-2">
               <div
-                className={`flex items-center gap-1 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-lg sm:rounded-xl bg-slate-950 font-black text-[11px] sm:text-xs shadow-md group-hover:bg-slate-900 transition-colors whitespace-nowrap shrink-0 ${
+                className={`w-full sm:w-auto inline-flex items-center justify-center sm:justify-start gap-1 px-2 py-1.5 sm:px-3.5 sm:py-1.5 rounded-lg sm:rounded-xl bg-slate-950 font-black text-[10px] sm:text-xs shadow-md group-hover:bg-slate-900 transition-colors whitespace-nowrap ${
                   rakutenPointEvent.isSpecialDay
                     ? 'text-amber-300 ring-1 ring-yellow-300/70'
                     : 'text-white'
                 }`}
               >
                 <span>商品情報</span>
-                <ChevronRight className="w-3.5 h-3.5 text-amber-400 group-hover:translate-x-1 transition-transform" />
+                <ChevronRight className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-amber-400 group-hover:translate-x-1 transition-transform shrink-0" />
               </div>
             </div>
           </div>
 
-          {/* 3. 右バナー：交通情報・遠征アクセスルート比較（同一ウィンドウ専用ページへ遷移） */}
+          {/* 3. 右カード：交通情報・遠征アクセスルート比較（新幹線＋飛行機＋信号機ビジュアルへ刷新） */}
           <div
             onClick={() => navigateTo('travel')}
-            className="group relative overflow-hidden rounded-xl sm:rounded-2xl bg-gradient-to-r from-sky-600 via-blue-600 to-indigo-700 dark:from-sky-700 dark:via-blue-700 dark:to-indigo-800 px-3 py-2.5 sm:p-3.5 text-white shadow-md hover:shadow-xl hover:scale-[1.008] transition-all cursor-pointer border border-sky-300/70 dark:border-sky-500/60 select-none"
+            className="group relative overflow-hidden rounded-xl sm:rounded-2xl bg-gradient-to-br from-sky-600 via-blue-600 to-indigo-700 dark:from-sky-700 dark:via-blue-700 dark:to-indigo-900 p-2.5 sm:p-4 lg:p-5 text-white shadow-md hover:shadow-xl hover:scale-[1.01] transition-all cursor-pointer border border-sky-300/70 dark:border-sky-500/60 select-none min-h-[176px] sm:min-h-[214px] lg:min-h-[228px] flex flex-col justify-between"
           >
-            {/* 背景装飾：遠征ルート線シルエット */}
+            {/* 背景装飾：一目で交通・遠征が伝わるカスタムSVG（新幹線＋飛行機＋信号機・道路） */}
             <svg
               aria-hidden="true"
-              viewBox="0 0 240 120"
-              className="pointer-events-none absolute -right-2 -bottom-2 w-40 h-24 opacity-20 group-hover:opacity-30 transition-opacity"
+              viewBox="0 0 240 150"
+              preserveAspectRatio="xMidYMid meet"
+              className="pointer-events-none absolute bottom-1 right-1 w-[92%] sm:w-[78%] h-[54%] sm:h-[72%] opacity-30 group-hover:opacity-45 group-hover:scale-105 transition-all duration-300"
             >
+              {/* 上空の飛行機＆航路 */}
               <path
-                d="M 20 95 Q 95 20 195 35"
+                d="M 18 52 Q 62 32 102 24"
                 fill="none"
-                stroke="#ffffff"
-                strokeWidth="3"
-                strokeDasharray="6 6"
+                stroke="#bae6fd"
+                strokeWidth="2"
+                strokeDasharray="4 4"
               />
-              <circle cx="20" cy="95" r="6" fill="#fde047" />
-              <circle cx="195" cy="35" r="7" fill="#fde047" />
+              <g transform="translate(104, 10) rotate(-12)">
+                <path
+                  d="M0 10 L18 8 L26 0 L30 0 L26 8 L38 8 L42 4 L45 4 L43 10 L45 16 L42 16 L38 12 L26 12 L30 20 L26 20 L18 12 L0 10 Z"
+                  fill="#ffffff"
+                />
+              </g>
+
+              {/* 右側：信号機（3灯式）＋道路案内標識 */}
+              <g transform="translate(186, 30)">
+                <rect x="14" y="48" width="6" height="58" rx="2" fill="#e2e8f0" />
+                <rect x="4" y="4" width="26" height="52" rx="7" fill="#0f172a" stroke="#ffffff" strokeWidth="2.5" />
+                <circle cx="17" cy="17" r="5" fill="#fb7185" />
+                <circle cx="17" cy="30" r="5" fill="#fde047" />
+                <circle cx="17" cy="43" r="5" fill="#34d399" />
+              </g>
+
+              {/* 左下〜中央：流線型の新幹線＆レール */}
+              <g transform="translate(8, 86)">
+                {/* レール＆枕木 */}
+                <line x1="0" y1="42" x2="178" y2="42" stroke="#ffffff" strokeWidth="3" strokeLinecap="round" />
+                <line x1="8" y1="48" x2="172" y2="48" stroke="#bae6fd" strokeWidth="1.5" strokeDasharray="8 6" />
+                {/* 車体本体 */}
+                <path
+                  d="M 4 8 L 118 8 C 142 8, 166 20, 174 34 C 176 38, 172 40, 166 40 L 4 40 Z"
+                  fill="#ffffff"
+                />
+                {/* 青いライン */}
+                <path
+                  d="M 4 28 L 166 28 L 168 33 L 4 33 Z"
+                  fill="#0284c7"
+                />
+                {/* 運転席ウィンドウ */}
+                <path
+                  d="M 122 13 C 135 13, 148 18, 154 24 L 122 24 Z"
+                  fill="#0f172a"
+                />
+                {/* 客室窓 */}
+                <rect x="16" y="15" width="14" height="8" rx="2" fill="#0f172a" />
+                <rect x="36" y="15" width="14" height="8" rx="2" fill="#0f172a" />
+                <rect x="56" y="15" width="14" height="8" rx="2" fill="#0f172a" />
+                <rect x="76" y="15" width="14" height="8" rx="2" fill="#0f172a" />
+                <rect x="96" y="15" width="14" height="8" rx="2" fill="#0f172a" />
+                {/* ヘッドライト */}
+                <circle cx="164" cy="31" r="2.5" fill="#fde047" />
+              </g>
             </svg>
 
-            <div className="relative z-10 flex flex-row items-center justify-between gap-2 min-w-0">
-              <div className="flex items-center gap-2 sm:gap-2.5 min-w-0 flex-1">
-                <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-slate-950/90 text-sky-300 flex items-center justify-center shadow-md shrink-0 group-hover:scale-110 transition-transform">
-                  <TrainFront className="w-4 h-4 sm:w-5 sm:h-5" />
+            <div className="relative z-10 space-y-1.5 sm:space-y-2 min-w-0">
+              <div className="flex items-center gap-1.5 flex-wrap">
+                <div className="w-7 h-7 sm:w-9 sm:h-9 rounded-lg sm:rounded-xl bg-slate-950/90 text-sky-300 flex items-center justify-center shadow-md shrink-0 group-hover:scale-110 transition-transform">
+                  <TrainFront className="w-3.5 h-3.5 sm:w-4.5 sm:h-4.5" />
                 </div>
-                <div className="min-w-0">
-                  <div className="hidden sm:flex items-center gap-1 flex-wrap">
-                    <span className="px-1.5 py-0.5 rounded bg-slate-950 text-sky-300 text-[10px] font-black tracking-wider uppercase whitespace-nowrap">
-                      遠征アクセス
-                    </span>
-                    <span className="text-[10px] font-black text-slate-950 bg-white/90 px-1.5 py-0.5 rounded shadow-2xs whitespace-nowrap">
-                      交通・宿を比較
-                    </span>
-                  </div>
-                  <h2 className="text-xs sm:text-[15px] font-black tracking-tight text-white sm:mt-0.5 truncate">
-                    <span className="sm:hidden">🚆 大会会場への交通情報・ルート比較</span>
-                    <span className="hidden sm:inline">大会会場への交通情報・アクセス</span>
-                  </h2>
-                  <p className="text-[11px] text-sky-50/95 font-bold hidden sm:block truncate">
-                    新幹線・飛行機・車・高速バスの最安ルートを比較！
-                  </p>
-                </div>
+                <span className="px-1.5 py-0.5 rounded bg-slate-950 text-sky-300 text-[9px] sm:text-[10px] font-black tracking-wider uppercase whitespace-nowrap">
+                  遠征アクセス
+                </span>
+                <span className="hidden sm:inline-block text-[10px] font-black text-slate-950 bg-white/90 px-1.5 py-0.5 rounded shadow-2xs whitespace-nowrap">
+                  交通・宿を比較
+                </span>
               </div>
 
-              <div className="flex items-center gap-1 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-lg sm:rounded-xl bg-slate-950 text-white font-black text-[11px] sm:text-xs shadow-md group-hover:bg-slate-900 transition-colors whitespace-nowrap shrink-0">
+              <div className="min-w-0">
+                <h2 className="text-[12px] sm:text-[15px] lg:text-base font-black tracking-tight text-white leading-snug">
+                  <span className="sm:hidden">
+                    会場への<br />交通・アクセス
+                  </span>
+                  <span className="hidden sm:inline">
+                    大会会場への<br />交通情報・アクセス
+                  </span>
+                </h2>
+                <p className="text-[11px] text-sky-50/95 font-bold hidden sm:block mt-1 leading-relaxed">
+                  新幹線・飛行機・車・高速バスの最安ルートを比較！
+                </p>
+              </div>
+            </div>
+
+            <div className="relative z-10 pt-2">
+              <div className="w-full sm:w-auto inline-flex items-center justify-center sm:justify-start gap-1 px-2 py-1.5 sm:px-3.5 sm:py-1.5 rounded-lg sm:rounded-xl bg-slate-950 text-white font-black text-[10px] sm:text-xs shadow-md group-hover:bg-slate-900 transition-colors whitespace-nowrap">
                 <span>交通情報</span>
-                <ChevronRight className="w-3.5 h-3.5 text-sky-400 group-hover:translate-x-1 transition-transform" />
+                <ChevronRight className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-sky-400 group-hover:translate-x-1 transition-transform shrink-0" />
               </div>
             </div>
           </div>
@@ -1397,6 +1505,7 @@ export const App: React.FC = () => {
 
         {/* 2. 注目の競技カテゴリー・主要大会クイック抽出 */}
         <ToretoreBanner
+          events={events}
           filters={filters}
           onFilterAdventure={handleFilterAdventure}
           onFilterFeature={handleFilterFeature}
@@ -1526,6 +1635,7 @@ export const App: React.FC = () => {
         onOpenCatalog={() => navigateTo('gears')}
         onOpenMap={() => navigateTo('map')}
         onOpenGuide={() => handleOpenGuide('footer')}
+        onOpenTeamInfo={() => setIsTeamModalOpen(true)}
         dailyBgCredit={dailyBgCredit}
       />
 
@@ -1547,6 +1657,15 @@ export const App: React.FC = () => {
         replayKey={introReplayKey}
         onActiveChange={setIsIntroActive}
       />
+      {isTeamModalOpen && (
+        <Suspense fallback={null}>
+          <TeamAboutModal
+            isOpen={isTeamModalOpen}
+            onClose={() => setIsTeamModalOpen(false)}
+            onOpenCatalog={() => navigateTo('gears')}
+          />
+        </Suspense>
+      )}
     </>
   );
 };
