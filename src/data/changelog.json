@@ -1,5 +1,41 @@
 [
   {
+    "id": "deal-add-gear-deal-mxmeo48y-r7fo-2026-12-14",
+    "date": "2026-12-14",
+    "time": "07:20",
+    "type": "deal_added",
+    "title": "新着特価ギア発掘: ≪Sサイズ≫ THE NORTH FACE ザ・ノース・フェイス FL Supe",
+    "detail": "実測 31%OFF の特価品を追加・入替しました",
+    "gearId": "gear-deal-mxmeo48y-r7fo"
+  },
+  {
+    "id": "deal-add-gear-deal-mxmepezk-g97u-2026-12-14",
+    "date": "2026-12-14",
+    "time": "07:20",
+    "type": "deal_added",
+    "title": "新着特価ギア発掘: サロモン ウルトラフロー2 メンズ SALOMON ULTRA FLOW 2 靴",
+    "detail": "実測 20%OFF の特価品を追加・入替しました",
+    "gearId": "gear-deal-mxmepezk-g97u"
+  },
+  {
+    "id": "deal-add-gear-deal-mxmemzem-x6y8-2026-12-14",
+    "date": "2026-12-14",
+    "time": "07:20",
+    "type": "deal_added",
+    "title": "新着特価ギア発掘: Goldwin ゴールドウィン C3fit シースリーフィット コンプレッション",
+    "detail": "実測 20%OFF の特価品を追加・入替しました",
+    "gearId": "gear-deal-mxmemzem-x6y8"
+  },
+  {
+    "id": "price-drop-gear-pop-mxcj18zf-imya-2026-12-14",
+    "date": "2026-12-14",
+    "time": "07:20",
+    "type": "price_drop",
+    "title": "値下げ検知: ナイキ Nike Air Zoom Pegasus 41 FP Blueprin",
+    "detail": "¥23,100 → ¥23,000",
+    "gearId": "gear-pop-mxcj18zf-imya"
+  },
+  {
     "id": "ev-sync-2026-12-13",
     "date": "2026-12-13",
     "time": "09:13",
@@ -202,15 +238,6 @@
     "title": "新着特価ギア発掘: 送料無料 ザ・ノース・フェイス レインジャケット GORE-TEX メンズ TH",
     "detail": "実測 25%OFF の特価品を追加・入替しました",
     "gearId": "gear-deal-mxi4d37t-aerz"
-  },
-  {
-    "id": "deal-add-gear-deal-mxi4dga0-bo3a-2026-12-11",
-    "date": "2026-12-11",
-    "time": "07:19",
-    "type": "deal_added",
-    "title": "新着特価ギア発掘: サロモン ソランフィビアン メンズ SALOMON SOLAMPHIBIAN サ",
-    "detail": "実測 30%OFF の特価品を追加・入替しました",
-    "gearId": "gear-deal-mxi4dga0-bo3a"
   },
   {
     "id": "price-drop-gear-deal-mxcibwg7-ik27-2026-12-11",
@@ -864,32 +891,5 @@
     "title": "申込リンク修正: 第75回 別府大分毎日マラソン大会 2027（大分・大分市〜別府市）",
     "detail": "トップページ/過去ページを最新申込ページへ修正",
     "eventId": "beppu-oita-mainichi-marathon-2027"
-  },
-  {
-    "id": "fix-off-osaka-marathon-2027-2026-12-04",
-    "date": "2026-12-04",
-    "time": "06:16",
-    "type": "link_fixed",
-    "title": "公式リンク修正: 大阪マラソン 2027（大阪・大阪市 MGCシリーズ公認フル）",
-    "detail": "誤/切れ/旧年度リンクを正規最新ページへ差し替え",
-    "eventId": "osaka-marathon-2027"
-  },
-  {
-    "id": "fix-ent-osaka-marathon-2027-2026-12-04",
-    "date": "2026-12-04",
-    "time": "06:16",
-    "type": "link_fixed",
-    "title": "申込リンク修正: 大阪マラソン 2027（大阪・大阪市 MGCシリーズ公認フル）",
-    "detail": "トップページ/過去ページを最新申込ページへ修正",
-    "eventId": "osaka-marathon-2027"
-  },
-  {
-    "id": "fix-off-ibaraki-100k-ultra-2027-2026-12-04",
-    "date": "2026-12-04",
-    "time": "06:16",
-    "type": "link_fixed",
-    "title": "公式リンク修正: 第9回 茨城100Kウルトラマラソン in 鹿行 2027（茨城・100km）",
-    "detail": "誤/切れ/旧年度リンクを正規最新ページへ差し替え",
-    "eventId": "ibaraki-100k-ultra-2027"
   }
 ]
