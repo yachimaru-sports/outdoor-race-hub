@@ -1,5 +1,32 @@
 [
   {
+    "id": "deal-add-gear-deal-mxmf98r6-j333-2026-12-14",
+    "date": "2026-12-14",
+    "time": "07:35",
+    "type": "deal_added",
+    "title": "新着特価ギア発掘: 26秋冬 サロモン SALOMON メンズ レディース (ユニセックス) ADV",
+    "detail": "実測 30%OFF の特価品を追加・入替しました",
+    "gearId": "gear-deal-mxmf98r6-j333"
+  },
+  {
+    "id": "deal-add-gear-deal-mxmf7vut-9uy3-2026-12-14",
+    "date": "2026-12-14",
+    "time": "07:35",
+    "type": "deal_added",
+    "title": "新着特価ギア発掘: THE NORTH FACE ザ・ノース・フェイス NP12552 TORENI",
+    "detail": "実測 30%OFF の特価品を追加・入替しました",
+    "gearId": "gear-deal-mxmf7vut-9uy3"
+  },
+  {
+    "id": "deal-add-gear-deal-mxmf73xq-f8va-2026-12-14",
+    "date": "2026-12-14",
+    "time": "07:35",
+    "type": "deal_added",
+    "title": "新着特価ギア発掘: 20%OFF レビュー300件突破 ワコール CW-X メンズ ジェネレーターモ",
+    "detail": "実測 20%OFF の特価品を追加・入替しました",
+    "gearId": "gear-deal-mxmf73xq-f8va"
+  },
+  {
     "id": "deal-add-gear-deal-mxmeo48y-r7fo-2026-12-14",
     "date": "2026-12-14",
     "time": "07:20",
@@ -864,32 +891,5 @@
     "title": "公式リンク修正: 第44回 いぶすき菜の花マラソン 2027（鹿児島・指宿市 フルマラソン）",
     "detail": "誤/切れ/旧年度リンクを正規最新ページへ差し替え",
     "eventId": "ibusuki-nanohana-marathon-2027"
-  },
-  {
-    "id": "fix-ent-ibusuki-nanohana-marathon-2027-2026-12-04",
-    "date": "2026-12-04",
-    "time": "06:16",
-    "type": "link_fixed",
-    "title": "申込リンク修正: 第44回 いぶすき菜の花マラソン 2027（鹿児島・指宿市 フルマラソン）",
-    "detail": "トップページ/過去ページを最新申込ページへ修正",
-    "eventId": "ibusuki-nanohana-marathon-2027"
-  },
-  {
-    "id": "fix-off-beppu-oita-mainichi-marathon-2027-2026-12-04",
-    "date": "2026-12-04",
-    "time": "06:16",
-    "type": "link_fixed",
-    "title": "公式リンク修正: 第75回 別府大分毎日マラソン大会 2027（大分・大分市〜別府市）",
-    "detail": "誤/切れ/旧年度リンクを正規最新ページへ差し替え",
-    "eventId": "beppu-oita-mainichi-marathon-2027"
-  },
-  {
-    "id": "fix-ent-beppu-oita-mainichi-marathon-2027-2026-12-04",
-    "date": "2026-12-04",
-    "time": "06:16",
-    "type": "link_fixed",
-    "title": "申込リンク修正: 第75回 別府大分毎日マラソン大会 2027（大分・大分市〜別府市）",
-    "detail": "トップページ/過去ページを最新申込ページへ修正",
-    "eventId": "beppu-oita-mainichi-marathon-2027"
   }
 ]

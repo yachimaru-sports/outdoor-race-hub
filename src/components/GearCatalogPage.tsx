@@ -459,7 +459,8 @@ export const GearCatalogPage: React.FC<GearCatalogPageProps> = ({
             : ['all'];
 
           // 全距離表示で短中/長距離の2区分に分ける場合、汎用('all')商品が両方に重複表示されないよう
-          // アイテム数が少ない方の区分へ1回だけ振り分ける
+          // アイテム数が少ない方の区分へ1回だけ振り分ける。
+          // ただし、どちらかの区分が3品未満になる場合は、同カテゴリ内の汎用・他アイテムから最低3品まで補完する。
           const allocatedByTier = new Map<GearDistanceTier, typeof gtItems>();
           if (isDistSplit && selectedDistanceTier === 'all') {
             const shortList = gtItems.filter((g) => g.resolvedDistanceTier === 'short_mid');
@@ -472,17 +473,43 @@ export const GearCatalogPage: React.FC<GearCatalogPageProps> = ({
                 longList.push(item);
               }
             }
+            const fillToMin3 = (targetList: typeof gtItems, fallbackPool: typeof gtItems) => {
+              if (targetList.length >= 3) return;
+              const existingIds = new Set(targetList.map((x) => x.id));
+              for (const cand of fallbackPool) {
+                if (targetList.length >= 3) break;
+                if (!existingIds.has(cand.id)) {
+                  targetList.push(cand);
+                  existingIds.add(cand.id);
+                }
+              }
+            };
+            // まずは汎用('all')から補完し、それでも3品未満なら同カテゴリ全体から補完して必ずTOP3を維持
+            fillToMin3(shortList, [...flexibleList, ...gtItems]);
+            fillToMin3(longList, [...flexibleList, ...gtItems]);
+
             allocatedByTier.set('short_mid', shortList);
             allocatedByTier.set('long_ultra', longList);
           }
 
           for (const tier of tiersToBuild) {
-            const rawTierItems = allocatedByTier.has(tier)
+            const baseTierItems = allocatedByTier.has(tier)
               ? allocatedByTier.get(tier)!
               : gtItems.filter((g) =>
                   tier === 'all' ? true : matchesDistanceFilter(g.resolvedDistanceTier, tier)
                 );
-            const tierItems = [...rawTierItems].sort(
+            const rawTierItems = [...baseTierItems];
+            if (tier !== 'all' && rawTierItems.length > 0 && rawTierItems.length < 3) {
+              const existingIds = new Set(rawTierItems.map((x) => x.id));
+              for (const cand of gtItems) {
+                if (rawTierItems.length >= 3) break;
+                if (!existingIds.has(cand.id)) {
+                  rawTierItems.push(cand);
+                  existingIds.add(cand.id);
+                }
+              }
+            }
+            const tierItems = rawTierItems.sort(
               (a, b) => (a.rank ?? 999) - (b.rank ?? 999) || a.title.localeCompare(b.title, 'ja')
             );
 
