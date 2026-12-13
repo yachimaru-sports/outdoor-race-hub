@@ -785,6 +785,166 @@ async function fetchSpoenCycleEvents(todayStr) {
   return collected;
 }
 
+/**
+ * 4. エクストレモ（a-extremo.com）公式HP監視＆2027年詳細自動更新
+ *    先行仮登録した「エクストリームシリーズ2027」等の公式詳細ページが公開されたら自動反映する。
+ */
+async function syncExtremoEvents(events, todayStr) {
+  const EXTREME_TOP_URL = 'https://www.a-extremo.com/event/extreme/';
+  const TARGETS = [
+    { id: 'extremo-nakagawa-2027', keyword: /那珂川/ },
+    { id: 'extremo-okutama-2027', keyword: /奥多摩/ },
+    { id: 'extremo-naraha-2027', keyword: /ならは|楢葉/ },
+    { id: 'extremo-okuoi-2027', keyword: /奥大井/ },
+    { id: 'extremo-hinoemata-2027', keyword: /檜枝岐|尾瀬/ },
+    { id: 'extremo-higashiizu-2027', keyword: /東伊豆/ },
+  ];
+
+  const candidateUrls = new Set([
+    'https://www.a-extremo.com/event/extreme/round01/',
+    'https://www.a-extremo.com/event/extreme/round02/',
+    'https://www.a-extremo.com/event/extreme/round03/',
+    'https://www.a-extremo.com/event/extreme/round04/',
+    'https://www.a-extremo.com/event/extreme/round05/',
+    'https://www.a-extremo.com/event/higashiizu/',
+    'https://www.a-extremo.com/event/naraha/',
+  ]);
+
+  try {
+    const res = await fetch(EXTREME_TOP_URL, {
+      headers: { 'User-Agent': UA },
+      signal: AbortSignal.timeout(12000),
+    });
+    if (res.ok) {
+      const html = await res.text();
+      const matches = html.match(/https?:\/\/www\.a-extremo\.com\/event\/[^\s"'<>]+/g) || [];
+      for (const u of matches) {
+        if (/round\d+|higashiizu|naraha|nakagawa|okutama|okuoi|hinoemata/i.test(u)) {
+          candidateUrls.add(u.split('#')[0]);
+        }
+      }
+    }
+  } catch (e) {
+    console.warn(`  ⚠️ エクストレモ公式トップ取得失敗: ${e.message}`);
+  }
+
+  // 各候補ページを取得して「2027」が含まれるページのみ解析
+  const parsedPages = [];
+  for (const url of candidateUrls) {
+    try {
+      const res = await fetch(url, {
+        headers: { 'User-Agent': UA },
+        signal: AbortSignal.timeout(10000),
+      });
+      if (!res.ok) continue;
+      const html = await res.text();
+      const titleMatch = html.match(/<title>([^<]+)<\/title>/i);
+      const pageTitle = titleMatch ? stripHtml(titleMatch[1]) : '';
+      // ナビゲーションを除いたメイン本文（存在すれば）を優先取得
+      const mainHtml = html.replace(/<header[\s\S]*?<\/header>/gi, '').replace(/<nav[\s\S]*?<\/nav>/gi, '');
+      const text = stripHtml(mainHtml);
+      if (!/2027/.test(pageTitle) && !/2027年\d{1,2}月/.test(text)) continue;
+      parsedPages.push({ url, pageTitle, text });
+    } catch { /* ignore individual fetch error */ }
+  }
+
+  let updatedCount = 0;
+  for (const t of TARGETS) {
+    const ev = events.find((e) => e.id === t.id);
+    if (!ev) continue;
+
+    const matched = parsedPages.find((p) => t.keyword.test(p.pageTitle) || t.keyword.test(p.text.slice(0, 600)));
+    if (!matched) continue;
+
+    const text = matched.text;
+    let changed = false;
+
+    if (ev.links?.official !== matched.url) {
+      ev.links = { ...(ev.links || {}), official: matched.url, verified: true, verified_at: todayStr };
+      changed = true;
+    }
+
+    const dateM = text.match(/開催日[：:\s]*(\d{4})年\s*(\d{1,2})月\s*(\d{1,2})日/);
+    if (dateM) {
+      const newDate = `${dateM[1]}-${dateM[2].padStart(2, '0')}-${dateM[3].padStart(2, '0')}`;
+      if (newDate.startsWith('2027-') && ev.date !== newDate) {
+        ev.date = newDate;
+        ev.month = Number(dateM[2]);
+        changed = true;
+      }
+    }
+
+    const deadlineM = text.match(/応募締切日[：:\s]*(\d{4})年\s*(\d{1,2})月\s*(\d{1,2})日/);
+    if (deadlineM) {
+      const newDeadline = `${deadlineM[1]}-${deadlineM[2].padStart(2, '0')}-${deadlineM[3].padStart(2, '0')}`;
+      if (ev.entry_deadline !== newDeadline) {
+        ev.entry_deadline = newDeadline;
+        changed = true;
+      }
+    }
+
+    const startM = text.match(/エントリー開始[：:\s]*(\d{4})年\s*(\d{1,2})月\s*(\d{1,2})日/);
+    if (startM) {
+      const newStart = `${startM[1]}-${startM[2].padStart(2, '0')}-${startM[3].padStart(2, '0')}`;
+      if (ev.entry_start_date !== newStart) {
+        ev.entry_start_date = newStart;
+        changed = true;
+      }
+    }
+
+    const venueM = text.match(/主会場[：:\s]+([^\s]{2,40})/);
+    if (venueM && venueM[1] && !/未定/.test(venueM[1])) {
+      const venueName = `${venueM[1]}（${ev.prefecture}）`;
+      if (ev.venue?.name !== venueName && ev.venue?.name?.includes('詳細未公表')) {
+        ev.venue = { name: venueName, mapQuery: `${ev.prefecture} ${venueM[1]}` };
+        changed = true;
+      }
+    }
+
+    const distM = text.match(/距離[：:\s]*(?:約)?\s*(\d+(?:\.\d+)?)(?:\s*[～〜\-]\s*(\d+(?:\.\d+)?))?\s*km/i);
+    if (distM) {
+      const d = Number(distM[2] || distM[1]);
+      if (d > 0 && ev.distance_km !== d) {
+        ev.distance_km = d;
+        changed = true;
+      }
+    }
+
+    const feeM = text.match(/参加費\s+([^\n]{3,60}?)(?:\s+主催|\s+協賛|\s+後援|\s+詳細)/);
+    if (feeM && feeM[1]) {
+      const fee = feeM[1].trim();
+      if (fee && ev.entry_fee !== fee && /円/.test(fee)) {
+        ev.entry_fee = fee;
+        changed = true;
+      }
+    }
+
+    // ステータス再計算
+    let nextStatus = ev.entry_status;
+    if (ev.entry_deadline && ev.entry_deadline < todayStr) nextStatus = 'closed';
+    else if (ev.entry_start_date && ev.entry_start_date > todayStr) nextStatus = 'upcoming';
+    else if (ev.entry_start_date && ev.entry_start_date <= todayStr) nextStatus = 'open';
+    if (nextStatus !== ev.entry_status) {
+      ev.entry_status = nextStatus;
+      changed = true;
+    }
+
+    if (ev.schedule_locked) {
+      delete ev.schedule_locked;
+      changed = true;
+    }
+
+    if (changed) {
+      ev.source = { portalName: 'エクストレモ公式HP自動更新' };
+      ev.updated_at = todayStr;
+      ev.date_verified_at = todayStr;
+      updatedCount++;
+      console.log(`  🔄 エクストレモ公式更新: ${ev.title} -> ${matched.url}`);
+    }
+  }
+  return updatedCount;
+}
+
 async function main() {
   const todayStr = getTodayJst();
   console.log(`=== 外部ポータル同期開始 (基準日: ${todayStr}) ===`);
@@ -895,6 +1055,12 @@ async function main() {
     addedEvents.push(ev);
   }
   console.log(`  スポエンCYCLE 検出 ${spoenList.length} 件 → 新規追加 ${spoenAdded} 件 / 更新 ${spoenUpdated} 件`);
+
+  // 4. エクストレモ（a-extremo.com）公式HP監視＆2027年詳細自動更新
+  console.log('\n[4/4] エクストレモ（a-extremo.com）公式HPの2027年詳細更新を確認中...');
+  const extremoUpdated = await syncExtremoEvents(events, todayStr);
+  updated += extremoUpdated;
+  console.log(`  エクストレモ公式HP 更新: ${extremoUpdated} 件`);
 
   // 日付順でソート
   events.sort((a, b) => a.date.localeCompare(b.date));

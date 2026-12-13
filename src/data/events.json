@@ -11710,6 +11710,65 @@
     "date_verified_at": "2026-12-04"
   },
   {
+    "id": "extremo-nakagawa-2027",
+    "category": "adventure",
+    "subCategory": "アドベンチャーレース",
+    "elements": [
+      "アドベンチャーレース",
+      "ナビゲーション",
+      "読図",
+      "MTB",
+      "トレッキング"
+    ],
+    "title": "エクストリームシリーズ2027 那珂川大会（栃木県那須烏山市）",
+    "date": "2027-04-10",
+    "month": 4,
+    "region": "関東",
+    "prefecture": "栃木県",
+    "distance_km": 0,
+    "elevation_m": 0,
+    "entry_fee": "未定（公式HP公開待ち）",
+    "entry_status": "upcoming",
+    "entry_start_date": null,
+    "entry_deadline": null,
+    "links": {
+      "official": "https://www.a-extremo.com/event/extreme/",
+      "entry": null,
+      "review": null,
+      "sns": null,
+      "verified": true,
+      "verified_at": "2026-12-13"
+    },
+    "mandatory_gear": [
+      {
+        "name": "コンパス・防水マップケース",
+        "category": "ギア"
+      },
+      {
+        "name": "ファーストエイドキット・エマージェンシーシート",
+        "category": "ギア"
+      },
+      {
+        "name": "ヘッドライト・防寒レインウェア",
+        "category": "ライト"
+      }
+    ],
+    "venue": {
+      "name": "栃木県那須烏山市（詳細未公表・公式HP公開待ち）",
+      "mapQuery": "栃木県那須烏山市",
+      "lat": 36.65692,
+      "lng": 140.15146,
+      "coordPrecision": "exact"
+    },
+    "source": {
+      "portalName": "公式SNS先行発表（後日HP更新予定）"
+    },
+    "schedule_locked": true,
+    "added_at": "2026-12-13",
+    "updated_at": "2026-12-13",
+    "date_verified_at": "2026-12-13"
+  },
+  {
     "id": "trjp-osaka-challenge-daitore-2027",
     "category": "trail",
     "subCategory": "トレイルランニング",
@@ -13571,6 +13630,64 @@
     },
     "added_at": "2026-11-16",
     "updated_at": "2026-11-16",
+    "date_verified_at": "2026-12-13"
+  },
+  {
+    "id": "extremo-okutama-2027",
+    "category": "adventure",
+    "subCategory": "アドベンチャーレース",
+    "elements": [
+      "アドベンチャーレース",
+      "ナビゲーション",
+      "読図",
+      "トレッキング"
+    ],
+    "title": "エクストリームシリーズ2027 奥多摩大会（東京都奥多摩町）",
+    "date": "2027-05-08",
+    "month": 5,
+    "region": "関東",
+    "prefecture": "東京都",
+    "distance_km": 0,
+    "elevation_m": 0,
+    "entry_fee": "未定（公式HP公開待ち）",
+    "entry_status": "upcoming",
+    "entry_start_date": null,
+    "entry_deadline": null,
+    "links": {
+      "official": "https://www.a-extremo.com/event/extreme/",
+      "entry": null,
+      "review": null,
+      "sns": null,
+      "verified": true,
+      "verified_at": "2026-12-13"
+    },
+    "mandatory_gear": [
+      {
+        "name": "コンパス・防水マップケース",
+        "category": "ギア"
+      },
+      {
+        "name": "ファーストエイドキット・エマージェンシーシート",
+        "category": "ギア"
+      },
+      {
+        "name": "ヘッドライト・防寒レインウェア",
+        "category": "ライト"
+      }
+    ],
+    "venue": {
+      "name": "東京都奥多摩町（詳細未公表・公式HP公開待ち）",
+      "mapQuery": "東京都奥多摩町",
+      "lat": 35.80954,
+      "lng": 139.09622,
+      "coordPrecision": "exact"
+    },
+    "source": {
+      "portalName": "公式SNS先行発表（後日HP更新予定）"
+    },
+    "schedule_locked": true,
+    "added_at": "2026-12-13",
+    "updated_at": "2026-12-13",
     "date_verified_at": "2026-12-13"
   },
   {
@@ -16110,6 +16227,64 @@
     "date_verified_at": "2026-12-13"
   },
   {
+    "id": "extremo-naraha-2027",
+    "category": "adventure",
+    "subCategory": "アドベンチャーレース",
+    "elements": [
+      "アドベンチャーレース",
+      "ナビゲーション",
+      "読図",
+      "トレッキング"
+    ],
+    "title": "エクストリームシリーズ2027 福島ならは大会（福島県楢葉町）",
+    "date": "2027-06-26",
+    "month": 6,
+    "region": "東北",
+    "prefecture": "福島県",
+    "distance_km": 0,
+    "elevation_m": 0,
+    "entry_fee": "未定（公式HP公開待ち）",
+    "entry_status": "upcoming",
+    "entry_start_date": null,
+    "entry_deadline": null,
+    "links": {
+      "official": "https://www.a-extremo.com/event/extreme/",
+      "entry": null,
+      "review": null,
+      "sns": null,
+      "verified": true,
+      "verified_at": "2026-12-13"
+    },
+    "mandatory_gear": [
+      {
+        "name": "コンパス・防水マップケース",
+        "category": "ギア"
+      },
+      {
+        "name": "ファーストエイドキット・エマージェンシーシート",
+        "category": "ギア"
+      },
+      {
+        "name": "ヘッドライト・防寒レインウェア",
+        "category": "ライト"
+      }
+    ],
+    "venue": {
+      "name": "福島県楢葉町（詳細未公表・公式HP公開待ち）",
+      "mapQuery": "福島県楢葉町",
+      "lat": 37.28257,
+      "lng": 140.99348,
+      "coordPrecision": "exact"
+    },
+    "source": {
+      "portalName": "公式SNS先行発表（後日HP更新予定）"
+    },
+    "schedule_locked": true,
+    "added_at": "2026-12-13",
+    "updated_at": "2026-12-13",
+    "date_verified_at": "2026-12-13"
+  },
+  {
     "id": "trjp-hachimoriyama-otakane-trail-festa-2027",
     "category": "trail",
     "subCategory": "トレイルランニング",
@@ -16996,6 +17171,63 @@
     "date_verified_at": "2026-12-13"
   },
   {
+    "id": "extremo-higashiizu-2027",
+    "category": "adventure",
+    "subCategory": "ロゲイニング・アドベンチャー",
+    "elements": [
+      "アドベンチャー",
+      "オリエンテーリング",
+      "トレッキング",
+      "チームチャレンジ"
+    ],
+    "title": "東伊豆アドベンチャーラリー2027（静岡県東伊豆町）",
+    "date": "2027-08-11",
+    "month": 8,
+    "region": "東海",
+    "prefecture": "静岡県",
+    "distance_km": 15,
+    "elevation_m": 0,
+    "entry_fee": "4,000円（1名・傷害保険料込）",
+    "entry_status": "upcoming",
+    "entry_start_date": "2027-01-15",
+    "entry_deadline": "2027-07-30",
+    "links": {
+      "official": "https://www.a-extremo.com/event/higashiizu/",
+      "entry": null,
+      "review": null,
+      "sns": null,
+      "verified": true,
+      "verified_at": "2026-12-13"
+    },
+    "mandatory_gear": [
+      {
+        "name": "コンパス・防水マップケース",
+        "category": "ギア"
+      },
+      {
+        "name": "ファーストエイドキット・エマージェンシーシート",
+        "category": "ギア"
+      },
+      {
+        "name": "ヘッドライト・防寒レインウェア",
+        "category": "ライト"
+      }
+    ],
+    "venue": {
+      "name": "細野高原（静岡県賀茂郡東伊豆町）",
+      "mapQuery": "静岡県賀茂郡東伊豆町 細野高原",
+      "lat": 34.7728,
+      "lng": 139.04126,
+      "coordPrecision": "exact"
+    },
+    "source": {
+      "portalName": "エクストレモ公式HP確認"
+    },
+    "added_at": "2026-12-13",
+    "updated_at": "2026-12-13",
+    "date_verified_at": "2026-12-13"
+  },
+  {
     "id": "tsurui-2027-hxc1wt-2027",
     "category": "cycling",
     "subCategory": "ロングライド・ヒルクライム",
@@ -17047,6 +17279,64 @@
     },
     "added_at": "2026-12-06",
     "updated_at": "2026-12-06",
+    "date_verified_at": "2026-12-13"
+  },
+  {
+    "id": "extremo-okuoi-2027",
+    "category": "adventure",
+    "subCategory": "アドベンチャーレース",
+    "elements": [
+      "アドベンチャーレース",
+      "ナビゲーション",
+      "読図",
+      "トレッキング"
+    ],
+    "title": "エクストリームシリーズ2027 奥大井大会（静岡県川根本町）",
+    "date": "2027-09-04",
+    "month": 9,
+    "region": "東海",
+    "prefecture": "静岡県",
+    "distance_km": 0,
+    "elevation_m": 0,
+    "entry_fee": "未定（公式HP公開待ち）",
+    "entry_status": "upcoming",
+    "entry_start_date": null,
+    "entry_deadline": null,
+    "links": {
+      "official": "https://www.a-extremo.com/event/extreme/",
+      "entry": null,
+      "review": null,
+      "sns": null,
+      "verified": true,
+      "verified_at": "2026-12-13"
+    },
+    "mandatory_gear": [
+      {
+        "name": "コンパス・防水マップケース",
+        "category": "ギア"
+      },
+      {
+        "name": "ファーストエイドキット・エマージェンシーシート",
+        "category": "ギア"
+      },
+      {
+        "name": "ヘッドライト・防寒レインウェア",
+        "category": "ライト"
+      }
+    ],
+    "venue": {
+      "name": "静岡県川根本町（詳細未公表・公式HP公開待ち）",
+      "mapQuery": "静岡県川根本町",
+      "lat": 35.04694,
+      "lng": 138.08166,
+      "coordPrecision": "exact"
+    },
+    "source": {
+      "portalName": "公式SNS先行発表（後日HP更新予定）"
+    },
+    "schedule_locked": true,
+    "added_at": "2026-12-13",
+    "updated_at": "2026-12-13",
     "date_verified_at": "2026-12-13"
   },
   {
@@ -17156,6 +17446,64 @@
     "added_at": "2026-12-04",
     "date_verified_at": "2026-12-04",
     "updated_at": "2026-12-04"
+  },
+  {
+    "id": "extremo-hinoemata-2027",
+    "category": "adventure",
+    "subCategory": "アドベンチャーレース",
+    "elements": [
+      "アドベンチャーレース",
+      "ナビゲーション",
+      "読図",
+      "トレッキング"
+    ],
+    "title": "エクストリームシリーズ2027 尾瀬檜枝岐大会（福島県檜枝岐村）",
+    "date": "2027-09-25",
+    "month": 9,
+    "region": "東北",
+    "prefecture": "福島県",
+    "distance_km": 0,
+    "elevation_m": 0,
+    "entry_fee": "未定（公式HP公開待ち）",
+    "entry_status": "upcoming",
+    "entry_start_date": null,
+    "entry_deadline": null,
+    "links": {
+      "official": "https://www.a-extremo.com/event/extreme/",
+      "entry": null,
+      "review": null,
+      "sns": null,
+      "verified": true,
+      "verified_at": "2026-12-13"
+    },
+    "mandatory_gear": [
+      {
+        "name": "コンパス・防水マップケース",
+        "category": "ギア"
+      },
+      {
+        "name": "ファーストエイドキット・エマージェンシーシート",
+        "category": "ギア"
+      },
+      {
+        "name": "ヘッドライト・防寒レインウェア",
+        "category": "ライト"
+      }
+    ],
+    "venue": {
+      "name": "福島県檜枝岐村（詳細未公表・公式HP公開待ち）",
+      "mapQuery": "福島県檜枝岐村",
+      "lat": 37.02417,
+      "lng": 139.38896,
+      "coordPrecision": "exact"
+    },
+    "source": {
+      "portalName": "公式SNS先行発表（後日HP更新予定）"
+    },
+    "schedule_locked": true,
+    "added_at": "2026-12-13",
+    "updated_at": "2026-12-13",
+    "date_verified_at": "2026-12-13"
   },
   {
     "id": "trjp-shiwa-azumane-trail-2027",
