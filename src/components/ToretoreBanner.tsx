@@ -333,6 +333,18 @@ export const ToretoreBanner: React.FC<ToretoreBannerProps> = ({
             <span>トレイルランナー.JP</span>
             <ExternalLink className="w-2.5 h-2.5 opacity-60" />
           </a>
+
+          <a
+            href="https://www.a-extremo.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1 text-xs font-black text-cyan-900 dark:text-cyan-200 bg-cyan-50 dark:bg-cyan-950/60 px-2.5 py-1 rounded-full border border-cyan-300 dark:border-cyan-700 shadow-2xs hover:bg-cyan-100 transition-all shrink-0"
+            title="有限会社エクストレモ 公式HP（エクストリームシリーズ等）"
+          >
+            <Compass className="w-3 h-3 text-cyan-700 dark:text-cyan-400" />
+            <span>エクストレモ</span>
+            <ExternalLink className="w-2.5 h-2.5 opacity-60" />
+          </a>
         </div>
       </div>
 
