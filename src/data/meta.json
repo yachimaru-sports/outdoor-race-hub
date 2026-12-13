@@ -1,6 +1,6 @@
 {
-  "last_updated_at": "2026-12-12T22:54:05.364Z",
-  "events_count": 293,
+  "last_updated_at": "2026-12-13T00:14:09.650Z",
+  "events_count": 301,
   "deals_count": 45,
   "gears_count": 93,
   "sync_source": "Google Sheets & Rakuten API Automated Sync",
@@ -8,36 +8,55 @@
   "gear_removed": [],
   "run_summary": {
     "updated_date": "2026-12-13",
-    "updated_time": "07:54",
-    "deals_added": 5,
+    "updated_time": "09:13",
+    "deals_added": 0,
     "price_drops": 0,
     "gears_checked": 93,
-    "gears_verified_today": 93,
+    "gears_verified_today": 5,
     "gears_sold_out_removed": 0,
     "gears_price_updated": 0,
-    "gears_unverified_waf": 0,
-    "gear_changes": [
-      "追加/入替: ミレー(Millet) セネカ ストレッチ ショートスリーブシャ (50%OFF)",
-      "追加/入替: Goldwin ゴールドウィン 日本正規品 C3fit ( シー (20%OFF)",
-      "追加/入替: 20%OFF ワコール CWX CW-X 着圧 タイプ ジェネレ (20%OFF)",
-      "追加/入替: 送料無料 ザ・ノース・フェイス メンズ 防水透湿 レインジャケッ (42%OFF)"
-    ]
+    "gears_unverified_waf": 88,
+    "gear_changes": [],
+    "events_added": 10,
+    "events_updated": 54,
+    "event_changes": [
+      "新着: のだ雷神山トレイルラン 2027（岩手県） (2027-01-02)",
+      "新着: 飛騨位山トレイル 2027（岐阜県） (2027-05-15)",
+      "新着: 日本遺産サイクリングinひとよし球磨2027 (2027-01-16)",
+      "新着: BOSOサイクリング／ツーリング 3月 春の房総コース (2027-03-14)",
+      "新着: あさくらサイクルフェスティバル Vol.10 (2027-03-21)",
+      "新着: 渥美半島チャレンジライド2027 (2027-03-28)",
+      "新着: 大阪お花見チャレンジライド2027 (2027-04-04)",
+      "新着: ビワイチチャレンジライド2027 (2027-04-18)"
+    ],
+    "events_date_fixed": 0,
+    "events_archived": 2,
+    "links_fixed": 0,
+    "links_removed": 2
   },
   "daily_hero": {
-    "date": "2026-12-12",
-    "event_id": "spoen-cycle-108045",
-    "event_title": "湘南大磯小田原漁港と小田原城めぐり70kmポタリング",
-    "event_date": "2027-01-06",
-    "place_label": "神奈川県（オリジナル風景）",
-    "image": "hero-bg/prefectures/14.webp",
+    "date": "2026-12-13",
+    "event_id": "trjp-boso-nokogiriyama-trail-run-2027",
+    "event_title": "房総鋸山トレイルラン 2027（千葉県）",
+    "event_date": "2026-12-20",
+    "place_label": "千葉県（オリジナル風景）",
+    "image": "hero-bg/prefectures/12.webp",
     "source_type": "curated_local",
     "license": "Original",
     "author": "OUTDOOR RACE HUB",
     "source_url": "",
     "ai_verified": true,
     "ai_reason": "ローカルGPU生成済みの47都道府県オリジナル自然風景を使用",
-    "updated_at": "2026-12-12T11:58:20.110Z",
+    "updated_at": "2026-12-13T00:14:23.196Z",
     "recent_history": [
+      {
+        "date": "2026-12-13",
+        "event_id": "trjp-boso-nokogiriyama-trail-run-2027",
+        "place_label": "千葉県（オリジナル風景）",
+        "prefecture": "千葉県",
+        "source_url": "",
+        "image": "hero-bg/prefectures/12.webp"
+      },
       {
         "date": "2026-12-12",
         "event_id": "spoen-cycle-108045",
@@ -141,14 +160,6 @@
         "prefecture": "山梨県",
         "source_url": "",
         "image": "hero-bg/winter-trail.webp"
-      },
-      {
-        "date": "2026-12-04",
-        "event_id": "trjp-mitake-mountain-race-2026",
-        "place_label": "東京都（新緑の山岳トレイル（春））",
-        "prefecture": "東京都",
-        "source_url": "",
-        "image": "hero-bg/spring-trail.webp"
       }
     ]
   }

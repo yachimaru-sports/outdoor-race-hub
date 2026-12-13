@@ -1,5 +1,67 @@
 [
   {
+    "id": "ev-sync-2026-12-13",
+    "date": "2026-12-13",
+    "time": "09:13",
+    "type": "event_updated",
+    "title": "大会データ定期検証完了（掲載 301 件）",
+    "detail": "開催日修正 0 件 / 終了大会アーカイブ 2 件 / リンク修正 0 件 / ステータス更新 11 件"
+  },
+  {
+    "id": "portal-add-trjp-noda-raijinyama-trail-run-2027-2026-12-13",
+    "date": "2026-12-13",
+    "time": "09:13",
+    "type": "event_added",
+    "title": "新着大会追加: のだ雷神山トレイルラン 2027（岩手県）",
+    "detail": "岩手県 / 2027-01-02（トレイルランナー.JP）",
+    "eventId": "trjp-noda-raijinyama-trail-run-2027"
+  },
+  {
+    "id": "portal-add-trjp-hida-kuraiyama-trail-2027-2026-12-13",
+    "date": "2026-12-13",
+    "time": "09:13",
+    "type": "event_added",
+    "title": "新着大会追加: 飛騨位山トレイル 2027（岐阜県）",
+    "detail": "岐阜県 / 2027-05-15（トレイルランナー.JP）",
+    "eventId": "trjp-hida-kuraiyama-trail-2027"
+  },
+  {
+    "id": "portal-add-spoen-cycle-108181-2026-12-13",
+    "date": "2026-12-13",
+    "time": "09:13",
+    "type": "event_added",
+    "title": "新着大会追加: 日本遺産サイクリングinひとよし球磨2027",
+    "detail": "熊本県 / 2027-01-16（スポエンCYCLE）",
+    "eventId": "spoen-cycle-108181"
+  },
+  {
+    "id": "portal-add-spoen-cycle-108022-2026-12-13",
+    "date": "2026-12-13",
+    "time": "09:13",
+    "type": "event_added",
+    "title": "新着大会追加: BOSOサイクリング／ツーリング 3月 春の房総コース",
+    "detail": "千葉県 / 2027-03-14（スポエンCYCLE）",
+    "eventId": "spoen-cycle-108022"
+  },
+  {
+    "id": "portal-add-spoen-cycle-107946-2026-12-13",
+    "date": "2026-12-13",
+    "time": "09:13",
+    "type": "event_added",
+    "title": "新着大会追加: あさくらサイクルフェスティバル Vol.10",
+    "detail": "福岡県 / 2027-03-21（スポエンCYCLE）",
+    "eventId": "spoen-cycle-107946"
+  },
+  {
+    "id": "portal-add-spoen-cycle-108039-2026-12-13",
+    "date": "2026-12-13",
+    "time": "09:13",
+    "type": "event_added",
+    "title": "新着大会追加: 渥美半島チャレンジライド2027",
+    "detail": "愛知県 / 2027-03-28（スポエンCYCLE）",
+    "eventId": "spoen-cycle-108039"
+  },
+  {
     "id": "deal-add-gear-deal-mxl0haun-ehpu-2026-12-13",
     "date": "2026-12-13",
     "time": "07:54",
@@ -829,68 +891,5 @@
     "title": "公式リンク修正: 第9回 茨城100Kウルトラマラソン in 鹿行 2027（茨城・100km）",
     "detail": "誤/切れ/旧年度リンクを正規最新ページへ差し替え",
     "eventId": "ibaraki-100k-ultra-2027"
-  },
-  {
-    "id": "ev-datefix-osj-shinshiro-trail-2027-2026-12-04",
-    "date": "2026-12-04",
-    "time": "06:16",
-    "type": "event_updated",
-    "title": "開催日を公式情報へ修正: OSJ新城トレイル 32K＆ダブル64K 2027（愛知・新城市 愛知県民の森）",
-    "detail": "2027-03-27~28 → 2027-03-28（公式及びRUNNETで日程発表済）",
-    "eventId": "osj-shinshiro-trail-2027"
-  },
-  {
-    "id": "ev-datefix-trjp-kaga-seaside-trail-run-2027-2026-12-04",
-    "date": "2026-12-04",
-    "time": "06:16",
-    "type": "event_updated",
-    "title": "開催日を公式情報へ修正: 加賀海岸シーサイドトレイルラン 2027（石川県）",
-    "detail": "2027-04-11 → 2027-04-10（公式SNS等で2027年4月10日開催発表）",
-    "eventId": "trjp-kaga-seaside-trail-run-2027"
-  },
-  {
-    "id": "fix-off-trjp-tokyo-grand-trail-2027-2026-12-04",
-    "date": "2026-12-04",
-    "time": "06:16",
-    "type": "link_fixed",
-    "title": "公式リンク修正: TokyoGrandTrail 2027（東京都）",
-    "detail": "誤/切れ/旧年度リンクを正規最新ページへ差し替え",
-    "eventId": "trjp-tokyo-grand-trail-2027"
-  },
-  {
-    "id": "portal-add-trjp-akita-skysnow-2027-2026-12-04",
-    "date": "2026-12-04",
-    "time": "06:16",
-    "type": "event_added",
-    "title": "新着大会追加: 秋田スカイスノー in たざわ湖スキー場 2027（秋田県）",
-    "detail": "秋田県 / 2027-03-14（トレイルランナー.JP）",
-    "eventId": "trjp-akita-skysnow-2027"
-  },
-  {
-    "id": "deal-add-gear-deal-mx6o6pwt-k04e-2026-12-03",
-    "date": "2026-12-03",
-    "time": "07:00",
-    "type": "deal_added",
-    "title": "新着特価ギア発掘: (PEARL IZUMI パールイズミ 2026年 春夏モデル) 600-B フ",
-    "detail": "実測 20%OFF の特価品を追加・入替しました",
-    "gearId": "gear-deal-mx6o6pwt-k04e"
-  },
-  {
-    "id": "deal-add-gear-deal-mx6o6kn5-xedw-2026-12-03",
-    "date": "2026-12-03",
-    "time": "07:00",
-    "type": "deal_added",
-    "title": "新着特価ギア発掘: ワコール CW-X スポーツタイツ メンズ ジェネレーターモデル ロング S/M",
-    "detail": "実測 20%OFF の特価品を追加・入替しました",
-    "gearId": "gear-deal-mx6o6kn5-xedw"
-  },
-  {
-    "id": "price-drop-gear-trail-rain-pants-millet-dry-2026-12-03",
-    "date": "2026-12-03",
-    "time": "07:00",
-    "type": "price_drop",
-    "title": "値下げ検知: MILLET ドライナイロン トレッキングパンツ (撥水速乾 / MIV0320",
-    "detail": "¥7,920 → ¥4,950",
-    "gearId": "gear-trail-rain-pants-millet-dry"
   }
 ]

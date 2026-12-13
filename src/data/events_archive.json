@@ -9145,5 +9145,124 @@
     "updated_at": "2026-12-12",
     "archived_at": "2026-12-12",
     "archive_reason": "有効リンク確認不可のため退避"
+  },
+  {
+    "id": "spoen-cycle-106237",
+    "category": "cycling",
+    "subCategory": "ロングライド (50km以上)",
+    "elements": [
+      "ロングライド"
+    ],
+    "title": "雲仙天草国立公園天草指定70周年記念イベント「天草一周！あまいちグランフォンド2026」",
+    "date": "2026-12-12",
+    "month": 12,
+    "region": "九州",
+    "prefecture": "熊本県",
+    "distance_km": 80,
+    "elevation_m": 0,
+    "entry_status": "closed",
+    "entry_start_date": "2026-07-13",
+    "entry_deadline": "2026-11-08",
+    "entry_fee": "詳細はエントリーページを確認",
+    "links": {
+      "official": "https://www.sportsentry.ne.jp/event/t/106237",
+      "entry": "https://www.sportsentry.ne.jp/event/t/106237",
+      "review": null,
+      "sns": null,
+      "verified": true,
+      "verified_at": "2026-12-12"
+    },
+    "mandatory_gear": [
+      {
+        "name": "JCF公認ヘルメット＆グローブ",
+        "category": "ギア"
+      },
+      {
+        "name": "前後ライト（フロント・テール）・リフレクター",
+        "category": "ライト"
+      },
+      {
+        "name": "携帯工具・パンク修理キット・ボトル",
+        "category": "ギア"
+      },
+      {
+        "name": "防寒ウインドブレーカー・レインウェア",
+        "category": "ウェア"
+      }
+    ],
+    "venue": {
+      "name": "熊本県 天草市、上天草市、苓北町周辺地域 あましんスタジアム（スタート・フィニッシュ）",
+      "address": "熊本県",
+      "mapQuery": "熊本県 雲仙天草国立公園天草指定70周年記念イベント「天草一周！あまいちグランフォンド2026」",
+      "lat": 32.7898,
+      "lng": 130.74158,
+      "coordPrecision": "exact"
+    },
+    "source": {
+      "portalName": "スポエンCYCLE",
+      "portalUrl": "https://cycle.spoen.jp/"
+    },
+    "added_at": "2026-11-20",
+    "date_verified_at": "2026-12-07",
+    "archived_at": "2026-12-13"
+  },
+  {
+    "id": "spoen-cycle-107863",
+    "category": "cycling",
+    "subCategory": "ロングライド (50km以上)",
+    "elements": [
+      "ロングライド"
+    ],
+    "title": "第3回 ものべすと周遊ライド",
+    "date": "2027-03-07",
+    "month": 3,
+    "region": "四国",
+    "prefecture": "高知県",
+    "distance_km": 80,
+    "elevation_m": 0,
+    "entry_status": "open",
+    "entry_fee": "詳細はエントリーページを確認",
+    "links": {
+      "official": null,
+      "entry": null,
+      "review": null,
+      "sns": null,
+      "verified": false,
+      "verified_at": "2026-12-13"
+    },
+    "mandatory_gear": [
+      {
+        "name": "JCF公認ヘルメット＆グローブ",
+        "category": "ギア"
+      },
+      {
+        "name": "前後ライト（フロント・テール）・リフレクター",
+        "category": "ライト"
+      },
+      {
+        "name": "携帯工具・パンク修理キット・ボトル",
+        "category": "ギア"
+      },
+      {
+        "name": "防寒ウインドブレーカー・レインウェア",
+        "category": "ウェア"
+      }
+    ],
+    "venue": {
+      "name": "高知県 香南市天然色劇場",
+      "address": "高知県",
+      "mapQuery": "高知県 第3回 ものべすと周遊ライド",
+      "lat": 33.56436,
+      "lng": 133.70079,
+      "coordPrecision": "exact"
+    },
+    "source": {
+      "portalName": "スポエンCYCLE",
+      "portalUrl": "https://cycle.spoen.jp/"
+    },
+    "added_at": "2026-11-20",
+    "date_verified_at": "2026-12-13",
+    "archived_at": "2026-12-13",
+    "archive_reason": "有効リンク確認不可のため退避"
   }
 ]
