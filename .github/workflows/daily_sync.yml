@@ -2,12 +2,12 @@ name: "Daily Auto Sync & Update (Every Morning 7:30 JST)"
 
 on:
   schedule:
-    # 毎朝 07:47 / 08:19 / 09:43 JST（混雑する毎時00分・30分を避けた保険スケジュール）
-    # メインの定時起動は Google Apps Script（workflow_dispatch）から 07:30 JST 頃に実施し、
+    # 毎朝 07:17 / 07:47 / 08:19 JST（混雑する毎時00分・30分を避けた保険スケジュール）
+    # メインの定時起動は Google Apps Script（workflow_dispatch）から 07:00 JST 頃に実施し、
     # 本日分がすでに成功していれば下の guard ジョブで自動スキップされます。
+    - cron: '17 22 * * *'
     - cron: '47 22 * * *'
     - cron: '19 23 * * *'
-    - cron: '43 0 * * *'
   workflow_dispatch:
     inputs:
       update_trend:

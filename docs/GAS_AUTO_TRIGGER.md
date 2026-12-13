@@ -1,8 +1,8 @@
-# Google Apps Script（GAS）を使った毎朝7:30の定時自動起動手順
+# Google Apps Script（GAS）を使った毎朝7:00の定時自動起動手順
 
-GitHub Actions の `schedule`（タイマー機能）は混雑時に十数時間遅延することがあるため、**Google Apps Script（無料）** から毎朝 7:30 頃に GitHub の手動実行API（`workflow_dispatch`）を呼び出すことで、遅延なしで確実な定時更新を行えます。
+GitHub Actions の `schedule`（タイマー機能）は混雑時に十数時間遅延することがあるため、**Google Apps Script（無料）** から毎朝 7:00 頃に GitHub の手動実行API（`workflow_dispatch`）を呼び出すことで、遅延なしで確実な定時更新を行えます。
 
-※ 万が一 GAS 側が動かなかった場合に備え、`.github/workflows/daily_sync.yml` 側にも **07:47 / 08:19 / 09:43 JST の3本の保険スケジュール** を設定済みです（本日分が1回でも成功していれば、保険側は自動スキップされます）。
+※ 万が一 GAS 側が動かなかった場合に備え、`.github/workflows/daily_sync.yml` 側にも **07:17 / 07:47 / 08:19 JST の3本の保険スケジュール** を設定済みです（本日分が1回でも成功していれば、保険側は自動スキップされます）。
 
 ---
 
@@ -36,7 +36,7 @@ const WORKFLOW_FILE = 'daily_sync.yml';
 const BRANCH = 'main';
 
 /**
- * 毎朝 7:30 頃に自動実行されるメイン関数
+ * 毎朝 7:00 頃に自動実行されるメイン関数
  */
 function triggerDailySync() {
   const token = PropertiesService.getScriptProperties().getProperty('GITHUB_TOKEN');
@@ -106,7 +106,7 @@ function hasTodayRun_(token) {
 }
 
 /**
- * 【初回のみ手動実行】毎日 07:30（±15分）に動くトリガーを自動登録する
+ * 【初回のみ手動実行】毎日 07:00（±15分）に動くトリガーを自動登録する
  */
 function setupDailyTrigger() {
   // 既存の同名トリガーを重複防止のため削除
@@ -121,10 +121,10 @@ function setupDailyTrigger() {
     .inTimezone('Asia/Tokyo')
     .everyDays(1)
     .atHour(7)
-    .nearMinute(30)
+    .nearMinute(0)
     .create();
 
-  console.log('毎日 07:30（JST）頃の自動起動トリガーを登録しました。');
+  console.log('毎日 07:00（JST）頃の自動起動トリガーを登録しました。');
 }
 ```
 
@@ -148,7 +148,7 @@ function setupDailyTrigger() {
 2. 上部ツールバーの関数選択プルダウン（「`triggerDailySync`」と書かれている箇所）を **`setupDailyTrigger`** に切り替える
 3. すぐ左の **「実行」** をクリック
    - 初回は「承認が必要です」と出るため、**「権限を確認」→ 自分のGoogleアカウントを選択 →（「このアプリはGoogleで確認されていません」と出た場合は左下の「詳細」→「OUTDOOR_RACE_HUB_毎朝起動（安全ではないページ）に移動」）→「許可」** をクリック
-4. 下部の実行ログに `毎日 07:30（JST）頃の自動起動トリガーを登録しました。` と出ればタイマー登録完了です。
+4. 下部の実行ログに `毎日 07:00（JST）頃の自動起動トリガーを登録しました。` と出ればタイマー登録完了です。
 5. （任意）今すぐ動くかテストしたい場合は、関数選択を **`triggerDailySync`** に戻して **「実行」** を押すと、GitHub Actions が即座に開始されます。
 
-以上で、PCの電源がオフでも毎朝 7:30 前後に GitHub の自動更新が起動するようになります。
+以上で、PCの電源がオフでも毎朝 7:00 前後に GitHub の自動更新が起動するようになります。
