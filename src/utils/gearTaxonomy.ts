@@ -109,10 +109,10 @@ export function resolveGearCategoryGroup(item: Pick<GearItem, 'categoryGroup' | 
 }
 
 const LONG_ULTRA_REGEX =
-  /ウルトラ|100マイル|100k|ロング|長距離|夜間|オーバーナイト|厚底|クッション|大容量|12l|15l|20l|600lm|1000lm|充電池|長時間|固形|リカバリー|持久|耐久/i;
+  /ウルトラ|100マイル|100k|ロング|長距離|夜間|オーバーナイト|厚底|クッション|大容量|12l|15l|20l|600lm|1000lm|充電池|長時間|固形|リカバリー|持久|耐久|スピードゴート|speedgoat|マファテ|mafate|テクトン|tecton|トラブーコ|trabuco|オリンパス|olympus|ティンプ|timp|モンブラン|mont\s*blanc|ウルトラグライド|ultra\s*glide|ジェネシス|genesis|s\/lab\s*ultra|アカシャ|akasha|ミュータント|mutant|プロディジオ|prodigio|カルデラ|caldera|カスカディア|cascadia|ゼガル|zegama|ワイルドホース|wildhorse|ゲルニンバス|nimbus|ゲルカヤノ|kayano|スーパーブラスト|superblast|ノヴァブラスト|novablast|グライドライド|glideride|クリフトン|clifton|ボンダイ|bondi|インフィニティラン|infinity|インビンシブル|invincible|ボストン|boston/i;
 
 const SHORT_MID_REGEX =
-  /短距離|中距離|スピード|軽量|最軽量|レーシング|レース用|ハーフ|ショート|5km|10km|100g|コンパクト|即効|カフェイン|ミニマル|薄底/i;
+  /短距離|中距離|スピード|軽量|最軽量|レーシング|レース用|ハーフ|ショート|5km|10km|100g|コンパクト|即効|カフェイン|ミニマル|薄底|フジライト|fujilite|ゲルフジ|gel-fuji|センスライド|sense\s*ride|スピードクロス|speedcross|サンダークロス|thundercross|パルサー|pulsar|ローンピーク|lone\s*peak|スペリオール|superior|ブシドー|bushido|ヘリオス|helios|ジナール|zinal|トレント|torrent|テラカイガー|terra\s*kiger|ペレグリン|peregrine|メサトレイル|mesa\s*trail|メタスピード|metaspeed|マジックスピード|magicspeed|ライトレーサー|lyteracer|ターサー|tarther|ソーティ|sortie|タクミセン|takumi\s*sen|アディオス|adios|ペガサス|pegasus|ライバルフライ|rival\s*fly|リンコン|rincon|マッハ|mach/i;
 
 /**
  * ギアアイテムの距離区分を解決する（明示値優先、未設定時は商品名・説明から推論）
@@ -120,9 +120,8 @@ const SHORT_MID_REGEX =
 export function resolveGearDistanceTier(
   item: Pick<GearItem, 'distanceTier' | 'gearType' | 'title' | 'standardTitle' | 'matchKeywords'>
 ): GearDistanceTier {
-  if (item.distanceTier) return item.distanceTier;
   if (!DISTANCE_SPLIT_GEAR_TYPES.has(item.gearType)) {
-    return 'all';
+    return item.distanceTier || 'all';
   }
 
   const text = `${item.title} ${item.standardTitle} ${(item.matchKeywords || []).join(' ')}`;
@@ -131,6 +130,7 @@ export function resolveGearDistanceTier(
 
   if (isLong && !isShort) return 'long_ultra';
   if (isShort && !isLong) return 'short_mid';
+  if (item.distanceTier) return item.distanceTier;
   return 'all';
 }
 

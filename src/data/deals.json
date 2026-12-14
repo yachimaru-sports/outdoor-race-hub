@@ -13,7 +13,7 @@
     "badge": "🔥 70%OFF 最安特価",
     "description": "【カテゴリ最安70%OFF】【最新セール発掘】定価より70%OFF（¥11,550引き）。楽天市場の本日更新目玉特価品。",
     "isBestDeal": true,
-    "updated_at": "2026-12-13T22:35:11.929Z",
+    "updated_at": "2026-12-14T11:31:35.302Z",
     "registered_at": "2026-12-05T02:47:06.819Z"
   },
   {
@@ -30,7 +30,7 @@
     "badge": "🔥 65%OFF 最安特価",
     "description": "【カテゴリ最安65%OFF】【最新セール発掘】定価より65%OFF（¥30,613引き）。楽天市場の本日更新目玉特価品。",
     "isBestDeal": true,
-    "updated_at": "2026-12-13T22:35:11.929Z",
+    "updated_at": "2026-12-14T11:31:35.302Z",
     "registered_at": "2026-11-13T12:52:16.560Z"
   },
   {
@@ -49,7 +49,7 @@
     "official_url": "https://ledlenser.co.jp/products/hf6r-core",
     "shop_name": "LEDLENSER 公式Webshop",
     "isBestDeal": true,
-    "updated_at": "2026-12-13T22:35:11.929Z",
+    "updated_at": "2026-12-14T11:31:35.302Z",
     "registered_at": "2026-12-08T07:00:18.285Z"
   },
   {
@@ -66,7 +66,7 @@
     "badge": "🔥 50%OFF 最安特価",
     "description": "【カテゴリ最安50%OFF】股関節の屈曲を妨げない立体裁断。急な豪雨でも靴を履いたまま着脱しやすい裾ファスナー仕様。",
     "isBestDeal": true,
-    "updated_at": "2026-12-13T22:35:11.929Z",
+    "updated_at": "2026-12-14T11:31:35.302Z",
     "registered_at": "2026-11-06T06:03:31.340Z"
   },
   {
@@ -83,7 +83,7 @@
     "badge": "50%OFF 特価",
     "description": "小雨や霧雨を弾き飛ばす高耐久撥水加工。タイツの上から履いてもゴワつかないスリムシルエット。",
     "isBestDeal": false,
-    "updated_at": "2026-12-13T22:35:11.929Z",
+    "updated_at": "2026-12-14T11:31:35.302Z",
     "registered_at": "2026-11-06T06:03:31.340Z"
   },
   {
@@ -100,8 +100,27 @@
     "badge": "🔥 50%OFF 最安特価",
     "description": "【カテゴリ最安50%OFF】【最新セール発掘】定価より50%OFF（¥6,600引き）。楽天市場の本日更新目玉特価品。",
     "isBestDeal": true,
-    "updated_at": "2026-12-13T22:35:11.929Z",
+    "updated_at": "2026-12-14T11:31:35.302Z",
     "registered_at": "2026-12-12T22:54:05.364Z"
+  },
+  {
+    "id": "deal-gear-runplus-auto-168974213",
+    "gear_id": "gear-runplus-auto-168974213",
+    "title": "ULTIMATE DIRECTION FASTPACKHER 20 （ファストパックハー 20）ウィメンズ",
+    "category": "トレランザック",
+    "price": 12650,
+    "original_price": 25300,
+    "discount_rate": 50,
+    "point_rate": 0,
+    "image_url": "https://baseec-img-mng.akamaized.net/images/item/origin/83464544f762ab862e405fdbf05a8ec6.jpg?imformat=generic&q=90&im=Resize,width=1200,type=normal",
+    "affiliate_url": "https://runplus.shopselect.net/items/168974213",
+    "badge": "50%OFF 特価",
+    "description": "【広島の専門店RUNPLUS厳選】実店舗プロスタッフが選んだ大会必携ギア。",
+    "official_url": "https://runplus.shopselect.net/items/168974213",
+    "shop_name": "提携専門店 RUNPLUS（広島実店舗＆公式通販）",
+    "isBestDeal": false,
+    "updated_at": "2026-12-14T11:31:35.302Z",
+    "registered_at": "2026-12-14T11:31:35.302Z"
   },
   {
     "id": "deal-gear-deal-mx83mjpr-avpq",
@@ -117,7 +136,7 @@
     "badge": "50%OFF 特価",
     "description": "【最新セール発掘】定価より50%OFF（¥38,500引き）。楽天市場の本日更新目玉特価品。",
     "isBestDeal": false,
-    "updated_at": "2026-12-13T22:35:11.929Z",
+    "updated_at": "2026-12-14T11:31:35.302Z",
     "registered_at": "2026-12-03T22:00:54.351Z"
   },
   {
@@ -134,7 +153,7 @@
     "badge": "42%OFF 特価",
     "description": "【最新セール発掘】定価より42%OFF（¥12,920引き）。楽天市場の本日更新目玉特価品。",
     "isBestDeal": false,
-    "updated_at": "2026-12-13T22:35:11.929Z",
+    "updated_at": "2026-12-14T11:31:35.302Z",
     "registered_at": "2026-12-12T22:54:05.364Z"
   },
   {
@@ -151,7 +170,7 @@
     "badge": "🔥 40%OFF 最安特価",
     "description": "【カテゴリ最安40%OFF】【最新セール発掘】定価より40%OFF（¥4,312引き）。楽天市場の本日更新目玉特価品。",
     "isBestDeal": true,
-    "updated_at": "2026-12-13T22:35:11.929Z",
+    "updated_at": "2026-12-14T11:31:35.302Z",
     "registered_at": "2026-11-26T11:52:14.339Z"
   },
   {
@@ -168,7 +187,7 @@
     "badge": "🔥 40%OFF 最安特価",
     "description": "【カテゴリ最安40%OFF】【最新セール発掘】定価より40%OFF（¥6,160引き）。楽天市場の本日更新目玉特価品。",
     "isBestDeal": true,
-    "updated_at": "2026-12-13T22:35:11.929Z",
+    "updated_at": "2026-12-14T11:31:35.302Z",
     "registered_at": "2026-11-28T23:03:42.919Z"
   },
   {
@@ -185,7 +204,7 @@
     "badge": "40%OFF 特価",
     "description": "【最新セール発掘】定価より40%OFF（¥6,160引き）。楽天市場の本日更新目玉特価品。",
     "isBestDeal": false,
-    "updated_at": "2026-12-13T22:35:11.929Z",
+    "updated_at": "2026-12-14T11:31:35.302Z",
     "registered_at": "2026-12-08T07:00:18.285Z"
   },
   {
@@ -202,7 +221,7 @@
     "badge": "🔥 35%OFF 最安特価",
     "description": "【カテゴリ最安35%OFF】カーボンプレート搭載で高い推進力と反発性を発揮。自己ベスト更新を狙うランナーの筆頭。 定価より35%OFF（¥6,900引き）。",
     "isBestDeal": true,
-    "updated_at": "2026-12-13T22:35:11.929Z",
+    "updated_at": "2026-12-14T11:31:35.302Z",
     "registered_at": "2026-12-07T00:04:06.555Z"
   },
   {
@@ -219,7 +238,7 @@
     "badge": "35%OFF 特価",
     "description": "【最新セール発掘】定価より35%OFF（¥9,222引き）。楽天市場の本日更新目玉特価品。",
     "isBestDeal": false,
-    "updated_at": "2026-12-13T22:35:11.929Z",
+    "updated_at": "2026-12-14T11:31:35.302Z",
     "registered_at": "2026-11-24T09:52:30.813Z"
   },
   {
@@ -236,7 +255,7 @@
     "badge": "31%OFF 特価",
     "description": "【最新セール発掘】定価より31%OFF（¥13,200引き）。楽天市場の本日更新目玉特価品。",
     "isBestDeal": false,
-    "updated_at": "2026-12-13T22:35:11.929Z",
+    "updated_at": "2026-12-14T11:31:35.302Z",
     "registered_at": "2026-12-13T22:20:04.844Z"
   },
   {
@@ -253,7 +272,7 @@
     "badge": "30%OFF 特価",
     "description": "疎水性ファイバー採用で汗を肌面から瞬時に外側へ放出。肌を常にサラサラに保ち汗冷えを徹底ブロック。",
     "isBestDeal": false,
-    "updated_at": "2026-12-13T22:35:11.929Z",
+    "updated_at": "2026-12-14T11:31:35.302Z",
     "registered_at": "2026-11-06T06:03:31.340Z"
   },
   {
@@ -270,7 +289,7 @@
     "badge": "30%OFF 特価",
     "description": "【最新セール発掘】定価より30%OFF（¥2,277引き）。楽天市場の本日更新目玉特価品。",
     "isBestDeal": false,
-    "updated_at": "2026-12-13T22:35:11.929Z",
+    "updated_at": "2026-12-14T11:31:35.302Z",
     "registered_at": "2026-12-11T22:53:10.627Z"
   },
   {
@@ -287,7 +306,7 @@
     "badge": "🔥 30%OFF 最安特価",
     "description": "【カテゴリ最安30%OFF】【最新セール発掘】定価より30%OFF（¥2,640引き）。楽天市場の本日更新目玉特価品。",
     "isBestDeal": true,
-    "updated_at": "2026-12-13T22:35:11.929Z",
+    "updated_at": "2026-12-14T11:31:35.302Z",
     "registered_at": "2026-12-08T07:00:18.285Z"
   },
   {
@@ -304,25 +323,8 @@
     "badge": "30%OFF 特価",
     "description": "【最新セール発掘】定価より30%OFF（¥4,191引き）。楽天市場の本日更新目玉特価品。",
     "isBestDeal": false,
-    "updated_at": "2026-12-13T22:35:11.929Z",
+    "updated_at": "2026-12-14T11:31:35.302Z",
     "registered_at": "2026-11-30T22:01:36.411Z"
-  },
-  {
-    "id": "deal-gear-deal-mxmf98r6-j333",
-    "gear_id": "gear-deal-mxmf98r6-j333",
-    "title": "26秋冬 サロモン SALOMON メンズ レディース (ユニセックス) ADV SKIN 12 GRADIENT トレイルランニング トレラン バックパック ランニングベスト フラスク付",
-    "category": "トレランザック",
-    "price": 13860,
-    "original_price": 19800,
-    "discount_rate": 30,
-    "point_rate": 10,
-    "image_url": "https://shop.r10s.jp/translation-nag/cabinet/salomon0622_taguchi/aslc2683800_1.jpg",
-    "affiliate_url": "https://item.rakuten.co.jp/translation-nag/aslc2683800",
-    "badge": "30%OFF 特価",
-    "description": "【最新セール発掘】定価より30%OFF（¥5,940引き）。楽天市場の本日更新目玉特価品。",
-    "isBestDeal": false,
-    "updated_at": "2026-12-13T22:35:11.929Z",
-    "registered_at": "2026-12-13T22:35:11.929Z"
   },
   {
     "id": "deal-gear-deal-mxcogub8-jo5o",
@@ -338,7 +340,7 @@
     "badge": "30%OFF 特価",
     "description": "【最新セール発掘】定価より30%OFF（¥5,940引き）。楽天市場の本日更新目玉特価品。",
     "isBestDeal": false,
-    "updated_at": "2026-12-13T22:35:11.929Z",
+    "updated_at": "2026-12-14T11:31:35.302Z",
     "registered_at": "2026-12-07T02:56:24.619Z"
   },
   {
@@ -355,7 +357,7 @@
     "badge": "30%OFF 特価",
     "description": "【最新セール発掘】定価より30%OFF（¥9,207引き）。楽天市場の本日更新目玉特価品。",
     "isBestDeal": false,
-    "updated_at": "2026-12-13T22:35:11.929Z",
+    "updated_at": "2026-12-14T11:31:35.302Z",
     "registered_at": "2026-11-09T09:41:08.778Z"
   },
   {
@@ -372,7 +374,7 @@
     "badge": "30%OFF 特価",
     "description": "【最新セール発掘】定価より30%OFF（¥9,570引き）。楽天市場の本日更新目玉特価品。",
     "isBestDeal": false,
-    "updated_at": "2026-12-13T22:35:11.929Z",
+    "updated_at": "2026-12-14T11:31:35.302Z",
     "registered_at": "2026-12-13T22:35:11.929Z"
   },
   {
@@ -389,7 +391,7 @@
     "badge": "🔥 30%OFF 最安特価",
     "description": "【カテゴリ最安30%OFF】フリックロックプロ搭載で登り・下りに応じて瞬時に長さ調節が可能。コルクグリップで汗を吸い快適。",
     "isBestDeal": true,
-    "updated_at": "2026-12-13T22:35:11.929Z",
+    "updated_at": "2026-12-14T11:31:35.302Z",
     "registered_at": "2026-11-26T11:52:14.339Z"
   },
   {
@@ -406,7 +408,7 @@
     "badge": "28%OFF 特価",
     "description": "【最新セール発掘】定価より28%OFF（¥5,200引き）。楽天市場の本日更新目玉特価品。",
     "isBestDeal": false,
-    "updated_at": "2026-12-13T22:35:11.929Z",
+    "updated_at": "2026-12-14T11:31:35.302Z",
     "registered_at": "2026-12-13T22:35:11.929Z"
   },
   {
@@ -425,7 +427,7 @@
     "official_url": "https://ledlenser.co.jp/products/h8r_se",
     "shop_name": "LEDLENSER 公式Webshop",
     "isBestDeal": false,
-    "updated_at": "2026-12-13T22:35:11.929Z",
+    "updated_at": "2026-12-14T11:31:35.302Z",
     "registered_at": "2026-11-29T22:01:28.081Z"
   },
   {
@@ -442,7 +444,7 @@
     "badge": "25%OFF 特価",
     "description": "【最新セール発掘】定価より25%OFF（¥3,490引き）。保温性・防風透湿性に優れたパールイズミの正規サイクルタイツ。",
     "isBestDeal": false,
-    "updated_at": "2026-12-13T22:35:11.929Z",
+    "updated_at": "2026-12-14T11:31:35.302Z",
     "registered_at": "2026-11-20T10:12:54.001Z"
   },
   {
@@ -459,7 +461,7 @@
     "badge": "🔥 25%OFF 最安特価",
     "description": "【カテゴリ最安25%OFF】【最新セール発掘】定価より25%OFF（¥4,950引き）。楽天市場の本日更新目玉特価品。",
     "isBestDeal": true,
-    "updated_at": "2026-12-13T22:35:11.929Z",
+    "updated_at": "2026-12-14T11:31:35.302Z",
     "registered_at": "2026-12-01T22:00:51.725Z"
   },
   {
@@ -476,7 +478,7 @@
     "badge": "24%OFF 特価",
     "description": "【最新セール発掘】定価より24%OFF（¥2,244引き）。楽天市場の本日更新目玉特価品。",
     "isBestDeal": false,
-    "updated_at": "2026-12-13T22:35:11.929Z",
+    "updated_at": "2026-12-14T11:31:35.302Z",
     "registered_at": "2026-11-26T11:52:14.339Z"
   },
   {
@@ -493,25 +495,8 @@
     "badge": "23%OFF 特価",
     "description": "【最新セール発掘】定価より23%OFF（¥2,240引き）。楽天市場の本日更新目玉特価品。",
     "isBestDeal": false,
-    "updated_at": "2026-12-13T22:35:11.929Z",
+    "updated_at": "2026-12-14T11:31:35.302Z",
     "registered_at": "2026-11-24T09:52:30.813Z"
-  },
-  {
-    "id": "deal-gear-deal-mxmf7emg-qg49",
-    "gear_id": "gear-deal-mxmf7emg-qg49",
-    "title": "アシックス asics ランニングウェア メンズ ドライ半袖シャツ 2011D297-400 2025SS",
-    "category": "ランニングウェア",
-    "price": 3520,
-    "original_price": 4400,
-    "discount_rate": 20,
-    "point_rate": 10,
-    "image_url": "https://shop.r10s.jp/kpiwellness/cabinet/asics-17/2011d297-400-gm-ft.jpg",
-    "affiliate_url": "https://item.rakuten.co.jp/kpiwellness/2011d297-400",
-    "badge": "20%OFF 特価",
-    "description": "【最新セール発掘】定価より20%OFF（¥880引き）。楽天市場の本日更新目玉特価品。",
-    "isBestDeal": false,
-    "updated_at": "2026-12-13T22:35:11.929Z",
-    "registered_at": "2026-12-13T22:35:11.929Z"
   },
   {
     "id": "deal-gear-deal-mxcibv6l-kdc6",
@@ -527,7 +512,7 @@
     "badge": "🔥 20%OFF 最安特価",
     "description": "【カテゴリ最安20%OFF】肩周りの可動域を妨げないノースリーブ設計。通気性抜群でタイムを狙うレースの定番。 定価より20%OFF（¥1,221引き）。",
     "isBestDeal": true,
-    "updated_at": "2026-12-13T22:35:11.929Z",
+    "updated_at": "2026-12-14T11:31:35.302Z",
     "registered_at": "2026-12-07T00:04:06.555Z"
   },
   {
@@ -544,27 +529,8 @@
     "badge": "20%OFF 特価",
     "description": "【最新セール発掘】定価より20%OFF（¥1,232引き）。楽天市場の本日更新目玉特価品。",
     "isBestDeal": false,
-    "updated_at": "2026-12-13T22:35:11.929Z",
+    "updated_at": "2026-12-14T11:31:35.302Z",
     "registered_at": "2026-12-13T22:20:04.844Z"
-  },
-  {
-    "id": "deal-gear-runplus-omm-core-boxer",
-    "gear_id": "gear-runplus-omm-core-boxer",
-    "title": "OMM Core Boxer / コアボクサー Grey (PRIMALOFT ACTIVE採用 高通気保温アンダーウェア)",
-    "category": "アンダーウェア",
-    "price": 6336,
-    "original_price": 7920,
-    "discount_rate": 20,
-    "point_rate": 0,
-    "image_url": "https://baseec-img-mng.akamaized.net/images/item/origin/3e511246cb2a80d3fd29db87fb8941d8.jpg?imformat=generic&q=90&im=Resize,width=1200,type=normal",
-    "affiliate_url": "https://runplus.shopselect.net/items/162360565",
-    "badge": "20%OFF 特価",
-    "description": "【広島の専門店RUNPLUS厳選】PRIMALOFT® ACTIVEを採用した超軽量・高通気インサレーションボクサー。発汗しても蒸れにくく保温性を維持し、寒冷期トレランや山岳レースの冷えを徹底防備。",
-    "official_url": "https://runplus.shopselect.net/items/162360565",
-    "shop_name": "提携専門店 RUNPLUS（広島実店舗＆公式通販）",
-    "isBestDeal": false,
-    "updated_at": "2026-12-13T22:35:11.929Z",
-    "registered_at": "2026-11-28T23:26:52.140Z"
   },
   {
     "id": "deal-gear-deal-mxmemzem-x6y8",
@@ -580,7 +546,7 @@
     "badge": "20%OFF 特価",
     "description": "【最新セール発掘】定価より20%OFF（¥2,860引き）。楽天市場の本日更新目玉特価品。",
     "isBestDeal": false,
-    "updated_at": "2026-12-13T22:35:11.929Z",
+    "updated_at": "2026-12-14T11:31:35.302Z",
     "registered_at": "2026-12-13T22:20:04.844Z"
   },
   {
@@ -597,7 +563,7 @@
     "badge": "20%OFF 特価",
     "description": "【最新セール発掘】定価より20%OFF（¥3,080引き）。楽天市場の本日更新目玉特価品。",
     "isBestDeal": false,
-    "updated_at": "2026-12-13T22:35:11.929Z",
+    "updated_at": "2026-12-14T11:31:35.302Z",
     "registered_at": "2026-12-13T22:35:11.929Z"
   },
   {
@@ -614,7 +580,7 @@
     "badge": "20%OFF 特価",
     "description": "【最新セール発掘】定価より20%OFF（¥3,300引き）。楽天市場の本日更新目玉特価品。",
     "isBestDeal": false,
-    "updated_at": "2026-12-13T22:35:11.929Z",
+    "updated_at": "2026-12-14T11:31:35.302Z",
     "registered_at": "2026-12-03T22:00:54.351Z"
   },
   {
@@ -631,7 +597,7 @@
     "badge": "20%OFF 特価",
     "description": "【最新セール発掘】定価より20%OFF（¥3,520引き）。楽天市場の本日更新目玉特価品。",
     "isBestDeal": false,
-    "updated_at": "2026-12-13T22:35:11.929Z",
+    "updated_at": "2026-12-14T11:31:35.302Z",
     "registered_at": "2026-12-13T22:35:11.929Z"
   },
   {
@@ -648,7 +614,7 @@
     "badge": "20%OFF 特価",
     "description": "【最新セール発掘】定価より20%OFF（¥3,749引き）。楽天市場の本日更新目玉特価品。",
     "isBestDeal": false,
-    "updated_at": "2026-12-13T22:35:11.929Z",
+    "updated_at": "2026-12-14T11:31:35.302Z",
     "registered_at": "2026-12-13T22:35:11.929Z"
   },
   {
@@ -667,7 +633,7 @@
     "official_url": "https://runplus.shopselect.net/items/162371222",
     "shop_name": "提携専門店 RUNPLUS（広島実店舗＆公式通販）",
     "isBestDeal": false,
-    "updated_at": "2026-12-13T22:35:11.929Z",
+    "updated_at": "2026-12-14T11:31:35.302Z",
     "registered_at": "2026-11-28T23:26:52.140Z"
   },
   {
@@ -684,7 +650,7 @@
     "badge": "20%OFF 特価",
     "description": "【最新セール発掘】定価より20%OFF（¥3,968引き）。楽天市場の本日更新目玉特価品。",
     "isBestDeal": false,
-    "updated_at": "2026-12-13T22:35:11.929Z",
+    "updated_at": "2026-12-14T11:31:35.302Z",
     "registered_at": "2026-12-11T22:53:10.627Z"
   },
   {
@@ -701,7 +667,7 @@
     "badge": "20%OFF 特価",
     "description": "【最新セール発掘】定価より20%OFF（¥3,960引き）。楽天市場の本日更新目玉特価品。",
     "isBestDeal": false,
-    "updated_at": "2026-12-13T22:35:11.929Z",
+    "updated_at": "2026-12-14T11:31:35.302Z",
     "registered_at": "2026-12-11T22:53:10.627Z"
   },
   {
@@ -718,7 +684,7 @@
     "badge": "20%OFF 特価",
     "description": "【最新セール発掘】定価より20%OFF（¥4,188引き）。楽天市場の本日更新目玉特価品。",
     "isBestDeal": false,
-    "updated_at": "2026-12-13T22:35:11.929Z",
+    "updated_at": "2026-12-14T11:31:35.302Z",
     "registered_at": "2026-12-13T22:20:04.844Z"
   },
   {
@@ -735,7 +701,7 @@
     "badge": "20%OFF 特価",
     "description": "【最新セール発掘】定価より20%OFF（¥4,620引き）。楽天市場の本日更新目玉特価品。",
     "isBestDeal": false,
-    "updated_at": "2026-12-13T22:35:11.929Z",
+    "updated_at": "2026-12-14T11:31:35.302Z",
     "registered_at": "2026-12-11T22:53:10.627Z"
   },
   {
@@ -752,7 +718,7 @@
     "badge": "20%OFF 特価",
     "description": "【最新セール発掘】定価より20%OFF（¥4,840引き）。楽天市場の本日更新目玉特価品。",
     "isBestDeal": false,
-    "updated_at": "2026-12-13T22:35:11.929Z",
+    "updated_at": "2026-12-14T11:31:35.302Z",
     "registered_at": "2026-11-20T10:12:54.001Z"
   }
 ]

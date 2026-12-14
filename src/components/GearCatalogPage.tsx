@@ -484,9 +484,9 @@ export const GearCatalogPage: React.FC<GearCatalogPageProps> = ({
                 }
               }
             };
-            // まずは汎用('all')から補完し、それでも3品未満なら同カテゴリ全体から補完して必ずTOP3を維持
-            fillToMin3(shortList, [...flexibleList, ...gtItems]);
-            fillToMin3(longList, [...flexibleList, ...gtItems]);
+            // 汎用('all')からのみ補完し、異なる距離区分(short_mid <-> long_ultra)の商品は絶対に混ぜない
+            fillToMin3(shortList, flexibleList);
+            fillToMin3(longList, flexibleList);
 
             allocatedByTier.set('short_mid', shortList);
             allocatedByTier.set('long_ultra', longList);
@@ -499,16 +499,6 @@ export const GearCatalogPage: React.FC<GearCatalogPageProps> = ({
                   tier === 'all' ? true : matchesDistanceFilter(g.resolvedDistanceTier, tier)
                 );
             const rawTierItems = [...baseTierItems];
-            if (tier !== 'all' && rawTierItems.length > 0 && rawTierItems.length < 3) {
-              const existingIds = new Set(rawTierItems.map((x) => x.id));
-              for (const cand of gtItems) {
-                if (rawTierItems.length >= 3) break;
-                if (!existingIds.has(cand.id)) {
-                  rawTierItems.push(cand);
-                  existingIds.add(cand.id);
-                }
-              }
-            }
             const tierItems = rawTierItems.sort(
               (a, b) => (a.rank ?? 999) - (b.rank ?? 999) || a.title.localeCompare(b.title, 'ja')
             );
