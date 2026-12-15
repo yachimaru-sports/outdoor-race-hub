@@ -60,9 +60,15 @@ interface GearCatalogPageProps {
 
 const RAKUTEN_AFFILIATE_ID = '58fb598b.0ed2da59.58fb598c.27018da5';
 
+const buildRakutenAffiliateUrl = (targetUrl: string) =>
+  `https://hb.afl.rakuten.co.jp/ichiba/${RAKUTEN_AFFILIATE_ID}/?pc=${encodeURIComponent(targetUrl)}&link_type=picttext`;
+
 const buildRakutenSearchAffiliateUrl = (keyword: string) => {
-  const targetUrl = `https://search.rakuten.co.jp/search/mall/${encodeURIComponent(keyword)}/`;
-  return `https://hb.afl.rakuten.co.jp/ichiba/${RAKUTEN_AFFILIATE_ID}/?pc=${encodeURIComponent(targetUrl)}&link_type=picttext`;
+  const trimmed = keyword.trim();
+  const targetUrl = trimmed
+    ? `https://search.rakuten.co.jp/search/mall/${encodeURIComponent(trimmed)}/`
+    : 'https://www.rakuten.co.jp/';
+  return buildRakutenAffiliateUrl(targetUrl);
 };
 
 const POPULAR_SEARCH_TAGS = [
@@ -568,9 +574,8 @@ export const GearCatalogPage: React.FC<GearCatalogPageProps> = ({
 
   const handleRakutenSearch = (e?: React.FormEvent, customWord?: string) => {
     if (e) e.preventDefault();
-    const query = customWord ?? rakutenKeyword;
-    if (!query.trim()) return;
-    window.open(buildRakutenSearchAffiliateUrl(query.trim()), '_blank', 'noopener,noreferrer');
+    const query = (customWord ?? rakutenKeyword).trim();
+    window.open(buildRakutenSearchAffiliateUrl(query), '_blank', 'noopener,noreferrer');
   };
 
   useEffect(() => {
@@ -973,7 +978,7 @@ export const GearCatalogPage: React.FC<GearCatalogPageProps> = ({
 
       {/* メインコンテナ */}
       <div className="relative z-10 flex-1 max-w-7xl w-full mx-auto px-2.5 sm:px-4 py-3 sm:py-4 space-y-3 sm:space-y-4">
-        {/* 2. 最上部：楽天市場全品サーチバー（PC・スマホ共通コンパクト版） */}
+        {/* 2. 最上部：楽天市場サイト直接検索バー（PC・スマホ共通コンパクト版） */}
         <section className="bg-gradient-to-r from-slate-900 via-red-950 to-slate-900 rounded-xl sm:rounded-2xl border border-red-500/40 px-3 py-2.5 sm:px-4 sm:py-3 text-white space-y-2 shadow-lg">
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
@@ -981,12 +986,18 @@ export const GearCatalogPage: React.FC<GearCatalogPageProps> = ({
                 楽天市場
               </span>
               <h2 className="text-xs sm:text-sm font-black truncate">
-                お探しのギア・補給食・別サイズを楽天市場で一括検索
+                楽天サイトへ移動して欲しい商品を直接検索
               </h2>
             </div>
-            <span className="hidden sm:inline text-[11px] text-amber-300 font-bold shrink-0">
-              楽天ポイント付与＆セール価格対応
-            </span>
+            <a
+              href={buildRakutenAffiliateUrl('https://www.rakuten.co.jp/')}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[10px] sm:text-[11px] text-amber-300 hover:text-amber-200 font-bold shrink-0 inline-flex items-center gap-0.5 underline underline-offset-2"
+            >
+              <span>楽天市場トップへ</span>
+              <ExternalLink className="w-2.5 h-2.5 sm:w-3 sm:h-3" />
+            </a>
           </div>
 
           <form onSubmit={handleRakutenSearch} className="flex flex-row gap-1.5 sm:gap-2">
@@ -996,7 +1007,7 @@ export const GearCatalogPage: React.FC<GearCatalogPageProps> = ({
                 type="text"
                 value={rakutenKeyword}
                 onChange={(e) => setRakutenKeyword(e.target.value)}
-                placeholder="楽天市場で探す（例: インナーファクト, ザック...）"
+                placeholder="楽天市場で探したい商品名を入力（空欄でも移動可）"
                 className="w-full pl-8 sm:pl-9 pr-7 py-1.5 rounded-lg sm:rounded-xl bg-slate-900/90 border border-slate-700 text-xs sm:text-sm text-white placeholder-slate-400 focus:outline-hidden focus:ring-2 focus:ring-red-500"
               />
               {rakutenKeyword && (
@@ -1012,11 +1023,11 @@ export const GearCatalogPage: React.FC<GearCatalogPageProps> = ({
             </div>
             <button
               type="submit"
-              className="px-3 sm:px-4 py-1.5 rounded-lg sm:rounded-xl bg-gradient-to-r from-red-600 to-amber-600 hover:from-red-500 text-white text-xs sm:text-sm font-black shadow-md cursor-pointer flex items-center justify-center gap-1 sm:gap-1.5 shrink-0 whitespace-nowrap"
+              className="px-2.5 sm:px-4 py-1.5 rounded-lg sm:rounded-xl bg-gradient-to-r from-red-600 to-amber-600 hover:from-red-500 text-white text-xs sm:text-sm font-black shadow-md cursor-pointer flex items-center justify-center gap-1 sm:gap-1.5 shrink-0 whitespace-nowrap"
             >
               <Search className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
-              <span className="sm:hidden">検索</span>
-              <span className="hidden sm:inline">楽天市場で最安値を検索</span>
+              <span className="sm:hidden">楽天で検索</span>
+              <span className="hidden sm:inline">楽天市場で検索</span>
               <ExternalLink className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" />
             </button>
           </form>
