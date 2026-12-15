@@ -76,6 +76,12 @@ _RAW_FREE_KEY = os.environ.get("GEMINI_FREE_API_KEY", "").strip()
 GEMINI_FREE_API_KEY = _RAW_FREE_KEY if (_RAW_FREE_KEY and _RAW_FREE_KEY != GEMINI_API_KEY) else ""
 GEMINI_USAGE_PATH = os.path.join(DATA_DIR, "gemini_usage.json")
 _FREE_QUOTA_EXHAUSTED = False
+_FREE_CONSECUTIVE_ERRORS = 0
+_FREE_CIRCUIT_BROKEN = False
+_PAID_CONSECUTIVE_ERRORS = 0
+_PAID_CIRCUIT_BROKEN = False
+_LAST_FREE_REQUEST_AT = 0.0
+_UNAVAILABLE_MODELS: set[str] = set()
 
 # HTTPリクエスト用共通ヘッダー（ボット遮断防止のための実ブラウザUser-Agent）
 HTTP_HEADERS = {
@@ -716,7 +722,8 @@ def _is_paid_budget_available() -> bool:
 
 def search_official_url_with_gemini(title: str, prefecture: str = "", region: str = "") -> dict:
     """Gemini API (Google Search Grounding) を使用して大会の公式サイト・申込URLを自動検索・特定"""
-    global _FREE_QUOTA_EXHAUSTED
+    global _FREE_QUOTA_EXHAUSTED, _FREE_CONSECUTIVE_ERRORS, _FREE_CIRCUIT_BROKEN
+    global _PAID_CONSECUTIVE_ERRORS, _PAID_CIRCUIT_BROKEN, _LAST_FREE_REQUEST_AT
     if not GEMINI_FREE_API_KEY and not GEMINI_API_KEY:
         return {}
 
@@ -731,12 +738,12 @@ def search_official_url_with_gemini(title: str, prefecture: str = "", region: st
     )
 
     candidates_keys = []
-    if GEMINI_FREE_API_KEY and not _FREE_QUOTA_EXHAUSTED:
+    if GEMINI_FREE_API_KEY and not _FREE_QUOTA_EXHAUSTED and not _FREE_CIRCUIT_BROKEN:
         candidates_keys.append(("free", GEMINI_FREE_API_KEY))
-    if _is_paid_budget_available():
+    if _is_paid_budget_available() and not _PAID_CIRCUIT_BROKEN:
         candidates_keys.append(("paid", GEMINI_API_KEY))
 
-    model_candidates = ["gemini-3.8-flash", "gemini-3.5-flash", "gemini-2.5-flash"]
+    model_candidates = [m for m in ("gemini-2.5-flash", "gemini-3.5-flash", "gemini-3.8-flash") if m not in _UNAVAILABLE_MODELS]
 
     for tier, key in candidates_keys:
         for model_name in model_candidates:
@@ -747,6 +754,11 @@ def search_official_url_with_gemini(title: str, prefecture: str = "", region: st
                 else {"thinkingBudget": 0}
             )
             for use_thinking in (True, False):
+                if tier == "free":
+                    elapsed = time.time() - _LAST_FREE_REQUEST_AT
+                    if elapsed < 4.2:
+                        time.sleep(4.2 - elapsed)
+                    _LAST_FREE_REQUEST_AT = time.time()
                 gen_cfg = {"temperature": 0.1, "maxOutputTokens": 400}
                 if use_thinking:
                     gen_cfg["thinkingConfig"] = thinking_cfg
@@ -763,6 +775,10 @@ def search_official_url_with_gemini(title: str, prefecture: str = "", region: st
                         timeout=20,
                     )
                     if res.status_code == 200:
+                        if tier == "free":
+                            _FREE_CONSECUTIVE_ERRORS = 0
+                        else:
+                            _PAID_CONSECUTIVE_ERRORS = 0
                         data = res.json()
                         candidates = data.get("candidates", [])
                         q_list = (candidates[0].get("groundingMetadata") or {}).get("webSearchQueries") if candidates else None
@@ -786,20 +802,45 @@ def search_official_url_with_gemini(title: str, prefecture: str = "", region: st
                     if res.status_code == 400 and use_thinking:
                         continue
                     if res.status_code == 404:
+                        _UNAVAILABLE_MODELS.add(model_name)
                         break
-                    if tier == "free" and res.status_code in (400, 401, 403, 429):
-                        _FREE_QUOTA_EXHAUSTED = True
-                        logger.warning(f"🔄 無料枠キー上限/利用不可 ({res.status_code}) のため次へ進みます")
-                        break
+                    if tier == "free":
+                        body_txt = res.text or ""
+                        is_daily = bool(re.search(r"per\s*day|PerDay|GenerateRequestsPerDay|limit:\s*0\b|exceeded your current quota|billing|spending", body_txt, re.I))
+                        if res.status_code in (401, 403) or (res.status_code == 429 and is_daily):
+                            _FREE_QUOTA_EXHAUSTED = True
+                            logger.warning(f"🔄 無料枠キー日次上限/利用不可 ({res.status_code}) のため次へ進みます")
+                            break
+                        _FREE_CONSECUTIVE_ERRORS += 1
+                        if _FREE_CONSECUTIVE_ERRORS >= 2:
+                            _FREE_CIRCUIT_BROKEN = True
+                            logger.warning(f"🛑 無料枠APIで連続エラー({_FREE_CONSECUTIVE_ERRORS}回)のため停止します（有料枠保護のため切替なし）")
+                        else:
+                            logger.warning(f"⚠️ 無料枠API一時エラー ({res.status_code}) のためスキップします")
+                        return {}
                     if tier == "paid" and res.status_code in (401, 403, 429):
                         _mark_paid_blocked(f"sync_hub HTTP {res.status_code}")
                         logger.warning(f"🛑 有料枠APIが上限({res.status_code})に達したため本日ロックを保存しました")
                         return {}
+                    if tier == "paid":
+                        _PAID_CONSECUTIVE_ERRORS += 1
+                        if _PAID_CONSECUTIVE_ERRORS >= 2:
+                            _PAID_CIRCUIT_BROKEN = True
+                            logger.warning(f"🛑 有料枠APIで連続エラー({_PAID_CONSECUTIVE_ERRORS}回)のため停止します")
                     break
                 except Exception as e:
                     logger.warning(f"⚠️ Gemini公式URL検索失敗 ({title}): {e}")
+                    if tier == "free":
+                        _FREE_CONSECUTIVE_ERRORS += 1
+                        if _FREE_CONSECUTIVE_ERRORS >= 2:
+                            _FREE_CIRCUIT_BROKEN = True
+                        return {}
+                    else:
+                        _PAID_CONSECUTIVE_ERRORS += 1
+                        if _PAID_CONSECUTIVE_ERRORS >= 2:
+                            _PAID_CIRCUIT_BROKEN = True
                     break
-            if tier == "free" and _FREE_QUOTA_EXHAUSTED:
+            if tier == "free" and (_FREE_QUOTA_EXHAUSTED or _FREE_CIRCUIT_BROKEN):
                 break
     return {}
 

@@ -18,16 +18,26 @@ const DEFAULT_MONTHLY_BUDGET_YEN = 300; // 他プロジェクト合算・請求�
 const HARD_MAX_YEN = 1500;
 const DEFAULT_DAILY_LIMIT = 3; // 有料枠は1日最大3回まで
 const DEFAULT_DAILY_GROUNDED_LIMIT = 2; // 有料Grounding(検索連動)は1日最大2回まで
+const DEFAULT_FREE_TEXT_DAILY_LIMIT = 100; // 無料枠(検索なし)は1日最大100回まで有効活用
+const DEFAULT_FREE_GROUNDED_DAILY_LIMIT = 15; // 無料枠(検索連動)は1日最大15回まで
+const FREE_MIN_INTERVAL_MS = 4200; // 無料枠RPM制限(15RPM)回避のための最小送信間隔
+const MAX_CONSECUTIVE_ERRORS = 2; // 連続エラー2回でプロセス内自動遮断（サーキットブレーカー）
 const DEFAULT_USD_TO_JPY = 158.3;
 const RETENTION_DAYS = 35;
 
-const SEARCH_MODEL_FALLBACKS = ['gemini-3.8-flash', 'gemini-3.5-flash', 'gemini-2.5-flash'];
-const TEXT_MODEL_FALLBACKS = ['gemini-3.5-flash-lite', 'gemini-3.8-flash', 'gemini-2.5-flash'];
+const SEARCH_MODEL_FALLBACKS = ['gemini-2.5-flash', 'gemini-3.5-flash', 'gemini-3.8-flash'];
+const TEXT_MODEL_FALLBACKS = ['gemini-2.5-flash-lite', 'gemini-2.5-flash', 'gemini-3.5-flash-lite'];
 
 let freeQuotaExhausted = false;
 let freeSearchExhausted = false;
+let freeCircuitBroken = false;
+let freeConsecutiveErrors = 0;
+let lastFreeRequestAt = 0;
 let paidQuotaExhausted = false;
+let paidCircuitBroken = false;
+let paidConsecutiveErrors = 0;
 let budgetWarned = false;
+const unavailableModels = new Set();
 
 const sessionStats = {
   requests: 0,
@@ -195,6 +205,8 @@ function recordUsage({ model, purpose, grounded, tier, usageMetadata, searchQuer
   const dayEntry = usage.dailyRequests[date] || {
     requests: 0,
     freeRequests: 0,
+    freeGrounded: 0,
+    freeText: 0,
     paidRequests: 0,
     grounded: 0,
     paidGrounded: 0,
@@ -231,6 +243,10 @@ function recordUsage({ model, purpose, grounded, tier, usageMetadata, searchQuer
 
   dayEntry.requests += 1;
   dayEntry.freeRequests = (dayEntry.freeRequests || 0) + (tier === 'free' ? 1 : 0);
+  if (tier === 'free') {
+    if (grounded) dayEntry.freeGrounded = (dayEntry.freeGrounded || 0) + 1;
+    else dayEntry.freeText = (dayEntry.freeText || 0) + 1;
+  }
   dayEntry.paidRequests = (dayEntry.paidRequests || 0) + (tier === 'paid' ? 1 : 0);
   if (grounded) {
     dayEntry.grounded += 1;
@@ -313,17 +329,22 @@ export function markPaidBlocked({ reason = 'quota_exhausted', monthly = false } 
 }
 
 export function canUseFreeTier({ useSearch = false } = {}) {
-  if (!GEMINI_FREE_API_KEY) return false;
+  if (!GEMINI_FREE_API_KEY || freeCircuitBroken) return false;
   if (useSearch ? freeSearchExhausted : freeQuotaExhausted) return false;
   const now = new Date();
   const { date } = getJstNowParts(now);
   const usage = loadUsage(now);
-  const todayFree = usage.dailyRequests[date]?.freeRequests || 0;
-  return todayFree < 20;
+  const dayEntry = usage.dailyRequests[date] || {};
+  if (useSearch) {
+    const todayFreeGrounded = dayEntry.freeGrounded ?? 0;
+    return todayFreeGrounded < DEFAULT_FREE_GROUNDED_DAILY_LIMIT;
+  }
+  const todayFreeText = dayEntry.freeText ?? Math.max(0, (dayEntry.freeRequests || 0) - (dayEntry.freeGrounded || 0));
+  return todayFreeText < DEFAULT_FREE_TEXT_DAILY_LIMIT;
 }
 
 export function canUsePaidTier({ silent = false, useSearch = false } = {}) {
-  if (!GEMINI_API_KEY || paidQuotaExhausted) return false;
+  if (!GEMINI_API_KEY || paidQuotaExhausted || paidCircuitBroken) return false;
 
   const now = new Date();
   const { date } = getJstNowParts(now);
@@ -402,7 +423,7 @@ export function hasGeminiKey({ useSearch = false } = {}) {
 function buildModelQueue(initialModel, useSearch) {
   const base = useSearch ? SEARCH_MODEL_FALLBACKS : TEXT_MODEL_FALLBACKS;
   const list = initialModel ? [initialModel, ...base] : [...base];
-  return [...new Set(list)];
+  return [...new Set(list)].filter((m) => !unavailableModels.has(m));
 }
 
 /** モデル世代に応じた thinkingConfig を構築（3系は thinkingLevel、2.5系は thinkingBudget） */
@@ -483,6 +504,7 @@ async function sendSingleTierRaw({
         }
 
         if (res.status === 404) {
+          unavailableModels.add(activeModel);
           if (mIdx + 1 < models.length) {
             console.warn(`⚠️ ${activeModel} が利用不可(404)のため ${models[mIdx + 1]} へ切り替えます`);
             break;
@@ -498,14 +520,15 @@ async function sendSingleTierRaw({
 
         if (res.status === 429) {
           const body = await res.text().catch(() => '');
-          const dailyExhausted = /per day|free_tier|limit:\s*20|quota|PerDay|GenerateRequestsPerDay/i.test(
+          const dailyExhausted = /per\s*day|PerDay|GenerateRequestsPerDay|limit:\s*0\b|exceeded your current quota|billing|spending/i.test(
             body
           );
           if (!dailyExhausted && i + 1 < tries) {
-            await sleep(3000 * (i + 1));
+            // RPM（分間回数制限）の場合は長めに待機して1回だけ再試行
+            await sleep(8000);
             continue;
           }
-          return { ok: false, status: 429, dailyExhausted: true, message: body.slice(0, 180) };
+          return { ok: false, status: 429, dailyExhausted, rpmLimited: !dailyExhausted, message: body.slice(0, 180) };
         }
 
         if (res.status >= 500) {
@@ -576,6 +599,12 @@ export async function askGeminiRaw(
   if (!canCallGemini({ useSearch })) return { ok: false, text: '', status: 0, model };
 
   if (canUseFreeTier({ useSearch })) {
+    const elapsed = Date.now() - lastFreeRequestAt;
+    if (elapsed < FREE_MIN_INTERVAL_MS) {
+      await sleep(FREE_MIN_INTERVAL_MS - elapsed);
+    }
+    lastFreeRequestAt = Date.now();
+
     const freeRes = await sendSingleTierRaw({
       tier: 'free',
       apiKey: GEMINI_FREE_API_KEY,
@@ -587,16 +616,26 @@ export async function askGeminiRaw(
       useSearch,
       purpose,
     });
-    if (freeRes.ok) return freeRes;
+    if (freeRes.ok) {
+      freeConsecutiveErrors = 0;
+      return freeRes;
+    }
 
-    if (freeRes.status === 429 || freeRes.authOrInvalid) {
+    freeConsecutiveErrors += 1;
+    if (freeConsecutiveErrors >= MAX_CONSECUTIVE_ERRORS && !freeRes.dailyExhausted && !freeRes.authOrInvalid) {
+      freeCircuitBroken = true;
+      console.warn(`🛑 無料枠APIで連続エラー(${freeConsecutiveErrors}回)が発生したため、浪費防止のため今回の無料枠呼び出しを自動停止します`);
+      return { ok: false, text: '', status: freeRes.status, model };
+    }
+
+    if ((freeRes.status === 429 && freeRes.dailyExhausted) || freeRes.authOrInvalid) {
       if (useSearch && !freeRes.authOrInvalid) {
         freeSearchExhausted = true;
       } else {
         freeQuotaExhausted = true;
         if (freeRes.authOrInvalid) freeSearchExhausted = true;
       }
-      const reason = freeRes.status === 429 ? '無料枠上限到達' : `無料枠キー利用不可(${freeRes.status})`;
+      const reason = freeRes.status === 429 ? '無料枠の日次上限到達' : `無料枠キー利用不可(${freeRes.status})`;
       if (canUsePaidTier({ silent: true, useSearch })) {
         console.warn(`🔄 ${reason}のため、有料クレジット枠へ自動切替して継続します`);
       } else {
@@ -604,11 +643,9 @@ export async function askGeminiRaw(
         return { ok: false, text: '', status: freeRes.status, model };
       }
     } else {
-      console.warn(`⚠️ 無料枠API通信エラー (${freeRes.status}): ${freeRes.message}`);
-      if (!canUsePaidTier({ silent: true, useSearch })) {
-        return { ok: false, text: '', status: freeRes.status, model };
-      }
-      console.warn('🔄 有料クレジット枠へフォールバックして再試行します');
+      // RPM制限や一時的通信エラー(5xx等)の場合は有料枠へ逃がさずスキップ（障害時の有料枠浪費を防止）
+      console.warn(`⚠️ 無料枠API一時エラー (${freeRes.status}): ${freeRes.message}（有料枠保護のため切替せずスキップ）`);
+      return { ok: false, text: '', status: freeRes.status, model };
     }
   }
 
@@ -625,8 +662,12 @@ export async function askGeminiRaw(
     useSearch,
     purpose,
   });
-  if (paidRes.ok) return paidRes;
+  if (paidRes.ok) {
+    paidConsecutiveErrors = 0;
+    return paidRes;
+  }
 
+  paidConsecutiveErrors += 1;
   if (paidRes.status === 429 || paidRes.authOrInvalid) {
     const isBillingOrQuota = /billing|spending|budget|exceeded your current quota/i.test(paidRes.message || '');
     markPaidBlocked({
@@ -637,7 +678,12 @@ export async function askGeminiRaw(
       `🛑 有料枠APIが上限(${paidRes.status})に達したため本日ロックを保存しました${isBillingOrQuota ? '（クォータ/請求上限）' : ''}。以降は他ソースのみで継続します`
     );
   } else {
-    console.warn(`⚠️ Gemini API エラー (${paidRes.status}): ${paidRes.message}`);
+    if (paidConsecutiveErrors >= MAX_CONSECUTIVE_ERRORS) {
+      paidCircuitBroken = true;
+      console.warn(`🛑 有料枠APIで連続エラー(${paidConsecutiveErrors}回)が発生したため、浪費防止のため今回の有料枠呼び出しを自動停止します`);
+    } else {
+      console.warn(`⚠️ Gemini API エラー (${paidRes.status}): ${paidRes.message}`);
+    }
   }
   return { ok: false, text: '', status: paidRes.status, model };
 }

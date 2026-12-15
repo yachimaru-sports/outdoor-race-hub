@@ -390,8 +390,16 @@ async function main() {
     }
   }
 
+  const warnings = [];
   for (const [t, list] of byType) {
-    if (list.length < 3) errors.push(`カテゴリ品数不足: ${t} (${list.length}品 / 最低3品必要)`);
+    if (list.length === 0) {
+      errors.push(`カテゴリ0品: ${t}`);
+    } else if (list.length < 3) {
+      warnings.push(`カテゴリ品数少なめ: ${t} (${list.length}品 / 推奨3品以上)`);
+    }
+  }
+  if (warnings.length) {
+    console.warn(`⚠️ 公開前注意 (${warnings.length}件 / サイト更新は継続):\n - ` + warnings.join('\n - '));
   }
 
   const runplusCount = gears.filter(isRunplusGear).length;

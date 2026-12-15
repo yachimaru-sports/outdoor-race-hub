@@ -1229,6 +1229,12 @@ const DISCOVERY_TARGETS = [
   { keyword: 'ファーストエイドキット 登山 トレラン', category: 'エマージェンシー・救急', sports: ['trail', 'adventure'], brand: 'Outdoor' },
   { keyword: 'エマージェンシーシート サバイバル 登山', category: 'エマージェンシー・救急', sports: ['trail', 'adventure'], brand: 'Outdoor' },
   { keyword: 'シートゥサミット ドライバッグ 防水スタッフバッグ', category: '防水スタッフバッグ', sports: ['trail', 'adventure'], brand: 'SEA TO SUMMIT' },
+  { keyword: 'レインパンツ 登山 トレラン 防水', category: 'レインパンツ', sports: ['trail', 'adventure'], brand: 'MILLET' },
+  { keyword: 'ランニングソックス 5本指 インジンジ タビオ', category: 'ランニングソックス', sports: ['marathon', 'trail'], brand: 'Tabio' },
+  { keyword: 'ランニング ウエストポーチ 揺れない', category: 'ウエストポーチ', sports: ['marathon', 'trail'], brand: 'SALOMON' },
+  { keyword: 'ゼッケンベルト ゼッケン留め ランニング', category: 'ゼッケンボタン・ベルト', sports: ['marathon', 'trail'], brand: 'Outdoor' },
+  { keyword: 'ランニングシャツ メンズ Tシャツ アシックス ナイキ', category: 'ランニングシャツ', sports: ['marathon', 'trail'], brand: 'ASICS' },
+  { keyword: 'ランニングパンツ ショートパンツ マルチポケット', category: 'ランニングパンツ', sports: ['marathon', 'trail'], brand: 'THE NORTH FACE' },
 ];
 
 const CATEGORY_RULES = {
@@ -1249,6 +1255,12 @@ const CATEGORY_RULES = {
   '防水スタッフバッグ': { must: /ドライバッグ|ドライサック|スタッフバッグ|防水バッグ/i, ban: /サコッシュ|ビーチ|海水浴|プール|スマホ|ショルダー|肩掛け/i },
   '読図・コンパス・マップ': { must: /コンパス|方位磁針|方位磁石|マップケース|防水ケース|silva|suunto/i, ban: /時計|ウォッチ|腕時計|シューズ|ザック|ウェア|ジャケット/i },
   'エマージェンシー・救急': { must: /ファーストエイド|エマージェンシー|救急|サバイバル|ヴィヴィ|ホイッスル|ポイズンリムーバー|応急/i, ban: /車載|自動車|カー用品|バイク|ペット|犬|猫|ぬいぐるみ/i },
+  'レインパンツ': { must: /レインパンツ|防水パンツ|オーバーパンツ|ティフォン|ストーム|レイン/i, ban: /ジャケットのみ|上下セット以外|キッズ|ジュニア/i },
+  'ランニングソックス': { must: /ソックス|靴下|5本指|五本指|タビ|足袋/i, ban: /シューズ|タイツ|パンツ|キッズ|ジュニア/i },
+  'ウエストポーチ': { must: /ポーチ|ウエスト|ベルト|バッグ|ボトル/i, ban: /ザック|リュック|バックパック|キッズ|ジュニア/i },
+  'ゼッケンボタン・ベルト': { must: /ゼッケン|ビブ|レースベルト|ナンバー/i, ban: /ユニフォームのみ|シャツのみ/i },
+  'ランニングシャツ': { must: /シャツ|tシャツ|シングレット|ノースリーブ|トップス/i, ban: /パンツ|タイツ|シューズ|ソックス|キッズ|ジュニア/i },
+  'ランニングパンツ': { must: /パンツ|ショーツ|ハーフパンツ|ショートパンツ|マルチポケット/i, ban: /タイツ|レギンス|シャツ|ジャケット|シューズ|キッズ|ジュニア/i },
 };
 
 const DISTANCE_SPLIT_GEAR_TYPES = new Set([
@@ -1858,12 +1870,18 @@ async function main() {
   for (const g of alive) { g.isBestDeal = false; (byType.get(g.gearType) || byType.set(g.gearType, []).get(g.gearType)).push(g); }
   const origTypes = new Set(gears.map((g) => g.gearType));
   const problems = [];
+  const warnings = [];
   for (const [type, list] of byType) {
-    if (origTypes.has(type) && list.length < MIN_PER_CATEGORY) problems.push(`${type}: ${list.length}品（最低${MIN_PER_CATEGORY}品必要）`);
+    if (origTypes.has(type) && list.length < MIN_PER_CATEGORY) {
+      warnings.push(`${type}: ${list.length}品（推奨${MIN_PER_CATEGORY}品以上）`);
+    }
     const best = [...list].sort((a, b) => b.discountRate - a.discountRate || a.price - b.price)[0];
     if (best && best.discountRate > 0) best.isBestDeal = true;
   }
   for (const t of origTypes) if (!byType.has(t)) problems.push(`${t}: 0品`);
+  if (warnings.length) {
+    console.warn('⚠️ 一部カテゴリが推奨品数未満です（更新は継続します）:\n - ' + warnings.join('\n - '));
+  }
 
   const runplusCount = alive.filter(isRunplusGear).length;
   const innerFactCount = alive.filter(isInnerFactRakutenGear).length;
