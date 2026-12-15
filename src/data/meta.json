@@ -1,28 +1,28 @@
 {
-  "last_updated_at": "2026-12-13T22:35:11.929Z",
+  "last_updated_at": "2026-12-15T11:26:36.245Z",
   "events_count": 301,
   "deals_count": 44,
-  "gears_count": 90,
+  "gears_count": 93,
   "sync_source": "Google Sheets & Rakuten API Automated Sync",
   "gear_sync_source": "refresh_gears.mjs (自己修復・在庫/実売価格実測・公式定価厳格照合・画像HTTP200検証済)",
   "gear_removed": [],
   "run_summary": {
-    "updated_date": "2026-12-14",
-    "updated_time": "07:35",
-    "deals_added": 8,
+    "updated_date": "2026-12-15",
+    "updated_time": "20:26",
+    "deals_added": 9,
     "price_drops": 0,
-    "gears_checked": 88,
-    "gears_verified_today": 88,
+    "gears_checked": 91,
+    "gears_verified_today": 91,
     "gears_sold_out_removed": 0,
     "gears_price_updated": 0,
     "gears_unverified_waf": 0,
     "gear_changes": [
-      "追加/入替: 26秋冬 サロモン SALOMON メンズ レディース (ユニセ (30%OFF)",
-      "追加/入替: THE NORTH FACE ザ・ノース・フェイス NP1255 (30%OFF)",
-      "追加/入替: 20%OFF レビュー300件突破 ワコール CW-X メンズ  (20%OFF)",
-      "追加/入替: 20％OFF(PEARL IZUMI パールイズミ 2024年  (20%OFF)",
-      "追加/入替: アシックス (asics) ランニングシューズ MAGIC SP (28%OFF)",
-      "追加/入替: アシックス asics ランニングウェア メンズ ドライ半袖シャ (20%OFF)"
+      "追加/入替: Goldwin ゴールドウィン 日本正規品 C3fit ( シー (20%OFF)",
+      "追加/入替: アシックス メンズ ランニングシューズ ライトレーサー 6 20 (20%OFF)",
+      "追加/入替: ホカ マファテハイク メンズ HOKA MAFATE HIKE  (20%OFF)",
+      "追加/入替: アシックス asics ランニングウェア メンズ ROADグラフ (20%OFF)",
+      "追加/入替: ホカ HOKA ランニングシューズ 厚底 メンズ マファテ スピ (20%OFF)",
+      "追加/入替: 25％OFF ワコール メンズ CW-X スポーツタイツ＜GEN (25%OFF)"
     ]
   },
   "daily_hero": {

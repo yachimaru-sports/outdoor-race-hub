@@ -1226,6 +1226,9 @@ const DISCOVERY_TARGETS = [
   { keyword: 'アミノバイタル ジェル 補給食 セール', category: '補給食・エナジージェル', sports: ['trail', 'marathon', 'cycling'], brand: '味の素' },
   { keyword: 'ミレー ドライナミック メッシュ セール', category: 'アンダーウェア', sports: ['trail', 'marathon', 'cycling'], brand: 'MILLET' },
   { keyword: 'シルバ コンパス 読図', category: '読図・コンパス・マップ', sports: ['adventure', 'trail'], brand: 'SILVA' },
+  { keyword: 'ファーストエイドキット 登山 トレラン', category: 'エマージェンシー・救急', sports: ['trail', 'adventure'], brand: 'Outdoor' },
+  { keyword: 'エマージェンシーシート サバイバル 登山', category: 'エマージェンシー・救急', sports: ['trail', 'adventure'], brand: 'Outdoor' },
+  { keyword: 'シートゥサミット ドライバッグ 防水スタッフバッグ', category: '防水スタッフバッグ', sports: ['trail', 'adventure'], brand: 'SEA TO SUMMIT' },
 ];
 
 const CATEGORY_RULES = {
@@ -1245,6 +1248,7 @@ const CATEGORY_RULES = {
   '補給食・エナジージェル': { must: /ジェル|補給|マグオン|アミノ|メダリスト|エナジー/i, ban: /ボトル|ポーチ|ザック/i },
   '防水スタッフバッグ': { must: /ドライバッグ|ドライサック|スタッフバッグ|防水バッグ/i, ban: /サコッシュ|ビーチ|海水浴|プール|スマホ|ショルダー|肩掛け/i },
   '読図・コンパス・マップ': { must: /コンパス|方位磁針|方位磁石|マップケース|防水ケース|silva|suunto/i, ban: /時計|ウォッチ|腕時計|シューズ|ザック|ウェア|ジャケット/i },
+  'エマージェンシー・救急': { must: /ファーストエイド|エマージェンシー|救急|サバイバル|ヴィヴィ|ホイッスル|ポイズンリムーバー|応急/i, ban: /車載|自動車|カー用品|バイク|ペット|犬|猫|ぬいぐるみ/i },
 };
 
 const DISTANCE_SPLIT_GEAR_TYPES = new Set([
@@ -1563,7 +1567,19 @@ async function discoverAndRotateDeals(currentGears) {
   // 日替わりで探索ターゲットの順番・ソート順・検索ページをローテーション
   const epochDays = Math.floor(Date.now() / 86400000);
   const daySeed = epochDays % DISCOVERY_TARGETS.length;
-  const rotatedTargets = [...DISCOVERY_TARGETS.slice(daySeed), ...DISCOVERY_TARGETS.slice(0, daySeed)];
+  const rotatedBase = [...DISCOVERY_TARGETS.slice(daySeed), ...DISCOVERY_TARGETS.slice(0, daySeed)];
+  // 最低品数（3品）未満の欠員カテゴリはローテーション上限に達する前に必ず最優先で探索する
+  const deficientCats = new Set();
+  for (const t of DISCOVERY_TARGETS) {
+    const cnt = t.distanceTier
+      ? gears.filter((g) => g.gearType === t.category && inferGearDistanceTier(g.gearType, g.title, g.distanceTier) === t.distanceTier).length
+      : gears.filter((g) => g.gearType === t.category).length;
+    if (cnt < MIN_PER_CATEGORY) deficientCats.add(t.distanceTier ? `${t.category}:${t.distanceTier}` : t.category);
+  }
+  const rotatedTargets = [
+    ...rotatedBase.filter((t) => deficientCats.has(t.distanceTier ? `${t.category}:${t.distanceTier}` : t.category)),
+    ...rotatedBase.filter((t) => !deficientCats.has(t.distanceTier ? `${t.category}:${t.distanceTier}` : t.category)),
+  ];
   const sortModes = ['popular', 'review', 'new'];
 
   for (let tIdx = 0; tIdx < rotatedTargets.length; tIdx++) {
