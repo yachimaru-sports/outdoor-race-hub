@@ -156,7 +156,6 @@ export const GearCatalogPage: React.FC<GearCatalogPageProps> = ({
   const [selectedGroup, setSelectedGroup] = useState<'all' | GearCategoryGroupId>('all');
   const [selectedGearType, setSelectedGearType] = useState<string>('all');
   const [selectedDistanceTier, setSelectedDistanceTier] = useState<GearDistanceTier>('all');
-  const [searchQuery, setSearchQuery] = useState<string>('');
   const [rakutenKeyword, setRakutenKeyword] = useState<string>('');
   const [onlySuperDeals, setOnlySuperDeals] = useState<boolean>(false);
   const [onlyFreshUpdates, setOnlyFreshUpdates] = useState<boolean>(false);
@@ -374,9 +373,9 @@ export const GearCatalogPage: React.FC<GearCatalogPageProps> = ({
     }).filter((grp) => grp.count > 0);
   }, [combinedGears, selectedSport]);
 
-  // 絞り込みモード（検索・特価のみ・新着のみ・価格/割引率ソート時はフラット一覧）
+  // 絞り込みモード（特価のみ・新着のみ・価格/割引率ソート時はフラット一覧）
   const isFlatFilterMode =
-    sortBy !== 'recommended' || onlySuperDeals || onlyFreshUpdates || Boolean(searchQuery.trim());
+    sortBy !== 'recommended' || onlySuperDeals || onlyFreshUpdates;
 
   // フラットモード用フィルタ＆ソート
   const filteredFlatGears = useMemo(() => {
@@ -387,15 +386,6 @@ export const GearCatalogPage: React.FC<GearCatalogPageProps> = ({
       if (!matchesDistanceFilter(item.resolvedDistanceTier, selectedDistanceTier)) return false;
       if (onlySuperDeals && item.discountRate < 40) return false;
       if (onlyFreshUpdates && !item.isFreshUpdate) return false;
-      if (searchQuery.trim()) {
-        const q = searchQuery.toLowerCase().trim();
-        const inTitle = item.title.toLowerCase().includes(q);
-        const inBrand = item.brand?.toLowerCase().includes(q) || false;
-        const inDesc = item.standardTitle.toLowerCase().includes(q);
-        const inType = item.gearType.toLowerCase().includes(q);
-        const inKeywords = item.matchKeywords?.some((kw) => kw.toLowerCase().includes(q)) || false;
-        if (!inTitle && !inBrand && !inDesc && !inType && !inKeywords) return false;
-      }
       return true;
     });
 
@@ -422,7 +412,6 @@ export const GearCatalogPage: React.FC<GearCatalogPageProps> = ({
     selectedDistanceTier,
     onlySuperDeals,
     onlyFreshUpdates,
-    searchQuery,
     sortBy,
   ]);
 
@@ -544,7 +533,6 @@ export const GearCatalogPage: React.FC<GearCatalogPageProps> = ({
     setSelectedGroup('all');
     setSelectedGearType('all');
     setSelectedDistanceTier('all');
-    setSearchQuery('');
     setOnlySuperDeals(false);
     setOnlyFreshUpdates(false);
     setSortBy('recommended');
@@ -555,7 +543,6 @@ export const GearCatalogPage: React.FC<GearCatalogPageProps> = ({
     selectedGroup !== 'all' ||
     selectedGearType !== 'all' ||
     selectedDistanceTier !== 'all' ||
-    Boolean(searchQuery) ||
     onlySuperDeals ||
     onlyFreshUpdates ||
     sortBy !== 'recommended';
@@ -1265,12 +1252,34 @@ export const GearCatalogPage: React.FC<GearCatalogPageProps> = ({
               </div>
             </div>
 
-            {/* 2. 距離・特価フィルター（上部に配置） */}
+            {/* 2. 表示順・距離・特価フィルター */}
             <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-300/90 dark:border-slate-800 overflow-hidden shadow-sm">
-              <div className="bg-slate-900 dark:bg-slate-950 text-white px-3.5 py-2.5 text-[13px] font-black tracking-wide">
-                2. 距離・特価フィルター
+              <div className="bg-slate-900 dark:bg-slate-950 text-white px-3.5 py-2.5 text-[13px] font-black tracking-wide flex items-center justify-between gap-2">
+                <span>2. 表示順・絞り込み</span>
+                {hasActiveFilter && (
+                  <button
+                    type="button"
+                    onClick={handleResetFilters}
+                    className="inline-flex items-center gap-1 text-xs font-bold text-amber-300 hover:underline cursor-pointer whitespace-nowrap shrink-0"
+                  >
+                    <RotateCcw className="w-3 h-3" />
+                    <span>リセット</span>
+                  </button>
+                )}
               </div>
               <div className="p-2.5 space-y-2">
+                <select
+                  value={sortBy}
+                  onChange={(e) => setSortBy(e.target.value as SortOption)}
+                  aria-label="並び替え"
+                  className="w-full py-2 px-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-xs font-black text-slate-800 dark:text-slate-100 cursor-pointer"
+                >
+                  <option value="recommended">👑 競技・区分別TOP3表示</option>
+                  <option value="discount_desc">🔥 割引率が高い順（一覧）</option>
+                  <option value="price_asc">💴 価格が安い順（一覧）</option>
+                  <option value="price_desc">💎 価格が高い順（一覧）</option>
+                </select>
+
                 <div className="grid grid-cols-3 gap-1.5">
                   {(
                     [
@@ -1455,52 +1464,6 @@ export const GearCatalogPage: React.FC<GearCatalogPageProps> = ({
 
           {/* 右メインコンテンツ */}
           <main className="flex-1 min-w-0 space-y-5">
-            {/* 検索・並び替え・パンくずバー（PC専用：スマホでは上部ナビへ統合し商品エリアを最大化） */}
-            <div className="hidden lg:flex bg-white dark:bg-slate-900 rounded-2xl border border-slate-300/90 dark:border-slate-800 p-3 shadow-sm flex-wrap items-center gap-2">
-              <div className="relative flex-1 min-w-[200px]">
-                <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
-                <input
-                  type="text"
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="商品名・ブランドで検索（例: サロモン, ペガサス, 靴下...）"
-                  className="w-full pl-8 pr-12 py-1.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-xs text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-hidden focus:ring-2 focus:ring-teal-500"
-                />
-                {searchQuery && (
-                  <button
-                    type="button"
-                    onClick={() => setSearchQuery('')}
-                    className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 text-xs font-bold cursor-pointer"
-                  >
-                    ✕
-                  </button>
-                )}
-              </div>
-
-              <select
-                value={sortBy}
-                onChange={(e) => setSortBy(e.target.value as SortOption)}
-                aria-label="並び替え"
-                className="py-1.5 px-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-xs font-bold text-slate-800 dark:text-slate-200 cursor-pointer"
-              >
-                <option value="recommended">👑 競技・区分別TOP3表示</option>
-                <option value="discount_desc">🔥 割引率が高い順（一覧）</option>
-                <option value="price_asc">💴 価格が安い順（一覧）</option>
-                <option value="price_desc">💎 価格が高い順（一覧）</option>
-              </select>
-
-              {hasActiveFilter && (
-                <button
-                  type="button"
-                  onClick={handleResetFilters}
-                  className="px-2.5 py-1.5 rounded-xl border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-bold text-slate-600 dark:text-slate-300 inline-flex items-center gap-1 cursor-pointer"
-                >
-                  <RotateCcw className="w-3 h-3" />
-                  <span>リセット</span>
-                </button>
-              )}
-            </div>
-
             {/* ランキングセクション群 または フラット一覧（条件変更時ソフトリビール） */}
             <div
               key={`${selectedSport}-${selectedGroup}-${selectedGearType}-${selectedDistanceTier}-${onlySuperDeals}-${onlyFreshUpdates}-${sortBy}`}
