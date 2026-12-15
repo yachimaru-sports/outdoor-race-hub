@@ -980,14 +980,17 @@ export const GearCatalogPage: React.FC<GearCatalogPageProps> = ({
       <div className="relative z-10 flex-1 max-w-7xl w-full mx-auto px-2.5 sm:px-4 py-3 sm:py-4 space-y-3 sm:space-y-4">
         {/* 2. 最上部：楽天市場サイト直接検索バー（PC・スマホ共通コンパクト版） */}
         <section className="bg-gradient-to-r from-slate-900 via-red-950 to-slate-900 rounded-xl sm:rounded-2xl border border-red-500/40 px-3 py-2.5 sm:px-4 sm:py-3 text-white space-y-2 shadow-lg">
-          <div className="flex items-center justify-between gap-2">
-            <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
+          <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
+            <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 min-w-0">
               <span className="bg-gradient-to-r from-red-600 to-rose-600 text-white font-black text-[10px] sm:text-[11px] px-1.5 py-0.5 rounded shrink-0">
                 楽天市場
               </span>
-              <h2 className="text-xs sm:text-sm font-black truncate">
-                楽天サイトへ移動して欲しい商品を直接検索
+              <h2 className="text-xs sm:text-sm font-black">
+                楽天サイトで欲しい商品を直接検索
               </h2>
+              <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-amber-400/20 border border-amber-400/40 text-amber-300 text-[10px] sm:text-[11px] font-black shrink-0">
+                🐾 ここからの検索・お買い物でBけもを応援しよう！
+              </span>
             </div>
             <a
               href={buildRakutenAffiliateUrl('https://www.rakuten.co.jp/')}
@@ -1055,7 +1058,7 @@ export const GearCatalogPage: React.FC<GearCatalogPageProps> = ({
             onMouseLeave={() => setIsSpotlightPaused(false)}
             onTouchStart={() => setIsSpotlightPaused(true)}
             onTouchEnd={() => setIsSpotlightPaused(false)}
-            className="hidden lg:block bg-slate-950/92 dark:bg-slate-900/95 backdrop-blur-md rounded-2xl border border-amber-500/40 p-3 sm:p-4 shadow-xl text-white"
+            className="hidden lg:block bg-slate-950/95 dark:bg-slate-900/95 backdrop-blur-md rounded-2xl border border-amber-500/40 p-3 sm:p-4 shadow-xl text-white"
           >
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2 min-w-0">
