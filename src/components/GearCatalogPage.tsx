@@ -1530,18 +1530,16 @@ export const GearCatalogPage: React.FC<GearCatalogPageProps> = ({
               <div className="space-y-8">
                 {sportRankingBlocks.map((block) => (
                   <div key={block.sport} className="space-y-4">
-                    {/* スポーツ大見出し */}
-                    <div className="flex items-center justify-between bg-slate-900 dark:bg-slate-950 text-white px-4 py-2.5 rounded-2xl border border-slate-700/80 shadow-sm">
-                      <div className="flex items-center gap-2">
-                        <span className="w-2 h-5 rounded-full bg-amber-400" />
-                        <h2 className="text-base sm:text-lg font-black tracking-tight">
-                          {block.label} 人気ランキング TOP3
+                    {/* 全スポーツ表示時のみ、枠なしのシンプルな競技区切り見出しを表示 */}
+                    {sportRankingBlocks.length > 1 && (
+                      <div className="flex items-center gap-2 px-1 pt-1">
+                        <span className="w-1.5 h-4 rounded-full bg-amber-500 shrink-0" />
+                        <h2 className="text-sm sm:text-base font-black text-slate-800 dark:text-slate-100 tracking-tight shrink-0">
+                          {block.label}
                         </h2>
+                        <div className="h-px flex-1 bg-slate-300/80 dark:bg-slate-700/80" />
                       </div>
-                      <span className="text-[11px] font-bold text-slate-300">
-                        {block.sections.length}区分
-                      </span>
-                    </div>
+                    )}
 
                     {/* 各カテゴリ × 距離区分 のTOP3セクション */}
                     {block.sections.map((sec) => {
