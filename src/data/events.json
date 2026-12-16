@@ -1781,6 +1781,63 @@
     "date_verified_at": "2026-12-17"
   },
   {
+    "id": "trjp-noda-raijinyama-trail-run-2027",
+    "category": "trail",
+    "subCategory": "トレイルランニング",
+    "elements": [
+      "トレック"
+    ],
+    "title": "のだ雷神山トレイルラン 2027（岩手県）",
+    "date": "2027-01-02",
+    "month": 1,
+    "region": "東北",
+    "prefecture": "岩手県",
+    "distance_km": 15,
+    "elevation_m": 0,
+    "entry_fee": "公式サイト参照",
+    "entry_status": "closing_soon",
+    "entry_deadline": "2027-01-02",
+    "links": {
+      "official": "https://www.instagram.com/life8triathlonshop/",
+      "entry": "https://www.instagram.com/life8triathlonshop/",
+      "review": null,
+      "sns": null,
+      "verified": true,
+      "verified_at": "2026-12-17"
+    },
+    "mandatory_gear": [
+      {
+        "name": "トレイルランニングシューズ・ザック",
+        "category": "ギア"
+      },
+      {
+        "name": "レインジャケット（防風・防水シェル）",
+        "category": "ウェア"
+      },
+      {
+        "name": "水分・行動食・マイカップ",
+        "category": "補給"
+      },
+      {
+        "name": "ファーストエイドキット・携帯電話・保険証",
+        "category": "エイド"
+      }
+    ],
+    "venue": {
+      "name": "道の駅のだ（ぱあぷる）（岩手県九戸郡野田村野田25-3-1）",
+      "mapQuery": "岩手県 道の駅のだ（ぱあぷる）（岩手県九戸郡野田村野田25-3-1）",
+      "lat": 40.11031,
+      "lng": 141.81778,
+      "coordPrecision": "city"
+    },
+    "source": {
+      "portalName": "トレイルランナー.JP",
+      "portalUrl": "https://trailrunner.jp/race-detail-noda-raijinyama-trail-run.html"
+    },
+    "added_at": "2026-12-17",
+    "updated_at": "2026-12-17"
+  },
+  {
     "id": "spoen-cycle-108045",
     "category": "cycling",
     "subCategory": "ロングライド (50km以上)",
@@ -13858,6 +13915,65 @@
     "added_at": "2026-11-16",
     "updated_at": "2026-11-16",
     "date_verified_at": "2026-12-17"
+  },
+  {
+    "id": "trjp-hida-kuraiyama-trail-2027",
+    "category": "trail",
+    "subCategory": "ロングトレイル（42km以上）",
+    "elements": [
+      "トレック"
+    ],
+    "title": "飛騨位山トレイル 2027（岐阜県）",
+    "date": "2027-05-15",
+    "end_date": "2027-05-16",
+    "month": 5,
+    "region": "東海",
+    "prefecture": "岐阜県",
+    "distance_km": 45,
+    "elevation_m": 0,
+    "entry_fee": "公式サイト参照",
+    "entry_status": "open",
+    "entry_start_date": "2026-12-15",
+    "entry_deadline": "2027-04-15",
+    "links": {
+      "official": "https://www.instagram.com/hida_kuraiyama_trails/",
+      "entry": "https://www.instagram.com/hida_kuraiyama_trails/",
+      "review": null,
+      "sns": null,
+      "verified": true,
+      "verified_at": "2026-12-17"
+    },
+    "mandatory_gear": [
+      {
+        "name": "トレイルランニングシューズ・ザック",
+        "category": "ギア"
+      },
+      {
+        "name": "レインジャケット（防風・防水シェル）",
+        "category": "ウェア"
+      },
+      {
+        "name": "水分・行動食・マイカップ",
+        "category": "補給"
+      },
+      {
+        "name": "ファーストエイドキット・携帯電話・保険証",
+        "category": "エイド"
+      }
+    ],
+    "venue": {
+      "name": "高山市位山交流広場（受付・スタート・ゴール、※前回実績）",
+      "mapQuery": "岐阜県 高山市位山交流広場（受付・スタート・ゴール、※前回実績）",
+      "lat": 36.14605,
+      "lng": 137.25224,
+      "coordPrecision": "exact"
+    },
+    "source": {
+      "portalName": "トレイルランナー.JP",
+      "portalUrl": "https://trailrunner.jp/race-detail-hida-kuraiyama-trail.html"
+    },
+    "added_at": "2026-12-17",
+    "updated_at": "2026-12-17"
   },
   {
     "id": "yatsugatake-nobeyama-ultra-2027",

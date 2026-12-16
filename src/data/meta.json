@@ -1,6 +1,6 @@
 {
-  "last_updated_at": "2026-12-16T21:39:04.717Z",
-  "events_count": 310,
+  "last_updated_at": "2026-12-16T22:30:59.171Z",
+  "events_count": 312,
   "deals_count": 44,
   "gears_count": 93,
   "sync_source": "Google Sheets & Rakuten API Automated Sync",
@@ -8,24 +8,20 @@
   "gear_removed": [],
   "run_summary": {
     "updated_date": "2026-12-17",
-    "updated_time": "06:38",
-    "deals_added": 4,
-    "price_drops": 1,
+    "updated_time": "07:30",
+    "deals_added": 0,
+    "price_drops": 0,
     "gears_checked": 93,
-    "gears_verified_today": 93,
+    "gears_verified_today": 5,
     "gears_sold_out_removed": 0,
-    "gears_price_updated": 1,
-    "gears_unverified_waf": 0,
-    "gear_changes": [
-      "追加/入替: Goldwin ゴールドウィン C3fit シースリーフィット  (20%OFF)",
-      "追加/入替: 23%OFF CW-X ワコール メンズ スポーツボトム 下半身 (23%OFF)",
-      "追加/入替: ホカ マファテスピード2 ユニセックス HOKA MAFATE  (20%OFF)",
-      "追加/入替: サロモン ウルトラグライド2 GTX ULTRA GLIDE 2 (25%OFF)",
-      "値下げ: 4個入り マラソンレース用 ゼッケンホルダー マグネット (¥1,788→¥1,784)"
-    ],
-    "events_added": 2,
-    "events_updated": 67,
+    "gears_price_updated": 0,
+    "gears_unverified_waf": 88,
+    "gear_changes": [],
+    "events_added": 4,
+    "events_updated": 74,
     "event_changes": [
+      "新着: のだ雷神山トレイルラン 2027（岩手県） (2027-01-02)",
+      "新着: 飛騨位山トレイル 2027（岐阜県） (2027-05-15)",
       "新着: のだ雷神山トレイルラン 2027（岩手県） (2027-01-02)",
       "新着: 飛騨位山トレイル 2027（岐阜県） (2027-05-15)"
     ],
@@ -36,19 +32,27 @@
   },
   "daily_hero": {
     "date": "2026-12-17",
-    "event_id": "ibusuki-nanohana-marathon-2027",
-    "event_title": "第44回 いぶすき菜の花マラソン 2027（鹿児島・指宿市 フルマラソン）",
-    "event_date": "2027-01-10",
-    "place_label": "鹿児島県（オリジナル風景）",
-    "image": "hero-bg/prefectures/46.webp",
+    "event_id": "spoen-cycle-108048",
+    "event_title": "湘南藤沢茅ヶ崎田園ポタリング50km 腰掛狛犬と藍苺の里",
+    "event_date": "2027-01-09",
+    "place_label": "神奈川県（オリジナル風景）",
+    "image": "hero-bg/prefectures/14.webp",
     "source_type": "curated_local",
     "license": "Original",
     "author": "OUTDOOR RACE HUB",
     "source_url": "",
     "ai_verified": true,
     "ai_reason": "ローカルGPU生成済みの47都道府県オリジナル自然風景を使用",
-    "updated_at": "2026-12-16T21:39:05.197Z",
+    "updated_at": "2026-12-16T22:31:11.252Z",
     "recent_history": [
+      {
+        "date": "2026-12-17",
+        "event_id": "spoen-cycle-108048",
+        "place_label": "神奈川県（オリジナル風景）",
+        "prefecture": "神奈川県",
+        "source_url": "",
+        "image": "hero-bg/prefectures/14.webp"
+      },
       {
         "date": "2026-12-17",
         "event_id": "ibusuki-nanohana-marathon-2027",
@@ -152,14 +156,6 @@
         "prefecture": "静岡県",
         "source_url": "",
         "image": "hero-bg/summer-cycling.webp"
-      },
-      {
-        "date": "2026-12-06",
-        "event_id": "naha-marathon-2026",
-        "place_label": "沖縄県（冬の朝焼けと雪山稜線（冬））",
-        "prefecture": "沖縄県",
-        "source_url": "",
-        "image": "hero-bg/winter-trail.webp"
       }
     ]
   }
