@@ -272,9 +272,9 @@
 
 @keyframes intro-scenery-fade {
   0% {
-    opacity: 0;
+    opacity: 0.2;
   }
-  22% {
+  10% {
     opacity: 1;
   }
   74% {

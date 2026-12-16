@@ -30,6 +30,15 @@ function getJstTodayIso(): string {
   return new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
 }
 
+function prefersReducedMotion(): boolean {
+  if (typeof window === 'undefined' || !window.matchMedia) return false;
+  try {
+    return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  } catch {
+    return false;
+  }
+}
+
 /**
  * 初回マウント時にオープニング演出を再生すべきか判定する
  * （データ更新・ビルド更新後、最初に開くときは必ず再生する）
@@ -40,10 +49,6 @@ function shouldPlayOnMount(dataVersion?: string): boolean {
     // テスト・確認用クエリ ?intro=1 がある場合は常に再生
     const params = new URLSearchParams(window.location.search);
     if (params.get('intro') === '1') return true;
-    // 視差・アニメーション抑制設定のユーザーには自動再生を控える
-    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      return false;
-    }
     if (dataVersion) {
       return localStorage.getItem(VERSION_STORAGE_KEY) !== dataVersion;
     }
@@ -317,7 +322,7 @@ export const DailyIntroSplash: React.FC<DailyIntroSplashProps> = ({
         >
           <div
             className={`w-full h-full flex items-center justify-center ${
-              isPlaying ? 'intro-gpu-layer animate-intro-scenery-motion' : ''
+              isPlaying && !prefersReducedMotion() ? 'intro-gpu-layer animate-intro-scenery-motion' : ''
             }`}
           >
             <img
