@@ -9264,5 +9264,545 @@
     "date_verified_at": "2026-12-13",
     "archived_at": "2026-12-13",
     "archive_reason": "有効リンク確認不可のため退避"
+  },
+  {
+    "id": "trjp-murakuni-100-2026",
+    "category": "trail",
+    "subCategory": "100km / 100マイルウルトラトレイル",
+    "elements": [
+      "トレック",
+      "100マイル"
+    ],
+    "title": "ムラクニ100 2026（福井県）",
+    "date": "2026-12-12",
+    "end_date": "2026-12-13",
+    "month": 12,
+    "region": "甲信越・北陸",
+    "prefecture": "福井県",
+    "distance_km": 160,
+    "elevation_m": 100,
+    "entry_fee": "公式サイト参照",
+    "entry_status": "closed",
+    "entry_start_date": "2026-10-05",
+    "entry_deadline": "2026-11-30",
+    "links": {
+      "official": "https://moshicom.com/95195",
+      "entry": "https://moshicom.com/155622",
+      "review": null,
+      "sns": null,
+      "verified": true,
+      "verified_at": "2026-12-13"
+    },
+    "mandatory_gear": [
+      {
+        "name": "トレイルランニングシューズ・ザック",
+        "category": "ギア"
+      },
+      {
+        "name": "レインジャケット（防風・防水シェル）",
+        "category": "ウェア"
+      },
+      {
+        "name": "水分・行動食・マイカップ",
+        "category": "補給"
+      },
+      {
+        "name": "ファーストエイドキット・携帯電話・保険証",
+        "category": "エイド"
+      }
+    ],
+    "venue": {
+      "name": "トレイルランニング専門店アントルポ（越前市千福町、受付・スタート・ゴール）",
+      "mapQuery": "福井県 トレイルランニング専門店アントルポ（越前市千福町、受付・スタート・ゴール）",
+      "lat": 36.06521,
+      "lng": 136.22172,
+      "coordPrecision": "exact"
+    },
+    "source": {
+      "portalName": "トレイルランナー.JP",
+      "portalUrl": "https://trailrunner.jp/race-detail-murakuni-100.html"
+    },
+    "added_at": "2026-11-19",
+    "updated_at": "2026-12-01",
+    "date_verified_at": "2026-12-13",
+    "archived_at": "2026-12-16"
+  },
+  {
+    "id": "izu-trail-journey-2026",
+    "category": "trail",
+    "subCategory": "伊豆半島縦断トレイル",
+    "elements": [
+      "トレック",
+      "夜間"
+    ],
+    "title": "IZU TRAIL Journey 2026 (ITJ 70km 松崎〜修善寺)",
+    "date": "2026-12-13",
+    "month": 12,
+    "region": "中部",
+    "prefecture": "静岡県",
+    "distance_km": 70,
+    "elevation_m": 3200,
+    "entry_status": "closed",
+    "entry_start_date": "2026-07-02",
+    "entry_deadline": "2026-08-31",
+    "entry_fee": "16,000円",
+    "links": {
+      "official": "https://www.izutrailjourney.com/",
+      "entry": "https://www.izutrailjourney.com/",
+      "review": null,
+      "sns": null,
+      "verified": true,
+      "verified_at": "2026-12-13"
+    },
+    "mandatory_gear": [
+      {
+        "name": "防水透湿レインジャケット（フード付き・シーム処理済）",
+        "category": "ウェア"
+      },
+      {
+        "name": "ヘッドランプ（予備バッテリー含む）",
+        "category": "ライト"
+      },
+      {
+        "name": "サバイバルブランケット・ファーストエイドキット・熊鈴",
+        "category": "エイド"
+      },
+      {
+        "name": "コースマップまたはGPSナビゲーション時計",
+        "category": "ナビゲーション"
+      },
+      {
+        "name": "ソフトフラスク水分1.0L以上＆マグネシウム系エナジージェル",
+        "category": "補給"
+      }
+    ],
+    "venue": {
+      "name": "松崎新港（静岡県賀茂郡松崎町松崎）",
+      "mapQuery": "静岡県松崎町 松崎新港",
+      "lat": 34.75071,
+      "lng": 138.77776,
+      "coordPrecision": "exact"
+    },
+    "source": {
+      "portalName": "大会公式"
+    },
+    "date_verified_at": "2026-12-13",
+    "archived_at": "2026-12-16"
+  },
+  {
+    "id": "trjp-takeda-no-mori-trail-running-2026",
+    "category": "trail",
+    "subCategory": "トレイルランニング",
+    "elements": [
+      "トレック"
+    ],
+    "title": "武田の杜トレイルランニングレース 2026（山梨県）",
+    "date": "2026-12-13",
+    "month": 12,
+    "region": "甲信越・北陸",
+    "prefecture": "山梨県",
+    "distance_km": 30,
+    "elevation_m": 0,
+    "entry_fee": "公式サイト参照",
+    "entry_status": "closed",
+    "entry_start_date": "2026-09-05",
+    "entry_deadline": "2026-10-31",
+    "links": {
+      "official": "https://kofu-tourism.com/feature/trailrunning/top",
+      "entry": null,
+      "review": null,
+      "sns": null,
+      "verified": true,
+      "verified_at": "2026-12-13"
+    },
+    "mandatory_gear": [
+      {
+        "name": "トレイルランニングシューズ・ザック",
+        "category": "ギア"
+      },
+      {
+        "name": "レインジャケット（防風・防水シェル）",
+        "category": "ウェア"
+      },
+      {
+        "name": "水分・行動食・マイカップ",
+        "category": "補給"
+      },
+      {
+        "name": "ファーストエイドキット・携帯電話・保険証",
+        "category": "エイド"
+      }
+    ],
+    "venue": {
+      "name": "武田神社〜信玄の湯 湯村温泉",
+      "mapQuery": "山梨県 武田神社〜信玄の湯 湯村温泉",
+      "lat": 35.48638,
+      "lng": 138.72176,
+      "coordPrecision": "city"
+    },
+    "source": {
+      "portalName": "トレイルランナー.JP",
+      "portalUrl": "https://trailrunner.jp/race-detail-takeda-no-mori-trail-running.html"
+    },
+    "added_at": "2026-11-16",
+    "updated_at": "2026-11-16",
+    "date_verified_at": "2026-12-13",
+    "archived_at": "2026-12-16"
+  },
+  {
+    "id": "trjp-mitake-mountain-race-2026",
+    "category": "trail",
+    "subCategory": "バーティカル・登山競走",
+    "elements": [
+      "トレック",
+      "バーティカル"
+    ],
+    "title": "みたけ山登山競走 2026（東京都）",
+    "date": "2026-12-13",
+    "month": 12,
+    "region": "関東",
+    "prefecture": "東京都",
+    "distance_km": 15,
+    "elevation_m": 0,
+    "entry_fee": "公式サイト参照",
+    "entry_status": "closed",
+    "entry_start_date": "2026-09-01",
+    "entry_deadline": "2026-10-31",
+    "links": {
+      "official": null,
+      "entry": "https://www.sportsentry.ne.jp/event/t/107031",
+      "review": null,
+      "sns": null,
+      "verified": true,
+      "verified_at": "2026-12-13"
+    },
+    "mandatory_gear": [
+      {
+        "name": "トレイルランニングシューズ・ザック",
+        "category": "ギア"
+      },
+      {
+        "name": "レインジャケット（防風・防水シェル）",
+        "category": "ウェア"
+      },
+      {
+        "name": "水分・行動食・マイカップ",
+        "category": "補給"
+      },
+      {
+        "name": "ファーストエイドキット・携帯電話・保険証",
+        "category": "エイド"
+      }
+    ],
+    "venue": {
+      "name": "御岳山",
+      "mapQuery": "東京都 御岳山",
+      "lat": 35.783,
+      "lng": 139.1496,
+      "coordPrecision": "exact"
+    },
+    "source": {
+      "portalName": "トレイルランナー.JP",
+      "portalUrl": "https://trailrunner.jp/race-detail-mitake-mountain-race.html"
+    },
+    "added_at": "2026-11-16",
+    "updated_at": "2026-11-16",
+    "date_verified_at": "2026-12-13",
+    "archived_at": "2026-12-16"
+  },
+  {
+    "id": "trjp-ushimatsuyama-skyrace-winter-2026",
+    "category": "trail",
+    "subCategory": "トレイルランニング",
+    "elements": [
+      "トレック"
+    ],
+    "title": "牛松山スカイレース冬 2026（京都府）",
+    "date": "2026-12-13",
+    "month": 12,
+    "region": "関西",
+    "prefecture": "京都府",
+    "distance_km": 15,
+    "elevation_m": 1300,
+    "entry_fee": "公式サイト参照",
+    "entry_status": "closed",
+    "entry_start_date": "2026-09-19",
+    "entry_deadline": "2026-12-06",
+    "links": {
+      "official": "https://team-sky-kyoto.jimdofree.com/",
+      "entry": "https://moshicom.com/153823",
+      "review": null,
+      "sns": null,
+      "verified": true,
+      "verified_at": "2026-12-13"
+    },
+    "mandatory_gear": [
+      {
+        "name": "トレイルランニングシューズ・ザック",
+        "category": "ギア"
+      },
+      {
+        "name": "レインジャケット（防風・防水シェル）",
+        "category": "ウェア"
+      },
+      {
+        "name": "水分・行動食・マイカップ",
+        "category": "補給"
+      },
+      {
+        "name": "ファーストエイドキット・携帯電話・保険証",
+        "category": "エイド"
+      }
+    ],
+    "venue": {
+      "name": "七谷川野外活動センター（京都府亀岡市千歳町千歳南山40）",
+      "mapQuery": "京都府 七谷川野外活動センター（京都府亀岡市千歳町千歳南山40）",
+      "lat": 35.04557,
+      "lng": 135.58655,
+      "coordPrecision": "exact"
+    },
+    "source": {
+      "portalName": "トレイルランナー.JP",
+      "portalUrl": "https://trailrunner.jp/race-detail-ushimatsuyama-skyrace-winter.html"
+    },
+    "added_at": "2026-11-16",
+    "updated_at": "2026-12-07",
+    "date_verified_at": "2026-12-13",
+    "archived_at": "2026-12-16"
+  },
+  {
+    "id": "spoen-cycle-107268",
+    "category": "cycling",
+    "subCategory": "ロングライド (50km以上)",
+    "elements": [
+      "ロングライド"
+    ],
+    "title": "第1回 波崎タイムトライアルバイク",
+    "date": "2026-12-13",
+    "month": 12,
+    "region": "関東",
+    "prefecture": "茨城県",
+    "distance_km": 80,
+    "elevation_m": 0,
+    "entry_status": "closed",
+    "entry_start_date": "2026-09-29",
+    "entry_deadline": "2026-11-23",
+    "entry_fee": "詳細はエントリーページを確認",
+    "links": {
+      "official": "https://www.sportsentry.ne.jp/event/t/107268",
+      "entry": "https://www.sportsentry.ne.jp/event/t/107268",
+      "review": null,
+      "sns": null,
+      "verified": true,
+      "verified_at": "2026-12-13"
+    },
+    "mandatory_gear": [
+      {
+        "name": "JCF公認ヘルメット＆グローブ",
+        "category": "ギア"
+      },
+      {
+        "name": "前後ライト（フロント・テール）・リフレクター",
+        "category": "ライト"
+      },
+      {
+        "name": "携帯工具・パンク修理キット・ボトル",
+        "category": "ギア"
+      },
+      {
+        "name": "防寒ウインドブレーカー・レインウェア",
+        "category": "ウェア"
+      }
+    ],
+    "venue": {
+      "name": "茨城県 波崎新漁港を中心とした周辺特設コース 【本部】波崎水産加工業協同組合様前駐車場",
+      "address": "茨城県",
+      "mapQuery": "茨城県 第1回 波崎タイムトライアルバイク",
+      "lat": 36.3418,
+      "lng": 140.4468,
+      "coordPrecision": "prefecture"
+    },
+    "source": {
+      "portalName": "スポエンCYCLE",
+      "portalUrl": "https://cycle.spoen.jp/"
+    },
+    "added_at": "2026-11-20",
+    "date_verified_at": "2026-12-13",
+    "updated_at": "2026-11-24",
+    "archived_at": "2026-12-16"
+  },
+  {
+    "id": "nara-marathon-2026",
+    "category": "marathon",
+    "subCategory": "古都を巡る公認フル",
+    "elements": [
+      "ロード"
+    ],
+    "title": "奈良マラソン 2026（奈良・奈良市〜天理市 フルマラソン）",
+    "date": "2026-12-13",
+    "month": 12,
+    "region": "関西",
+    "prefecture": "奈良県",
+    "distance_km": 42.195,
+    "elevation_m": 280,
+    "entry_status": "closed",
+    "entry_start_date": null,
+    "entry_deadline": "2026-08-31",
+    "entry_fee": "15,000円",
+    "links": {
+      "official": "https://www.nara-marathon.jp/",
+      "entry": "https://www.nara-marathon.jp/",
+      "review": null,
+      "sns": null,
+      "verified": true,
+      "verified_at": "2026-12-13"
+    },
+    "mandatory_gear": [
+      {
+        "name": "ランニングシューズ（レース用）",
+        "category": "シューズ"
+      },
+      {
+        "name": "補給食・エネルギージェル（10km毎補給用）",
+        "category": "補給"
+      },
+      {
+        "name": "高機能ランニングウェア・吸汗速乾インナー",
+        "category": "ウェア"
+      },
+      {
+        "name": "GPSランニングウォッチ",
+        "category": "ナビゲーション"
+      }
+    ],
+    "venue": {
+      "name": "ロート奈良鴻ノ池パーク（奈良県奈良市法蓮佐保山4-5-1）",
+      "mapQuery": "奈良県奈良市 ロートフィールド奈良",
+      "lat": 34.69757,
+      "lng": 135.82916,
+      "coordPrecision": "exact"
+    },
+    "source": {
+      "portalName": "大会公式"
+    },
+    "added_at": "2026-12-03",
+    "date_verified_at": "2026-12-13",
+    "archived_at": "2026-12-16"
+  },
+  {
+    "id": "mt-fuji-marathon-2026",
+    "category": "marathon",
+    "subCategory": "富士山絶景公認フル",
+    "elements": [
+      "ロード"
+    ],
+    "title": "第15回 富士山マラソン 2026（山梨・富士河口湖町 フルマラソン）",
+    "date": "2026-12-13",
+    "month": 12,
+    "region": "甲信越",
+    "prefecture": "山梨県",
+    "distance_km": 42.195,
+    "elevation_m": 260,
+    "entry_status": "closed",
+    "entry_start_date": null,
+    "entry_deadline": "2026-10-31",
+    "entry_fee": "12,900円",
+    "links": {
+      "official": "https://mtfujimarathon.com/",
+      "entry": "https://mtfujimarathon.com/",
+      "review": null,
+      "sns": null,
+      "verified": true,
+      "verified_at": "2026-12-13"
+    },
+    "mandatory_gear": [
+      {
+        "name": "ランニングシューズ（レース用）",
+        "category": "シューズ"
+      },
+      {
+        "name": "補給食・エネルギージェル（10km毎補給用）",
+        "category": "補給"
+      },
+      {
+        "name": "高機能ランニングウェア・吸汗速乾インナー",
+        "category": "ウェア"
+      },
+      {
+        "name": "GPSランニングウォッチ",
+        "category": "ナビゲーション"
+      }
+    ],
+    "venue": {
+      "name": "船津浜平浜駐車場（山梨県南都留郡富士河口湖町船津）",
+      "mapQuery": "山梨県南都留郡富士河口湖町 船津浜",
+      "lat": 35.47574,
+      "lng": 138.75851,
+      "coordPrecision": "exact"
+    },
+    "source": {
+      "portalName": "大会公式"
+    },
+    "added_at": "2026-12-03",
+    "date_verified_at": "2026-12-13",
+    "archived_at": "2026-12-16"
+  },
+  {
+    "id": "aoshima-taiheiyo-marathon-2026",
+    "category": "marathon",
+    "subCategory": "南国宮崎公認フル",
+    "elements": [
+      "ロード"
+    ],
+    "title": "第40回 青島太平洋マラソン 2026（宮崎・宮崎市 フルマラソン）",
+    "date": "2026-12-13",
+    "month": 12,
+    "region": "九州",
+    "prefecture": "宮崎県",
+    "distance_km": 42.195,
+    "elevation_m": 70,
+    "entry_status": "closed",
+    "entry_start_date": "2026-06-17",
+    "entry_deadline": "2026-06-30",
+    "entry_fee": "13,500円",
+    "links": {
+      "official": "https://www.aotai.gr.jp/",
+      "entry": "https://www.aotai.gr.jp/",
+      "review": null,
+      "sns": null,
+      "verified": true,
+      "verified_at": "2026-12-13"
+    },
+    "mandatory_gear": [
+      {
+        "name": "ランニングシューズ（レース用）",
+        "category": "シューズ"
+      },
+      {
+        "name": "補給食・エネルギージェル（10km毎補給用）",
+        "category": "補給"
+      },
+      {
+        "name": "高機能ランニングウェア・吸汗速乾インナー",
+        "category": "ウェア"
+      },
+      {
+        "name": "GPSランニングウォッチ",
+        "category": "ナビゲーション"
+      }
+    ],
+    "venue": {
+      "name": "ひなた宮崎県総合運動公園（宮崎県宮崎市大字熊野1443-12）",
+      "mapQuery": "宮崎県宮崎市 ひなた宮崎県総合運動公園",
+      "lat": 31.82831,
+      "lng": 131.44522,
+      "coordPrecision": "exact"
+    },
+    "source": {
+      "portalName": "大会公式"
+    },
+    "added_at": "2026-12-03",
+    "date_verified_at": "2026-12-03",
+    "archived_at": "2026-12-16"
   }
 ]

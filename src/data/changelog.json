@@ -1,5 +1,13 @@
 [
   {
+    "id": "ev-sync-2026-12-16",
+    "date": "2026-12-16",
+    "time": "18:53",
+    "type": "event_updated",
+    "title": "大会データ定期検証完了（掲載 311 件）",
+    "detail": "開催日修正 0 件 / 終了大会アーカイブ 9 件 / リンク修正 0 件 / ステータス更新 15 件"
+  },
+  {
     "id": "portal-add-trjp-masakiyama-kagiyama-trail-run-2027-2026-12-16",
     "date": "2026-12-16",
     "time": "18:09",
@@ -883,14 +891,5 @@
     "title": "公式リンク修正: ヤリカン12時間耐久＆100mile 2027（石川県）",
     "detail": "誤/切れ/旧年度リンクを正規最新ページへ差し替え",
     "eventId": "trjp-yarikan-2027"
-  },
-  {
-    "id": "fix-off-kurobe-meisui-marathon-2027-2026-12-05",
-    "date": "2026-12-05",
-    "time": "11:47",
-    "type": "link_fixed",
-    "title": "公式リンク修正: 第44回 カーター記念 黒部名水マラソン 2027（富山・黒部市 フル）",
-    "detail": "誤/切れ/旧年度リンクを正規最新ページへ差し替え",
-    "eventId": "kurobe-meisui-marathon-2027"
   }
 ]

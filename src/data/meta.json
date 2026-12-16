@@ -1,6 +1,6 @@
 {
-  "last_updated_at": "2026-12-15T11:26:36.245Z",
-  "events_count": 322,
+  "last_updated_at": "2026-12-16T09:54:41.315Z",
+  "events_count": 311,
   "deals_count": 44,
   "gears_count": 93,
   "sync_source": "Google Sheets & Rakuten API Automated Sync",
@@ -8,9 +8,9 @@
   "gear_removed": [],
   "run_summary": {
     "updated_date": "2026-12-16",
-    "updated_time": "18:09",
+    "updated_time": "18:53",
     "events_added": 15,
-    "events_updated": 56,
+    "events_updated": 76,
     "event_changes": [
       "新着: 正木山鍵山トレイルラン 2027（岡山県） (2027-04-04)",
       "新着: カムイの杜トレイルラン 2027（北海道） (2027-05-23)",
@@ -20,23 +20,43 @@
       "新着: 第3回 ものべすと周遊ライド (2027-03-07)",
       "新着: おだわら戦国自転車旅60km 小田原城と石垣山一夜城めぐり (2027-04-08)",
       "新着: BOSOサイクリング 4月 いちご狩りとカフェGROVEライド (2027-04-11)"
-    ]
+    ],
+    "deals_added": 0,
+    "price_drops": 0,
+    "gears_checked": 93,
+    "gears_verified_today": 5,
+    "gears_sold_out_removed": 0,
+    "gears_price_updated": 0,
+    "gears_unverified_waf": 88,
+    "gear_changes": [],
+    "events_date_fixed": 0,
+    "events_archived": 9,
+    "links_fixed": 0,
+    "links_removed": 6
   },
   "daily_hero": {
-    "date": "2026-12-13",
-    "event_id": "trjp-boso-nokogiriyama-trail-run-2027",
-    "event_title": "房総鋸山トレイルラン 2027（千葉県）",
-    "event_date": "2026-12-20",
-    "place_label": "千葉県（オリジナル風景）",
-    "image": "hero-bg/prefectures/12.webp",
+    "date": "2026-12-16",
+    "event_id": "trjp-boroishiyama-100-2027",
+    "event_title": "Miyazaki Pre-100mile BOROISHIYAMA 100 2027（宮崎県）",
+    "event_date": "2027-01-09",
+    "place_label": "宮崎県（オリジナル風景）",
+    "image": "hero-bg/prefectures/45.webp",
     "source_type": "curated_local",
     "license": "Original",
     "author": "OUTDOOR RACE HUB",
     "source_url": "",
     "ai_verified": true,
     "ai_reason": "ローカルGPU生成済みの47都道府県オリジナル自然風景を使用",
-    "updated_at": "2026-12-13T00:14:23.196Z",
+    "updated_at": "2026-12-16T09:54:58.000Z",
     "recent_history": [
+      {
+        "date": "2026-12-16",
+        "event_id": "trjp-boroishiyama-100-2027",
+        "place_label": "宮崎県（オリジナル風景）",
+        "prefecture": "宮崎県",
+        "source_url": "",
+        "image": "hero-bg/prefectures/45.webp"
+      },
       {
         "date": "2026-12-13",
         "event_id": "trjp-boso-nokogiriyama-trail-run-2027",
@@ -140,14 +160,6 @@
         "prefecture": "神奈川県",
         "source_url": "",
         "image": "hero-bg/summer-cycling.webp"
-      },
-      {
-        "date": "2026-12-04",
-        "event_id": "trjp-takeda-no-mori-trail-running-2026",
-        "place_label": "山梨県（冬の朝焼けと雪山稜線（冬））",
-        "prefecture": "山梨県",
-        "source_url": "",
-        "image": "hero-bg/winter-trail.webp"
       }
     ]
   }
