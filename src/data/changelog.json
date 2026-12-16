@@ -1,5 +1,67 @@
 [
   {
+    "id": "ev-sync-2026-12-17",
+    "date": "2026-12-17",
+    "time": "06:38",
+    "type": "event_updated",
+    "title": "大会データ定期検証完了（掲載 310 件）",
+    "detail": "開催日修正 0 件 / 終了大会アーカイブ 1 件 / リンク修正 0 件 / ステータス更新 8 件"
+  },
+  {
+    "id": "portal-add-trjp-noda-raijinyama-trail-run-2027-2026-12-17",
+    "date": "2026-12-17",
+    "time": "06:38",
+    "type": "event_added",
+    "title": "新着大会追加: のだ雷神山トレイルラン 2027（岩手県）",
+    "detail": "岩手県 / 2027-01-02（トレイルランナー.JP）",
+    "eventId": "trjp-noda-raijinyama-trail-run-2027"
+  },
+  {
+    "id": "portal-add-trjp-hida-kuraiyama-trail-2027-2026-12-17",
+    "date": "2026-12-17",
+    "time": "06:38",
+    "type": "event_added",
+    "title": "新着大会追加: 飛騨位山トレイル 2027（岐阜県）",
+    "detail": "岐阜県 / 2027-05-15（トレイルランナー.JP）",
+    "eventId": "trjp-hida-kuraiyama-trail-2027"
+  },
+  {
+    "id": "deal-add-gear-deal-mxqnj3rx-hqde-2026-12-17",
+    "date": "2026-12-17",
+    "time": "06:38",
+    "type": "deal_added",
+    "title": "新着特価ギア発掘: Goldwin ゴールドウィン C3fit シースリーフィット コンプレッション",
+    "detail": "実測 20%OFF の特価品を追加・入替しました",
+    "gearId": "gear-deal-mxqnj3rx-hqde"
+  },
+  {
+    "id": "deal-add-gear-deal-mxqnj4rp-7fgw-2026-12-17",
+    "date": "2026-12-17",
+    "time": "06:38",
+    "type": "deal_added",
+    "title": "新着特価ギア発掘: 23%OFF CW-X ワコール メンズ スポーツボトム 下半身フルサポート ジ",
+    "detail": "実測 23%OFF の特価品を追加・入替しました",
+    "gearId": "gear-deal-mxqnj4rp-7fgw"
+  },
+  {
+    "id": "deal-add-gear-deal-mxqnid2w-f270-2026-12-17",
+    "date": "2026-12-17",
+    "time": "06:38",
+    "type": "deal_added",
+    "title": "新着特価ギア発掘: ホカ マファテスピード2 ユニセックス HOKA MAFATE SPEED 2 ",
+    "detail": "実測 20%OFF の特価品を追加・入替しました",
+    "gearId": "gear-deal-mxqnid2w-f270"
+  },
+  {
+    "id": "price-drop-gear-deal-mxcibttv-3fzn-2026-12-17",
+    "date": "2026-12-17",
+    "time": "06:38",
+    "type": "price_drop",
+    "title": "値下げ検知: 4個入り マラソンレース用 ゼッケンホルダー マグネット式 競技用固定クリップ ",
+    "detail": "¥1,788 → ¥1,784",
+    "gearId": "gear-deal-mxcibttv-3fzn"
+  },
+  {
     "id": "ev-sync-2026-12-16",
     "date": "2026-12-16",
     "time": "18:53",
@@ -828,68 +890,5 @@
     "title": "新着大会追加: 2027BRM（VCR横浜あおば）",
     "detail": "神奈川県 / 2027-02-01（スポエンCYCLE）",
     "eventId": "spoen-cycle-107954"
-  },
-  {
-    "id": "ev-add-9-100k-ub77hc-2026-2026-12-05",
-    "date": "2026-12-05",
-    "time": "11:47",
-    "type": "event_added",
-    "title": "新着大会追加: 第9回沖縄100Kウルトラマラソン",
-    "detail": "沖縄県 / 2026-12-20（公式・申込ページ実確認済み）",
-    "eventId": "9-100k-ub77hc-2026"
-  },
-  {
-    "id": "ev-add-2027-vwy23q-2027-2026-12-05",
-    "date": "2026-12-05",
-    "time": "11:47",
-    "type": "event_added",
-    "title": "新着大会追加: 長崎ミュージックフェスマラソン2027",
-    "detail": "長崎県 / 2027-01-31（公式・申込ページ実確認済み）",
-    "eventId": "2027-vwy23q-2027"
-  },
-  {
-    "id": "ev-add-11-t3528r-2027-2026-12-05",
-    "date": "2026-12-05",
-    "time": "11:47",
-    "type": "event_added",
-    "title": "新着大会追加: 第11回 伊平屋ヴィレッジトレイル ラン＆ウォーク",
-    "detail": "沖縄県 / 2027-01-30（公式・申込ページ実確認済み）",
-    "eventId": "11-t3528r-2027"
-  },
-  {
-    "id": "ev-add-2027-rjd1an-2027-2026-12-05",
-    "date": "2026-12-05",
-    "time": "11:47",
-    "type": "event_added",
-    "title": "新着大会追加: やんばる東村アドベンチャーラリー2027",
-    "detail": "沖縄県 / 2027-03-06（公式・申込ページ実確認済み）",
-    "eventId": "2027-rjd1an-2027"
-  },
-  {
-    "id": "ev-add-race-nw5ag3-2027-2026-12-05",
-    "date": "2026-12-05",
-    "time": "11:47",
-    "type": "event_added",
-    "title": "新着大会追加: 大崎町まるごとロゲイニング",
-    "detail": "鹿児島県 / 2027-01-24（公式・申込ページ実確認済み）",
-    "eventId": "race-nw5ag3-2027"
-  },
-  {
-    "id": "fix-off-trjp-takachiho-peaks-2027-2026-12-05",
-    "date": "2026-12-05",
-    "time": "11:47",
-    "type": "link_fixed",
-    "title": "公式リンク修正: Takachiho Peaks ～つながるトレイル～ 2027（宮崎県）",
-    "detail": "誤/切れ/旧年度リンクを正規最新ページへ差し替え",
-    "eventId": "trjp-takachiho-peaks-2027"
-  },
-  {
-    "id": "fix-off-trjp-yarikan-2027-2026-12-05",
-    "date": "2026-12-05",
-    "time": "11:47",
-    "type": "link_fixed",
-    "title": "公式リンク修正: ヤリカン12時間耐久＆100mile 2027（石川県）",
-    "detail": "誤/切れ/旧年度リンクを正規最新ページへ差し替え",
-    "eventId": "trjp-yarikan-2027"
   }
 ]

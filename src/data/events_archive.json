@@ -9804,5 +9804,63 @@
     "added_at": "2026-12-03",
     "date_verified_at": "2026-12-03",
     "archived_at": "2026-12-16"
+  },
+  {
+    "id": "spoen-cycle-107420",
+    "category": "cycling",
+    "subCategory": "ロングライド (50km以上)",
+    "elements": [
+      "ロングライド"
+    ],
+    "title": "湘南藤沢茅ヶ崎田園ポタリング50km 腰掛狛犬と藍苺の里",
+    "date": "2026-12-16",
+    "month": 12,
+    "region": "関東",
+    "prefecture": "神奈川県",
+    "distance_km": 50,
+    "elevation_m": 0,
+    "entry_status": "closed",
+    "entry_fee": "詳細はエントリーページを確認",
+    "links": {
+      "official": "https://www.sportsentry.ne.jp/event/t/107420",
+      "entry": "https://www.sportsentry.ne.jp/event/t/107420",
+      "review": null,
+      "sns": null,
+      "verified": true,
+      "verified_at": "2026-12-16"
+    },
+    "mandatory_gear": [
+      {
+        "name": "JCF公認ヘルメット＆グローブ",
+        "category": "ギア"
+      },
+      {
+        "name": "前後ライト（フロント・テール）・リフレクター",
+        "category": "ライト"
+      },
+      {
+        "name": "携帯工具・パンク修理キット・ボトル",
+        "category": "ギア"
+      },
+      {
+        "name": "防寒ウインドブレーカー・レインウェア",
+        "category": "ウェア"
+      }
+    ],
+    "venue": {
+      "name": "神奈川県 藤沢市鵠沼海岸1丁目6",
+      "address": "神奈川県",
+      "mapQuery": "神奈川県 湘南藤沢茅ヶ崎田園ポタリング50km 腰掛狛犬と藍苺の里",
+      "lat": 35.31503,
+      "lng": 139.47481,
+      "coordPrecision": "exact"
+    },
+    "source": {
+      "portalName": "スポエンCYCLE",
+      "portalUrl": "https://cycle.spoen.jp/"
+    },
+    "added_at": "2026-11-20",
+    "date_verified_at": "2026-12-16",
+    "archived_at": "2026-12-17"
   }
 ]
