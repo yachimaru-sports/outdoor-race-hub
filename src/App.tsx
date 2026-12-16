@@ -1165,7 +1165,7 @@ export const App: React.FC = () => {
                   >
                     <span>🏔️</span>
                     <span className="sm:hidden">背景</span>
-                    <span className="hidden sm:inline">日替わり背景</span>
+                    <span className="hidden sm:inline">日替背景</span>
                   </button>
                   <button
                     type="button"
