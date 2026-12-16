@@ -61,9 +61,11 @@ export const TeamAboutModal: React.FC<TeamAboutModalProps> = ({
     onOpenCatalog();
   };
 
-  const xShareUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(
-    'アドベンチャーチーム Bけもの道が運営する全国のトレラン・マラソン・サイクル・アドベンチャーレース一括検索ポータル「アウトドアレースハブ」'
-  )}&url=${encodeURIComponent(siteUrl)}`;
+  const shareText =
+    'アドベンチャーチーム Bけもの道が運営する全国のトレラン・マラソン・サイクル・アドベンチャーレース一括検索ポータル「アウトドアレースハブ」';
+  const lineShareUrl = `https://social-plugins.line.me/lineit/share?url=${encodeURIComponent(siteUrl)}&text=${encodeURIComponent(shareText)}`;
+  const fbShareUrl = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(siteUrl)}`;
+  const xShareUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(siteUrl)}`;
 
   return (
     <div
@@ -195,6 +197,26 @@ export const TeamAboutModal: React.FC<TeamAboutModalProps> = ({
                     </>
                   )}
                 </button>
+
+                <a
+                  href={lineShareUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#06C755] hover:bg-[#05b34c] text-white text-xs font-black transition-colors shadow-2xs"
+                >
+                  <span>LINEでシェア</span>
+                  <ExternalLink className="w-3 h-3 opacity-85" />
+                </a>
+
+                <a
+                  href={fbShareUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#1877F2] hover:bg-[#166fe5] text-white text-xs font-black transition-colors shadow-2xs"
+                >
+                  <span>Facebookでシェア</span>
+                  <ExternalLink className="w-3 h-3 opacity-85" />
+                </a>
 
                 <a
                   href={xShareUrl}
