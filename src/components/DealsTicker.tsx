@@ -9,7 +9,6 @@ import {
   Compass,
   ExternalLink,
   Flame,
-  Heart,
   Mountain,
   Sun,
   Moon,
@@ -417,7 +416,7 @@ export const DealsTicker: React.FC<DealsTickerProps> = ({
               >
                 <Compass className="w-3 h-3 text-slate-900 shrink-0" />
                 <span>運営：Bけもの道</span>
-                <Heart className="w-2.5 h-2.5 text-rose-600 fill-rose-600 shrink-0" />
+                <span className="text-[11px] leading-none shrink-0" aria-hidden="true">🐗</span>
               </button>
             )}
           </div>
@@ -467,7 +466,7 @@ export const DealsTicker: React.FC<DealsTickerProps> = ({
                 >
                   <Compass className="w-3.5 h-3.5 text-slate-900 shrink-0 group-hover:rotate-12 transition-transform" />
                   <span>運営：Bけもの道</span>
-                  <Heart className="w-3 h-3 text-rose-600 fill-rose-600 shrink-0" />
+                  <span className="text-xs leading-none shrink-0" aria-hidden="true">🐗</span>
                 </button>
               )}
               <AccessCounter variant="compact" />
