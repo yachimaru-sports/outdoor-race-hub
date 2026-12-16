@@ -1191,8 +1191,8 @@ export const App: React.FC = () => {
             <svg
               aria-hidden="true"
               viewBox={`${NATIONAL_VIEWBOX.x} ${NATIONAL_VIEWBOX.y} ${NATIONAL_VIEWBOX.w} ${NATIONAL_VIEWBOX.h}`}
-              preserveAspectRatio="xMidYMid meet"
-              className="pointer-events-none absolute bottom-0.5 sm:bottom-1 right-0 sm:right-2 w-[86%] sm:w-[56%] h-[62%] sm:h-[88%] opacity-30 group-hover:opacity-45 group-hover:scale-105 transition-all duration-300"
+              preserveAspectRatio="xMaxYMid meet"
+              className="pointer-events-none absolute -bottom-2 sm:-bottom-2.5 -right-2 sm:-right-1 w-[96%] sm:w-[75%] h-[85%] sm:h-[108%] opacity-35 group-hover:opacity-50 group-hover:scale-105 transition-all duration-300"
             >
               {Object.entries(PREF_SVG_PATHS).map(([code, pref]) => (
                 <path
