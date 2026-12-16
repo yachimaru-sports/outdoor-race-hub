@@ -1265,67 +1265,71 @@ export const App: React.FC = () => {
               />
             )}
 
-            {/* 背景装飾：トレランザック＋シューズ＋ヘッドライトのアウトドア装備シルエットSVG */}
+            {/* 背景装飾：トレランザック＋リアルなトレランシューズの洗練ベクターイラスト */}
             <svg
               aria-hidden="true"
-              viewBox="0 0 220 150"
-              preserveAspectRatio="xMidYMid meet"
-              className="pointer-events-none absolute bottom-0.5 right-1 w-[72%] sm:w-[54%] h-[54%] sm:h-[76%] opacity-25 group-hover:opacity-35 group-hover:scale-105 transition-all duration-300"
+              viewBox="0 0 240 150"
+              preserveAspectRatio="xMaxYMax meet"
+              className="pointer-events-none absolute bottom-0 right-1 w-[76%] sm:w-[58%] h-[58%] sm:h-[82%] opacity-40 group-hover:opacity-55 group-hover:scale-105 transition-all duration-300"
             >
-              {/* トレランザック（バックパック本体） */}
-              <g transform="translate(88, 18)">
+              {/* トレランザック（ベスト型バックパック） */}
+              <g transform="translate(36, 22)">
+                {/* トップループ */}
+                <path d="M26 8 C26 1, 44 1, 44 8" fill="none" stroke="#0f172a" strokeWidth="3.5" strokeLinecap="round" />
+                {/* メインボディ */}
                 <path
-                  d="M28 8 C28 0, 52 0, 52 8"
-                  fill="none"
-                  stroke="#0f172a"
-                  strokeWidth="4"
-                  strokeLinecap="round"
-                />
-                <rect
-                  x="14"
-                  y="10"
-                  width="52"
-                  height="74"
-                  rx="16"
+                  d="M16 14 C16 8, 54 8, 54 14 L58 68 C58 76, 50 82, 35 82 C20 82, 12 76, 12 68 Z"
                   fill="#ffffff"
                   stroke="#0f172a"
                   strokeWidth="3"
-                />
-                <path
-                  d="M24 12 L20 76 M56 12 L60 76"
-                  stroke="#0f172a"
-                  strokeWidth="2.5"
-                  strokeLinecap="round"
-                  opacity="0.55"
-                />
-                <rect x="26" y="34" width="28" height="22" rx="5" fill="#0f172a" opacity="0.22" />
-                <line x1="28" y1="26" x2="52" y2="26" stroke="#0f172a" strokeWidth="3" strokeLinecap="round" />
-                {/* フロントフラスクイメージ */}
-                <rect x="17" y="42" width="8" height="20" rx="4" fill="#fde047" />
-                <rect x="55" y="42" width="8" height="20" rx="4" fill="#fde047" />
-              </g>
-              {/* トレランシューズ */}
-              <g transform="translate(12, 82)">
-                <path
-                  d="M8 28 L24 12 L42 18 L58 26 C68 29, 74 35, 72 42 L8 42 C4 42, 4 32, 8 28 Z"
-                  fill="#ffffff"
-                  stroke="#0f172a"
-                  strokeWidth="2.5"
                   strokeLinejoin="round"
                 />
+                {/* V字ハーネス＆チェストストラップ */}
+                <path d="M20 12 L25 76 M50 12 L45 76" stroke="#0f172a" strokeWidth="2.5" strokeLinecap="round" opacity="0.65" />
+                <line x1="23" y1="34" x2="47" y2="34" stroke="#0f172a" strokeWidth="3" strokeLinecap="round" />
+                <line x1="24" y1="48" x2="46" y2="48" stroke="#0f172a" strokeWidth="3" strokeLinecap="round" />
+                {/* ポケット＆ジップライン */}
+                <path d="M25 22 L45 22" stroke="#0f172a" strokeWidth="2" strokeLinecap="round" opacity="0.5" />
+                <rect x="27" y="54" width="16" height="16" rx="4" fill="#0f172a" opacity="0.18" />
+                {/* ソフトフラスク2本 */}
+                <rect x="15" y="28" width="7" height="22" rx="3.5" fill="#fde047" stroke="#0f172a" strokeWidth="1.8" />
+                <rect x="48" y="28" width="7" height="22" rx="3.5" fill="#fde047" stroke="#0f172a" strokeWidth="1.8" />
+              </g>
+
+              {/* リアルなトレイルランニングシューズ（横顔） */}
+              <g transform="translate(108, 66)">
+                {/* アッパー本体（履き口・タン・つま先カーブ） */}
                 <path
-                  d="M6 42 L74 42 L70 48 L10 48 Z"
+                  d="M12 18 C16 18, 22 28, 34 28 C42 28, 46 14, 52 10 L62 18 C72 28, 92 34, 112 38 C122 40, 124 48, 118 52 L10 52 C4 52, 4 38, 8 28 Z"
+                  fill="#ffffff"
+                  stroke="#0f172a"
+                  strokeWidth="2.8"
+                  strokeLinejoin="round"
+                />
+                {/* サイドのスピードライン */}
+                <path
+                  d="M24 44 C46 42, 66 36, 86 42"
+                  fill="none"
+                  stroke="#f97316"
+                  strokeWidth="3.5"
+                  strokeLinecap="round"
+                />
+                {/* シューレース（靴紐） */}
+                <line x1="58" y1="18" x2="66" y2="14" stroke="#0f172a" strokeWidth="2.5" strokeLinecap="round" />
+                <line x1="65" y1="23" x2="73" y2="19" stroke="#0f172a" strokeWidth="2.5" strokeLinecap="round" />
+                <line x1="72" y1="28" x2="80" y2="24" stroke="#0f172a" strokeWidth="2.5" strokeLinecap="round" />
+                {/* クッションミッドソール */}
+                <path
+                  d="M8 52 L119 52 C121 56, 118 60, 110 60 L12 60 C6 60, 6 55, 8 52 Z"
+                  fill="#fde047"
+                  stroke="#0f172a"
+                  strokeWidth="2.2"
+                />
+                {/* トレイル用ラグソール（ギザギザ突起） */}
+                <path
+                  d="M12 60 L110 60 L108 65 L100 65 L98 61 L90 61 L88 65 L80 65 L78 61 L70 61 L68 65 L60 65 L58 61 L50 61 L48 65 L40 65 L38 61 L30 61 L28 65 L20 65 L18 61 L12 65 Z"
                   fill="#0f172a"
                 />
-                <line x1="30" y1="16" x2="36" y2="24" stroke="#0f172a" strokeWidth="2" />
-                <line x1="38" y1="19" x2="43" y2="26" stroke="#0f172a" strokeWidth="2" />
-              </g>
-              {/* ヘッドライト＆照射光 */}
-              <g transform="translate(154, 72)">
-                <path d="M12 18 C22 10, 36 10, 44 18" fill="none" stroke="#0f172a" strokeWidth="3" />
-                <rect x="6" y="14" width="16" height="14" rx="4" fill="#ffffff" stroke="#0f172a" strokeWidth="2.5" />
-                <circle cx="12" cy="21" r="4" fill="#fde047" />
-                <path d="M4 16 L-14 8 L-14 34 L4 26 Z" fill="#fde047" opacity="0.7" />
               </g>
             </svg>
 
@@ -1431,65 +1435,69 @@ export const App: React.FC = () => {
             onClick={() => navigateTo('travel')}
             className="group relative overflow-hidden rounded-xl sm:rounded-2xl bg-gradient-to-br from-sky-600 via-blue-600 to-indigo-700 dark:from-sky-700 dark:via-blue-700 dark:to-indigo-900 p-2 sm:p-3 lg:p-3.5 text-white shadow-md hover:shadow-xl hover:scale-[1.01] transition-all cursor-pointer border border-sky-300/70 dark:border-sky-500/60 select-none min-h-[136px] sm:min-h-[152px] lg:min-h-[162px] flex flex-col justify-between"
           >
-            {/* 背景装飾：一目で交通・遠征が伝わるカスタムSVG（新幹線＋飛行機＋信号機・道路） */}
+            {/* 背景装飾：スタイリッシュな新幹線＋上昇ジェット機＋高速道路標識SVG */}
             <svg
               aria-hidden="true"
               viewBox="0 0 240 150"
-              preserveAspectRatio="xMidYMid meet"
-              className="pointer-events-none absolute bottom-0.5 right-1 w-[80%] sm:w-[60%] h-[56%] sm:h-[80%] opacity-30 group-hover:opacity-45 group-hover:scale-105 transition-all duration-300"
+              preserveAspectRatio="xMaxYMax meet"
+              className="pointer-events-none absolute bottom-0 right-1 w-[82%] sm:w-[64%] h-[60%] sm:h-[84%] opacity-40 group-hover:opacity-55 group-hover:scale-105 transition-all duration-300"
             >
-              {/* 上空の飛行機＆航路 */}
+              {/* 上空：上昇ジェット機＆コントレイル（飛行機雲） */}
               <path
-                d="M 18 52 Q 62 32 102 24"
+                d="M 10 56 Q 68 38 118 22"
                 fill="none"
-                stroke="#bae6fd"
+                stroke="#e0f2fe"
                 strokeWidth="2"
-                strokeDasharray="4 4"
+                strokeDasharray="5 4"
+                strokeLinecap="round"
               />
-              <g transform="translate(104, 10) rotate(-12)">
+              <g transform="translate(116, 6) rotate(-16)">
                 <path
-                  d="M0 10 L18 8 L26 0 L30 0 L26 8 L38 8 L42 4 L45 4 L43 10 L45 16 L42 16 L38 12 L26 12 L30 20 L26 20 L18 12 L0 10 Z"
+                  d="M0 11 L20 9 L30 0 L35 0 L30 9 L44 9 L49 3 L53 3 L50 11 L53 19 L49 19 L44 13 L30 13 L35 22 L30 22 L20 13 L0 11 Z"
                   fill="#ffffff"
                 />
               </g>
 
-              {/* 右側：信号機（3灯式）＋道路案内標識 */}
-              <g transform="translate(186, 30)">
-                <rect x="14" y="48" width="6" height="58" rx="2" fill="#e2e8f0" />
-                <rect x="4" y="4" width="26" height="52" rx="7" fill="#0f172a" stroke="#ffffff" strokeWidth="2.5" />
-                <circle cx="17" cy="17" r="5" fill="#fb7185" />
-                <circle cx="17" cy="30" r="5" fill="#fde047" />
-                <circle cx="17" cy="43" r="5" fill="#34d399" />
+              {/* 右奥：高速道路の案内標識風ゲート */}
+              <g transform="translate(184, 24)">
+                <rect x="20" y="34" width="4" height="82" rx="2" fill="#e2e8f0" opacity="0.85" />
+                <rect x="2" y="4" width="40" height="32" rx="5" fill="#0f766e" stroke="#ffffff" strokeWidth="2" />
+                <line x1="9" y1="14" x2="35" y2="14" stroke="#ffffff" strokeWidth="2.5" strokeLinecap="round" />
+                <line x1="9" y1="22" x2="26" y2="22" stroke="#bae6fd" strokeWidth="2" strokeLinecap="round" />
+                <path d="M31 20 L36 22 L31 24" fill="none" stroke="#fde047" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
               </g>
 
-              {/* 左下〜中央：流線型の新幹線＆レール */}
-              <g transform="translate(8, 86)">
-                {/* レール＆枕木 */}
-                <line x1="0" y1="42" x2="178" y2="42" stroke="#ffffff" strokeWidth="3" strokeLinecap="round" />
-                <line x1="8" y1="48" x2="172" y2="48" stroke="#bae6fd" strokeWidth="1.5" strokeDasharray="8 6" />
-                {/* 車体本体 */}
+              {/* 手前：スピード感のある流線型新幹線＋高架レール */}
+              <g transform="translate(4, 82)">
+                {/* スピードライン */}
+                <line x1="0" y1="18" x2="22" y2="18" stroke="#bae6fd" strokeWidth="2" strokeLinecap="round" opacity="0.8" />
+                <line x1="6" y1="26" x2="20" y2="26" stroke="#bae6fd" strokeWidth="2" strokeLinecap="round" opacity="0.6" />
+                {/* 高架レール */}
+                <line x1="8" y1="46" x2="216" y2="46" stroke="#ffffff" strokeWidth="3" strokeLinecap="round" />
+                <line x1="16" y1="53" x2="210" y2="53" stroke="#bae6fd" strokeWidth="1.5" strokeDasharray="10 6" />
+                {/* 流線型ロングノーズ車体 */}
                 <path
-                  d="M 4 8 L 118 8 C 142 8, 166 20, 174 34 C 176 38, 172 40, 166 40 L 4 40 Z"
+                  d="M 16 12 L 136 12 C 166 12, 194 24, 208 38 C 210 41, 206 43, 198 43 L 16 43 Z"
                   fill="#ffffff"
                 />
-                {/* 青いライン */}
+                {/* ツートンブルーライン */}
                 <path
-                  d="M 4 28 L 166 28 L 168 33 L 4 33 Z"
+                  d="M 16 30 L 194 30 L 199 35 L 16 35 Z"
                   fill="#0284c7"
                 />
-                {/* 運転席ウィンドウ */}
+                {/* コックピット流線ウィンドウ */}
                 <path
-                  d="M 122 13 C 135 13, 148 18, 154 24 L 122 24 Z"
+                  d="M 142 15 C 156 15, 172 20, 180 26 L 142 26 Z"
                   fill="#0f172a"
                 />
-                {/* 客室窓 */}
-                <rect x="16" y="15" width="14" height="8" rx="2" fill="#0f172a" />
-                <rect x="36" y="15" width="14" height="8" rx="2" fill="#0f172a" />
-                <rect x="56" y="15" width="14" height="8" rx="2" fill="#0f172a" />
-                <rect x="76" y="15" width="14" height="8" rx="2" fill="#0f172a" />
-                <rect x="96" y="15" width="14" height="8" rx="2" fill="#0f172a" />
-                {/* ヘッドライト */}
-                <circle cx="164" cy="31" r="2.5" fill="#fde047" />
+                {/* 連窓 */}
+                <rect x="28" y="18" width="16" height="7" rx="2" fill="#0f172a" />
+                <rect x="50" y="18" width="16" height="7" rx="2" fill="#0f172a" />
+                <rect x="72" y="18" width="16" height="7" rx="2" fill="#0f172a" />
+                <rect x="94" y="18" width="16" height="7" rx="2" fill="#0f172a" />
+                <rect x="116" y="18" width="16" height="7" rx="2" fill="#0f172a" />
+                {/* LEDヘッドライト閃光 */}
+                <ellipse cx="196" cy="34" rx="4" ry="2" fill="#fde047" />
               </g>
             </svg>
 
