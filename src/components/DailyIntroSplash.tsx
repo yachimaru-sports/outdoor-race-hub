@@ -1,10 +1,10 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Mountain } from 'lucide-react';
 
 interface DailyIntroSplashProps {
   bgUrl: string;
   placeLabel: string;
   eventTitle?: string;
+  dataVersion?: string;
   replayKey?: number;
   onActiveChange?: (active: boolean) => void;
 }
@@ -12,7 +12,8 @@ interface DailyIntroSplashProps {
 type IntroPhase = 'hidden' | 'preloading' | 'playing' | 'skipping';
 
 const STORAGE_KEY = 'race_hub_intro_seen_date';
-const FALLBACK_BG_PATH = 'hero-bg/winter-trail.webp';
+const VERSION_STORAGE_KEY = 'race_hub_intro_seen_version';
+const FALLBACK_BG_PATH = 'hero-bg/Openning.jpeg';
 
 declare global {
   interface Window {
@@ -29,8 +30,9 @@ function getJstTodayIso(): string {
 
 /**
  * 初回マウント時にオープニング演出を再生すべきか判定する
+ * （データ更新・ビルド更新後、最初に開くときは必ず再生する）
  */
-function shouldPlayOnMount(): boolean {
+function shouldPlayOnMount(dataVersion?: string): boolean {
   if (typeof window === 'undefined') return false;
   try {
     // テスト・確認用クエリ ?intro=1 がある場合は常に再生
@@ -40,6 +42,9 @@ function shouldPlayOnMount(): boolean {
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       return false;
     }
+    if (dataVersion) {
+      return localStorage.getItem(VERSION_STORAGE_KEY) !== dataVersion;
+    }
     return localStorage.getItem(STORAGE_KEY) !== getJstTodayIso();
   } catch {
     return false;
@@ -47,16 +52,15 @@ function shouldPlayOnMount(): boolean {
 }
 
 /**
- * 1日1回限定・完全GPU合成（60fps+・1本連続曲線）で日替わり開催地風景がシネマティックに着地するオープニング演出
+ * データ更新後の初回アクセス時に、PC・スマホ共通でオープニング画像を一瞬表示する演出
  */
 export const DailyIntroSplash: React.FC<DailyIntroSplashProps> = ({
   bgUrl,
-  placeLabel,
-  eventTitle,
+  dataVersion,
   replayKey = 0,
   onActiveChange,
 }) => {
-  const [phase, setPhase] = useState<IntroPhase>(() => (shouldPlayOnMount() ? 'preloading' : 'hidden'));
+  const [phase, setPhase] = useState<IntroPhase>(() => (shouldPlayOnMount(dataVersion) ? 'preloading' : 'hidden'));
   const [runId, setRunId] = useState<number>(0);
   const [activeBgUrl, setActiveBgUrl] = useState<string>(bgUrl);
   const [showPreloadHint, setShowPreloadHint] = useState<boolean>(false);
@@ -205,6 +209,7 @@ export const DailyIntroSplash: React.FC<DailyIntroSplashProps> = ({
     seenTimerRef.current = window.setTimeout(() => {
       try {
         localStorage.setItem(STORAGE_KEY, getJstTodayIso());
+        if (dataVersion) localStorage.setItem(VERSION_STORAGE_KEY, dataVersion);
       } catch {}
       seenTimerRef.current = null;
     }, 1200);
@@ -224,7 +229,7 @@ export const DailyIntroSplash: React.FC<DailyIntroSplashProps> = ({
         finishTimerRef.current = null;
       }
     };
-  }, [phase, runId]);
+  }, [phase, runId, dataVersion]);
 
   // 実DOM <img> の onLoad / onError ハンドラ
   const handleImgLoad = (e: React.SyntheticEvent<HTMLImageElement>) => {
@@ -252,6 +257,7 @@ export const DailyIntroSplash: React.FC<DailyIntroSplashProps> = ({
     clearAllTimers();
     try {
       localStorage.setItem(STORAGE_KEY, getJstTodayIso());
+      if (dataVersion) localStorage.setItem(VERSION_STORAGE_KEY, dataVersion);
     } catch {}
     setPhase('skipping');
     skipTimerRef.current = window.setTimeout(() => {
@@ -290,114 +296,50 @@ export const DailyIntroSplash: React.FC<DailyIntroSplashProps> = ({
         isSkipping ? 'opacity-0 pointer-events-none' : 'opacity-100'
       }`}
     >
-      {/* 外側シネマティック暗幕（終了時に背景とスキップヒントごと本画面へ滑らかに溶け込む） */}
+      {/* 外側シネマティック暗幕（和紙ベース背景・終了時に本画面へ滑らかに溶け込む） */}
       <div
-        className={`absolute inset-0 bg-[#060b14] ${
+        className={`absolute inset-0 bg-[#f5f3ed] ${
           isPlaying ? 'intro-gpu-layer animate-intro-curtain' : ''
         }`}
       >
-        {/* 層1：今日の開催地景色（事前マウント済み＋opacityとtransformを2層分離し1本連続曲線で縮小着地） */}
+        {/* オープニング画像（PC・スマホ共通でロゴが切れないよう object-contain で中央表示） */}
         <div
           className={`absolute inset-0 overflow-hidden pointer-events-none ${
             isPlaying ? 'intro-gpu-layer animate-intro-scenery-fade' : 'opacity-[0.001]'
           }`}
         >
           <div
-            className={`w-full h-full ${
+            className={`w-full h-full flex items-center justify-center ${
               isPlaying ? 'intro-gpu-layer animate-intro-scenery-motion' : ''
             }`}
           >
             <img
               ref={imgRef}
               src={activeBgUrl}
-              alt=""
+              alt="Bけもの道 オープニング"
               loading="eager"
               decoding="async"
               onLoad={handleImgLoad}
               onError={handleImgError}
               {...({ fetchpriority: 'high' } as React.ImgHTMLAttributes<HTMLImageElement>)}
-              className="w-full h-full object-cover object-center"
+              className="w-full h-full object-contain object-center"
             />
-            {/* シネマティック・ソフトビネット＆上下グラデーション（ロゴと文字を高品位に引き立てる） */}
-            <div className="absolute inset-0 bg-slate-950/25" />
-            <div className="absolute inset-0 bg-gradient-to-b from-slate-950/45 via-transparent to-slate-950/75" />
           </div>
         </div>
 
-        {/* 低速回線時（450ms以上待機）のみ表示する控えめなロードインジケーター */}
+        {/* 低速回線時（350ms以上待機）のみ表示する控えめなロードインジケーター */}
         {phase === 'preloading' && showPreloadHint && (
           <div className="absolute inset-0 flex flex-col items-center justify-center gap-2.5 pointer-events-none animate-pulse">
-            <div className="w-6 h-6 rounded-full border-2 border-teal-300/25 border-t-teal-300 animate-spin" />
-            <span className="text-[10px] font-bold tracking-[0.28em] uppercase text-teal-200/85">
-              TODAY&apos;S FIELD
+            <div className="w-6 h-6 rounded-full border-2 border-slate-400/35 border-t-slate-700 animate-spin" />
+            <span className="text-[10px] font-bold tracking-[0.28em] uppercase text-slate-600">
+              LOADING...
             </span>
           </div>
         )}
 
-        {/* 層2：OUTDOOR RACE HUB ロゴ（登場1本曲線 × 退場1本曲線の2層分離） */}
-        <div
-          className={`absolute inset-0 flex flex-col items-center justify-center px-4 pointer-events-none ${
-            isPlaying ? 'intro-gpu-layer animate-intro-logo-exit' : 'opacity-0'
-          }`}
-        >
-          <div
-            className={`flex flex-col items-center text-center ${
-              isPlaying ? 'intro-gpu-layer animate-intro-logo-enter' : ''
-            }`}
-          >
-            <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-teal-400 to-emerald-600 text-white flex items-center justify-center shadow-xl ring-1 ring-white/25 mb-3 sm:mb-4">
-              <Mountain className="w-6 h-6 sm:w-8 sm:h-8 stroke-[2.3]" />
-            </div>
-            <h1
-              style={{ textShadow: '0 4px 24px rgba(0, 0, 0, 0.45)' }}
-              className="text-3xl sm:text-5xl md:text-6xl font-black tracking-[0.08em] leading-none"
-            >
-              <span className="text-white">OUTDOOR </span>
-              <span className="text-teal-300">RACE HUB</span>
-            </h1>
-            <div
-              className={`w-32 sm:w-48 h-[1.5px] mt-3 sm:mt-4 bg-gradient-to-r from-transparent via-teal-300/90 to-transparent ${
-                isPlaying ? 'intro-gpu-layer animate-intro-accent-reveal' : 'opacity-0'
-              }`}
-            />
-            <p
-              style={{ textShadow: '0 2px 12px rgba(0, 0, 0, 0.5)' }}
-              className="text-[11px] sm:text-sm font-bold tracking-[0.16em] text-white/90 mt-2.5 sm:mt-3"
-            >
-              アウトドアレースハブ 〜アウトドア大会一括検索〜
-            </p>
-          </div>
-        </div>
-
-        {/* 層3：画面下部中央 今日のフィールド名キャプション */}
-        <div
-          className={`absolute inset-x-0 bottom-12 sm:bottom-16 px-4 pointer-events-none ${
-            isPlaying ? 'intro-gpu-layer animate-intro-caption-exit' : 'opacity-0'
-          }`}
-        >
-          <div
-            style={{ textShadow: '0 2px 16px rgba(0, 0, 0, 0.7)' }}
-            className={`flex flex-col items-center text-center ${
-              isPlaying ? 'intro-gpu-layer animate-intro-caption-enter' : ''
-            }`}
-          >
-            <span className="text-[10px] sm:text-xs font-bold tracking-[0.3em] uppercase text-teal-200">
-              TODAY&apos;S FIELD
-            </span>
-            <p className="mt-1 text-lg sm:text-2xl font-black tracking-wide text-white">
-              {placeLabel}
-            </p>
-            {eventTitle && (
-              <p className="mt-0.5 text-[11px] sm:text-xs text-white/90 font-medium truncate max-w-[88vw]">
-                {eventTitle}
-              </p>
-            )}
-          </div>
-        </div>
-
-        {/* 右下：タップで即スキップヒント（シネマティック幕と一緒に滑らかにフェードアウト） */}
+        {/* 右下：タップで即スキップヒント */}
         <div className="fixed bottom-5 right-5 pointer-events-none">
-          <span className="inline-block px-2.5 py-1 rounded-full bg-slate-900/60 border border-white/15 text-white/90 text-[10px] font-bold">
+          <span className="inline-block px-2.5 py-1 rounded-full bg-slate-900/70 border border-slate-700/30 text-white text-[10px] font-bold">
             タップでスキップ
           </span>
         </div>

@@ -1651,9 +1651,10 @@ export const App: React.FC = () => {
         {renderRouteContent()}
       </div>
       <DailyIntroSplash
-        bgUrl={dailyBg.url}
+        bgUrl={`${import.meta.env.BASE_URL || '/'}hero-bg/Openning.jpeg`}
         placeLabel={dailyBg.label}
         eventTitle={dailyBg.eventTitle}
+        dataVersion={`${(metaData as { last_updated_at?: string }).last_updated_at || ''}_${typeof __BUILD_TIME__ === 'string' ? __BUILD_TIME__ : ''}`}
         replayKey={introReplayKey}
         onActiveChange={setIsIntroActive}
       />
