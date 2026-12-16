@@ -2,9 +2,11 @@ import React, { useEffect, useRef, useState } from 'react';
 
 interface DailyIntroSplashProps {
   bgUrl: string;
+  sceneryUrl?: string;
   placeLabel: string;
   eventTitle?: string;
   dataVersion?: string;
+  mode?: 'opening' | 'scenery';
   replayKey?: number;
   onActiveChange?: (active: boolean) => void;
 }
@@ -56,13 +58,18 @@ function shouldPlayOnMount(dataVersion?: string): boolean {
  */
 export const DailyIntroSplash: React.FC<DailyIntroSplashProps> = ({
   bgUrl,
+  sceneryUrl,
+  placeLabel,
+  eventTitle,
   dataVersion,
+  mode = 'opening',
   replayKey = 0,
   onActiveChange,
 }) => {
+  const targetUrl = mode === 'scenery' && sceneryUrl ? sceneryUrl : bgUrl;
   const [phase, setPhase] = useState<IntroPhase>(() => (shouldPlayOnMount(dataVersion) ? 'preloading' : 'hidden'));
   const [runId, setRunId] = useState<number>(0);
-  const [activeBgUrl, setActiveBgUrl] = useState<string>(bgUrl);
+  const [activeBgUrl, setActiveBgUrl] = useState<string>(targetUrl);
   const [showPreloadHint, setShowPreloadHint] = useState<boolean>(false);
 
   const fallbackBgUrl = `${import.meta.env.BASE_URL || '/'}${FALLBACK_BG_PATH}`;
@@ -114,22 +121,22 @@ export const DailyIntroSplash: React.FC<DailyIntroSplashProps> = ({
     };
   }, []);
 
-  // bgUrl の変化に追従
+  // targetUrl の変化に追従
   useEffect(() => {
-    setActiveBgUrl(bgUrl);
-  }, [bgUrl]);
+    setActiveBgUrl(targetUrl);
+  }, [targetUrl]);
 
   // 上部ボタン等の手動再再生トリガー検知
   useEffect(() => {
     if (replayKey > prevReplayKeyRef.current) {
       prevReplayKeyRef.current = replayKey;
       clearAllTimers();
-      setActiveBgUrl(bgUrl);
+      setActiveBgUrl(targetUrl);
       setShowPreloadHint(false);
       setRunId((prev) => prev + 1);
       setPhase('preloading');
     }
-  }, [replayKey, bgUrl]);
+  }, [replayKey, targetUrl]);
 
   // 実DOM <img> ベースのプリロード＆デコード完了待ち：2フレーム同期で確実に景色を表示してから再生
   useEffect(() => {
@@ -285,24 +292,24 @@ export const DailyIntroSplash: React.FC<DailyIntroSplashProps> = ({
 
   const isPlaying = phase === 'playing';
   const isSkipping = phase === 'skipping';
+  const isScenery = mode === 'scenery';
 
   return (
     <div
       key={runId}
       role="dialog"
-      aria-label="アウトドアレースハブ（OUTDOOR RACE HUB）本日のオープニング"
+      aria-label="アウトドアレースハブ（OUTDOOR RACE HUB）オープニング"
       onClick={handleSkip}
       className={`fixed inset-0 h-[100dvh] z-[9999] select-none overflow-hidden cursor-pointer transition-opacity duration-200 ${
         isSkipping ? 'opacity-0 pointer-events-none' : 'opacity-100'
       }`}
     >
-      {/* 外側シネマティック暗幕（和紙ベース背景・終了時に本画面へ滑らかに溶け込む） */}
+      {/* 外側シネマティック暗幕（オープニングは和紙ベース、日替わり背景はダークベース） */}
       <div
-        className={`absolute inset-0 bg-[#f5f3ed] ${
+        className={`absolute inset-0 ${isScenery ? 'bg-[#060b14]' : 'bg-[#f5f3ed]'} ${
           isPlaying ? 'intro-gpu-layer animate-intro-curtain' : ''
         }`}
       >
-        {/* オープニング画像（PC・スマホ共通でロゴが切れないよう object-contain で中央表示） */}
         <div
           className={`absolute inset-0 overflow-hidden pointer-events-none ${
             isPlaying ? 'intro-gpu-layer animate-intro-scenery-fade' : 'opacity-[0.001]'
@@ -316,22 +323,56 @@ export const DailyIntroSplash: React.FC<DailyIntroSplashProps> = ({
             <img
               ref={imgRef}
               src={activeBgUrl}
-              alt="Bけもの道 オープニング"
+              alt={isScenery ? placeLabel : 'Bけもの道 オープニング'}
               loading="eager"
               decoding="async"
               onLoad={handleImgLoad}
               onError={handleImgError}
               {...({ fetchpriority: 'high' } as React.ImgHTMLAttributes<HTMLImageElement>)}
-              className="w-full h-full object-contain object-center"
+              className={`w-full h-full object-center ${isScenery ? 'object-cover' : 'object-contain'}`}
             />
+            {isScenery && (
+              <>
+                <div className="absolute inset-0 bg-slate-950/25" />
+                <div className="absolute inset-0 bg-gradient-to-b from-slate-950/45 via-transparent to-slate-950/75" />
+              </>
+            )}
           </div>
         </div>
+
+        {/* 日替わり背景モード時のみ：開催地キャプションを表示 */}
+        {isScenery && (
+          <div
+            className={`absolute inset-x-0 bottom-12 sm:bottom-16 px-4 pointer-events-none ${
+              isPlaying ? 'intro-gpu-layer animate-intro-caption-exit' : 'opacity-0'
+            }`}
+          >
+            <div
+              style={{ textShadow: '0 2px 16px rgba(0, 0, 0, 0.7)' }}
+              className={`flex flex-col items-center text-center ${
+                isPlaying ? 'intro-gpu-layer animate-intro-caption-enter' : ''
+              }`}
+            >
+              <span className="text-[10px] sm:text-xs font-bold tracking-[0.3em] uppercase text-teal-200">
+                TODAY&apos;S FIELD
+              </span>
+              <p className="mt-1 text-lg sm:text-2xl font-black tracking-wide text-white">
+                {placeLabel}
+              </p>
+              {eventTitle && (
+                <p className="mt-0.5 text-[11px] sm:text-xs text-white/90 font-medium truncate max-w-[88vw]">
+                  {eventTitle}
+                </p>
+              )}
+            </div>
+          </div>
+        )}
 
         {/* 低速回線時（350ms以上待機）のみ表示する控えめなロードインジケーター */}
         {phase === 'preloading' && showPreloadHint && (
           <div className="absolute inset-0 flex flex-col items-center justify-center gap-2.5 pointer-events-none animate-pulse">
-            <div className="w-6 h-6 rounded-full border-2 border-slate-400/35 border-t-slate-700 animate-spin" />
-            <span className="text-[10px] font-bold tracking-[0.28em] uppercase text-slate-600">
+            <div className={`w-6 h-6 rounded-full border-2 animate-spin ${isScenery ? 'border-teal-300/25 border-t-teal-300' : 'border-slate-400/35 border-t-slate-700'}`} />
+            <span className={`text-[10px] font-bold tracking-[0.28em] uppercase ${isScenery ? 'text-teal-200/85' : 'text-slate-600'}`}>
               LOADING...
             </span>
           </div>

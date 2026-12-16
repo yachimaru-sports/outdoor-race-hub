@@ -22,7 +22,7 @@ import { ScrollToTopButton } from './components/ScrollToTopButton';
 import { MyRaceCountdownBanner } from './components/MyRaceCountdownBanner';
 import { DailyIntroSplash } from './components/DailyIntroSplash';
 import { trackEvent, trackPageView } from './utils/analytics';
-import { ShoppingBag, ChevronRight, HelpCircle, X, Map as MapIcon, Sparkles, Flame, TrainFront } from 'lucide-react';
+import { ShoppingBag, ChevronRight, HelpCircle, X, Map as MapIcon, Play, Sparkles, Flame, TrainFront } from 'lucide-react';
 
 const GearCatalogPage = React.lazy(() =>
   import('./components/GearCatalogPage').then((m) => ({ default: m.GearCatalogPage }))
@@ -910,8 +910,13 @@ export const App: React.FC = () => {
     [dailyBg]
   );
 
-  const [introReplayKey] = useState(0);
+  const [introReplayKey, setIntroReplayKey] = useState(0);
+  const [introMode, setIntroMode] = useState<'opening' | 'scenery'>('opening');
   const [isIntroActive, setIsIntroActive] = useState(false);
+  const handleReplayIntro = (mode: 'opening' | 'scenery') => {
+    setIntroMode(mode);
+    setIntroReplayKey((prev) => prev + 1);
+  };
 
   const renderRouteContent = () => {
     if (currentRoute === 'map') {
@@ -1135,6 +1140,32 @@ export const App: React.FC = () => {
                     <HelpCircle className="w-3 h-3 shrink-0" />
                     <span className="sm:hidden">マニュアル</span>
                     <span className="hidden sm:inline">使い方マニュアル</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      window.scrollTo({ top: 0 });
+                      handleReplayIntro('opening');
+                    }}
+                    className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 dark:bg-amber-950/60 dark:hover:bg-amber-900/80 text-amber-900 dark:text-amber-200 border border-amber-300 dark:border-amber-700 font-bold text-[10px] sm:text-[11px] transition-colors shrink-0 cursor-pointer whitespace-nowrap"
+                    title="Bけもの道オープニング演出を再生"
+                  >
+                    <Play className="w-3 h-3 fill-current shrink-0" />
+                    <span className="sm:hidden">Bけも</span>
+                    <span className="hidden sm:inline">BけもOP</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      window.scrollTo({ top: 0 });
+                      handleReplayIntro('scenery');
+                    }}
+                    className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-teal-50 hover:bg-teal-100 dark:bg-teal-950/70 dark:hover:bg-teal-900/80 text-teal-800 dark:text-teal-200 border border-teal-200 dark:border-teal-800 font-bold text-[10px] sm:text-[11px] transition-colors shrink-0 cursor-pointer whitespace-nowrap"
+                    title={`日替わり背景を表示（${dailyBg.label}）`}
+                  >
+                    <span>🏔️</span>
+                    <span className="sm:hidden">背景</span>
+                    <span className="hidden sm:inline">日替わり背景</span>
                   </button>
                   <button
                     type="button"
@@ -1368,10 +1399,13 @@ export const App: React.FC = () => {
                     ? `${rakutenPointEvent.badgeLabel}・${gearDealsCount}品特価`
                     : '競技・距離別TOP3＆毎日実測特価を比較！'}
                 </p>
-                <p className="inline-flex items-center gap-1 mt-1 px-1.5 py-0.5 rounded bg-slate-950/15 text-slate-950 text-[9.5px] sm:text-[10.5px] font-black leading-tight">
-                  <span>🐾 お買い物でBけもを応援しよう！</span>
-                </p>
               </div>
+              <img
+                src={`${import.meta.env.BASE_URL || '/'}hero-bg/bkemo-stamp.png`}
+                alt="Bけもの道"
+                aria-hidden="true"
+                className="pointer-events-none absolute top-2 right-2 sm:top-2.5 sm:right-2.5 w-11 h-11 sm:w-14 sm:h-14 object-contain -rotate-12 opacity-90 group-hover:scale-105 transition-transform drop-shadow-xs z-20"
+              />
             </div>
 
             <div className="relative z-10 pt-1.5">
@@ -1641,9 +1675,11 @@ export const App: React.FC = () => {
       </div>
       <DailyIntroSplash
         bgUrl={`${import.meta.env.BASE_URL || '/'}hero-bg/Openning.jpeg`}
+        sceneryUrl={dailyBg.url}
         placeLabel={dailyBg.label}
         eventTitle={dailyBg.eventTitle}
         dataVersion={`${(metaData as { last_updated_at?: string }).last_updated_at || ''}_${typeof __BUILD_TIME__ === 'string' ? __BUILD_TIME__ : ''}`}
+        mode={introMode}
         replayKey={introReplayKey}
         onActiveChange={setIsIntroActive}
       />
