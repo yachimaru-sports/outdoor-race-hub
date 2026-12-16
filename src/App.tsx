@@ -1404,16 +1404,18 @@ export const App: React.FC = () => {
                     : '競技・距離別TOP3＆毎日実測特価を比較！'}
                 </p>
               </div>
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute top-2 right-2 sm:top-2.5 sm:right-2.5 w-11 h-11 sm:w-14 sm:h-14 rounded-full bg-white/95 p-0.5 sm:p-1 shadow-lg shadow-slate-950/35 ring-2 ring-white/80 -rotate-12 group-hover:scale-105 group-hover:-rotate-6 transition-all z-20 flex items-center justify-center"
-              >
-                <img
-                  src={`${import.meta.env.BASE_URL || '/'}hero-bg/bkemo-stamp.png`}
-                  alt="Bけもの道"
-                  className="w-full h-full object-contain"
-                />
-              </div>
+            </div>
+
+            {/* Bけもの道スタンプ（スマホでは文字と重ならないボタン上の右端に配置、PCでは右上に配置） */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute bottom-9 right-1 sm:bottom-auto sm:top-2.5 sm:right-2.5 w-9 h-9 sm:w-14 sm:h-14 rounded-full bg-white/95 p-0.5 sm:p-1 shadow-lg shadow-slate-950/35 ring-2 ring-white/80 -rotate-12 group-hover:scale-105 group-hover:-rotate-6 transition-all z-10 flex items-center justify-center"
+            >
+              <img
+                src={`${import.meta.env.BASE_URL || '/'}hero-bg/bkemo-stamp.png`}
+                alt="Bけもの道"
+                className="w-full h-full object-contain"
+              />
             </div>
 
             <div className="relative z-10 pt-1.5">
