@@ -412,12 +412,12 @@ export const DealsTicker: React.FC<DealsTickerProps> = ({
               <button
                 type="button"
                 onClick={onOpenTeamInfo}
-                className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-gradient-to-r from-emerald-950/90 via-teal-900/90 to-slate-900 hover:from-emerald-900 hover:to-teal-800 text-emerald-100 font-black text-[10px] shadow-sm cursor-pointer whitespace-nowrap border border-emerald-400/50 shrink-0 transition-colors"
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-gradient-to-r from-amber-400 via-yellow-300 to-amber-400 hover:from-amber-300 hover:to-yellow-200 text-slate-950 font-black text-[10px] shadow-md shadow-amber-500/25 cursor-pointer whitespace-nowrap border border-amber-200 shrink-0 transition-all"
                 title="アドベンチャーチーム Bけもの道の活動紹介・応援方法を見る"
               >
-                <Compass className="w-3 h-3 text-emerald-300 shrink-0" />
+                <Compass className="w-3 h-3 text-slate-900 shrink-0" />
                 <span>運営：Bけもの道</span>
-                <Heart className="w-2.5 h-2.5 text-rose-400 fill-rose-400 shrink-0" />
+                <Heart className="w-2.5 h-2.5 text-rose-600 fill-rose-600 shrink-0" />
               </button>
             )}
           </div>
@@ -462,12 +462,12 @@ export const DealsTicker: React.FC<DealsTickerProps> = ({
                 <button
                   type="button"
                   onClick={onOpenTeamInfo}
-                  className="group inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-gradient-to-r from-emerald-950/95 via-teal-900/90 to-slate-900 hover:from-emerald-900 hover:via-teal-800 hover:to-slate-800 text-emerald-100 font-black text-[11px] shadow-md hover:shadow-lg transition-all cursor-pointer whitespace-nowrap border border-emerald-400/55 hover:border-emerald-300"
+                  className="group inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-gradient-to-r from-amber-400 via-yellow-300 to-amber-400 hover:from-amber-300 hover:to-yellow-200 text-slate-950 font-black text-[11px] shadow-md shadow-amber-500/25 hover:shadow-lg transition-all cursor-pointer whitespace-nowrap border border-amber-200"
                   title="アドベンチャーチーム Bけもの道の活動紹介・応援方法を見る"
                 >
-                  <Compass className="w-3.5 h-3.5 text-emerald-300 shrink-0 group-hover:rotate-12 transition-transform" />
+                  <Compass className="w-3.5 h-3.5 text-slate-900 shrink-0 group-hover:rotate-12 transition-transform" />
                   <span>運営：Bけもの道</span>
-                  <Heart className="w-3 h-3 text-rose-400 fill-rose-400 shrink-0" />
+                  <Heart className="w-3 h-3 text-rose-600 fill-rose-600 shrink-0" />
                 </button>
               )}
               <AccessCounter variant="compact" />

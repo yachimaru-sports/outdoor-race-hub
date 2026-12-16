@@ -55,6 +55,7 @@ interface GearCatalogPageProps {
   theme: 'light' | 'dark';
   onToggleTheme: () => void;
   onBackToEvents: () => void;
+  onOpenTeamInfo?: () => void;
   dailyBgUrl?: string;
 }
 
@@ -149,6 +150,7 @@ export const GearCatalogPage: React.FC<GearCatalogPageProps> = ({
   theme,
   onToggleTheme,
   onBackToEvents,
+  onOpenTeamInfo,
   dailyBgUrl,
 }) => {
   // 絞り込み・ナビ状態
@@ -975,9 +977,15 @@ export const GearCatalogPage: React.FC<GearCatalogPageProps> = ({
               <h2 className="text-xs sm:text-sm font-black">
                 楽天サイトで欲しい商品を直接検索
               </h2>
-              <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-amber-400/20 border border-amber-400/40 text-amber-300 text-[10px] sm:text-[11px] font-black shrink-0">
-                🐾 ここからの検索・お買い物でBけもを応援しよう！
-              </span>
+              <button
+                type="button"
+                onClick={onOpenTeamInfo}
+                className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-gradient-to-r from-amber-400 via-yellow-300 to-amber-400 hover:from-amber-300 hover:to-yellow-200 border border-amber-200 text-slate-950 text-[11px] sm:text-xs font-black shadow-md shadow-amber-500/25 shrink-0 cursor-pointer transition-all"
+                title="アドベンチャーチーム Bけもの道の活動紹介・応援方法を見る"
+              >
+                <span>🐾 ここからの検索・お買い物でBけもを応援しよう！</span>
+                <span className="text-[10px] font-black underline underline-offset-2">詳細 ›</span>
+              </button>
             </div>
             <a
               href={buildRakutenAffiliateUrl('https://www.rakuten.co.jp/')}

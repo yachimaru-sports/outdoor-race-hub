@@ -133,36 +133,11 @@ export const TeamAboutModal: React.FC<TeamAboutModalProps> = ({
               <span>Bけもの道を応援する 3つの方法</span>
             </div>
 
-            {/* ① チーム公式サイト */}
-            <div className="rounded-xl border border-slate-200 dark:border-slate-700/80 bg-slate-50/70 dark:bg-slate-800/50 p-3.5 sm:p-4 space-y-2.5">
-              <div className="flex items-center gap-2">
-                <span className="w-5 h-5 rounded-full bg-teal-600 text-white text-[11px] font-black flex items-center justify-center shrink-0">
-                  1
-                </span>
-                <h3 className="text-xs sm:text-sm font-black text-slate-900 dark:text-white">
-                  チーム公式サイト（高知ナビゲーションゲーム）を見る
-                </h3>
-              </div>
-              <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-                Bけもの道の活動や開催イベント（高知ナビゲーションゲーム）はこちらからご覧いただけます。
-              </p>
-              <a
-                href="https://kochi-navigms.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-teal-700 hover:bg-teal-600 text-white text-xs font-black transition-colors shadow-xs"
-              >
-                <Compass className="w-3.5 h-3.5 shrink-0" />
-                <span>アドベンチャーチーム Bけもの道 公式サイトへ</span>
-                <ExternalLink className="w-3.5 h-3.5 shrink-0" />
-              </a>
-            </div>
-
-            {/* ② おすすめ商品経由でお買い物 */}
+            {/* ① おすすめ商品経由でお買い物 */}
             <div className="rounded-xl border border-amber-200 dark:border-amber-800/70 bg-amber-50/70 dark:bg-amber-950/25 p-3.5 sm:p-4 space-y-2.5">
               <div className="flex items-center gap-2">
                 <span className="w-5 h-5 rounded-full bg-amber-500 text-slate-950 text-[11px] font-black flex items-center justify-center shrink-0">
-                  2
+                  1
                 </span>
                 <h3 className="text-xs sm:text-sm font-black text-slate-900 dark:text-white flex items-center gap-1.5 flex-wrap">
                   <span>ご負担0円で応援！おすすめ商品経由でお買い物</span>
@@ -185,11 +160,11 @@ export const TeamAboutModal: React.FC<TeamAboutModalProps> = ({
               </button>
             </div>
 
-            {/* ③ 仲間にシェア */}
+            {/* ② 仲間にシェア */}
             <div className="rounded-xl border border-sky-200 dark:border-sky-800/70 bg-sky-50/70 dark:bg-sky-950/25 p-3.5 sm:p-4 space-y-2.5">
               <div className="flex items-center gap-2">
                 <span className="w-5 h-5 rounded-full bg-sky-600 text-white text-[11px] font-black flex items-center justify-center shrink-0">
-                  3
+                  2
                 </span>
                 <h3 className="text-xs sm:text-sm font-black text-slate-900 dark:text-white">
                   仲間にシェアしてアウトドア仲間を増やす
@@ -231,6 +206,31 @@ export const TeamAboutModal: React.FC<TeamAboutModalProps> = ({
                   <ExternalLink className="w-3 h-3 opacity-80" />
                 </a>
               </div>
+            </div>
+
+            {/* ③ チーム公式サイト */}
+            <div className="rounded-xl border border-slate-200 dark:border-slate-700/80 bg-slate-50/70 dark:bg-slate-800/50 p-3.5 sm:p-4 space-y-2.5">
+              <div className="flex items-center gap-2">
+                <span className="w-5 h-5 rounded-full bg-teal-600 text-white text-[11px] font-black flex items-center justify-center shrink-0">
+                  3
+                </span>
+                <h3 className="text-xs sm:text-sm font-black text-slate-900 dark:text-white">
+                  チーム公式サイト（高知ナビゲーションゲーム）を見る
+                </h3>
+              </div>
+              <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                Bけもの道の活動や開催イベント（高知ナビゲーションゲーム）はこちらからご覧いただけます。
+              </p>
+              <a
+                href="https://kochi-navigms.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-teal-700 hover:bg-teal-600 text-white text-xs font-black transition-colors shadow-xs"
+              >
+                <Compass className="w-3.5 h-3.5 shrink-0" />
+                <span>アドベンチャーチーム Bけもの道 公式サイトへ</span>
+                <ExternalLink className="w-3.5 h-3.5 shrink-0" />
+              </a>
             </div>
           </div>
         </div>

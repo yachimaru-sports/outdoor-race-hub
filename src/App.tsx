@@ -22,7 +22,7 @@ import { ScrollToTopButton } from './components/ScrollToTopButton';
 import { MyRaceCountdownBanner } from './components/MyRaceCountdownBanner';
 import { DailyIntroSplash } from './components/DailyIntroSplash';
 import { trackEvent, trackPageView } from './utils/analytics';
-import { ShoppingBag, ChevronRight, HelpCircle, X, Map as MapIcon, Play, Sparkles, Flame, TrainFront } from 'lucide-react';
+import { ShoppingBag, ChevronRight, HelpCircle, X, Map as MapIcon, Sparkles, Flame, TrainFront } from 'lucide-react';
 
 const GearCatalogPage = React.lazy(() =>
   import('./components/GearCatalogPage').then((m) => ({ default: m.GearCatalogPage }))
@@ -910,9 +910,8 @@ export const App: React.FC = () => {
     [dailyBg]
   );
 
-  const [introReplayKey, setIntroReplayKey] = useState(0);
+  const [introReplayKey] = useState(0);
   const [isIntroActive, setIsIntroActive] = useState(false);
-  const handleReplayIntro = () => setIntroReplayKey((prev) => prev + 1);
 
   const renderRouteContent = () => {
     if (currentRoute === 'map') {
@@ -980,10 +979,20 @@ export const App: React.FC = () => {
             theme={theme}
             onToggleTheme={toggleTheme}
             onBackToEvents={() => navigateTo('events')}
+            onOpenTeamInfo={() => setIsTeamModalOpen(true)}
             dailyBgUrl={dailyBg.url}
           />
         </Suspense>
         <ScrollToTopButton />
+        {isTeamModalOpen && (
+          <Suspense fallback={null}>
+            <TeamAboutModal
+              isOpen={isTeamModalOpen}
+              onClose={() => setIsTeamModalOpen(false)}
+              onOpenCatalog={() => navigateTo('gears')}
+            />
+          </Suspense>
+        )}
       </>
     );
   }
@@ -1100,16 +1109,6 @@ export const App: React.FC = () => {
                   <span className="text-[11px] sm:text-xs text-slate-700 dark:text-slate-200 font-semibold leading-snug">
                     {summaryText}
                   </span>
-                  {dailyBg.eventId && (
-                    <button
-                      type="button"
-                      onClick={() => handleOpenEventById(dailyBg.eventId!)}
-                      className="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-teal-50 dark:bg-teal-950/60 text-teal-800 dark:text-teal-300 border border-teal-200 dark:border-teal-800 text-[11px] font-bold hover:bg-teal-100 transition-colors cursor-pointer"
-                      title={`${dailyBg.eventTitle || dailyBg.label}${dailyBg.sourceUrl ? `（Photo: ${dailyBg.credit || 'Wikimedia Commons'} / ${dailyBg.license || 'CC'}）` : ''}`}
-                    >
-                      <span>🏔️ 本日の背景: {dailyBg.label}</span>
-                    </button>
-                  )}
                   {latestNews && (
                     <button
                       type="button"
@@ -1136,19 +1135,6 @@ export const App: React.FC = () => {
                     <HelpCircle className="w-3 h-3 shrink-0" />
                     <span className="sm:hidden">マニュアル</span>
                     <span className="hidden sm:inline">使い方マニュアル</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      window.scrollTo({ top: 0 });
-                      handleReplayIntro();
-                    }}
-                    className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-teal-50 hover:bg-teal-100 dark:bg-teal-950/70 dark:hover:bg-teal-900/80 text-teal-800 dark:text-teal-200 border border-teal-200 dark:border-teal-800 font-bold text-[10px] sm:text-[11px] transition-colors shrink-0 cursor-pointer whitespace-nowrap"
-                    title={`今日の開催地オープニング演出を再生（${dailyBg.label}）`}
-                  >
-                    <Play className="w-3 h-3 fill-current shrink-0" />
-                    <span className="sm:hidden">景色</span>
-                    <span className="hidden sm:inline">今日の景色</span>
                   </button>
                   <button
                     type="button"
@@ -1381,6 +1367,9 @@ export const App: React.FC = () => {
                   {rakutenPointEvent.isSpecialDay
                     ? `${rakutenPointEvent.badgeLabel}・${gearDealsCount}品特価`
                     : '競技・距離別TOP3＆毎日実測特価を比較！'}
+                </p>
+                <p className="inline-flex items-center gap-1 mt-1 px-1.5 py-0.5 rounded bg-slate-950/15 text-slate-950 text-[9.5px] sm:text-[10.5px] font-black leading-tight">
+                  <span>🐾 お買い物でBけもを応援しよう！</span>
                 </p>
               </div>
             </div>
