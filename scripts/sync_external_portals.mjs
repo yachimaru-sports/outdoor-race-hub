@@ -849,12 +849,17 @@ async function syncExtremoEvents(events, todayStr) {
   }
 
   let updatedCount = 0;
+  const usedExtremoUrls = new Set();
   for (const t of TARGETS) {
     const ev = events.find((e) => e.id === t.id);
     if (!ev) continue;
 
-    const matched = parsedPages.find((p) => t.keyword.test(p.pageTitle) || t.keyword.test(p.text.slice(0, 600)));
+    // ページタイトル（<title>）のみを厳格照合し、本文中の他会場紹介リンクへの誤爆を防ぐ
+    const matched = parsedPages.find(
+      (p) => !usedExtremoUrls.has(p.url) && t.keyword.test(p.pageTitle)
+    );
     if (!matched) continue;
+    usedExtremoUrls.add(matched.url);
 
     const text = matched.text;
     let changed = false;

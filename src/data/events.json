@@ -61,549 +61,6 @@
     "date_verified_at": "2026-12-13"
   },
   {
-    "id": "spoen-cycle-107315",
-    "category": "cycling",
-    "subCategory": "ブルベ (BRM/AJ)",
-    "elements": [
-      "ブルベ",
-      "ロングライド"
-    ],
-    "title": "2027BRM（AJ神奈川）",
-    "date": "2026-12-13",
-    "end_date": "2027-10-30",
-    "month": 12,
-    "region": "関東",
-    "prefecture": "神奈川県",
-    "distance_km": 600,
-    "elevation_m": 0,
-    "entry_status": "open",
-    "entry_start_date": "2026-10-15",
-    "entry_deadline": "2027-10-15",
-    "entry_fee": "詳細はエントリーページを確認",
-    "links": {
-      "official": "https://www.sportsentry.ne.jp/event/t/107315",
-      "entry": "https://www.sportsentry.ne.jp/event/t/107315",
-      "review": null,
-      "sns": null,
-      "verified": true,
-      "verified_at": "2026-12-13"
-    },
-    "mandatory_gear": [
-      {
-        "name": "JCF公認ヘルメット＆グローブ",
-        "category": "ギア"
-      },
-      {
-        "name": "前後ライト（フロント・テール）・リフレクター",
-        "category": "ライト"
-      },
-      {
-        "name": "携帯工具・パンク修理キット・ボトル",
-        "category": "ギア"
-      },
-      {
-        "name": "防寒ウインドブレーカー・レインウェア",
-        "category": "ウェア"
-      }
-    ],
-    "venue": {
-      "name": "神奈川県",
-      "address": "神奈川県",
-      "mapQuery": "神奈川県 2027BRM（AJ神奈川）",
-      "lat": 35.47725,
-      "lng": 139.62908,
-      "coordPrecision": "city"
-    },
-    "source": {
-      "portalName": "スポエンCYCLE",
-      "portalUrl": "https://cycle.spoen.jp/"
-    },
-    "added_at": "2026-11-20",
-    "date_verified_at": "2026-12-13"
-  },
-  {
-    "id": "spoen-cycle-105660",
-    "category": "cycling",
-    "subCategory": "ロングライド (50km以上)",
-    "elements": [
-      "ロングライド"
-    ],
-    "title": "サイクルボール Season7 -グランボール制覇の旅-",
-    "date": "2026-12-13",
-    "end_date": "2027-01-31",
-    "month": 12,
-    "region": "関東",
-    "prefecture": "東京都",
-    "distance_km": 80,
-    "elevation_m": 0,
-    "entry_status": "open",
-    "entry_fee": "詳細はエントリーページを確認",
-    "links": {
-      "official": "https://www.sportsentry.ne.jp/event/t/105660",
-      "entry": "https://www.sportsentry.ne.jp/event/t/105660",
-      "review": null,
-      "sns": null,
-      "verified": true,
-      "verified_at": "2026-12-13"
-    },
-    "mandatory_gear": [
-      {
-        "name": "JCF公認ヘルメット＆グローブ",
-        "category": "ギア"
-      },
-      {
-        "name": "前後ライト（フロント・テール）・リフレクター",
-        "category": "ライト"
-      },
-      {
-        "name": "携帯工具・パンク修理キット・ボトル",
-        "category": "ギア"
-      },
-      {
-        "name": "防寒ウインドブレーカー・レインウェア",
-        "category": "ウェア"
-      }
-    ],
-    "venue": {
-      "name": "の1周コース",
-      "address": "東京都",
-      "mapQuery": "東京都 サイクルボール Season7 -グランボール制覇の旅-",
-      "lat": 35.6895,
-      "lng": 139.6917,
-      "coordPrecision": "prefecture"
-    },
-    "source": {
-      "portalName": "スポエンCYCLE",
-      "portalUrl": "https://cycle.spoen.jp/"
-    },
-    "added_at": "2026-11-20",
-    "date_verified_at": "2026-12-13"
-  },
-  {
-    "id": "spoen-cycle-105549",
-    "category": "cycling",
-    "subCategory": "ロングライド (50km以上)",
-    "elements": [
-      "ロングライド"
-    ],
-    "title": "WAKAYAMA800モバイルスタンプラリー 9th season",
-    "date": "2026-12-13",
-    "end_date": "2027-03-14",
-    "month": 12,
-    "region": "関西",
-    "prefecture": "京都府",
-    "distance_km": 800,
-    "elevation_m": 0,
-    "entry_status": "open",
-    "entry_fee": "詳細はエントリーページを確認",
-    "links": {
-      "official": "https://www.sportsentry.ne.jp/event/t/105549",
-      "entry": "https://www.sportsentry.ne.jp/event/t/105549",
-      "review": null,
-      "sns": null,
-      "verified": true,
-      "verified_at": "2026-12-13"
-    },
-    "mandatory_gear": [
-      {
-        "name": "JCF公認ヘルメット＆グローブ",
-        "category": "ギア"
-      },
-      {
-        "name": "前後ライト（フロント・テール）・リフレクター",
-        "category": "ライト"
-      },
-      {
-        "name": "携帯工具・パンク修理キット・ボトル",
-        "category": "ギア"
-      },
-      {
-        "name": "防寒ウインドブレーカー・レインウェア",
-        "category": "ウェア"
-      }
-    ],
-    "venue": {
-      "name": "和歌山県 和歌山県内（78スポット）、大阪府・京都府・奈良県内（各5スポット）",
-      "address": "京都府",
-      "mapQuery": "京都府 WAKAYAMA800モバイルスタンプラリー 9th season",
-      "lat": 35.02124,
-      "lng": 135.75562,
-      "coordPrecision": "exact"
-    },
-    "source": {
-      "portalName": "スポエンCYCLE",
-      "portalUrl": "https://cycle.spoen.jp/"
-    },
-    "added_at": "2026-11-20",
-    "date_verified_at": "2026-12-13"
-  },
-  {
-    "id": "spoen-cycle-107132",
-    "category": "cycling",
-    "subCategory": "ブルベ (BRM/AJ)",
-    "elements": [
-      "ブルベ",
-      "ロングライド"
-    ],
-    "title": "2027BRM（オダックスランドヌール日本橋）",
-    "date": "2026-12-13",
-    "end_date": "2027-11-30",
-    "month": 12,
-    "region": "関東",
-    "prefecture": "東京都",
-    "distance_km": 200,
-    "elevation_m": 0,
-    "entry_status": "open",
-    "entry_start_date": "2026-10-01",
-    "entry_deadline": "2027-10-25",
-    "entry_fee": "詳細はエントリーページを確認",
-    "links": {
-      "official": "https://www.sportsentry.ne.jp/event/t/107132",
-      "entry": "https://www.sportsentry.ne.jp/event/t/107132",
-      "review": null,
-      "sns": null,
-      "verified": true,
-      "verified_at": "2026-12-13"
-    },
-    "mandatory_gear": [
-      {
-        "name": "JCF公認ヘルメット＆グローブ",
-        "category": "ギア"
-      },
-      {
-        "name": "前後ライト（フロント・テール）・リフレクター",
-        "category": "ライト"
-      },
-      {
-        "name": "携帯工具・パンク修理キット・ボトル",
-        "category": "ギア"
-      },
-      {
-        "name": "防寒ウインドブレーカー・レインウェア",
-        "category": "ウェア"
-      }
-    ],
-    "venue": {
-      "name": "東京都",
-      "address": "東京都",
-      "mapQuery": "東京都 2027BRM（オダックスランドヌール日本橋）",
-      "lat": 35.6895,
-      "lng": 139.69173,
-      "coordPrecision": "city"
-    },
-    "source": {
-      "portalName": "スポエンCYCLE",
-      "portalUrl": "https://cycle.spoen.jp/"
-    },
-    "added_at": "2026-11-20",
-    "date_verified_at": "2026-12-13"
-  },
-  {
-    "id": "spoen-cycle-107432",
-    "category": "cycling",
-    "subCategory": "ブルベ (BRM/AJ)",
-    "elements": [
-      "ブルベ",
-      "ロングライド"
-    ],
-    "title": "2027AJパーマネント（AJ広島）",
-    "date": "2026-12-13",
-    "end_date": "2027-10-31",
-    "month": 12,
-    "region": "中国",
-    "prefecture": "島根県",
-    "distance_km": 200,
-    "elevation_m": 0,
-    "entry_status": "open",
-    "entry_start_date": "2026-10-16",
-    "entry_deadline": "2027-10-17",
-    "entry_fee": "詳細はエントリーページを確認",
-    "links": {
-      "official": "https://www.sportsentry.ne.jp/event/t/107432",
-      "entry": "https://www.sportsentry.ne.jp/event/t/107432",
-      "review": null,
-      "sns": null,
-      "verified": true,
-      "verified_at": "2026-12-13"
-    },
-    "mandatory_gear": [
-      {
-        "name": "JCF公認ヘルメット＆グローブ",
-        "category": "ギア"
-      },
-      {
-        "name": "前後ライト（フロント・テール）・リフレクター",
-        "category": "ライト"
-      },
-      {
-        "name": "携帯工具・パンク修理キット・ボトル",
-        "category": "ギア"
-      },
-      {
-        "name": "防寒ウインドブレーカー・レインウェア",
-        "category": "ウェア"
-      }
-    ],
-    "venue": {
-      "name": "広島県 山口県 愛媛県 島根県 大分県 熊本県",
-      "address": "島根県",
-      "mapQuery": "島根県 2027AJパーマネント（AJ広島）",
-      "lat": 34.31765,
-      "lng": 133.06279,
-      "coordPrecision": "city"
-    },
-    "source": {
-      "portalName": "スポエンCYCLE",
-      "portalUrl": "https://cycle.spoen.jp/"
-    },
-    "added_at": "2026-11-20",
-    "date_verified_at": "2026-12-13"
-  },
-  {
-    "id": "spoen-cycle-107228",
-    "category": "cycling",
-    "subCategory": "ブルベ (BRM/AJ)",
-    "elements": [
-      "ブルベ",
-      "ロングライド"
-    ],
-    "title": "RさくらBRM2027",
-    "date": "2026-12-13",
-    "end_date": "2027-10-31",
-    "month": 12,
-    "region": "関東",
-    "prefecture": "千葉県",
-    "distance_km": 200,
-    "elevation_m": 0,
-    "entry_status": "open",
-    "entry_start_date": "2026-10-01",
-    "entry_deadline": "2027-10-09",
-    "entry_fee": "詳細はエントリーページを確認",
-    "links": {
-      "official": "https://www.sportsentry.ne.jp/event/t/107228",
-      "entry": "https://www.sportsentry.ne.jp/event/t/107228",
-      "review": null,
-      "sns": null,
-      "verified": true,
-      "verified_at": "2026-12-13"
-    },
-    "mandatory_gear": [
-      {
-        "name": "JCF公認ヘルメット＆グローブ",
-        "category": "ギア"
-      },
-      {
-        "name": "前後ライト（フロント・テール）・リフレクター",
-        "category": "ライト"
-      },
-      {
-        "name": "携帯工具・パンク修理キット・ボトル",
-        "category": "ギア"
-      },
-      {
-        "name": "防寒ウインドブレーカー・レインウェア",
-        "category": "ウェア"
-      }
-    ],
-    "venue": {
-      "name": "千葉県",
-      "address": "千葉県",
-      "mapQuery": "千葉県 RさくらBRM2027",
-      "lat": 35.6051,
-      "lng": 140.1233,
-      "coordPrecision": "prefecture"
-    },
-    "source": {
-      "portalName": "スポエンCYCLE",
-      "portalUrl": "https://cycle.spoen.jp/"
-    },
-    "added_at": "2026-11-20",
-    "date_verified_at": "2026-12-13"
-  },
-  {
-    "id": "spoen-cycle-107430",
-    "category": "cycling",
-    "subCategory": "ブルベ (BRM/AJ)",
-    "elements": [
-      "ブルベ",
-      "ロングライド"
-    ],
-    "title": "BRM2027（AJ広島）",
-    "date": "2026-12-13",
-    "end_date": "2027-10-17",
-    "month": 12,
-    "region": "中国",
-    "prefecture": "岡山県",
-    "distance_km": 200,
-    "elevation_m": 0,
-    "entry_status": "open",
-    "entry_start_date": "2026-10-16",
-    "entry_deadline": "2027-09-12",
-    "entry_fee": "詳細はエントリーページを確認",
-    "links": {
-      "official": "https://www.sportsentry.ne.jp/event/t/107430",
-      "entry": "https://www.sportsentry.ne.jp/event/t/107430",
-      "review": null,
-      "sns": null,
-      "verified": true,
-      "verified_at": "2026-12-13"
-    },
-    "mandatory_gear": [
-      {
-        "name": "JCF公認ヘルメット＆グローブ",
-        "category": "ギア"
-      },
-      {
-        "name": "前後ライト（フロント・テール）・リフレクター",
-        "category": "ライト"
-      },
-      {
-        "name": "携帯工具・パンク修理キット・ボトル",
-        "category": "ギア"
-      },
-      {
-        "name": "防寒ウインドブレーカー・レインウェア",
-        "category": "ウェア"
-      }
-    ],
-    "venue": {
-      "name": "広島県 山口県 岡山県 熊本県 大分県",
-      "address": "岡山県",
-      "mapQuery": "岡山県 BRM2027（AJ広島）",
-      "lat": 34.66174,
-      "lng": 133.93503,
-      "coordPrecision": "exact"
-    },
-    "source": {
-      "portalName": "スポエンCYCLE",
-      "portalUrl": "https://cycle.spoen.jp/"
-    },
-    "added_at": "2026-11-26",
-    "date_verified_at": "2026-12-13"
-  },
-  {
-    "id": "spoen-cycle-107270",
-    "category": "cycling",
-    "subCategory": "ブルベ (BRM/AJ)",
-    "elements": [
-      "ブルベ",
-      "ロングライド"
-    ],
-    "title": "2027BRM（オダックス埼玉）",
-    "date": "2026-12-13",
-    "end_date": "2027-05-31",
-    "month": 12,
-    "region": "関東",
-    "prefecture": "埼玉県",
-    "distance_km": 200,
-    "elevation_m": 0,
-    "entry_status": "open",
-    "entry_start_date": "2026-10-01",
-    "entry_deadline": "2027-05-22",
-    "entry_fee": "詳細はエントリーページを確認",
-    "links": {
-      "official": "https://www.sportsentry.ne.jp/event/t/107270",
-      "entry": "https://www.sportsentry.ne.jp/event/t/107270",
-      "review": null,
-      "sns": null,
-      "verified": true,
-      "verified_at": "2026-12-13"
-    },
-    "mandatory_gear": [
-      {
-        "name": "JCF公認ヘルメット＆グローブ",
-        "category": "ギア"
-      },
-      {
-        "name": "前後ライト（フロント・テール）・リフレクター",
-        "category": "ライト"
-      },
-      {
-        "name": "携帯工具・パンク修理キット・ボトル",
-        "category": "ギア"
-      },
-      {
-        "name": "防寒ウインドブレーカー・レインウェア",
-        "category": "ウェア"
-      }
-    ],
-    "venue": {
-      "name": "埼玉県",
-      "address": "埼玉県",
-      "mapQuery": "埼玉県 2027BRM（オダックス埼玉）",
-      "lat": 35.857,
-      "lng": 139.6489,
-      "coordPrecision": "prefecture"
-    },
-    "source": {
-      "portalName": "スポエンCYCLE",
-      "portalUrl": "https://cycle.spoen.jp/"
-    },
-    "added_at": "2026-11-26",
-    "date_verified_at": "2026-12-13"
-  },
-  {
-    "id": "spoen-cycle-107230",
-    "category": "cycling",
-    "subCategory": "ブルベ (BRM/AJ)",
-    "elements": [
-      "ブルベ",
-      "ロングライド"
-    ],
-    "title": "2027BRM（AJ福岡 R熊本 AJ長崎 AR鹿児島）",
-    "date": "2026-12-13",
-    "end_date": "2027-10-31",
-    "month": 12,
-    "region": "九州",
-    "prefecture": "福岡県",
-    "distance_km": 200,
-    "elevation_m": 0,
-    "entry_status": "open",
-    "entry_start_date": "2026-10-01",
-    "entry_deadline": "2027-10-23",
-    "entry_fee": "詳細はエントリーページを確認",
-    "links": {
-      "official": "https://www.sportsentry.ne.jp/event/t/107230",
-      "entry": "https://www.sportsentry.ne.jp/event/t/107230",
-      "review": null,
-      "sns": null,
-      "verified": true,
-      "verified_at": "2026-12-13"
-    },
-    "mandatory_gear": [
-      {
-        "name": "JCF公認ヘルメット＆グローブ",
-        "category": "ギア"
-      },
-      {
-        "name": "前後ライト（フロント・テール）・リフレクター",
-        "category": "ライト"
-      },
-      {
-        "name": "携帯工具・パンク修理キット・ボトル",
-        "category": "ギア"
-      },
-      {
-        "name": "防寒ウインドブレーカー・レインウェア",
-        "category": "ウェア"
-      }
-    ],
-    "venue": {
-      "name": "福岡県",
-      "address": "福岡県",
-      "mapQuery": "福岡県 2027BRM（AJ福岡 R熊本 AJ長崎 AR鹿児島）",
-      "lat": 33.60639,
-      "lng": 130.41797,
-      "coordPrecision": "city"
-    },
-    "source": {
-      "portalName": "スポエンCYCLE",
-      "portalUrl": "https://cycle.spoen.jp/"
-    },
-    "added_at": "2026-11-26",
-    "date_verified_at": "2026-12-13"
-  },
-  {
     "id": "izu-trail-journey-2026",
     "category": "trail",
     "subCategory": "伊豆半島縦断トレイル",
@@ -1074,6 +531,549 @@
     "date_verified_at": "2026-12-03"
   },
   {
+    "id": "spoen-cycle-107315",
+    "category": "cycling",
+    "subCategory": "ブルベ (BRM/AJ)",
+    "elements": [
+      "ブルベ",
+      "ロングライド"
+    ],
+    "title": "2027BRM（AJ神奈川）",
+    "date": "2026-12-16",
+    "end_date": "2027-10-30",
+    "month": 12,
+    "region": "関東",
+    "prefecture": "神奈川県",
+    "distance_km": 600,
+    "elevation_m": 0,
+    "entry_status": "open",
+    "entry_start_date": "2026-10-15",
+    "entry_deadline": "2027-10-15",
+    "entry_fee": "詳細はエントリーページを確認",
+    "links": {
+      "official": "https://www.sportsentry.ne.jp/event/t/107315",
+      "entry": "https://www.sportsentry.ne.jp/event/t/107315",
+      "review": null,
+      "sns": null,
+      "verified": true,
+      "verified_at": "2026-12-16"
+    },
+    "mandatory_gear": [
+      {
+        "name": "JCF公認ヘルメット＆グローブ",
+        "category": "ギア"
+      },
+      {
+        "name": "前後ライト（フロント・テール）・リフレクター",
+        "category": "ライト"
+      },
+      {
+        "name": "携帯工具・パンク修理キット・ボトル",
+        "category": "ギア"
+      },
+      {
+        "name": "防寒ウインドブレーカー・レインウェア",
+        "category": "ウェア"
+      }
+    ],
+    "venue": {
+      "name": "神奈川県",
+      "address": "神奈川県",
+      "mapQuery": "神奈川県 2027BRM（AJ神奈川）",
+      "lat": 35.47725,
+      "lng": 139.62908,
+      "coordPrecision": "city"
+    },
+    "source": {
+      "portalName": "スポエンCYCLE",
+      "portalUrl": "https://cycle.spoen.jp/"
+    },
+    "added_at": "2026-11-20",
+    "date_verified_at": "2026-12-16"
+  },
+  {
+    "id": "spoen-cycle-105660",
+    "category": "cycling",
+    "subCategory": "ロングライド (50km以上)",
+    "elements": [
+      "ロングライド"
+    ],
+    "title": "サイクルボール Season7 -グランボール制覇の旅-",
+    "date": "2026-12-16",
+    "end_date": "2027-01-31",
+    "month": 12,
+    "region": "関東",
+    "prefecture": "東京都",
+    "distance_km": 80,
+    "elevation_m": 0,
+    "entry_status": "open",
+    "entry_fee": "詳細はエントリーページを確認",
+    "links": {
+      "official": "https://www.sportsentry.ne.jp/event/t/105660",
+      "entry": "https://www.sportsentry.ne.jp/event/t/105660",
+      "review": null,
+      "sns": null,
+      "verified": true,
+      "verified_at": "2026-12-16"
+    },
+    "mandatory_gear": [
+      {
+        "name": "JCF公認ヘルメット＆グローブ",
+        "category": "ギア"
+      },
+      {
+        "name": "前後ライト（フロント・テール）・リフレクター",
+        "category": "ライト"
+      },
+      {
+        "name": "携帯工具・パンク修理キット・ボトル",
+        "category": "ギア"
+      },
+      {
+        "name": "防寒ウインドブレーカー・レインウェア",
+        "category": "ウェア"
+      }
+    ],
+    "venue": {
+      "name": "の1周コース",
+      "address": "東京都",
+      "mapQuery": "東京都 サイクルボール Season7 -グランボール制覇の旅-",
+      "lat": 35.6895,
+      "lng": 139.6917,
+      "coordPrecision": "prefecture"
+    },
+    "source": {
+      "portalName": "スポエンCYCLE",
+      "portalUrl": "https://cycle.spoen.jp/"
+    },
+    "added_at": "2026-11-20",
+    "date_verified_at": "2026-12-16"
+  },
+  {
+    "id": "spoen-cycle-105549",
+    "category": "cycling",
+    "subCategory": "ロングライド (50km以上)",
+    "elements": [
+      "ロングライド"
+    ],
+    "title": "WAKAYAMA800モバイルスタンプラリー 9th season",
+    "date": "2026-12-16",
+    "end_date": "2027-03-14",
+    "month": 12,
+    "region": "関西",
+    "prefecture": "京都府",
+    "distance_km": 800,
+    "elevation_m": 0,
+    "entry_status": "open",
+    "entry_fee": "詳細はエントリーページを確認",
+    "links": {
+      "official": "https://www.sportsentry.ne.jp/event/t/105549",
+      "entry": "https://www.sportsentry.ne.jp/event/t/105549",
+      "review": null,
+      "sns": null,
+      "verified": true,
+      "verified_at": "2026-12-16"
+    },
+    "mandatory_gear": [
+      {
+        "name": "JCF公認ヘルメット＆グローブ",
+        "category": "ギア"
+      },
+      {
+        "name": "前後ライト（フロント・テール）・リフレクター",
+        "category": "ライト"
+      },
+      {
+        "name": "携帯工具・パンク修理キット・ボトル",
+        "category": "ギア"
+      },
+      {
+        "name": "防寒ウインドブレーカー・レインウェア",
+        "category": "ウェア"
+      }
+    ],
+    "venue": {
+      "name": "和歌山県 和歌山県内（78スポット）、大阪府・京都府・奈良県内（各5スポット）",
+      "address": "京都府",
+      "mapQuery": "京都府 WAKAYAMA800モバイルスタンプラリー 9th season",
+      "lat": 35.02124,
+      "lng": 135.75562,
+      "coordPrecision": "exact"
+    },
+    "source": {
+      "portalName": "スポエンCYCLE",
+      "portalUrl": "https://cycle.spoen.jp/"
+    },
+    "added_at": "2026-11-20",
+    "date_verified_at": "2026-12-16"
+  },
+  {
+    "id": "spoen-cycle-107132",
+    "category": "cycling",
+    "subCategory": "ブルベ (BRM/AJ)",
+    "elements": [
+      "ブルベ",
+      "ロングライド"
+    ],
+    "title": "2027BRM（オダックスランドヌール日本橋）",
+    "date": "2026-12-16",
+    "end_date": "2027-11-30",
+    "month": 12,
+    "region": "関東",
+    "prefecture": "東京都",
+    "distance_km": 200,
+    "elevation_m": 0,
+    "entry_status": "open",
+    "entry_start_date": "2026-10-01",
+    "entry_deadline": "2027-10-25",
+    "entry_fee": "詳細はエントリーページを確認",
+    "links": {
+      "official": "https://www.sportsentry.ne.jp/event/t/107132",
+      "entry": "https://www.sportsentry.ne.jp/event/t/107132",
+      "review": null,
+      "sns": null,
+      "verified": true,
+      "verified_at": "2026-12-16"
+    },
+    "mandatory_gear": [
+      {
+        "name": "JCF公認ヘルメット＆グローブ",
+        "category": "ギア"
+      },
+      {
+        "name": "前後ライト（フロント・テール）・リフレクター",
+        "category": "ライト"
+      },
+      {
+        "name": "携帯工具・パンク修理キット・ボトル",
+        "category": "ギア"
+      },
+      {
+        "name": "防寒ウインドブレーカー・レインウェア",
+        "category": "ウェア"
+      }
+    ],
+    "venue": {
+      "name": "東京都",
+      "address": "東京都",
+      "mapQuery": "東京都 2027BRM（オダックスランドヌール日本橋）",
+      "lat": 35.6895,
+      "lng": 139.69173,
+      "coordPrecision": "city"
+    },
+    "source": {
+      "portalName": "スポエンCYCLE",
+      "portalUrl": "https://cycle.spoen.jp/"
+    },
+    "added_at": "2026-11-20",
+    "date_verified_at": "2026-12-16"
+  },
+  {
+    "id": "spoen-cycle-107432",
+    "category": "cycling",
+    "subCategory": "ブルベ (BRM/AJ)",
+    "elements": [
+      "ブルベ",
+      "ロングライド"
+    ],
+    "title": "2027AJパーマネント（AJ広島）",
+    "date": "2026-12-16",
+    "end_date": "2027-10-31",
+    "month": 12,
+    "region": "中国",
+    "prefecture": "島根県",
+    "distance_km": 200,
+    "elevation_m": 0,
+    "entry_status": "open",
+    "entry_start_date": "2026-10-16",
+    "entry_deadline": "2027-10-17",
+    "entry_fee": "詳細はエントリーページを確認",
+    "links": {
+      "official": "https://www.sportsentry.ne.jp/event/t/107432",
+      "entry": "https://www.sportsentry.ne.jp/event/t/107432",
+      "review": null,
+      "sns": null,
+      "verified": true,
+      "verified_at": "2026-12-16"
+    },
+    "mandatory_gear": [
+      {
+        "name": "JCF公認ヘルメット＆グローブ",
+        "category": "ギア"
+      },
+      {
+        "name": "前後ライト（フロント・テール）・リフレクター",
+        "category": "ライト"
+      },
+      {
+        "name": "携帯工具・パンク修理キット・ボトル",
+        "category": "ギア"
+      },
+      {
+        "name": "防寒ウインドブレーカー・レインウェア",
+        "category": "ウェア"
+      }
+    ],
+    "venue": {
+      "name": "広島県 山口県 愛媛県 島根県 大分県 熊本県",
+      "address": "島根県",
+      "mapQuery": "島根県 2027AJパーマネント（AJ広島）",
+      "lat": 34.31765,
+      "lng": 133.06279,
+      "coordPrecision": "city"
+    },
+    "source": {
+      "portalName": "スポエンCYCLE",
+      "portalUrl": "https://cycle.spoen.jp/"
+    },
+    "added_at": "2026-11-20",
+    "date_verified_at": "2026-12-16"
+  },
+  {
+    "id": "spoen-cycle-107228",
+    "category": "cycling",
+    "subCategory": "ブルベ (BRM/AJ)",
+    "elements": [
+      "ブルベ",
+      "ロングライド"
+    ],
+    "title": "RさくらBRM2027",
+    "date": "2026-12-16",
+    "end_date": "2027-10-31",
+    "month": 12,
+    "region": "関東",
+    "prefecture": "千葉県",
+    "distance_km": 200,
+    "elevation_m": 0,
+    "entry_status": "open",
+    "entry_start_date": "2026-10-01",
+    "entry_deadline": "2027-10-09",
+    "entry_fee": "詳細はエントリーページを確認",
+    "links": {
+      "official": "https://www.sportsentry.ne.jp/event/t/107228",
+      "entry": "https://www.sportsentry.ne.jp/event/t/107228",
+      "review": null,
+      "sns": null,
+      "verified": true,
+      "verified_at": "2026-12-16"
+    },
+    "mandatory_gear": [
+      {
+        "name": "JCF公認ヘルメット＆グローブ",
+        "category": "ギア"
+      },
+      {
+        "name": "前後ライト（フロント・テール）・リフレクター",
+        "category": "ライト"
+      },
+      {
+        "name": "携帯工具・パンク修理キット・ボトル",
+        "category": "ギア"
+      },
+      {
+        "name": "防寒ウインドブレーカー・レインウェア",
+        "category": "ウェア"
+      }
+    ],
+    "venue": {
+      "name": "千葉県",
+      "address": "千葉県",
+      "mapQuery": "千葉県 RさくらBRM2027",
+      "lat": 35.6051,
+      "lng": 140.1233,
+      "coordPrecision": "prefecture"
+    },
+    "source": {
+      "portalName": "スポエンCYCLE",
+      "portalUrl": "https://cycle.spoen.jp/"
+    },
+    "added_at": "2026-11-20",
+    "date_verified_at": "2026-12-16"
+  },
+  {
+    "id": "spoen-cycle-107430",
+    "category": "cycling",
+    "subCategory": "ブルベ (BRM/AJ)",
+    "elements": [
+      "ブルベ",
+      "ロングライド"
+    ],
+    "title": "BRM2027（AJ広島）",
+    "date": "2026-12-16",
+    "end_date": "2027-10-17",
+    "month": 12,
+    "region": "中国",
+    "prefecture": "岡山県",
+    "distance_km": 200,
+    "elevation_m": 0,
+    "entry_status": "open",
+    "entry_start_date": "2026-10-16",
+    "entry_deadline": "2027-09-12",
+    "entry_fee": "詳細はエントリーページを確認",
+    "links": {
+      "official": "https://www.sportsentry.ne.jp/event/t/107430",
+      "entry": "https://www.sportsentry.ne.jp/event/t/107430",
+      "review": null,
+      "sns": null,
+      "verified": true,
+      "verified_at": "2026-12-16"
+    },
+    "mandatory_gear": [
+      {
+        "name": "JCF公認ヘルメット＆グローブ",
+        "category": "ギア"
+      },
+      {
+        "name": "前後ライト（フロント・テール）・リフレクター",
+        "category": "ライト"
+      },
+      {
+        "name": "携帯工具・パンク修理キット・ボトル",
+        "category": "ギア"
+      },
+      {
+        "name": "防寒ウインドブレーカー・レインウェア",
+        "category": "ウェア"
+      }
+    ],
+    "venue": {
+      "name": "広島県 山口県 岡山県 熊本県 大分県",
+      "address": "岡山県",
+      "mapQuery": "岡山県 BRM2027（AJ広島）",
+      "lat": 34.66174,
+      "lng": 133.93503,
+      "coordPrecision": "exact"
+    },
+    "source": {
+      "portalName": "スポエンCYCLE",
+      "portalUrl": "https://cycle.spoen.jp/"
+    },
+    "added_at": "2026-11-26",
+    "date_verified_at": "2026-12-16"
+  },
+  {
+    "id": "spoen-cycle-107270",
+    "category": "cycling",
+    "subCategory": "ブルベ (BRM/AJ)",
+    "elements": [
+      "ブルベ",
+      "ロングライド"
+    ],
+    "title": "2027BRM（オダックス埼玉）",
+    "date": "2026-12-16",
+    "end_date": "2027-05-31",
+    "month": 12,
+    "region": "関東",
+    "prefecture": "埼玉県",
+    "distance_km": 200,
+    "elevation_m": 0,
+    "entry_status": "open",
+    "entry_start_date": "2026-10-01",
+    "entry_deadline": "2027-05-22",
+    "entry_fee": "詳細はエントリーページを確認",
+    "links": {
+      "official": "https://www.sportsentry.ne.jp/event/t/107270",
+      "entry": "https://www.sportsentry.ne.jp/event/t/107270",
+      "review": null,
+      "sns": null,
+      "verified": true,
+      "verified_at": "2026-12-16"
+    },
+    "mandatory_gear": [
+      {
+        "name": "JCF公認ヘルメット＆グローブ",
+        "category": "ギア"
+      },
+      {
+        "name": "前後ライト（フロント・テール）・リフレクター",
+        "category": "ライト"
+      },
+      {
+        "name": "携帯工具・パンク修理キット・ボトル",
+        "category": "ギア"
+      },
+      {
+        "name": "防寒ウインドブレーカー・レインウェア",
+        "category": "ウェア"
+      }
+    ],
+    "venue": {
+      "name": "埼玉県",
+      "address": "埼玉県",
+      "mapQuery": "埼玉県 2027BRM（オダックス埼玉）",
+      "lat": 35.857,
+      "lng": 139.6489,
+      "coordPrecision": "prefecture"
+    },
+    "source": {
+      "portalName": "スポエンCYCLE",
+      "portalUrl": "https://cycle.spoen.jp/"
+    },
+    "added_at": "2026-11-26",
+    "date_verified_at": "2026-12-16"
+  },
+  {
+    "id": "spoen-cycle-107230",
+    "category": "cycling",
+    "subCategory": "ブルベ (BRM/AJ)",
+    "elements": [
+      "ブルベ",
+      "ロングライド"
+    ],
+    "title": "2027BRM（AJ福岡 R熊本 AJ長崎 AR鹿児島）",
+    "date": "2026-12-16",
+    "end_date": "2027-10-31",
+    "month": 12,
+    "region": "九州",
+    "prefecture": "福岡県",
+    "distance_km": 200,
+    "elevation_m": 0,
+    "entry_status": "open",
+    "entry_start_date": "2026-10-01",
+    "entry_deadline": "2027-10-23",
+    "entry_fee": "詳細はエントリーページを確認",
+    "links": {
+      "official": "https://www.sportsentry.ne.jp/event/t/107230",
+      "entry": "https://www.sportsentry.ne.jp/event/t/107230",
+      "review": null,
+      "sns": null,
+      "verified": true,
+      "verified_at": "2026-12-16"
+    },
+    "mandatory_gear": [
+      {
+        "name": "JCF公認ヘルメット＆グローブ",
+        "category": "ギア"
+      },
+      {
+        "name": "前後ライト（フロント・テール）・リフレクター",
+        "category": "ライト"
+      },
+      {
+        "name": "携帯工具・パンク修理キット・ボトル",
+        "category": "ギア"
+      },
+      {
+        "name": "防寒ウインドブレーカー・レインウェア",
+        "category": "ウェア"
+      }
+    ],
+    "venue": {
+      "name": "福岡県",
+      "address": "福岡県",
+      "mapQuery": "福岡県 2027BRM（AJ福岡 R熊本 AJ長崎 AR鹿児島）",
+      "lat": 33.60639,
+      "lng": 130.41797,
+      "coordPrecision": "city"
+    },
+    "source": {
+      "portalName": "スポエンCYCLE",
+      "portalUrl": "https://cycle.spoen.jp/"
+    },
+    "added_at": "2026-11-26",
+    "date_verified_at": "2026-12-16"
+  },
+  {
     "id": "spoen-cycle-107420",
     "category": "cycling",
     "subCategory": "ロングライド (50km以上)",
@@ -1095,7 +1095,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-13"
+      "verified_at": "2026-12-16"
     },
     "mandatory_gear": [
       {
@@ -1128,7 +1128,7 @@
       "portalUrl": "https://cycle.spoen.jp/"
     },
     "added_at": "2026-11-20",
-    "date_verified_at": "2026-12-13"
+    "date_verified_at": "2026-12-16"
   },
   {
     "id": "spoen-cycle-107421",
@@ -1152,7 +1152,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-13"
+      "verified_at": "2026-12-16"
     },
     "mandatory_gear": [
       {
@@ -1185,7 +1185,7 @@
       "portalUrl": "https://cycle.spoen.jp/"
     },
     "added_at": "2026-11-20",
-    "date_verified_at": "2026-12-13"
+    "date_verified_at": "2026-12-16"
   },
   {
     "id": "trjp-christmas-trail-run-2026",
@@ -1378,7 +1378,7 @@
     "prefecture": "東京都",
     "distance_km": 80,
     "elevation_m": 0,
-    "entry_status": "closing_soon",
+    "entry_status": "closed",
     "entry_start_date": "2026-10-06",
     "entry_deadline": "2026-12-14",
     "entry_fee": "詳細はエントリーページを確認",
@@ -1388,7 +1388,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-13"
+      "verified_at": "2026-12-16"
     },
     "mandatory_gear": [
       {
@@ -1421,7 +1421,7 @@
       "portalUrl": "https://cycle.spoen.jp/"
     },
     "added_at": "2026-11-20",
-    "date_verified_at": "2026-12-13",
+    "date_verified_at": "2026-12-16",
     "updated_at": "2026-12-13"
   },
   {
@@ -2150,7 +2150,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-13"
+      "verified_at": "2026-12-16"
     },
     "mandatory_gear": [
       {
@@ -2183,7 +2183,7 @@
       "portalUrl": "https://cycle.spoen.jp/"
     },
     "added_at": "2026-11-20",
-    "date_verified_at": "2026-12-13"
+    "date_verified_at": "2026-12-16"
   },
   {
     "id": "spoen-cycle-107952",
@@ -2211,7 +2211,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-13"
+      "verified_at": "2026-12-16"
     },
     "mandatory_gear": [
       {
@@ -2244,7 +2244,7 @@
       "portalUrl": "https://cycle.spoen.jp/"
     },
     "added_at": "2026-12-03",
-    "date_verified_at": "2026-12-13"
+    "date_verified_at": "2026-12-16"
   },
   {
     "id": "spoen-cycle-107745",
@@ -2272,7 +2272,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-13"
+      "verified_at": "2026-12-16"
     },
     "mandatory_gear": [
       {
@@ -2305,7 +2305,7 @@
       "portalUrl": "https://cycle.spoen.jp/"
     },
     "added_at": "2026-12-13",
-    "date_verified_at": "2026-12-13"
+    "date_verified_at": "2026-12-16"
   },
   {
     "id": "spoen-cycle-108004",
@@ -2323,7 +2323,7 @@
     "prefecture": "茨城県",
     "distance_km": 600,
     "elevation_m": 0,
-    "entry_status": "upcoming",
+    "entry_status": "open",
     "entry_start_date": "2026-12-16",
     "entry_deadline": "2027-10-16",
     "entry_fee": "詳細はエントリーページを確認",
@@ -2333,7 +2333,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-13"
+      "verified_at": "2026-12-16"
     },
     "mandatory_gear": [
       {
@@ -2366,7 +2366,7 @@
       "portalUrl": "https://cycle.spoen.jp/"
     },
     "added_at": "2026-12-13",
-    "date_verified_at": "2026-12-13"
+    "date_verified_at": "2026-12-16"
   },
   {
     "id": "trjp-noda-raijinyama-trail-run-2027",
@@ -2439,7 +2439,7 @@
     "prefecture": "神奈川県",
     "distance_km": 70,
     "elevation_m": 0,
-    "entry_status": "closing_soon",
+    "entry_status": "open",
     "entry_fee": "詳細はエントリーページを確認",
     "links": {
       "official": "https://www.sportsentry.ne.jp/event/t/108045",
@@ -2447,7 +2447,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-13"
+      "verified_at": "2026-12-16"
     },
     "mandatory_gear": [
       {
@@ -2480,7 +2480,7 @@
       "portalUrl": "https://cycle.spoen.jp/"
     },
     "added_at": "2026-12-06",
-    "date_verified_at": "2026-12-13",
+    "date_verified_at": "2026-12-16",
     "entry_deadline": "2026-12-30",
     "updated_at": "2026-12-13"
   },
@@ -2619,7 +2619,7 @@
     "prefecture": "神奈川県",
     "distance_km": 50,
     "elevation_m": 0,
-    "entry_status": "closing_soon",
+    "entry_status": "open",
     "entry_fee": "詳細はエントリーページを確認",
     "links": {
       "official": "https://www.sportsentry.ne.jp/event/t/108048",
@@ -2627,7 +2627,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-13"
+      "verified_at": "2026-12-16"
     },
     "mandatory_gear": [
       {
@@ -2660,7 +2660,7 @@
       "portalUrl": "https://cycle.spoen.jp/"
     },
     "added_at": "2026-12-06",
-    "date_verified_at": "2026-12-13",
+    "date_verified_at": "2026-12-16",
     "entry_deadline": "2026-12-30",
     "updated_at": "2026-12-13"
   },
@@ -2688,7 +2688,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-13"
+      "verified_at": "2026-12-16"
     },
     "mandatory_gear": [
       {
@@ -2721,7 +2721,7 @@
       "portalUrl": "https://cycle.spoen.jp/"
     },
     "added_at": "2026-11-20",
-    "date_verified_at": "2026-12-13",
+    "date_verified_at": "2026-12-16",
     "updated_at": "2026-12-01"
   },
   {
@@ -2921,7 +2921,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-13"
+      "verified_at": "2026-12-16"
     },
     "mandatory_gear": [
       {
@@ -2954,7 +2954,7 @@
       "portalUrl": "https://cycle.spoen.jp/"
     },
     "added_at": "2026-12-06",
-    "date_verified_at": "2026-12-13"
+    "date_verified_at": "2026-12-16"
   },
   {
     "id": "trjp-hanayome-kaido-karasubayama-trail-2027",
@@ -3262,7 +3262,7 @@
     "prefecture": "熊本県",
     "distance_km": 80,
     "elevation_m": 0,
-    "entry_status": "closing_soon",
+    "entry_status": "open",
     "entry_start_date": "2026-12-11",
     "entry_deadline": "2026-12-31",
     "entry_fee": "詳細はエントリーページを確認",
@@ -3272,7 +3272,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-13"
+      "verified_at": "2026-12-16"
     },
     "mandatory_gear": [
       {
@@ -3305,7 +3305,7 @@
       "portalUrl": "https://cycle.spoen.jp/"
     },
     "added_at": "2026-12-13",
-    "date_verified_at": "2026-12-13",
+    "date_verified_at": "2026-12-16",
     "updated_at": "2026-12-13"
   },
   {
@@ -3441,7 +3441,7 @@
     "prefecture": "岐阜県",
     "distance_km": 80,
     "elevation_m": 0,
-    "entry_status": "closing_soon",
+    "entry_status": "open",
     "entry_start_date": "2026-11-09",
     "entry_deadline": "2027-01-03",
     "entry_fee": "詳細はエントリーページを確認",
@@ -3451,7 +3451,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-13"
+      "verified_at": "2026-12-16"
     },
     "mandatory_gear": [
       {
@@ -3484,7 +3484,7 @@
       "portalUrl": "https://cycle.spoen.jp/"
     },
     "added_at": "2026-11-20",
-    "date_verified_at": "2026-12-13",
+    "date_verified_at": "2026-12-16",
     "updated_at": "2026-12-13"
   },
   {
@@ -4088,7 +4088,7 @@
     "prefecture": "徳島県",
     "distance_km": 50,
     "elevation_m": 2600,
-    "entry_status": "closed",
+    "entry_status": "open",
     "entry_start_date": "2026-10-06",
     "entry_deadline": "2026-12-05",
     "entry_fee": "11,000円",
@@ -4098,7 +4098,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-13"
+      "verified_at": "2026-12-16"
     },
     "mandatory_gear": [
       {
@@ -4129,7 +4129,7 @@
       "portalName": "人力企画",
       "portalUrl": "https://www.outdoor-sports.info/races-events"
     },
-    "updated_at": "2026-12-13",
+    "updated_at": "2026-12-16",
     "date_verified_at": "2026-12-13"
   },
   {
@@ -4321,7 +4321,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-13"
+      "verified_at": "2026-12-16"
     },
     "mandatory_gear": [
       {
@@ -4354,7 +4354,7 @@
       "portalUrl": "https://cycle.spoen.jp/"
     },
     "added_at": "2026-12-06",
-    "date_verified_at": "2026-12-13",
+    "date_verified_at": "2026-12-16",
     "entry_deadline": "2027-01-17",
     "updated_at": "2026-12-07"
   },
@@ -4434,7 +4434,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-13"
+      "verified_at": "2026-12-16"
     },
     "mandatory_gear": [
       {
@@ -4467,7 +4467,7 @@
       "portalUrl": "https://cycle.spoen.jp/"
     },
     "added_at": "2026-12-06",
-    "date_verified_at": "2026-12-13",
+    "date_verified_at": "2026-12-16",
     "entry_deadline": "2027-01-21",
     "updated_at": "2026-12-07"
   },
@@ -4730,7 +4730,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-13"
+      "verified_at": "2026-12-16"
     },
     "mandatory_gear": [
       {
@@ -4763,7 +4763,7 @@
       "portalUrl": "https://cycle.spoen.jp/"
     },
     "added_at": "2026-11-20",
-    "date_verified_at": "2026-12-13"
+    "date_verified_at": "2026-12-16"
   },
   {
     "id": "katsuta-zenkoku-marathon-2027",
@@ -4959,7 +4959,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-13"
+      "verified_at": "2026-12-16"
     },
     "mandatory_gear": [
       {
@@ -4992,7 +4992,7 @@
       "portalUrl": "https://cycle.spoen.jp/"
     },
     "added_at": "2026-11-20",
-    "date_verified_at": "2026-12-13"
+    "date_verified_at": "2026-12-16"
   },
   {
     "id": "spoen-cycle-107674",
@@ -5020,7 +5020,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-13"
+      "verified_at": "2026-12-16"
     },
     "mandatory_gear": [
       {
@@ -5053,7 +5053,7 @@
       "portalUrl": "https://cycle.spoen.jp/"
     },
     "added_at": "2026-11-26",
-    "date_verified_at": "2026-12-13",
+    "date_verified_at": "2026-12-16",
     "updated_at": "2026-12-01"
   },
   {
@@ -5082,7 +5082,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-13"
+      "verified_at": "2026-12-16"
     },
     "mandatory_gear": [
       {
@@ -5115,7 +5115,7 @@
       "portalUrl": "https://cycle.spoen.jp/"
     },
     "added_at": "2026-12-06",
-    "date_verified_at": "2026-12-13"
+    "date_verified_at": "2026-12-16"
   },
   {
     "id": "sky1-vertical-race-2027",
@@ -5944,7 +5944,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-13"
+      "verified_at": "2026-12-16"
     },
     "mandatory_gear": [
       {
@@ -5977,7 +5977,7 @@
       "portalUrl": "https://cycle.spoen.jp/"
     },
     "added_at": "2026-12-07",
-    "date_verified_at": "2026-12-13",
+    "date_verified_at": "2026-12-16",
     "entry_deadline": "2027-02-03",
     "updated_at": "2026-12-12"
   },
@@ -6003,7 +6003,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-13"
+      "verified_at": "2026-12-16"
     },
     "mandatory_gear": [
       {
@@ -6036,7 +6036,7 @@
       "portalUrl": "https://cycle.spoen.jp/"
     },
     "added_at": "2026-12-07",
-    "date_verified_at": "2026-12-13",
+    "date_verified_at": "2026-12-16",
     "entry_deadline": "2027-02-04",
     "updated_at": "2026-12-12"
   },
@@ -6251,7 +6251,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-13"
+      "verified_at": "2026-12-16"
     },
     "mandatory_gear": [
       {
@@ -6283,7 +6283,7 @@
       "portalUrl": "https://www.outdoor-sports.info/races-events"
     },
     "added_at": "2026-11-16",
-    "updated_at": "2026-12-13",
+    "updated_at": "2026-12-16",
     "date_verified_at": "2026-12-13"
   },
   {
@@ -6600,7 +6600,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-13"
+      "verified_at": "2026-12-16"
     },
     "mandatory_gear": [
       {
@@ -6633,7 +6633,7 @@
       "portalUrl": "https://cycle.spoen.jp/"
     },
     "added_at": "2026-12-07",
-    "date_verified_at": "2026-12-13",
+    "date_verified_at": "2026-12-16",
     "entry_deadline": "2027-02-10",
     "updated_at": "2026-12-12"
   },
@@ -7072,7 +7072,7 @@
     "prefecture": "鹿児島県",
     "distance_km": 80,
     "elevation_m": 0,
-    "entry_status": "closing_soon",
+    "entry_status": "open",
     "entry_start_date": "2026-10-01",
     "entry_deadline": "2026-12-31",
     "entry_fee": "詳細はエントリーページを確認",
@@ -7082,7 +7082,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-13"
+      "verified_at": "2026-12-16"
     },
     "mandatory_gear": [
       {
@@ -7115,7 +7115,7 @@
       "portalUrl": "https://cycle.spoen.jp/"
     },
     "added_at": "2026-11-20",
-    "date_verified_at": "2026-12-13",
+    "date_verified_at": "2026-12-16",
     "updated_at": "2026-12-13"
   },
   {
@@ -7542,7 +7542,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-13"
+      "verified_at": "2026-12-16"
     },
     "mandatory_gear": [
       {
@@ -7575,7 +7575,7 @@
       "portalUrl": "https://cycle.spoen.jp/"
     },
     "added_at": "2026-11-20",
-    "date_verified_at": "2026-12-13"
+    "date_verified_at": "2026-12-16"
   },
   {
     "id": "trjp-arataki-samurai-trail-2027",
@@ -8467,7 +8467,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-13"
+      "verified_at": "2026-12-16"
     },
     "mandatory_gear": [
       {
@@ -8499,7 +8499,7 @@
       "portalUrl": "https://www.outdoor-sports.info/races-events"
     },
     "added_at": "2026-11-16",
-    "updated_at": "2026-12-13",
+    "updated_at": "2026-12-16",
     "date_verified_at": "2026-12-13"
   },
   {
@@ -8643,7 +8643,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-13"
+      "verified_at": "2026-12-16"
     },
     "mandatory_gear": [
       {
@@ -8676,7 +8676,7 @@
       "portalUrl": "https://cycle.spoen.jp/"
     },
     "added_at": "2026-12-03",
-    "date_verified_at": "2026-12-13"
+    "date_verified_at": "2026-12-16"
   },
   {
     "id": "47-abc-cr74gq-2027",
@@ -8847,6 +8847,65 @@
     "date_verified_at": "2026-12-13"
   },
   {
+    "id": "spoen-cycle-108126",
+    "category": "cycling",
+    "subCategory": "ロングライド (50km以上)",
+    "elements": [
+      "ロングライド"
+    ],
+    "title": "第3回 ものべすと周遊ライド",
+    "date": "2027-03-07",
+    "month": 3,
+    "region": "四国",
+    "prefecture": "高知県",
+    "distance_km": 80,
+    "elevation_m": 0,
+    "entry_status": "open",
+    "entry_start_date": "2026-12-12",
+    "entry_deadline": "2027-02-26",
+    "entry_fee": "詳細はエントリーページを確認",
+    "links": {
+      "official": "https://www.sportsentry.ne.jp/event/t/108126",
+      "entry": "https://www.sportsentry.ne.jp/event/t/108126",
+      "review": null,
+      "sns": null,
+      "verified": true,
+      "verified_at": "2026-12-16"
+    },
+    "mandatory_gear": [
+      {
+        "name": "JCF公認ヘルメット＆グローブ",
+        "category": "ギア"
+      },
+      {
+        "name": "前後ライト（フロント・テール）・リフレクター",
+        "category": "ライト"
+      },
+      {
+        "name": "携帯工具・パンク修理キット・ボトル",
+        "category": "ギア"
+      },
+      {
+        "name": "防寒ウインドブレーカー・レインウェア",
+        "category": "ウェア"
+      }
+    ],
+    "venue": {
+      "name": "高知県 香南市天然色劇場 / コースマップはこちら https://www.google.com/maps/d/u/1/",
+      "address": "高知県",
+      "mapQuery": "高知県 第3回 ものべすと周遊ライド",
+      "lat": 33.56436,
+      "lng": 133.70079,
+      "coordPrecision": "exact"
+    },
+    "source": {
+      "portalName": "スポエンCYCLE",
+      "portalUrl": "https://cycle.spoen.jp/"
+    },
+    "added_at": "2026-12-16",
+    "date_verified_at": "2026-12-16"
+  },
+  {
     "id": "spoen-cycle-108090",
     "category": "cycling",
     "subCategory": "ロングライド (50km以上)",
@@ -8868,7 +8927,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-13"
+      "verified_at": "2026-12-16"
     },
     "mandatory_gear": [
       {
@@ -8901,7 +8960,7 @@
       "portalUrl": "https://cycle.spoen.jp/"
     },
     "added_at": "2026-12-07",
-    "date_verified_at": "2026-12-13",
+    "date_verified_at": "2026-12-16",
     "entry_deadline": "2027-03-04",
     "updated_at": "2026-12-12"
   },
@@ -9287,7 +9346,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-13"
+      "verified_at": "2026-12-16"
     },
     "mandatory_gear": [
       {
@@ -9311,7 +9370,7 @@
       "portalUrl": "https://www.outdoor-sports.info/races-events"
     },
     "added_at": "2026-11-16",
-    "updated_at": "2026-12-13",
+    "updated_at": "2026-12-16",
     "date_verified_at": "2026-12-13"
   },
   {
@@ -9738,7 +9797,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-13"
+      "verified_at": "2026-12-16"
     },
     "mandatory_gear": [
       {
@@ -9771,7 +9830,7 @@
       "portalUrl": "https://cycle.spoen.jp/"
     },
     "added_at": "2026-12-13",
-    "date_verified_at": "2026-12-13"
+    "date_verified_at": "2026-12-16"
   },
   {
     "id": "spoen-cycle-108094",
@@ -9795,7 +9854,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-13"
+      "verified_at": "2026-12-16"
     },
     "mandatory_gear": [
       {
@@ -9828,7 +9887,7 @@
       "portalUrl": "https://cycle.spoen.jp/"
     },
     "added_at": "2026-12-07",
-    "date_verified_at": "2026-12-13",
+    "date_verified_at": "2026-12-16",
     "entry_deadline": "2027-03-10",
     "updated_at": "2026-12-12"
   },
@@ -9854,7 +9913,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-13"
+      "verified_at": "2026-12-16"
     },
     "mandatory_gear": [
       {
@@ -9887,7 +9946,7 @@
       "portalUrl": "https://cycle.spoen.jp/"
     },
     "added_at": "2026-12-07",
-    "date_verified_at": "2026-12-13",
+    "date_verified_at": "2026-12-16",
     "entry_deadline": "2027-03-11",
     "updated_at": "2026-12-12"
   },
@@ -10496,7 +10555,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-13"
+      "verified_at": "2026-12-16"
     },
     "mandatory_gear": [
       {
@@ -10529,7 +10588,7 @@
       "portalUrl": "https://cycle.spoen.jp/"
     },
     "added_at": "2026-12-13",
-    "date_verified_at": "2026-12-13"
+    "date_verified_at": "2026-12-16"
   },
   {
     "id": "wake-alps-trail-2027",
@@ -10637,7 +10696,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-13"
+      "verified_at": "2026-12-16"
     },
     "mandatory_gear": [
       {
@@ -10670,7 +10729,7 @@
       "portalUrl": "https://cycle.spoen.jp/"
     },
     "added_at": "2026-12-07",
-    "date_verified_at": "2026-12-13",
+    "date_verified_at": "2026-12-16",
     "entry_deadline": "2027-03-19",
     "updated_at": "2026-12-12"
   },
@@ -11000,7 +11059,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-13"
+      "verified_at": "2026-12-16"
     },
     "mandatory_gear": [
       {
@@ -11033,7 +11092,7 @@
       "portalUrl": "https://cycle.spoen.jp/"
     },
     "added_at": "2026-12-13",
-    "date_verified_at": "2026-12-13"
+    "date_verified_at": "2026-12-16"
   },
   {
     "id": "kakamigahara-alps-panorama-trail-2027",
@@ -11464,7 +11523,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-13"
+      "verified_at": "2026-12-16"
     },
     "mandatory_gear": [
       {
@@ -11497,7 +11556,121 @@
       "portalUrl": "https://cycle.spoen.jp/"
     },
     "added_at": "2026-12-13",
-    "date_verified_at": "2026-12-13"
+    "date_verified_at": "2026-12-16"
+  },
+  {
+    "id": "trjp-masakiyama-kagiyama-trail-run-2027",
+    "category": "trail",
+    "subCategory": "トレイルランニング",
+    "elements": [
+      "トレック"
+    ],
+    "title": "正木山鍵山トレイルラン 2027（岡山県）",
+    "date": "2027-04-04",
+    "month": 4,
+    "region": "中国",
+    "prefecture": "岡山県",
+    "distance_km": 30,
+    "elevation_m": 1800,
+    "entry_fee": "公式サイト参照",
+    "entry_status": "open",
+    "entry_deadline": "2027-04-04",
+    "links": {
+      "official": "https://masakiyama-kagiyamatrail.localinfo.jp/",
+      "entry": "https://masakiyama-kagiyamatrail.localinfo.jp/",
+      "review": null,
+      "sns": null,
+      "verified": true,
+      "verified_at": "2026-12-16"
+    },
+    "mandatory_gear": [
+      {
+        "name": "トレイルランニングシューズ・ザック",
+        "category": "ギア"
+      },
+      {
+        "name": "レインジャケット（防風・防水シェル）",
+        "category": "ウェア"
+      },
+      {
+        "name": "水分・行動食・マイカップ",
+        "category": "補給"
+      },
+      {
+        "name": "ファーストエイドキット・携帯電話・保険証",
+        "category": "エイド"
+      }
+    ],
+    "venue": {
+      "name": "総社市立秦小学校（岡山県総社市秦2815-2）※前回実績",
+      "mapQuery": "岡山県 総社市立秦小学校（岡山県総社市秦2815-2）※前回実績",
+      "lat": 34.6966,
+      "lng": 133.71602,
+      "coordPrecision": "exact"
+    },
+    "source": {
+      "portalName": "トレイルランナー.JP",
+      "portalUrl": "https://trailrunner.jp/race-detail-masakiyama-kagiyama-trail-run.html"
+    },
+    "added_at": "2026-12-16",
+    "updated_at": "2026-12-16"
+  },
+  {
+    "id": "spoen-cycle-108262",
+    "category": "cycling",
+    "subCategory": "ロングライド (50km以上)",
+    "elements": [
+      "ロングライド"
+    ],
+    "title": "おだわら戦国自転車旅60km 小田原城と石垣山一夜城めぐり",
+    "date": "2027-04-08",
+    "month": 4,
+    "region": "関東",
+    "prefecture": "神奈川県",
+    "distance_km": 60,
+    "elevation_m": 0,
+    "entry_status": "open",
+    "entry_fee": "詳細はエントリーページを確認",
+    "links": {
+      "official": "https://www.sportsentry.ne.jp/event/t/108262",
+      "entry": "https://www.sportsentry.ne.jp/event/t/108262",
+      "review": null,
+      "sns": null,
+      "verified": true,
+      "verified_at": "2026-12-16"
+    },
+    "mandatory_gear": [
+      {
+        "name": "JCF公認ヘルメット＆グローブ",
+        "category": "ギア"
+      },
+      {
+        "name": "前後ライト（フロント・テール）・リフレクター",
+        "category": "ライト"
+      },
+      {
+        "name": "携帯工具・パンク修理キット・ボトル",
+        "category": "ギア"
+      },
+      {
+        "name": "防寒ウインドブレーカー・レインウェア",
+        "category": "ウェア"
+      }
+    ],
+    "venue": {
+      "name": "神奈川県 神奈川県茅ヶ崎市柳島1300",
+      "address": "神奈川県",
+      "mapQuery": "神奈川県 おだわら戦国自転車旅60km 小田原城と石垣山一夜城めぐり",
+      "lat": 35.33387,
+      "lng": 139.40369,
+      "coordPrecision": "city"
+    },
+    "source": {
+      "portalName": "スポエンCYCLE",
+      "portalUrl": "https://cycle.spoen.jp/"
+    },
+    "added_at": "2026-12-16",
+    "date_verified_at": "2026-12-16"
   },
   {
     "id": "hiroshima-utmb-2027",
@@ -11725,19 +11898,19 @@
     "month": 4,
     "region": "関東",
     "prefecture": "栃木県",
-    "distance_km": 0,
+    "distance_km": 40,
     "elevation_m": 0,
     "entry_fee": "未定（公式HP公開待ち）",
     "entry_status": "upcoming",
-    "entry_start_date": null,
-    "entry_deadline": null,
+    "entry_start_date": "2027-01-15",
+    "entry_deadline": "2027-03-31",
     "links": {
-      "official": "https://www.a-extremo.com/event/extreme/",
+      "official": "https://www.a-extremo.com/event/extreme/round01/",
       "entry": null,
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-13"
+      "verified_at": "2026-12-16"
     },
     "mandatory_gear": [
       {
@@ -11761,12 +11934,11 @@
       "coordPrecision": "exact"
     },
     "source": {
-      "portalName": "公式SNS先行発表（後日HP更新予定）"
+      "portalName": "エクストレモ公式HP自動更新"
     },
-    "schedule_locked": true,
     "added_at": "2026-12-13",
-    "updated_at": "2026-12-13",
-    "date_verified_at": "2026-12-13"
+    "updated_at": "2026-12-16",
+    "date_verified_at": "2026-12-16"
   },
   {
     "id": "trjp-osaka-challenge-daitore-2027",
@@ -11908,7 +12080,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-13"
+      "verified_at": "2026-12-16"
     },
     "mandatory_gear": [
       {
@@ -11941,7 +12113,7 @@
       "portalUrl": "https://cycle.spoen.jp/"
     },
     "added_at": "2026-11-20",
-    "date_verified_at": "2026-12-13"
+    "date_verified_at": "2026-12-16"
   },
   {
     "id": "presents-2027-ia1hwu-2027",
@@ -11996,6 +12168,179 @@
     "added_at": "2026-12-03",
     "updated_at": "2026-12-03",
     "date_verified_at": "2026-12-13"
+  },
+  {
+    "id": "spoen-cycle-108147",
+    "category": "cycling",
+    "subCategory": "ロングライド (50km以上)",
+    "elements": [
+      "ロングライド"
+    ],
+    "title": "BOSOサイクリング 4月 いちご狩りとカフェGROVEライド",
+    "date": "2027-04-11",
+    "month": 4,
+    "region": "関東",
+    "prefecture": "千葉県",
+    "distance_km": 40,
+    "elevation_m": 0,
+    "entry_status": "open",
+    "entry_start_date": "2026-12-14",
+    "entry_deadline": "2027-03-31",
+    "entry_fee": "詳細はエントリーページを確認",
+    "links": {
+      "official": "https://www.sportsentry.ne.jp/event/t/108147",
+      "entry": "https://www.sportsentry.ne.jp/event/t/108147",
+      "review": null,
+      "sns": null,
+      "verified": true,
+      "verified_at": "2026-12-16"
+    },
+    "mandatory_gear": [
+      {
+        "name": "JCF公認ヘルメット＆グローブ",
+        "category": "ギア"
+      },
+      {
+        "name": "前後ライト（フロント・テール）・リフレクター",
+        "category": "ライト"
+      },
+      {
+        "name": "携帯工具・パンク修理キット・ボトル",
+        "category": "ギア"
+      },
+      {
+        "name": "防寒ウインドブレーカー・レインウェア",
+        "category": "ウェア"
+      }
+    ],
+    "venue": {
+      "name": "千葉県 富津公園駐車場",
+      "address": "千葉県",
+      "mapQuery": "千葉県 BOSOサイクリング 4月 いちご狩りとカフェGROVEライド",
+      "lat": 35.30417,
+      "lng": 139.85712,
+      "coordPrecision": "exact"
+    },
+    "source": {
+      "portalName": "スポエンCYCLE",
+      "portalUrl": "https://cycle.spoen.jp/"
+    },
+    "added_at": "2026-12-16",
+    "date_verified_at": "2026-12-16"
+  },
+  {
+    "id": "spoen-cycle-108266",
+    "category": "cycling",
+    "subCategory": "ロングライド (50km以上)",
+    "elements": [
+      "ロングライド"
+    ],
+    "title": "湘南藤沢茅ヶ崎田園ポタリング50km 腰掛狛犬と藍苺の里",
+    "date": "2027-04-14",
+    "month": 4,
+    "region": "関東",
+    "prefecture": "神奈川県",
+    "distance_km": 50,
+    "elevation_m": 0,
+    "entry_status": "open",
+    "entry_fee": "詳細はエントリーページを確認",
+    "links": {
+      "official": "https://www.sportsentry.ne.jp/event/t/108266",
+      "entry": "https://www.sportsentry.ne.jp/event/t/108266",
+      "review": null,
+      "sns": null,
+      "verified": true,
+      "verified_at": "2026-12-16"
+    },
+    "mandatory_gear": [
+      {
+        "name": "JCF公認ヘルメット＆グローブ",
+        "category": "ギア"
+      },
+      {
+        "name": "前後ライト（フロント・テール）・リフレクター",
+        "category": "ライト"
+      },
+      {
+        "name": "携帯工具・パンク修理キット・ボトル",
+        "category": "ギア"
+      },
+      {
+        "name": "防寒ウインドブレーカー・レインウェア",
+        "category": "ウェア"
+      }
+    ],
+    "venue": {
+      "name": "神奈川県 藤沢市鵠沼海岸1丁目6",
+      "address": "神奈川県",
+      "mapQuery": "神奈川県 湘南藤沢茅ヶ崎田園ポタリング50km 腰掛狛犬と藍苺の里",
+      "lat": 35.31503,
+      "lng": 139.47481,
+      "coordPrecision": "exact"
+    },
+    "source": {
+      "portalName": "スポエンCYCLE",
+      "portalUrl": "https://cycle.spoen.jp/"
+    },
+    "added_at": "2026-12-16",
+    "date_verified_at": "2026-12-16"
+  },
+  {
+    "id": "spoen-cycle-108267",
+    "category": "cycling",
+    "subCategory": "ロングライド (50km以上)",
+    "elements": [
+      "ロングライド"
+    ],
+    "title": "湘南大磯小田原漁港と小田原城めぐり70kmポタリング",
+    "date": "2027-04-15",
+    "month": 4,
+    "region": "関東",
+    "prefecture": "神奈川県",
+    "distance_km": 70,
+    "elevation_m": 0,
+    "entry_status": "open",
+    "entry_fee": "詳細はエントリーページを確認",
+    "links": {
+      "official": "https://www.sportsentry.ne.jp/event/t/108267",
+      "entry": "https://www.sportsentry.ne.jp/event/t/108267",
+      "review": null,
+      "sns": null,
+      "verified": true,
+      "verified_at": "2026-12-16"
+    },
+    "mandatory_gear": [
+      {
+        "name": "JCF公認ヘルメット＆グローブ",
+        "category": "ギア"
+      },
+      {
+        "name": "前後ライト（フロント・テール）・リフレクター",
+        "category": "ライト"
+      },
+      {
+        "name": "携帯工具・パンク修理キット・ボトル",
+        "category": "ギア"
+      },
+      {
+        "name": "防寒ウインドブレーカー・レインウェア",
+        "category": "ウェア"
+      }
+    ],
+    "venue": {
+      "name": "神奈川県 藤沢市鵠沼海岸1丁目6",
+      "address": "神奈川県",
+      "mapQuery": "神奈川県 湘南大磯小田原漁港と小田原城めぐり70kmポタリング",
+      "lat": 35.31503,
+      "lng": 139.47481,
+      "coordPrecision": "exact"
+    },
+    "source": {
+      "portalName": "スポエンCYCLE",
+      "portalUrl": "https://cycle.spoen.jp/"
+    },
+    "added_at": "2026-12-16",
+    "date_verified_at": "2026-12-16"
   },
   {
     "id": "trjp-kyoto-trail-run-higashiyama-2027",
@@ -12905,7 +13250,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-13"
+      "verified_at": "2026-12-16"
     },
     "mandatory_gear": [
       {
@@ -12938,7 +13283,64 @@
       "portalUrl": "https://cycle.spoen.jp/"
     },
     "added_at": "2026-12-13",
-    "date_verified_at": "2026-12-13"
+    "date_verified_at": "2026-12-16"
+  },
+  {
+    "id": "spoen-cycle-108273",
+    "category": "cycling",
+    "subCategory": "ロングライド (50km以上)",
+    "elements": [
+      "ロングライド"
+    ],
+    "title": "ヤビツ峠と七国峠・遠藤原のみち平塚八景自転車旅70km",
+    "date": "2027-04-23",
+    "month": 4,
+    "region": "関東",
+    "prefecture": "神奈川県",
+    "distance_km": 70,
+    "elevation_m": 0,
+    "entry_status": "open",
+    "entry_fee": "詳細はエントリーページを確認",
+    "links": {
+      "official": "https://www.sportsentry.ne.jp/event/t/108273",
+      "entry": "https://www.sportsentry.ne.jp/event/t/108273",
+      "review": null,
+      "sns": null,
+      "verified": true,
+      "verified_at": "2026-12-16"
+    },
+    "mandatory_gear": [
+      {
+        "name": "JCF公認ヘルメット＆グローブ",
+        "category": "ギア"
+      },
+      {
+        "name": "前後ライト（フロント・テール）・リフレクター",
+        "category": "ライト"
+      },
+      {
+        "name": "携帯工具・パンク修理キット・ボトル",
+        "category": "ギア"
+      },
+      {
+        "name": "防寒ウインドブレーカー・レインウェア",
+        "category": "ウェア"
+      }
+    ],
+    "venue": {
+      "name": "神奈川県 神奈川県茅ヶ崎市柳島1300",
+      "address": "神奈川県",
+      "mapQuery": "神奈川県 ヤビツ峠と七国峠・遠藤原のみち平塚八景自転車旅70km",
+      "lat": 35.33387,
+      "lng": 139.40369,
+      "coordPrecision": "city"
+    },
+    "source": {
+      "portalName": "スポエンCYCLE",
+      "portalUrl": "https://cycle.spoen.jp/"
+    },
+    "added_at": "2026-12-16",
+    "date_verified_at": "2026-12-16"
   },
   {
     "id": "mt-fuji-100-2027",
@@ -13093,6 +13495,63 @@
       "portalName": "ARWS公式"
     },
     "date_verified_at": "2026-12-13"
+  },
+  {
+    "id": "spoen-cycle-108276",
+    "category": "cycling",
+    "subCategory": "ロングライド (50km以上)",
+    "elements": [
+      "ロングライド"
+    ],
+    "title": "箱根椿ライン大観山ヒルクライムと芦ノ湖ポタリング110km",
+    "date": "2027-04-28",
+    "month": 4,
+    "region": "関東",
+    "prefecture": "神奈川県",
+    "distance_km": 110,
+    "elevation_m": 0,
+    "entry_status": "open",
+    "entry_fee": "詳細はエントリーページを確認",
+    "links": {
+      "official": "https://www.sportsentry.ne.jp/event/t/108276",
+      "entry": "https://www.sportsentry.ne.jp/event/t/108276",
+      "review": null,
+      "sns": null,
+      "verified": true,
+      "verified_at": "2026-12-16"
+    },
+    "mandatory_gear": [
+      {
+        "name": "JCF公認ヘルメット＆グローブ",
+        "category": "ギア"
+      },
+      {
+        "name": "前後ライト（フロント・テール）・リフレクター",
+        "category": "ライト"
+      },
+      {
+        "name": "携帯工具・パンク修理キット・ボトル",
+        "category": "ギア"
+      },
+      {
+        "name": "防寒ウインドブレーカー・レインウェア",
+        "category": "ウェア"
+      }
+    ],
+    "venue": {
+      "name": "神奈川県 神奈川県茅ヶ崎市柳島1300",
+      "address": "神奈川県",
+      "mapQuery": "神奈川県 箱根椿ライン大観山ヒルクライムと芦ノ湖ポタリング110km",
+      "lat": 35.33387,
+      "lng": 139.40369,
+      "coordPrecision": "city"
+    },
+    "source": {
+      "portalName": "スポエンCYCLE",
+      "portalUrl": "https://cycle.spoen.jp/"
+    },
+    "added_at": "2026-12-16",
+    "date_verified_at": "2026-12-16"
   },
   {
     "id": "trjp-stage-race-sanriku-srs200-100-2027",
@@ -13480,7 +13939,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-13"
+      "verified_at": "2026-12-16"
     },
     "mandatory_gear": [
       {
@@ -13508,7 +13967,7 @@
       "portalUrl": "https://www.outdoor-sports.info/races-events"
     },
     "added_at": "2026-11-16",
-    "updated_at": "2026-12-13",
+    "updated_at": "2026-12-16",
     "date_verified_at": "2026-12-13"
   },
   {
@@ -13647,19 +14106,19 @@
     "month": 5,
     "region": "関東",
     "prefecture": "東京都",
-    "distance_km": 0,
+    "distance_km": 35,
     "elevation_m": 0,
     "entry_fee": "未定（公式HP公開待ち）",
     "entry_status": "upcoming",
-    "entry_start_date": null,
-    "entry_deadline": null,
+    "entry_start_date": "2027-01-15",
+    "entry_deadline": "2027-04-28",
     "links": {
-      "official": "https://www.a-extremo.com/event/extreme/",
+      "official": "https://www.a-extremo.com/event/extreme/round02/",
       "entry": null,
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-13"
+      "verified_at": "2026-12-16"
     },
     "mandatory_gear": [
       {
@@ -13683,12 +14142,11 @@
       "coordPrecision": "exact"
     },
     "source": {
-      "portalName": "公式SNS先行発表（後日HP更新予定）"
+      "portalName": "エクストレモ公式HP自動更新"
     },
-    "schedule_locked": true,
     "added_at": "2026-12-13",
-    "updated_at": "2026-12-13",
-    "date_verified_at": "2026-12-13"
+    "updated_at": "2026-12-16",
+    "date_verified_at": "2026-12-16"
   },
   {
     "id": "trjp-takaoka-futagamiyama-trail-2027",
@@ -13922,6 +14380,65 @@
     "added_at": "2026-12-07",
     "updated_at": "2026-12-07",
     "date_verified_at": "2026-12-13"
+  },
+  {
+    "id": "spoen-cycle-108148",
+    "category": "cycling",
+    "subCategory": "ロングライド (50km以上)",
+    "elements": [
+      "ロングライド"
+    ],
+    "title": "BOSOツーリング 5月 センチュリーライド",
+    "date": "2027-05-09",
+    "month": 5,
+    "region": "関東",
+    "prefecture": "千葉県",
+    "distance_km": 160,
+    "elevation_m": 0,
+    "entry_status": "open",
+    "entry_start_date": "2026-12-14",
+    "entry_deadline": "2027-04-30",
+    "entry_fee": "詳細はエントリーページを確認",
+    "links": {
+      "official": "https://www.sportsentry.ne.jp/event/t/108148",
+      "entry": "https://www.sportsentry.ne.jp/event/t/108148",
+      "review": null,
+      "sns": null,
+      "verified": true,
+      "verified_at": "2026-12-16"
+    },
+    "mandatory_gear": [
+      {
+        "name": "JCF公認ヘルメット＆グローブ",
+        "category": "ギア"
+      },
+      {
+        "name": "前後ライト（フロント・テール）・リフレクター",
+        "category": "ライト"
+      },
+      {
+        "name": "携帯工具・パンク修理キット・ボトル",
+        "category": "ギア"
+      },
+      {
+        "name": "防寒ウインドブレーカー・レインウェア",
+        "category": "ウェア"
+      }
+    ],
+    "venue": {
+      "name": "千葉県 市原市役所",
+      "address": "千葉県",
+      "mapQuery": "千葉県 BOSOツーリング 5月 センチュリーライド",
+      "lat": 35.49806,
+      "lng": 140.11556,
+      "coordPrecision": "exact"
+    },
+    "source": {
+      "portalName": "スポエンCYCLE",
+      "portalUrl": "https://cycle.spoen.jp/"
+    },
+    "added_at": "2026-12-16",
+    "date_verified_at": "2026-12-16"
   },
   {
     "id": "trjp-sainokuni-100mile-2027",
@@ -14394,6 +14911,65 @@
     "added_at": "2026-12-09",
     "updated_at": "2026-12-09",
     "date_verified_at": "2026-12-13"
+  },
+  {
+    "id": "spoen-cycle-107884",
+    "category": "cycling",
+    "subCategory": "ロングライド (50km以上)",
+    "elements": [
+      "ロングライド"
+    ],
+    "title": "GEORIDE HAKUSAN 2027",
+    "date": "2027-05-16",
+    "month": 5,
+    "region": "甲信越・北陸",
+    "prefecture": "石川県",
+    "distance_km": 80,
+    "elevation_m": 0,
+    "entry_status": "open",
+    "entry_start_date": "2026-12-14",
+    "entry_deadline": "2027-04-16",
+    "entry_fee": "詳細はエントリーページを確認",
+    "links": {
+      "official": "https://www.sportsentry.ne.jp/event/t/107884",
+      "entry": "https://www.sportsentry.ne.jp/event/t/107884",
+      "review": null,
+      "sns": null,
+      "verified": true,
+      "verified_at": "2026-12-16"
+    },
+    "mandatory_gear": [
+      {
+        "name": "JCF公認ヘルメット＆グローブ",
+        "category": "ギア"
+      },
+      {
+        "name": "前後ライト（フロント・テール）・リフレクター",
+        "category": "ライト"
+      },
+      {
+        "name": "携帯工具・パンク修理キット・ボトル",
+        "category": "ギア"
+      },
+      {
+        "name": "防寒ウインドブレーカー・レインウェア",
+        "category": "ウェア"
+      }
+    ],
+    "venue": {
+      "name": "石川県 白山市全域 松任総合運動公園（石川県白山市倉光4丁目22）【スタート＆フィニッシュ】",
+      "address": "石川県",
+      "mapQuery": "石川県 GEORIDE HAKUSAN 2027",
+      "lat": 36.51369,
+      "lng": 136.56288,
+      "coordPrecision": "exact"
+    },
+    "source": {
+      "portalName": "スポエンCYCLE",
+      "portalUrl": "https://cycle.spoen.jp/"
+    },
+    "added_at": "2026-12-16",
+    "date_verified_at": "2026-12-16"
   },
   {
     "id": "arws-raid-gallaecia-2027",
@@ -14916,6 +15492,236 @@
     "added_at": "2026-12-11",
     "updated_at": "2026-12-11",
     "date_verified_at": "2026-12-13"
+  },
+  {
+    "id": "trjp-kamui-no-mori-trail-run-2027",
+    "category": "trail",
+    "subCategory": "ロングトレイル（42km以上）",
+    "elements": [
+      "トレック"
+    ],
+    "title": "カムイの杜トレイルラン 2027（北海道）",
+    "date": "2027-05-23",
+    "month": 5,
+    "region": "北海道",
+    "prefecture": "北海道",
+    "distance_km": 53,
+    "elevation_m": 0,
+    "entry_fee": "公式サイト参照",
+    "entry_status": "open",
+    "entry_deadline": "2027-05-23",
+    "links": {
+      "official": "https://kamusi26.trailscene.net/",
+      "entry": "https://kamusi26.trailscene.net/company.html",
+      "review": null,
+      "sns": null,
+      "verified": true,
+      "verified_at": "2026-12-16"
+    },
+    "mandatory_gear": [
+      {
+        "name": "トレイルランニングシューズ・ザック",
+        "category": "ギア"
+      },
+      {
+        "name": "レインジャケット（防風・防水シェル）",
+        "category": "ウェア"
+      },
+      {
+        "name": "水分・行動食・マイカップ",
+        "category": "補給"
+      },
+      {
+        "name": "ファーストエイドキット・携帯電話・保険証",
+        "category": "エイド"
+      }
+    ],
+    "venue": {
+      "name": "特設会場（北海道旭川市神居町富沢132）",
+      "mapQuery": "北海道 特設会場（北海道旭川市神居町富沢132）",
+      "lat": 43.74178,
+      "lng": 142.3154,
+      "coordPrecision": "exact"
+    },
+    "source": {
+      "portalName": "トレイルランナー.JP",
+      "portalUrl": "https://trailrunner.jp/race-detail-kamui-no-mori-trail-run.html"
+    },
+    "added_at": "2026-12-16",
+    "updated_at": "2026-12-16"
+  },
+  {
+    "id": "trjp-akiyoshidai-karst-trail-run-2027",
+    "category": "trail",
+    "subCategory": "ロングトレイル（42km以上）",
+    "elements": [
+      "トレック"
+    ],
+    "title": "秋吉台カルストトレイルラン 2027（山口県）",
+    "date": "2027-05-23",
+    "month": 5,
+    "region": "中国",
+    "prefecture": "山口県",
+    "distance_km": 50,
+    "elevation_m": 1440,
+    "entry_fee": "公式サイト参照",
+    "entry_status": "open",
+    "entry_deadline": "2027-05-23",
+    "links": {
+      "official": "https://akiyoshidai-trail.com/",
+      "entry": "https://akiyoshidai-trail.com/",
+      "review": null,
+      "sns": null,
+      "verified": true,
+      "verified_at": "2026-12-16"
+    },
+    "mandatory_gear": [
+      {
+        "name": "トレイルランニングシューズ・ザック",
+        "category": "ギア"
+      },
+      {
+        "name": "レインジャケット（防風・防水シェル）",
+        "category": "ウェア"
+      },
+      {
+        "name": "水分・行動食・マイカップ",
+        "category": "補給"
+      },
+      {
+        "name": "ファーストエイドキット・携帯電話・保険証",
+        "category": "エイド"
+      }
+    ],
+    "venue": {
+      "name": "秋吉台家族旅行村（受付・スタート・フィニッシュ）※前回実績",
+      "mapQuery": "山口県 秋吉台家族旅行村（受付・スタート・フィニッシュ）※前回実績",
+      "lat": 34.18604,
+      "lng": 131.47066,
+      "coordPrecision": "exact"
+    },
+    "source": {
+      "portalName": "トレイルランナー.JP",
+      "portalUrl": "https://trailrunner.jp/race-detail-akiyoshidai-karst-trail-run.html"
+    },
+    "added_at": "2026-12-16",
+    "updated_at": "2026-12-16"
+  },
+  {
+    "id": "trjp-onigajo-peaks-trail-2027",
+    "category": "trail",
+    "subCategory": "ロングトレイル（42km以上）",
+    "elements": [
+      "トレック"
+    ],
+    "title": "鬼が城Peaks Trail 2027（愛媛県）",
+    "date": "2027-05-23",
+    "month": 5,
+    "region": "四国",
+    "prefecture": "愛媛県",
+    "distance_km": 67,
+    "elevation_m": 5500,
+    "entry_fee": "公式サイト参照",
+    "entry_status": "open",
+    "entry_deadline": "2027-05-23",
+    "links": {
+      "official": "https://oni-p.org/",
+      "entry": "https://oni-p.org/",
+      "review": null,
+      "sns": null,
+      "verified": true,
+      "verified_at": "2026-12-16"
+    },
+    "mandatory_gear": [
+      {
+        "name": "トレイルランニングシューズ・ザック",
+        "category": "ギア"
+      },
+      {
+        "name": "レインジャケット（防風・防水シェル）",
+        "category": "ウェア"
+      },
+      {
+        "name": "水分・行動食・マイカップ",
+        "category": "補給"
+      },
+      {
+        "name": "ファーストエイドキット・携帯電話・保険証",
+        "category": "エイド"
+      }
+    ],
+    "venue": {
+      "name": "丸山公園 陸上競技場（ガイヤスタジアム）（当日受付・スタート・フィニッシュ）",
+      "mapQuery": "愛媛県 丸山公園 陸上競技場（ガイヤスタジアム）（当日受付・スタート・フィニッシュ）",
+      "lat": 33.22891,
+      "lng": 132.57905,
+      "coordPrecision": "exact"
+    },
+    "source": {
+      "portalName": "トレイルランナー.JP",
+      "portalUrl": "https://trailrunner.jp/race-detail-onigajo-peaks-trail.html"
+    },
+    "added_at": "2026-12-16",
+    "updated_at": "2026-12-16"
+  },
+  {
+    "id": "spoen-cycle-107939",
+    "category": "cycling",
+    "subCategory": "ロングライド (50km以上)",
+    "elements": [
+      "ロングライド"
+    ],
+    "title": "若狭路センチュリーライド2027",
+    "date": "2027-05-23",
+    "month": 5,
+    "region": "甲信越・北陸",
+    "prefecture": "福井県",
+    "distance_km": 80,
+    "elevation_m": 0,
+    "entry_status": "upcoming",
+    "entry_start_date": "2026-12-19",
+    "entry_deadline": "2027-04-18",
+    "entry_fee": "詳細はエントリーページを確認",
+    "links": {
+      "official": "https://www.sportsentry.ne.jp/event/t/107939",
+      "entry": "https://www.sportsentry.ne.jp/event/t/107939",
+      "review": null,
+      "sns": null,
+      "verified": true,
+      "verified_at": "2026-12-16"
+    },
+    "mandatory_gear": [
+      {
+        "name": "JCF公認ヘルメット＆グローブ",
+        "category": "ギア"
+      },
+      {
+        "name": "前後ライト（フロント・テール）・リフレクター",
+        "category": "ライト"
+      },
+      {
+        "name": "携帯工具・パンク修理キット・ボトル",
+        "category": "ギア"
+      },
+      {
+        "name": "防寒ウインドブレーカー・レインウェア",
+        "category": "ウェア"
+      }
+    ],
+    "venue": {
+      "name": "福井県 嶺南地域一帯（スタート＆ゴール、およびメイン会場：若狭町役場三方庁舎周辺）",
+      "address": "福井県",
+      "mapQuery": "福井県 若狭路センチュリーライド2027",
+      "lat": 36.06521,
+      "lng": 136.22172,
+      "coordPrecision": "exact"
+    },
+    "source": {
+      "portalName": "スポエンCYCLE",
+      "portalUrl": "https://cycle.spoen.jp/"
+    },
+    "added_at": "2026-12-16",
+    "date_verified_at": "2026-12-16"
   },
   {
     "id": "chase-the-sun-japan-2027",
@@ -15696,6 +16502,63 @@
     "updated_at": "2026-11-22"
   },
   {
+    "id": "trjp-biwako-takashima-fairy-trail-2027",
+    "category": "trail",
+    "subCategory": "ロングトレイル（42km以上）",
+    "elements": [
+      "トレック"
+    ],
+    "title": "びわ湖高島トレイルランレース in くつき〜FAIRY TRAIL〜 2027（滋賀県）",
+    "date": "2027-06-12",
+    "month": 6,
+    "region": "関西",
+    "prefecture": "滋賀県",
+    "distance_km": 60,
+    "elevation_m": 3620,
+    "entry_fee": "公式サイト参照",
+    "entry_status": "open",
+    "entry_deadline": "2027-06-12",
+    "links": {
+      "official": "https://www.fairy-trail.com/",
+      "entry": "https://jtbsports.jp/detail/15u95",
+      "review": null,
+      "sns": null,
+      "verified": true,
+      "verified_at": "2026-12-16"
+    },
+    "mandatory_gear": [
+      {
+        "name": "トレイルランニングシューズ・ザック",
+        "category": "ギア"
+      },
+      {
+        "name": "レインジャケット（防風・防水シェル）",
+        "category": "ウェア"
+      },
+      {
+        "name": "水分・行動食・マイカップ",
+        "category": "補給"
+      },
+      {
+        "name": "ファーストエイドキット・携帯電話・保険証",
+        "category": "エイド"
+      }
+    ],
+    "venue": {
+      "name": "グリーンパーク想い出の森（滋賀県高島市朽木柏341-3）",
+      "mapQuery": "滋賀県 グリーンパーク想い出の森（滋賀県高島市朽木柏341-3）",
+      "lat": 35.33585,
+      "lng": 135.92265,
+      "coordPrecision": "exact"
+    },
+    "source": {
+      "portalName": "トレイルランナー.JP",
+      "portalUrl": "https://trailrunner.jp/race-detail-biwako-takashima-fairy-trail.html"
+    },
+    "added_at": "2026-12-16",
+    "updated_at": "2026-12-16"
+  },
+  {
     "id": "trjp-echigo-country-trail-2027",
     "category": "trail",
     "subCategory": "ロングトレイル（42km以上）",
@@ -16241,19 +17104,19 @@
     "month": 6,
     "region": "東北",
     "prefecture": "福島県",
-    "distance_km": 0,
+    "distance_km": 40,
     "elevation_m": 0,
     "entry_fee": "未定（公式HP公開待ち）",
     "entry_status": "upcoming",
-    "entry_start_date": null,
-    "entry_deadline": null,
+    "entry_start_date": "2027-01-15",
+    "entry_deadline": "2027-06-16",
     "links": {
-      "official": "https://www.a-extremo.com/event/extreme/",
+      "official": "https://www.a-extremo.com/event/extreme/round05/",
       "entry": null,
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-13"
+      "verified_at": "2026-12-16"
     },
     "mandatory_gear": [
       {
@@ -16277,12 +17140,11 @@
       "coordPrecision": "exact"
     },
     "source": {
-      "portalName": "公式SNS先行発表（後日HP更新予定）"
+      "portalName": "エクストレモ公式HP自動更新"
     },
-    "schedule_locked": true,
     "added_at": "2026-12-13",
-    "updated_at": "2026-12-13",
-    "date_verified_at": "2026-12-13"
+    "updated_at": "2026-12-16",
+    "date_verified_at": "2026-12-16"
   },
   {
     "id": "trjp-hachimoriyama-otakane-trail-festa-2027",
@@ -17187,7 +18049,7 @@
     "prefecture": "静岡県",
     "distance_km": 15,
     "elevation_m": 0,
-    "entry_fee": "4,000円（1名・傷害保険料込）",
+    "entry_fee": "4,000円（1名・保険料込）",
     "entry_status": "upcoming",
     "entry_start_date": "2027-01-15",
     "entry_deadline": "2027-07-30",
@@ -17221,11 +18083,11 @@
       "coordPrecision": "exact"
     },
     "source": {
-      "portalName": "エクストレモ公式HP確認"
+      "portalName": "エクストレモ公式HP自動更新"
     },
     "added_at": "2026-12-13",
-    "updated_at": "2026-12-13",
-    "date_verified_at": "2026-12-13"
+    "updated_at": "2026-12-16",
+    "date_verified_at": "2026-12-16"
   },
   {
     "id": "tsurui-2027-hxc1wt-2027",
@@ -17296,19 +18158,19 @@
     "month": 9,
     "region": "東海",
     "prefecture": "静岡県",
-    "distance_km": 0,
+    "distance_km": 45,
     "elevation_m": 0,
     "entry_fee": "未定（公式HP公開待ち）",
     "entry_status": "upcoming",
-    "entry_start_date": null,
-    "entry_deadline": null,
+    "entry_start_date": "2027-01-15",
+    "entry_deadline": "2027-08-25",
     "links": {
-      "official": "https://www.a-extremo.com/event/extreme/",
+      "official": "https://www.a-extremo.com/event/extreme/round04/",
       "entry": null,
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-13"
+      "verified_at": "2026-12-16"
     },
     "mandatory_gear": [
       {
@@ -17332,12 +18194,11 @@
       "coordPrecision": "exact"
     },
     "source": {
-      "portalName": "公式SNS先行発表（後日HP更新予定）"
+      "portalName": "エクストレモ公式HP自動更新"
     },
-    "schedule_locked": true,
     "added_at": "2026-12-13",
-    "updated_at": "2026-12-13",
-    "date_verified_at": "2026-12-13"
+    "updated_at": "2026-12-16",
+    "date_verified_at": "2026-12-16"
   },
   {
     "id": "trjp-kyoto-grand-traverse-2027",
@@ -17462,19 +18323,19 @@
     "month": 9,
     "region": "東北",
     "prefecture": "福島県",
-    "distance_km": 0,
+    "distance_km": 35,
     "elevation_m": 0,
     "entry_fee": "未定（公式HP公開待ち）",
     "entry_status": "upcoming",
-    "entry_start_date": null,
-    "entry_deadline": null,
+    "entry_start_date": "2027-01-15",
+    "entry_deadline": "2027-09-15",
     "links": {
-      "official": "https://www.a-extremo.com/event/extreme/",
+      "official": "https://www.a-extremo.com/event/extreme/round03/",
       "entry": null,
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-13"
+      "verified_at": "2026-12-16"
     },
     "mandatory_gear": [
       {
@@ -17498,12 +18359,11 @@
       "coordPrecision": "exact"
     },
     "source": {
-      "portalName": "公式SNS先行発表（後日HP更新予定）"
+      "portalName": "エクストレモ公式HP自動更新"
     },
-    "schedule_locked": true,
     "added_at": "2026-12-13",
-    "updated_at": "2026-12-13",
-    "date_verified_at": "2026-12-13"
+    "updated_at": "2026-12-16",
+    "date_verified_at": "2026-12-16"
   },
   {
     "id": "trjp-shiwa-azumane-trail-2027",
@@ -17754,7 +18614,7 @@
       "review": null,
       "sns": null,
       "verified": true,
-      "verified_at": "2026-12-13"
+      "verified_at": "2026-12-16"
     },
     "mandatory_gear": [
       {
@@ -17787,7 +18647,7 @@
       "portalUrl": "https://cycle.spoen.jp/"
     },
     "added_at": "2026-11-20",
-    "date_verified_at": "2026-12-13"
+    "date_verified_at": "2026-12-16"
   },
   {
     "id": "trjp-lake-biwa-100-2027",

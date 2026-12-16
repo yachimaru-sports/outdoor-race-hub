@@ -113,9 +113,13 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: node scripts/update_events.mjs
 
-      - name: "Step 2.5-R: 大会更新失敗時は前日の正常データに戻す"
-        if: ${{ steps.events.outcome == 'failure' }}
-        run: git checkout -- src/data/events.json src/data/events_archive.json src/data/changelog.json
+      - name: "Step 2.5-R: 大会更新失敗または重複発生時は前日の正常データに戻す"
+        if: ${{ !cancelled() }}
+        run: |
+          if [ "${{ steps.portals.outcome }}" = "failure" ] || [ "${{ steps.events.outcome }}" = "failure" ] || ! npm run check:duplicates; then
+            echo "::warning::大会データ更新でエラーまたは重複が検知されたため、前日の正常データへ自動ロールバックします"
+            git checkout -- src/data/events.json src/data/events_archive.json src/data/changelog.json
+          fi
 
       - name: "Step 2.55: AI大会攻略メモ＆特価ギア1行コメント自動補完（未補完分のみ）"
         id: enrich_ai
