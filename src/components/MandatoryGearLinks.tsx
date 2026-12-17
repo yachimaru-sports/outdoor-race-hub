@@ -1,6 +1,7 @@
 import React from 'react';
 import { GearItem } from '../types';
 import { ExternalLink, Bookmark, Flame } from 'lucide-react';
+import { trackEvent } from '../utils/analytics';
 
 interface MandatoryGearLinksProps {
   gear: GearItem | null;
@@ -28,6 +29,14 @@ export const MandatoryGearLinks: React.FC<MandatoryGearLinksProps> = ({
           href={gear.standardUrl}
           target="_blank"
           rel="noopener noreferrer"
+          onClick={() =>
+            trackEvent('gear_click', {
+              source: 'mandatory_gear_standard',
+              gear_name: gear.title,
+              shop_name: '定番リンク',
+              price: gear.price,
+            })
+          }
           className={`inline-flex items-center gap-1 font-bold rounded-lg border transition-all cursor-pointer select-none group shadow-2xs ${
             isSmall
               ? 'text-[11px] px-2 py-0.5 bg-slate-100 hover:bg-teal-50 dark:bg-slate-800 dark:hover:bg-slate-750 text-slate-700 hover:text-teal-800 dark:text-slate-300 dark:hover:text-teal-300 border-slate-300 dark:border-slate-700'
@@ -47,6 +56,14 @@ export const MandatoryGearLinks: React.FC<MandatoryGearLinksProps> = ({
           href={gear.dealUrl}
           target="_blank"
           rel="noopener noreferrer"
+          onClick={() =>
+            trackEvent('gear_click', {
+              source: 'mandatory_gear_deal',
+              gear_name: gear.title,
+              shop_name: '楽天市場',
+              price: gear.price,
+            })
+          }
           className={`inline-flex items-center gap-1 font-black rounded-lg text-white bg-gradient-to-r from-red-600 to-amber-600 hover:from-red-700 hover:to-amber-700 transition-all shadow-xs hover:shadow cursor-pointer select-none border border-red-500/40 ${
             isSmall
               ? 'text-[11px] px-2 py-0.5'

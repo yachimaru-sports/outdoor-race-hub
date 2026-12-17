@@ -10,12 +10,16 @@ declare global {
   }
 }
 
-// カスタムイベント送信（申込ボタン・公式サイト・楽天商品・大会詳細閲覧・マップ操作のクリック追跡）
+// カスタムイベント送信（申込ボタン・公式サイト・ギア・交通ルート・共有・検索・マップ操作のクリック追跡）
 export const trackEvent = (
   eventName:
     | 'entry_click'
     | 'official_click'
     | 'rakuten_click'
+    | 'gear_click'
+    | 'travel_click'
+    | 'share_click'
+    | 'filter_search'
     | 'favorite_toggle'
     | 'calendar_add'
     | 'event_detail_view'
@@ -32,6 +36,26 @@ export const trackEvent = (
     } catch (e) {
       // 解析エラーで画面が止まるのを防止
     }
+  }
+};
+
+/**
+ * SNS共有・URLコピー時に Unassigned 流入を防ぐための UTM パラメータ付与ヘルパー
+ */
+export const buildShareUrl = (
+  baseUrl: string,
+  source: 'x' | 'line' | 'copy',
+  campaign = 'race_share'
+): string => {
+  if (!baseUrl) return '';
+  try {
+    const u = new URL(baseUrl);
+    u.searchParams.set('utm_source', source);
+    u.searchParams.set('utm_medium', source === 'copy' ? 'referral' : 'social');
+    u.searchParams.set('utm_campaign', campaign);
+    return u.toString();
+  } catch {
+    return baseUrl;
   }
 };
 

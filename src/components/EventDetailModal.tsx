@@ -22,6 +22,7 @@ import {
   openOrSyncTravelRouteHub,
 } from '../utils/helpers';
 import { CalendarAddButton } from './CalendarAddButton';
+import { trackEvent, buildShareUrl } from '../utils/analytics';
 import {
   X,
   Calendar,
@@ -216,9 +217,13 @@ export const EventDetailModal: React.FC<EventDetailModalProps> = ({
   const shareUrl = typeof window !== 'undefined'
     ? `${window.location.origin}${window.location.pathname}?event=${encodeURIComponent(event.id)}`
     : '';
+  const xShareUrl = buildShareUrl(shareUrl, 'x');
+  const lineShareUrl = buildShareUrl(shareUrl, 'line');
+  const copyShareUrl = buildShareUrl(shareUrl, 'copy');
   const handleCopyShareUrl = async () => {
     try {
-      await navigator.clipboard.writeText(shareUrl);
+      await navigator.clipboard.writeText(copyShareUrl || shareUrl);
+      trackEvent('share_click', { method: 'copy', event_title: event.title });
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch { /* ignore */ }
@@ -481,6 +486,13 @@ export const EventDetailModal: React.FC<EventDetailModalProps> = ({
                   href={event.links.entry}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() =>
+                    trackEvent('entry_click', {
+                      event_title: event.title,
+                      target_url: event.links.entry,
+                      source: 'detail_modal',
+                    })
+                  }
                   className="col-span-2 sm:flex-1 sm:min-w-[160px] py-2.5 sm:py-3 px-4 sm:px-5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-sm font-bold flex items-center justify-center gap-2 transition-colors shadow-sm"
                 >
                   <FileEdit className="w-4 h-4" />
@@ -493,6 +505,13 @@ export const EventDetailModal: React.FC<EventDetailModalProps> = ({
                   href={event.links.official}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() =>
+                    trackEvent('official_click', {
+                      event_title: event.title,
+                      target_url: event.links.official,
+                      source: 'detail_modal',
+                    })
+                  }
                   className="py-2.5 sm:py-3 px-3 sm:px-4 rounded-xl bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 border border-slate-300 dark:border-slate-700 text-xs sm:text-sm font-bold flex items-center justify-center sm:justify-start gap-1.5 transition-colors shadow-2xs"
                 >
                   <Globe className="w-4 h-4 text-teal-700 dark:text-teal-400 shrink-0" />
@@ -505,7 +524,14 @@ export const EventDetailModal: React.FC<EventDetailModalProps> = ({
                 <a
                   href={getTravelRouteHubUrl(event)}
                   target="travel_route_hub_window"
-                  onClick={(e) => openOrSyncTravelRouteHub(event, e)}
+                  onClick={(e) => {
+                    trackEvent('travel_click', {
+                      source: 'detail_modal',
+                      event_title: event.title,
+                      prefecture: event.prefecture,
+                    });
+                    openOrSyncTravelRouteHub(event, e);
+                  }}
                   className="py-2.5 sm:py-3 px-3.5 sm:px-4 rounded-xl bg-gradient-to-r from-sky-600 to-blue-600 hover:from-sky-700 hover:to-blue-700 text-white border border-sky-400/40 text-xs sm:text-sm font-black flex items-center justify-center gap-1.5 transition-all shadow-sm hover:shadow-md hover:scale-[1.02]"
                   title={`TRAVEL ROUTE HUBで「${event.venue?.name || event.prefecture}」への交通・宿泊ルート（飛行機・新幹線・バス・車）を比較`}
                 >
@@ -558,9 +584,10 @@ export const EventDetailModal: React.FC<EventDetailModalProps> = ({
 
               <div className="col-span-2 sm:col-span-1 grid grid-cols-3 sm:flex items-center gap-2">
                 <a
-                  href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(`${event.title}（${event.date}・${event.prefecture}）`)}&url=${encodeURIComponent(shareUrl)}`}
+                  href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(`${event.title}（${event.date}・${event.prefecture}）`)}&url=${encodeURIComponent(xShareUrl || shareUrl)}`}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() => trackEvent('share_click', { method: 'x', event_title: event.title })}
                   className="py-2.5 sm:py-3 px-3 rounded-xl bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 border border-slate-300 dark:border-slate-700 text-xs font-bold flex items-center justify-center gap-1 transition-colors shadow-2xs"
                   title="Xで共有"
                 >
@@ -568,9 +595,10 @@ export const EventDetailModal: React.FC<EventDetailModalProps> = ({
                 </a>
 
                 <a
-                  href={`https://social-plugins.line.me/lineit/share?url=${encodeURIComponent(shareUrl)}`}
+                  href={`https://social-plugins.line.me/lineit/share?url=${encodeURIComponent(lineShareUrl || shareUrl)}`}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() => trackEvent('share_click', { method: 'line', event_title: event.title })}
                   className="py-2.5 sm:py-3 px-3 rounded-xl bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 border border-slate-300 dark:border-slate-700 text-xs font-bold flex items-center justify-center gap-1 transition-colors shadow-2xs"
                   title="LINEで送る"
                 >
@@ -770,6 +798,15 @@ export const EventDetailModal: React.FC<EventDetailModalProps> = ({
                     href={deal.affiliate_url}
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={() =>
+                      trackEvent('gear_click', {
+                        source: 'detail_modal',
+                        gear_name: deal.title,
+                        shop_name: deal.shop_name || '楽天市場',
+                        price: deal.price,
+                        event_title: event.title,
+                      })
+                    }
                     className="group flex gap-2.5 sm:gap-3.5 bg-slate-800 hover:bg-slate-750 border border-slate-700 sm:border-2 hover:border-amber-400 rounded-xl p-2.5 sm:p-3.5 transition-all shadow-sm relative"
                   >
                     <div className="relative shrink-0">

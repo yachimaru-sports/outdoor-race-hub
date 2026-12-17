@@ -2,6 +2,7 @@ import React, { useState, useMemo, useEffect, useRef } from 'react';
 import metaData from '../data/meta.json';
 import { GearItem, DealItem, GearCategoryGroupId, GearDistanceTier } from '../types';
 import { formatPrice } from '../utils/helpers';
+import { trackEvent } from '../utils/analytics';
 import { handleImageError } from '../utils/imageFallback';
 import {
   GEAR_CATEGORY_GROUPS,
@@ -564,6 +565,11 @@ export const GearCatalogPage: React.FC<GearCatalogPageProps> = ({
   const handleRakutenSearch = (e?: React.FormEvent, customWord?: string) => {
     if (e) e.preventDefault();
     const query = (customWord ?? rakutenKeyword).trim();
+    trackEvent('gear_click', {
+      source: 'gear_rakuten_search',
+      gear_name: query || '楽天市場検索',
+      shop_name: '楽天市場',
+    });
     window.open(buildRakutenSearchAffiliateUrl(query), '_blank', 'noopener,noreferrer');
   };
 
@@ -630,6 +636,14 @@ export const GearCatalogPage: React.FC<GearCatalogPageProps> = ({
               href={item.affiliateUrl}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() =>
+                trackEvent('gear_click', {
+                  source: 'gear_catalog_thumb',
+                  gear_name: item.title,
+                  shop_name: isInnerFact ? 'INNER FACT' : isPartnerItem ? 'RUNPLUS' : '楽天市場',
+                  price: item.price,
+                })
+              }
               className="relative w-24 h-24 md:w-40 md:h-40 lg:w-44 lg:h-44 rounded-xl bg-white border border-slate-200 dark:border-slate-700 p-1.5 md:p-3 flex items-center justify-center shrink-0 overflow-hidden"
             >
               <img
@@ -692,6 +706,14 @@ export const GearCatalogPage: React.FC<GearCatalogPageProps> = ({
               href={item.affiliateUrl}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() =>
+                trackEvent('gear_click', {
+                  source: 'gear_catalog_title',
+                  gear_name: item.title,
+                  shop_name: isInnerFact ? 'INNER FACT' : isPartnerItem ? 'RUNPLUS' : '楽天市場',
+                  price: item.price,
+                })
+              }
               className="block text-[13px] md:text-lg font-black text-slate-900 dark:text-slate-100 hover:text-amber-600 dark:hover:text-amber-400 leading-snug line-clamp-2 transition-colors"
             >
               {item.title}
@@ -728,6 +750,14 @@ export const GearCatalogPage: React.FC<GearCatalogPageProps> = ({
               href={item.affiliateUrl}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() =>
+                trackEvent('gear_click', {
+                  source: 'gear_catalog_cta',
+                  gear_name: item.title,
+                  shop_name: isInnerFact ? 'INNER FACT' : isPartnerItem ? 'RUNPLUS' : '楽天市場',
+                  price: item.price,
+                })
+              }
               className={`md:w-full inline-flex items-center justify-center gap-1 px-3 py-2 md:px-4 md:py-2.5 rounded-xl font-black text-xs md:text-sm shadow-sm hover:shadow-md transition-all whitespace-nowrap ${
                 isPartnerItem
                   ? 'bg-gradient-to-r from-teal-500 to-emerald-500 text-slate-950 hover:from-teal-400'
@@ -742,6 +772,13 @@ export const GearCatalogPage: React.FC<GearCatalogPageProps> = ({
                 href={rakutenAltUrl}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() =>
+                  trackEvent('gear_click', {
+                    source: 'gear_catalog_alt',
+                    gear_name: item.title,
+                    shop_name: '楽天市場',
+                  })
+                }
                 className="hidden md:inline-flex w-full items-center justify-center gap-1 px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold text-xs transition-colors"
               >
                 <Search className="w-3 h-3" />
@@ -991,6 +1028,13 @@ export const GearCatalogPage: React.FC<GearCatalogPageProps> = ({
               href={buildRakutenAffiliateUrl('https://www.rakuten.co.jp/')}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() =>
+                trackEvent('gear_click', {
+                  source: 'gear_rakuten_top',
+                  gear_name: '楽天市場トップ',
+                  shop_name: '楽天市場',
+                })
+              }
               className="text-[10px] sm:text-[11px] text-amber-300 hover:text-amber-200 font-bold shrink-0 inline-flex items-center gap-0.5 underline underline-offset-2"
             >
               <span>楽天市場トップへ</span>
@@ -1117,6 +1161,14 @@ export const GearCatalogPage: React.FC<GearCatalogPageProps> = ({
                           target="_blank"
                           rel="noopener noreferrer"
                           tabIndex={isDup ? -1 : undefined}
+                          onClick={() =>
+                            trackEvent('gear_click', {
+                              source: 'gear_spotlight',
+                              gear_name: deal.title,
+                              shop_name: deal.shopName || '楽天市場',
+                              price: deal.price,
+                            })
+                          }
                           className="group shrink-0 w-[230px] sm:w-[250px] bg-slate-900 hover:bg-slate-800 border border-slate-700 hover:border-amber-400 rounded-xl p-2.5 flex items-center gap-2.5 transition-all shadow-sm"
                         >
                           <div className="w-14 h-14 rounded-lg bg-white p-1 shrink-0 flex items-center justify-center overflow-hidden">
@@ -1447,6 +1499,13 @@ export const GearCatalogPage: React.FC<GearCatalogPageProps> = ({
                 href="https://inner-fact.co.jp/"
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() =>
+                  trackEvent('gear_click', {
+                    source: 'gear_partner_banner',
+                    gear_name: 'INNER FACT 公式',
+                    shop_name: 'INNER FACT',
+                  })
+                }
                 className="flex items-center justify-between px-3 py-2 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-300 dark:border-amber-800 text-sm font-black text-amber-900 dark:text-amber-200 hover:bg-amber-100 whitespace-nowrap"
               >
                 <span className="flex items-center gap-2">
@@ -1459,6 +1518,13 @@ export const GearCatalogPage: React.FC<GearCatalogPageProps> = ({
                 href="https://runplus.shopselect.net/"
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() =>
+                  trackEvent('gear_click', {
+                    source: 'gear_partner_banner',
+                    gear_name: 'RUNPLUS 公式通販',
+                    shop_name: 'RUNPLUS',
+                  })
+                }
                 className="flex items-center justify-between px-3 py-2 rounded-xl bg-teal-50 dark:bg-teal-950/40 border border-teal-300 dark:border-teal-800 text-sm font-black text-teal-900 dark:text-teal-200 hover:bg-teal-100 whitespace-nowrap"
               >
                 <span className="flex items-center gap-2">

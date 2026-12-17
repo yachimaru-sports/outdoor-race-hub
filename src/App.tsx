@@ -335,6 +335,20 @@ export const App: React.FC = () => {
     } catch {}
   }, [filters]);
 
+  // 検索クエリをデバウンスして GA4 に送信（どの大会・キーワードが探されているか可視化）
+  useEffect(() => {
+    const q = (filters.searchKeyword || '').trim();
+    if (q.length < 2) return;
+    const timer = setTimeout(() => {
+      trackEvent('filter_search', {
+        search_term: q.slice(0, 60),
+        region: filters.region,
+        categories: (filters.selectedCategories || []).join(','),
+      });
+    }, 1200);
+    return () => clearTimeout(timer);
+  }, [filters.searchKeyword, filters.region, filters.selectedCategories]);
+
   // マイ参戦予定（お気に入り）IDリスト
   const [favoriteIds, setFavoriteIds] = useState<string[]>(() => {
     try {
@@ -347,7 +361,12 @@ export const App: React.FC = () => {
 
   const handleToggleFavorite = (id: string) => {
     setFavoriteIds((prev) => {
-      const next = prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id];
+      const isRemoving = prev.includes(id);
+      const next = isRemoving ? prev.filter((item) => item !== id) : [...prev, id];
+      trackEvent('favorite_toggle', {
+        event_id: id,
+        action: isRemoving ? 'remove' : 'add',
+      });
       try {
         localStorage.setItem('race_hub_favorites', JSON.stringify(next));
       } catch {}

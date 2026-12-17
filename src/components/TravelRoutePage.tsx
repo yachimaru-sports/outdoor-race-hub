@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { RaceEvent } from '../types';
 import { getTravelRouteHubUrl, isOverseasEvent } from '../utils/helpers';
+import { trackEvent } from '../utils/analytics';
 import {
   ArrowLeft,
   TrainFront,
@@ -113,6 +114,12 @@ export const TravelRoutePage: React.FC<TravelRoutePageProps> = ({
               href={iframeUrl}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() =>
+                trackEvent('travel_click', {
+                  source: 'travel_page',
+                  target: 'travel_route_hub_external',
+                })
+              }
               className="inline-flex items-center gap-1 px-2 sm:px-3 py-1 sm:py-1.5 rounded-lg bg-sky-600/20 hover:bg-sky-600/35 border border-sky-400/40 text-sky-200 text-[11px] sm:text-xs font-bold transition-colors whitespace-nowrap"
             >
               <span className="hidden sm:inline">別タブで開く</span>

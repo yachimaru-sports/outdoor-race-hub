@@ -152,7 +152,9 @@ function layoutHtml({ title, description, canonical, jsonLd, body }) {
   ul.list li a{display:block;padding:12px 14px;background:#fff;border:1px solid #e2e8f0;border-radius:10px;text-decoration:none;color:#0f172a;font-weight:700}
   ul.list li a span{display:block;font-size:12px;color:#64748b;font-weight:500;margin-top:2px}
 </style>
-${jsonLd ? `<script type="application/ld+json">${JSON.stringify(jsonLd)}</script>` : ''}
+${(Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [])
+  .map((ld) => `<script type="application/ld+json">${JSON.stringify(ld)}</script>`)
+  .join('\n')}
 </head>
 <body>
 <header><div class="inner"><a href="${SITE_URL}/">⚡ アウトドアレースハブ（OUTDOOR RACE HUB）</a><div class="nav-links"><a class="sub" href="${SITE_URL}/map/">全国レースマップ</a><a class="sub" href="${SITE_URL}/gears/">おすすめ商品・特価ギア</a></div></div></header>
@@ -506,11 +508,74 @@ function main() {
          </div>`
       : '';
 
+    const faqItems = [
+      {
+        q: `${ev.title}の開催日と開催地は？`,
+        a: `${dateJp}${ev.end_date ? `〜${formatDateJp(ev.end_date)}` : ''}に${ev.region}（${ev.prefecture}${ev.venue?.name ? `・${ev.venue.name}` : ''}）で開催予定です。総距離は${distPart}${ev.elevation_m ? `、獲得標高は${ev.elevation_m}m` : ''}です。`,
+      },
+      {
+        q: `${ev.title}のエントリー状況・申込期間・参加費は？`,
+        a: `現在の受付状況は「${statusText}」です。申込期間は${ev.entry_start_date || '公式発表'}〜${ev.entry_deadline || '公式サイト確認'}、参加費は${ev.entry_fee || '公式サイト確認'}です。`,
+      },
+      {
+        q: `${ev.title}に必要な必携装備・持ち物は？`,
+        a: mandatoryList.length > 0
+          ? `${mandatoryList.map((g) => g.name).join('、')}などが推奨・必携装備の目安です。`
+          : `競技種別・コース規定に応じた防寒具・水分・ライト・ファーストエイド等の準備が推奨されます。最新の要項は公式サイトをご確認ください。`,
+      },
+    ];
+
+    const faqJsonLd = {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: faqItems.map((item) => ({
+        '@type': 'Question',
+        name: item.q,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: item.a,
+        },
+      })),
+    };
+
+    const faqHtml = `
+      <h2>よくある質問（FAQ）</h2>
+      <div style="display:grid;gap:10px;margin-top:10px;">
+        ${faqItems
+          .map(
+            (item) => `<div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:10px 14px;">
+              <p style="margin:0 0 4px;font-weight:800;font-size:14px;color:#0f172a;">Q. ${esc(item.q)}</p>
+              <p style="margin:0;font-size:13px;color:#334155;">A. ${esc(item.a)}</p>
+            </div>`
+          )
+          .join('\n')}
+      </div>`;
+
+    const relatedEvents = events
+      .filter((other) => other.id !== ev.id && (other.region === ev.region || other.category === ev.category))
+      .sort((a, b) => {
+        const scoreA = (a.region === ev.region ? 2 : 0) + (a.category === ev.category ? 1 : 0);
+        const scoreB = (b.region === ev.region ? 2 : 0) + (b.category === ev.category ? 1 : 0);
+        return scoreB - scoreA;
+      })
+      .slice(0, 5);
+
+    const relatedHtml = relatedEvents.length > 0
+      ? `<h2>同エリア・同ジャンルの関連大会</h2>
+         <ul class="list">
+           ${relatedEvents
+             .map(
+               (r) => `<li><a href="${SITE_URL}/events/${esc(r.id)}/">${esc(r.title)}<span>${esc(r.date)} ／ ${esc(r.prefecture)} ／ ${esc(STATUS_LABEL[r.entry_status] || r.entry_status)}</span></a></li>`
+             )
+             .join('\n')}
+         </ul>`
+      : '';
+
     const html = layoutHtml({
       title: `${ev.title}【${titleDateBadge}・${statusText}】開催日・エントリー・必携装備｜アウトドアレースハブ`,
       description: desc,
       canonical,
-      jsonLd,
+      jsonLd: [jsonLd, faqJsonLd],
       body: `
         <nav><a href="${SITE_URL}/">トップ</a> &gt; <a href="${SITE_URL}/events/${esc(ev.category)}/">${esc(catInfo.label)}</a>${regionSlug ? ` &gt; <a href="${SITE_URL}/areas/${esc(regionSlug)}/">${esc(ev.region)}</a>` : ''} &gt; ${esc(ev.title)}</nav>
         <div class="card">
@@ -529,12 +594,14 @@ function main() {
           </dl>
           ${aiGuideHtml}
           ${gearHtml}
+          ${faqHtml}
           <div class="btns">
             <a class="btn btn-main" href="${SITE_URL}/?event=${encodeURIComponent(ev.id)}">アプリで必携品チェック・詳細を見る</a>
             ${ev.region !== '海外' && ev.prefecture !== '海外' ? `<a class="btn btn-sub" href="https://yachimaru-sports.github.io/travel-route-hub/?to=${encodeURIComponent(ev.venue?.name?.trim() || ev.prefecture)}&toPref=${encodeURIComponent(ev.prefecture)}&date=${encodeURIComponent((ev.date || '').slice(0, 10).replace(/\//g, '-'))}&event=${encodeURIComponent(ev.title)}" target="travel_route_hub_window" rel="noopener">交通・宿泊ルートを比較</a>` : ''}
             ${ev.links?.entry ? `<a class="btn btn-sub" href="${esc(ev.links.entry)}" target="_blank" rel="noopener nofollow">申込ページへ</a>` : ''}
             ${ev.links?.official ? `<a class="btn btn-sub" href="${esc(ev.links.official)}" target="_blank" rel="noopener nofollow">大会公式サイトへ</a>` : ''}
           </div>
+          ${relatedHtml}
         </div>`,
     });
     fs.writeFileSync(path.join(dir, 'index.html'), html);

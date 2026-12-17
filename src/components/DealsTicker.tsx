@@ -16,6 +16,7 @@ import {
   RefreshCw,
 } from 'lucide-react';
 import { formatPrice } from '../utils/helpers';
+import { trackEvent } from '../utils/analytics';
 
 interface DealsTickerProps {
   deals: DealItem[];
@@ -248,7 +249,14 @@ export const DealsTicker: React.FC<DealsTickerProps> = ({
           if (didDragRef.current) {
             e.preventDefault();
             didDragRef.current = false;
+            return;
           }
+          trackEvent('gear_click', {
+            source: 'deals_ticker',
+            gear_name: deal.title,
+            shop_name: deal.shop_name || '楽天市場',
+            price: deal.price,
+          });
         }}
         className="group relative flex items-center gap-1.5 sm:gap-2 bg-slate-900 hover:bg-slate-850 border border-slate-750 hover:border-amber-400 rounded-xl p-1 sm:p-1.5 w-[240px] sm:w-[310px] shrink-0 transition-colors shadow-xs"
         title={`${deal.shop_name || '楽天市場'}で見る: ${deal.title}${deal.ai_comment ? `（${deal.ai_comment}）` : ''}`}
