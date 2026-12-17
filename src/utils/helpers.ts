@@ -296,20 +296,24 @@ export function formatEventDateSlash(startDateStr: string, endDateStr?: string):
 }
 
 /**
- * 締切日スラッシュ＆曜日表記（ご要望形式: 10/9㈮）
+ * 締切日スラッシュ＆曜日表記（例: 26/10/9㈮）
  */
 export function formatDeadlineSlash(dateStr: string): string {
   if (!dateStr) return '';
   const parts = dateStr.split('-');
   if (parts.length !== 3) return dateStr;
+  const y = parts[0].slice(-2);
   const m = parseInt(parts[1], 10);
   const d = parseInt(parts[2], 10);
   const w = getWeekdayChar(dateStr);
-  return `${m}/${d}${w}`;
+  return `${y}/${m}/${d}${w}`;
 }
 
 /**
- * 期間（受付開始〜締切）スラッシュ＆曜日表記（例: 6/12㈮~9/30㈬、同月なら 4/1㈬~20㈬）
+ * 期間（受付開始〜締切）スラッシュ＆曜日表記
+ * - 同年・同月: 26/4/1㈬~20㈬
+ * - 同年・異月: 26/6/12㈮~9/30㈬
+ * - 異年:       26/10/16㈮~27/10/17㈰
  */
 export function formatPeriodSlash(startStr?: string, endStr?: string): string {
   if (!startStr && !endStr) return '';
@@ -323,21 +327,28 @@ export function formatPeriodSlash(startStr?: string, endStr?: string): string {
     return `${formatDeadlineSlash(startStr)}~${formatDeadlineSlash(endStr)}`;
   }
 
+  const sy = sParts[0].slice(-2);
   const sm = parseInt(sParts[1], 10);
   const sd = parseInt(sParts[2], 10);
   const sw = getWeekdayChar(startStr);
 
+  const ey = eParts[0].slice(-2);
   const em = parseInt(eParts[1], 10);
   const ed = parseInt(eParts[2], 10);
   const ew = getWeekdayChar(endStr);
 
-  // 同年・同月の場合: 4/1㈬~20㈬
+  // 同年・同月の場合: 26/4/1㈬~20㈬
   if (sm === em && sParts[0] === eParts[0]) {
-    return `${sm}/${sd}${sw}~${ed}${ew}`;
+    return `${sy}/${sm}/${sd}${sw}~${ed}${ew}`;
   }
 
-  // 異月の場合: 6/12㈮~9/30㈬
-  return `${sm}/${sd}${sw}~${em}/${ed}${ew}`;
+  // 同年・異月の場合: 26/6/12㈮~9/30㈬
+  if (sParts[0] === eParts[0]) {
+    return `${sy}/${sm}/${sd}${sw}~${em}/${ed}${ew}`;
+  }
+
+  // 異年の場合: 26/10/16㈮~27/10/17㈰
+  return `${sy}/${sm}/${sd}${sw}~${ey}/${em}/${ed}${ew}`;
 }
 
 /**

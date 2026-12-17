@@ -196,12 +196,12 @@ export const MobileEventCardList: React.FC<MobileEventCardListProps> = ({
                     {formatEventDateSlash(event.date, event.end_date)}
                   </span>
                 </div>
-                <div className="flex items-center justify-between pt-1 border-t border-slate-200/80 dark:border-slate-750">
-                  <span className="flex items-center gap-1 font-bold text-slate-600 dark:text-slate-400">
+                <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 pt-1 border-t border-slate-200/80 dark:border-slate-750">
+                  <span className="flex items-center gap-1 font-bold text-slate-600 dark:text-slate-400 shrink-0">
                     <Clock className="w-3.5 h-3.5 text-slate-500" />
                     申込期間
                   </span>
-                  <span className="font-mono font-bold text-slate-800 dark:text-slate-200">
+                  <span className="font-mono font-bold text-[11px] sm:text-xs text-slate-800 dark:text-slate-200 text-right">
                     {formatPeriodSlash(event.entry_start_date, event.entry_deadline) ||
                       (event.entry_status === 'closed' ? '受付終了' : '公式サイト確認')}
                   </span>

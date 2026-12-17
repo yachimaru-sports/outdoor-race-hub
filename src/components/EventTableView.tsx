@@ -114,7 +114,7 @@ export const EventTableView: React.FC<EventTableViewProps> = ({
     <div className="bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-800 rounded-2xl overflow-hidden shadow-sm">
       {/* テーブルコンテナ：二重スクロールを排除し、ページ全体と自然に連動 */}
       <div className="overflow-x-auto">
-        <table className="w-full text-left border-collapse table-fixed min-w-[1180px]">
+        <table className="w-full text-left border-collapse table-fixed min-w-[1216px]">
           <thead className="bg-slate-100 dark:bg-slate-800">
             <tr className="text-slate-800 dark:text-slate-200 border-b-2 border-slate-300 dark:border-slate-700 text-xs font-extrabold tracking-wide">
               {/* 1. 保存 */}
@@ -123,7 +123,7 @@ export const EventTableView: React.FC<EventTableViewProps> = ({
               </th>
               {/* 2. 開催日 / 締切（クリックでソート） */}
               <th
-                className={`py-3 px-3 w-[165px] transition-colors select-none ${
+                className={`py-3 px-2.5 w-[204px] transition-colors select-none ${
                   onSortChange ? 'cursor-pointer hover:bg-slate-200 dark:hover:bg-slate-750' : ''
                 }`}
                 onClick={() => {
@@ -256,7 +256,7 @@ export const EventTableView: React.FC<EventTableViewProps> = ({
                     </td>
 
                     {/* 2. 開催日 / 締切（長期間大会は2行で折り返し表示して見切れ・重なりを防止） */}
-                    <td className="py-2.5 px-3 align-middle overflow-hidden">
+                    <td className="py-2.5 px-2.5 align-middle overflow-hidden">
                       <div className="flex items-start gap-1 font-mono">
                         <Calendar className="w-3.5 h-3.5 text-teal-700 dark:text-teal-400 shrink-0 mt-0.5" />
                         {(() => {

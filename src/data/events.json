@@ -130,7 +130,7 @@
     "end_date": "2027-03-14",
     "month": 12,
     "region": "関西",
-    "prefecture": "京都府",
+    "prefecture": "和歌山県",
     "distance_km": 800,
     "elevation_m": 0,
     "entry_status": "open",
@@ -163,11 +163,11 @@
     ],
     "venue": {
       "name": "和歌山県 和歌山県内（78スポット）、大阪府・京都府・奈良県内（各5スポット）",
-      "address": "京都府",
-      "mapQuery": "京都府 WAKAYAMA800モバイルスタンプラリー 9th season",
-      "lat": 35.02124,
-      "lng": 135.75562,
-      "coordPrecision": "exact"
+      "address": "和歌山県",
+      "mapQuery": "和歌山県 WAKAYAMA800モバイルスタンプラリー 9th season",
+      "lat": 34.226,
+      "lng": 135.1675,
+      "coordPrecision": "pref"
     },
     "source": {
       "portalName": "スポエンCYCLE",
@@ -250,7 +250,7 @@
     "end_date": "2027-10-31",
     "month": 12,
     "region": "中国",
-    "prefecture": "島根県",
+    "prefecture": "広島県",
     "distance_km": 200,
     "elevation_m": 0,
     "entry_status": "open",
@@ -285,11 +285,11 @@
     ],
     "venue": {
       "name": "広島県 山口県 愛媛県 島根県 大分県 熊本県",
-      "address": "島根県",
-      "mapQuery": "島根県 2027AJパーマネント（AJ広島）",
-      "lat": 34.31765,
-      "lng": 133.06279,
-      "coordPrecision": "city"
+      "address": "広島県",
+      "mapQuery": "広島県 2027AJパーマネント（AJ広島）",
+      "lat": 34.3966,
+      "lng": 132.4596,
+      "coordPrecision": "pref"
     },
     "source": {
       "portalName": "スポエンCYCLE",
@@ -372,7 +372,7 @@
     "end_date": "2027-10-17",
     "month": 12,
     "region": "中国",
-    "prefecture": "岡山県",
+    "prefecture": "広島県",
     "distance_km": 200,
     "elevation_m": 0,
     "entry_status": "open",
@@ -407,11 +407,11 @@
     ],
     "venue": {
       "name": "広島県 山口県 岡山県 熊本県 大分県",
-      "address": "岡山県",
-      "mapQuery": "岡山県 BRM2027（AJ広島）",
-      "lat": 34.66174,
-      "lng": 133.93503,
-      "coordPrecision": "exact"
+      "address": "広島県",
+      "mapQuery": "広島県 BRM2027（AJ広島）",
+      "lat": 34.3966,
+      "lng": 132.4596,
+      "coordPrecision": "pref"
     },
     "source": {
       "portalName": "スポエンCYCLE",
@@ -1670,8 +1670,8 @@
     "date": "2027-01-01",
     "end_date": "2027-01-31",
     "month": 1,
-    "region": "関東",
-    "prefecture": "神奈川県",
+    "region": "東海",
+    "prefecture": "愛知県",
     "distance_km": 200,
     "elevation_m": 0,
     "entry_status": "open",
@@ -1706,11 +1706,11 @@
     ],
     "venue": {
       "name": "愛知県 神奈川県",
-      "address": "神奈川県",
-      "mapQuery": "神奈川県 2027BRM（RC名古屋）",
-      "lat": 35.52889,
-      "lng": 139.32167,
-      "coordPrecision": "exact"
+      "address": "愛知県",
+      "mapQuery": "愛知県 2027BRM（RC名古屋）",
+      "lat": 35.1802,
+      "lng": 136.9066,
+      "coordPrecision": "pref"
     },
     "source": {
       "portalName": "スポエンCYCLE",
@@ -1732,7 +1732,7 @@
     "end_date": "2027-01-31",
     "month": 1,
     "region": "関東",
-    "prefecture": "茨城県",
+    "prefecture": "千葉県",
     "distance_km": 600,
     "elevation_m": 0,
     "entry_status": "open",
@@ -1767,11 +1767,11 @@
     ],
     "venue": {
       "name": "千葉県 茨城県 神奈川県 富山県",
-      "address": "茨城県",
-      "mapQuery": "茨城県 2027BRM（AJ千葉）",
-      "lat": 36.14793,
-      "lng": 140.06274,
-      "coordPrecision": "city"
+      "address": "千葉県",
+      "mapQuery": "千葉県 2027BRM（AJ千葉）",
+      "lat": 35.605,
+      "lng": 140.1233,
+      "coordPrecision": "pref"
     },
     "source": {
       "portalName": "スポエンCYCLE",

@@ -666,10 +666,21 @@ async function fetchSpoenCycleEvents(todayStr) {
   };
 
   const extractPref = (rawVenue) => {
+    // 開催地文字列の先頭（最小インデックス）に登場する都道府県を優先採用する
+    // （PREF_TO_REGION のキー順で走査すると複数県記載時に後方の県が先にヒットするのを防ぐ）
+    let bestPref = null;
+    let bestIdx = Infinity;
     for (const full of Object.keys(PREF_TO_REGION)) {
       const short = full.replace(/[都道府県]$/, '');
-      if (rawVenue.includes(full) || rawVenue.includes(short)) return full;
+      const idxFull = rawVenue.indexOf(full);
+      const idxShort = rawVenue.indexOf(short);
+      const idx = idxFull !== -1 ? idxFull : idxShort;
+      if (idx !== -1 && idx < bestIdx) {
+        bestIdx = idx;
+        bestPref = full;
+      }
     }
+    if (bestPref) return bestPref;
     if (/海外|ホノルル|ハワイ/.test(rawVenue)) return '海外';
     return '東京都';
   };

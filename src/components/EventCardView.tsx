@@ -194,8 +194,8 @@ export const EventCardView: React.FC<EventCardViewProps> = ({
                   </div>
                 </div>
 
-                {/* 申込期間（開催日同様に 〇/〇~〇/〇 形式でスッキリ表示） */}
-                <div className="flex items-center justify-between gap-2 pt-1 border-t border-slate-200 dark:border-slate-700/60">
+                {/* 申込期間（年付きスラッシュ表記でスッキリ表示） */}
+                <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 pt-1 border-t border-slate-200 dark:border-slate-700/60">
                   <div className="flex items-center gap-1.5">
                     <Clock className="w-3.5 h-3.5 text-slate-500 shrink-0" />
                     <span className="text-xs font-bold text-slate-600 dark:text-slate-400">申込期間:</span>

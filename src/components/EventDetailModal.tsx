@@ -360,16 +360,16 @@ export const EventDetailModal: React.FC<EventDetailModalProps> = ({
 
               <div className="hidden sm:block text-left">
                 <span className="text-xs text-slate-600 dark:text-slate-400 font-bold">申込受付期間</span>
-                <div className="text-base font-black text-amber-800 dark:text-amber-400 mt-1 font-mono">
+                <div className="text-sm lg:text-[15px] leading-snug font-black text-amber-800 dark:text-amber-400 mt-1 font-mono whitespace-nowrap">
                   {formatPeriodSlash(event.entry_start_date, event.entry_deadline) || '公式サイト確認'}
                 </div>
               </div>
             </div>
 
             {/* スマホ用：申込受付期間を1行に集約 */}
-            <div className="sm:hidden mt-2 pt-2 border-t border-slate-200 dark:border-slate-700 flex items-center justify-between text-xs">
-              <span className="text-slate-600 dark:text-slate-400 font-bold">申込受付期間</span>
-              <span className="font-black text-amber-800 dark:text-amber-400 font-mono">
+            <div className="sm:hidden mt-2 pt-2 border-t border-slate-200 dark:border-slate-700 flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 text-xs">
+              <span className="text-slate-600 dark:text-slate-400 font-bold shrink-0">申込受付期間</span>
+              <span className="font-black text-[11.5px] text-amber-800 dark:text-amber-400 font-mono text-right">
                 {formatPeriodSlash(event.entry_start_date, event.entry_deadline) || '公式サイト確認'}
               </span>
             </div>
