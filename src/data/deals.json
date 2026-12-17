@@ -14,7 +14,8 @@
     "description": "【カテゴリ最安70%OFF】【最新セール発掘】定価より70%OFF（¥11,550引き）。楽天市場の本日更新目玉特価品。",
     "isBestDeal": true,
     "updated_at": "2026-12-16T21:36:19.813Z",
-    "registered_at": "2026-12-05T02:47:06.819Z"
+    "registered_at": "2026-12-05T02:47:06.819Z",
+    "ai_comment": "ショート～ミドル向けトレランザック。70%OFFの破格。"
   },
   {
     "id": "deal-gear-deal-mwez80xm-us59",
@@ -31,7 +32,8 @@
     "description": "【カテゴリ最安65%OFF】【最新セール発掘】定価より65%OFF（¥30,613引き）。楽天市場の本日更新目玉特価品。",
     "isBestDeal": true,
     "updated_at": "2026-12-16T21:36:23.326Z",
-    "registered_at": "2026-11-13T12:52:16.560Z"
+    "registered_at": "2026-11-13T12:52:16.560Z",
+    "ai_comment": "エンライドの防水レイン。65%OFFの圧倒的な安さ。"
   },
   {
     "id": "deal-gear-ledlenser-hf6r-core",
@@ -49,8 +51,9 @@
     "official_url": "https://ledlenser.co.jp/products/hf6r-core",
     "shop_name": "LEDLENSER 公式Webshop",
     "isBestDeal": true,
-    "updated_at": "2026-12-16T22:29:53.223Z",
-    "registered_at": "2026-12-08T07:00:18.285Z"
+    "updated_at": "2026-12-17T22:29:48.144Z",
+    "registered_at": "2026-12-08T07:00:18.285Z",
+    "ai_comment": "夜間トレランに最適。800lm・防水で60%OFF。"
   },
   {
     "id": "deal-gear-trail-rain-pants-stretch",
@@ -67,7 +70,8 @@
     "description": "【カテゴリ最安50%OFF】股関節の屈曲を妨げない立体裁断。急な豪雨でも靴を履いたまま着脱しやすい裾ファスナー仕様。",
     "isBestDeal": true,
     "updated_at": "2026-12-16T21:36:20.272Z",
-    "registered_at": "2026-11-06T06:03:31.340Z"
+    "registered_at": "2026-11-06T06:03:31.340Z",
+    "ai_comment": "高機能ストレッチ防水パンツ。半額でコスパ抜群。"
   },
   {
     "id": "deal-gear-trail-rain-pants-millet-dry",
@@ -84,7 +88,26 @@
     "description": "小雨や霧雨を弾き飛ばす高耐久撥水加工。タイツの上から履いてもゴワつかないスリムシルエット。",
     "isBestDeal": false,
     "updated_at": "2026-12-16T21:36:20.442Z",
-    "registered_at": "2026-11-06T06:03:31.340Z"
+    "registered_at": "2026-11-06T06:03:31.340Z",
+    "ai_comment": "ミレーの撥水速乾パンツ。登山や梅雨時に半額で狙い目。"
+  },
+  {
+    "id": "deal-gear-deal-mwxhrnlh-y5ha",
+    "gear_id": "gear-deal-mwxhrnlh-y5ha",
+    "title": "ブラックダイヤモンド キャピタンE Black Diamond Capitan E BD12060 ヘルメット クライミング 登山 サイクリング 自転車 キャンプ アウトドア",
+    "category": "サイクル用品",
+    "price": 5390,
+    "original_price": 10780,
+    "discount_rate": 50,
+    "point_rate": 10,
+    "image_url": "https://shop.r10s.jp/canpanera/cabinet/item229/item_b17510_0.jpg",
+    "affiliate_url": "https://item.rakuten.co.jp/canpanera/b17510-1",
+    "badge": "🔥 50%OFF 最安特価",
+    "description": "【カテゴリ最安50%OFF】【最新セール発掘】定価より50%OFF（¥5,390引き）。楽天市場の本日更新目玉特価品。",
+    "isBestDeal": true,
+    "updated_at": "2026-12-17T11:55:45.604Z",
+    "registered_at": "2026-11-26T11:52:14.339Z",
+    "ai_comment": "多用途ヘルメット。サイクリングや登山に半額で最適。"
   },
   {
     "id": "deal-gear-deal-mxl0haun-ehpu",
@@ -101,7 +124,8 @@
     "description": "【カテゴリ最安50%OFF】【最新セール発掘】定価より50%OFF（¥6,600引き）。楽天市場の本日更新目玉特価品。",
     "isBestDeal": true,
     "updated_at": "2026-12-16T21:36:20.877Z",
-    "registered_at": "2026-12-12T22:54:05.364Z"
+    "registered_at": "2026-12-12T22:54:05.364Z",
+    "ai_comment": "ミレーのストレッチ半夏シャツ。夏場のランや登山に半額。"
   },
   {
     "id": "deal-gear-runplus-auto-168974213",
@@ -119,8 +143,9 @@
     "official_url": "https://runplus.shopselect.net/items/168974213",
     "shop_name": "提携専門店 RUNPLUS（広島実店舗＆公式通販）",
     "isBestDeal": false,
-    "updated_at": "2026-12-16T22:29:53.223Z",
-    "registered_at": "2026-12-14T11:31:35.302Z"
+    "updated_at": "2026-12-17T22:29:48.144Z",
+    "registered_at": "2026-12-14T11:31:35.302Z",
+    "ai_comment": "ファストパッキング向け20Lザック。半額でお得。"
   },
   {
     "id": "deal-gear-deal-mx83mjpr-avpq",
@@ -137,7 +162,8 @@
     "description": "【最新セール発掘】定価より50%OFF（¥38,500引き）。楽天市場の本日更新目玉特価品。",
     "isBestDeal": false,
     "updated_at": "2026-12-16T21:36:23.356Z",
-    "registered_at": "2026-12-03T22:00:54.351Z"
+    "registered_at": "2026-12-03T22:00:54.351Z",
+    "ai_comment": "本格GORE-TEX防水シェル。厳冬期登山に半額の好機。"
   },
   {
     "id": "deal-gear-deal-mxl0gxm6-9o3y",
@@ -154,24 +180,8 @@
     "description": "【最新セール発掘】定価より42%OFF（¥12,920引き）。楽天市場の本日更新目玉特価品。",
     "isBestDeal": false,
     "updated_at": "2026-12-16T21:36:27.029Z",
-    "registered_at": "2026-12-12T22:54:05.364Z"
-  },
-  {
-    "id": "deal-gear-deal-mwxhrnlh-y5ha",
-    "gear_id": "gear-deal-mwxhrnlh-y5ha",
-    "title": "ブラックダイヤモンド キャピタンE Black Diamond Capitan E BD12060 ヘルメット クライミング 登山 サイクリング 自転車 キャンプ アウトドア",
-    "category": "サイクル用品",
-    "price": 5390,
-    "original_price": 10780,
-    "discount_rate": 50,
-    "point_rate": 10,
-    "image_url": "https://shop.r10s.jp/canpanera/cabinet/item229/item_b17510_0.jpg",
-    "affiliate_url": "https://item.rakuten.co.jp/canpanera/b17510-1",
-    "badge": "🔥 40%OFF 最安特価",
-    "description": "【カテゴリ最安50%OFF】【最新セール発掘】定価より50%OFF（¥5,390引き）。楽天市場の本日更新目玉特価品。",
-    "isBestDeal": true,
-    "updated_at": "2026-12-16T21:36:22.085Z",
-    "registered_at": "2026-11-26T11:52:14.339Z"
+    "registered_at": "2026-12-12T22:54:05.364Z",
+    "ai_comment": "ノースフェイスの防水フューチャーライト。42%OFF。"
   },
   {
     "id": "deal-gear-deal-mxecliaq-zprk",
@@ -188,7 +198,8 @@
     "description": "【最新セール発掘】定価より40%OFF（¥6,160引き）。楽天市場の本日更新目玉特価品。",
     "isBestDeal": false,
     "updated_at": "2026-12-16T21:36:26.032Z",
-    "registered_at": "2026-12-08T07:00:18.285Z"
+    "registered_at": "2026-12-08T07:00:18.285Z",
+    "ai_comment": "4Lトレランザックの定番。40%OFFで手に取りやすい。"
   },
   {
     "id": "deal-gear-deal-mxcic1kk-75zz",
@@ -205,7 +216,8 @@
     "description": "【カテゴリ最安35%OFF】カーボンプレート搭載で高い推進力と反発性を発揮。自己ベスト更新を狙うランナーの筆頭。 定価より35%OFF（¥6,900引き）。",
     "isBestDeal": true,
     "updated_at": "2026-12-16T21:36:25.674Z",
-    "registered_at": "2026-12-07T00:04:06.555Z"
+    "registered_at": "2026-12-07T00:04:06.555Z",
+    "ai_comment": "アシックスのワイド厚底レーシング。35%OFF。"
   },
   {
     "id": "deal-gear-deal-mxmeo48y-r7fo",
@@ -388,10 +400,10 @@
     "point_rate": 10,
     "image_url": "https://shop.r10s.jp/esports/cabinet/6000-221/6000000141008.jpg",
     "affiliate_url": "https://item.rakuten.co.jp/esports/6000000141008",
-    "badge": "28%OFF 特価",
+    "badge": "29%OFF 特価",
     "description": "【最新セール発掘】定価より29%OFF（¥7,568引き）。楽天市場の本日更新目玉特価品。",
     "isBestDeal": false,
-    "updated_at": "2026-12-16T21:36:20.253Z",
+    "updated_at": "2026-12-17T11:55:44.423Z",
     "registered_at": "2026-11-24T09:52:30.813Z"
   },
   {
@@ -410,7 +422,7 @@
     "official_url": "https://ledlenser.co.jp/products/h8r_se",
     "shop_name": "LEDLENSER 公式Webshop",
     "isBestDeal": false,
-    "updated_at": "2026-12-16T22:29:53.223Z",
+    "updated_at": "2026-12-17T22:29:48.144Z",
     "registered_at": "2026-11-29T22:01:28.081Z"
   },
   {
@@ -567,6 +579,23 @@
     "registered_at": "2026-12-13T22:20:04.844Z"
   },
   {
+    "id": "deal-gear-deal-mxcibvsd-hxb0",
+    "gear_id": "gear-deal-mxcibvsd-hxb0",
+    "title": "ザ・ノース・フェイス THE NORTH FACE NT62693 ロングスリーブ フリー ラン グラフィック クルー L/S FREE RUN GRAPHIC CREW メンズ 男性 Tシャツ トップス ロンT 長袖 ランニング マラソン スポーツ 抗菌 防臭 吸汗 速乾 ドライ UVカット 26-27 秋冬新作",
+    "category": "ランニングシャツ",
+    "price": 6600,
+    "original_price": 8250,
+    "discount_rate": 20,
+    "point_rate": 10,
+    "image_url": "https://shop.r10s.jp/northfeel-lifestyle/cabinet/27sn-4/27sn-tnf-ma-87.jpg",
+    "affiliate_url": "https://item.rakuten.co.jp/northfeel-lifestyle/26sn-tnf-ma-70",
+    "badge": "20%OFF 特価",
+    "description": "ザックを背負っても擦れにくい縫製と高い速乾性。ロング走やトレラン兼用で頼れる1着。 定価より20%OFF（¥1,650引き）。",
+    "isBestDeal": false,
+    "updated_at": "2026-12-17T11:55:46.654Z",
+    "registered_at": "2026-12-17T22:29:48.144Z"
+  },
+  {
     "id": "deal-gear-deal-mxom8r5u-n6sg",
     "gear_id": "gear-deal-mxom8r5u-n6sg",
     "title": "アシックス メンズ ランニングシューズ ライトレーサー 6 2026～27年秋冬新色",
@@ -667,7 +696,7 @@
     "official_url": "https://runplus.shopselect.net/items/162371222",
     "shop_name": "提携専門店 RUNPLUS（広島実店舗＆公式通販）",
     "isBestDeal": false,
-    "updated_at": "2026-12-16T22:29:53.223Z",
+    "updated_at": "2026-12-17T22:29:48.144Z",
     "registered_at": "2026-11-28T23:26:52.140Z"
   },
   {

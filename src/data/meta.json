@@ -1,14 +1,14 @@
 {
-  "last_updated_at": "2026-12-16T22:30:59.171Z",
-  "events_count": 312,
-  "deals_count": 44,
+  "last_updated_at": "2026-12-17T22:30:50.814Z",
+  "events_count": 307,
+  "deals_count": 45,
   "gears_count": 93,
   "sync_source": "Google Sheets & Rakuten API Automated Sync",
   "gear_sync_source": "refresh_gears.mjs (自己修復・在庫/実売価格実測・公式定価厳格照合・画像HTTP200検証済)",
   "gear_removed": [],
   "run_summary": {
-    "updated_date": "2026-12-17",
-    "updated_time": "07:30",
+    "updated_date": "2026-12-18",
+    "updated_time": "07:29",
     "deals_added": 0,
     "price_drops": 0,
     "gears_checked": 93,
@@ -17,34 +17,37 @@
     "gears_price_updated": 0,
     "gears_unverified_waf": 88,
     "gear_changes": [],
-    "events_added": 4,
-    "events_updated": 74,
-    "event_changes": [
-      "新着: のだ雷神山トレイルラン 2027（岩手県） (2027-01-02)",
-      "新着: 飛騨位山トレイル 2027（岐阜県） (2027-05-15)",
-      "新着: のだ雷神山トレイルラン 2027（岩手県） (2027-01-02)",
-      "新着: 飛騨位山トレイル 2027（岐阜県） (2027-05-15)"
-    ],
+    "events_added": 0,
+    "events_updated": 7,
+    "event_changes": [],
     "events_date_fixed": 0,
-    "events_archived": 1,
+    "events_archived": 2,
     "links_fixed": 0,
-    "links_removed": 4
+    "links_removed": 8
   },
   "daily_hero": {
-    "date": "2026-12-17",
-    "event_id": "spoen-cycle-108048",
-    "event_title": "湘南藤沢茅ヶ崎田園ポタリング50km 腰掛狛犬と藍苺の里",
-    "event_date": "2027-01-09",
-    "place_label": "神奈川県（オリジナル風景）",
-    "image": "hero-bg/prefectures/14.webp",
+    "date": "2026-12-18",
+    "event_id": "spoen-cycle-106518",
+    "event_title": "第7回ちゅらうみ海道サイクリング2027（沖縄県サイクリング大会）",
+    "event_date": "2027-01-10",
+    "place_label": "沖縄県（オリジナル風景）",
+    "image": "hero-bg/prefectures/47.webp",
     "source_type": "curated_local",
     "license": "Original",
     "author": "OUTDOOR RACE HUB",
     "source_url": "",
     "ai_verified": true,
     "ai_reason": "ローカルGPU生成済みの47都道府県オリジナル自然風景を使用",
-    "updated_at": "2026-12-16T22:31:11.252Z",
+    "updated_at": "2026-12-17T22:31:15.826Z",
     "recent_history": [
+      {
+        "date": "2026-12-18",
+        "event_id": "spoen-cycle-106518",
+        "place_label": "沖縄県（オリジナル風景）",
+        "prefecture": "沖縄県",
+        "source_url": "",
+        "image": "hero-bg/prefectures/47.webp"
+      },
       {
         "date": "2026-12-17",
         "event_id": "spoen-cycle-108048",
@@ -148,14 +151,6 @@
         "prefecture": "山梨県",
         "source_url": "",
         "image": "hero-bg/winter-trail.webp"
-      },
-      {
-        "date": "2026-12-06",
-        "event_id": "spoen-cycle-107527",
-        "place_label": "静岡県",
-        "prefecture": "静岡県",
-        "source_url": "",
-        "image": "hero-bg/summer-cycling.webp"
       }
     ]
   }
