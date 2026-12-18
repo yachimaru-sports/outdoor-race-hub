@@ -1,5 +1,59 @@
 [
   {
+    "id": "deal-add-gear-deal-mxswa4lx-5vmu-2026-12-18",
+    "date": "2026-12-18",
+    "time": "20:18",
+    "type": "deal_added",
+    "title": "新着特価ギア発掘: ブラックダイヤモンド パーシュートカーボンZ Black Diamond BD8",
+    "detail": "実測 30%OFF の特価品を追加・入替しました",
+    "gearId": "gear-deal-mxswa4lx-5vmu"
+  },
+  {
+    "id": "deal-add-gear-deal-mxsw3qg3-8swl-2026-12-18",
+    "date": "2026-12-18",
+    "time": "20:18",
+    "type": "deal_added",
+    "title": "新着特価ギア発掘: MAMMUT/(M) MAMMUT/マサオ ライト レイン スーツ アジアンフィ",
+    "detail": "実測 30%OFF の特価品を追加・入替しました",
+    "gearId": "gear-deal-mxsw3qg3-8swl"
+  },
+  {
+    "id": "deal-add-gear-deal-mxsw3oq4-zxk4-2026-12-18",
+    "date": "2026-12-18",
+    "time": "20:18",
+    "type": "deal_added",
+    "title": "新着特価ギア発掘: マムート MAMMUT Masao Light Rain-Suit AF Men",
+    "detail": "実測 28%OFF の特価品を追加・入替しました",
+    "gearId": "gear-deal-mxsw3oq4-zxk4"
+  },
+  {
+    "id": "price-drop-gear-deal-mxcibttv-3fzn-2026-12-18",
+    "date": "2026-12-18",
+    "time": "20:18",
+    "type": "price_drop",
+    "title": "値下げ検知: 4個入り マラソンレース用 ゼッケンホルダー マグネット式 競技用固定クリップ ",
+    "detail": "¥1,784 → ¥1,776",
+    "gearId": "gear-deal-mxcibttv-3fzn"
+  },
+  {
+    "id": "price-drop-gear-deal-mxmen8od-2qbr-2026-12-18",
+    "date": "2026-12-18",
+    "time": "20:18",
+    "type": "price_drop",
+    "title": "値下げ検知: ワコール CW-X スポーツタイツ レディース ジェネレーターモデル ロング S",
+    "detail": "¥16,712 → ¥15,667",
+    "gearId": "gear-deal-mxmen8od-2qbr"
+  },
+  {
+    "id": "price-drop-gear-deal-mxjkzmzd-dx4i-2026-12-18",
+    "date": "2026-12-18",
+    "time": "20:18",
+    "type": "price_drop",
+    "title": "値下げ検知: ワコール CW-X スポーツタイツ メンズ ジェネレーターモデル ホット ロング",
+    "detail": "¥15,832 → ¥14,842",
+    "gearId": "gear-deal-mxjkzmzd-dx4i"
+  },
+  {
     "id": "ev-sync-2026-12-17",
     "date": "2026-12-17",
     "time": "07:30",
@@ -836,59 +890,5 @@
     "title": "公式リンク修正: The PEAKS ラウンド20 妙高2 2027（新潟・長野 228km/209km）",
     "detail": "誤/切れ/旧年度リンクを正規最新ページへ差し替え",
     "eventId": "the-peaks-r20-myoko2-2027"
-  },
-  {
-    "id": "portal-add-spoen-cycle-108045-2026-12-06",
-    "date": "2026-12-06",
-    "time": "11:00",
-    "type": "event_added",
-    "title": "新着大会追加: 湘南大磯小田原漁港と小田原城めぐり70kmポタリング",
-    "detail": "神奈川県 / 2027-01-06（スポエンCYCLE）",
-    "eventId": "spoen-cycle-108045"
-  },
-  {
-    "id": "portal-add-spoen-cycle-108048-2026-12-06",
-    "date": "2026-12-06",
-    "time": "11:00",
-    "type": "event_added",
-    "title": "新着大会追加: 湘南藤沢茅ヶ崎田園ポタリング50km 腰掛狛犬と藍苺の里",
-    "detail": "神奈川県 / 2027-01-09（スポエンCYCLE）",
-    "eventId": "spoen-cycle-108048"
-  },
-  {
-    "id": "portal-add-spoen-cycle-108052-2026-12-06",
-    "date": "2026-12-06",
-    "time": "11:00",
-    "type": "event_added",
-    "title": "新着大会追加: おだわら戦国自転車旅60km 小田原城と石垣山一夜城めぐり",
-    "detail": "神奈川県 / 2027-01-14（スポエンCYCLE）",
-    "eventId": "spoen-cycle-108052"
-  },
-  {
-    "id": "portal-add-spoen-cycle-108060-2026-12-06",
-    "date": "2026-12-06",
-    "time": "11:00",
-    "type": "event_added",
-    "title": "新着大会追加: 湘南藤沢茅ヶ崎田園ポタリング50km 腰掛狛犬と藍苺の里",
-    "detail": "神奈川県 / 2027-01-24（スポエンCYCLE）",
-    "eventId": "spoen-cycle-108060"
-  },
-  {
-    "id": "portal-add-spoen-cycle-108062-2026-12-06",
-    "date": "2026-12-06",
-    "time": "11:00",
-    "type": "event_added",
-    "title": "新着大会追加: 湘南大磯小田原漁港と小田原城めぐり70kmポタリング",
-    "detail": "神奈川県 / 2027-01-28（スポエンCYCLE）",
-    "eventId": "spoen-cycle-108062"
-  },
-  {
-    "id": "portal-add-spoen-cycle-107954-2026-12-06",
-    "date": "2026-12-06",
-    "time": "11:00",
-    "type": "event_added",
-    "title": "新着大会追加: 2027BRM（VCR横浜あおば）",
-    "detail": "神奈川県 / 2027-02-01（スポエンCYCLE）",
-    "eventId": "spoen-cycle-107954"
   }
 ]

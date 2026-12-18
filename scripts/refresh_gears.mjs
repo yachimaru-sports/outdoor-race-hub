@@ -760,6 +760,19 @@ const BRAND_PATTERNS = {
   sol: /sol|エスオーエル/i,
   exped: /exped|エクスペド/i,
   'sea to summit': /sea\s*to\s*summit|シートゥサミット/i,
+  mizuno: /mizuno|ミズノ/i,
+  brooks: /brooks|ブルックス/i,
+  tabio: /tabio|タビオ|レーシングラン/i,
+  injinji: /injinji|インジンジ/i,
+  milestone: /milestone|マイルストーン/i,
+  gentos: /gentos|ジェントス/i,
+  columbia: /columbia|コロンビア/i,
+  mammut: /mammut|マムート/i,
+  gregory: /gregory|グレゴリー/i,
+  deuter: /deuter|ドイター/i,
+  osprey: /osprey|オスプレイ/i,
+  '味の素': /アミノバイタル|aminovital|味の素/i,
+  medalist: /メダリスト|medalist|アミノダイレクト/i,
 };
 
 function normalizeBrandKey(brand) {
@@ -839,6 +852,7 @@ async function pool(items, size, fn) {
 async function refreshOne(g, usedUrls = new Set()) {
   const normU = (u) => (u || '').split('?')[0].replace(/\/+$/, '');
   const nowIso = new Date().toISOString();
+  const prevVerifiedAt = g.priceVerifiedAt || '';
   const isFixedPartner = Boolean(g.officialUrl || g.shopName || g.id.startsWith('gear-innerfact-') || g.id.startsWith('gear-runplus-'));
 
   // 1. 公式ストアセール品（Shopify Storefront API対応：Ledlenser公式等）
@@ -869,6 +883,7 @@ async function refreshOne(g, usedUrls = new Set()) {
             ...(prevPrice ? { prevPrice } : {}),
             lowest30d: Math.min(g.lowest30d || s.price, s.price),
             priceVerifiedAt: nowIso,
+            _prevVerifiedAt: prevVerifiedAt,
             _verifiedToday: true,
           },
           status: 'ok',
@@ -883,7 +898,7 @@ async function refreshOne(g, usedUrls = new Set()) {
     const imgAlive = await imageIsAlive(g.imageUrl);
     if (imgAlive || s.blocked) {
       return {
-        gear: { ...g, priceVerifiedAt: g.priceVerifiedAt || nowIso, _verifiedToday: false },
+        gear: { ...g, priceVerifiedAt: g.priceVerifiedAt || nowIso, _prevVerifiedAt: prevVerifiedAt, _verifiedToday: false },
         status: 'ok',
         verifiedToday: false,
         log: [`公式ストア応答制限(${s.reason || 'rate-limit'})のため既存値を安全維持`],
@@ -905,7 +920,7 @@ async function refreshOne(g, usedUrls = new Set()) {
       const imgAlive = await imageIsAlive(g.imageUrl);
       if (imgAlive) {
         return {
-          gear: { ...g, priceVerifiedAt: g.priceVerifiedAt || nowIso, _verifiedToday: false },
+          gear: { ...g, priceVerifiedAt: g.priceVerifiedAt || nowIso, _prevVerifiedAt: prevVerifiedAt, _verifiedToday: false },
           status: 'ok',
           verifiedToday: false,
           log: [`提携ショップ一時応答制限(${s.reason || 'timeout'})のため既存値を保護(未検証)`],
@@ -945,6 +960,7 @@ async function refreshOne(g, usedUrls = new Set()) {
         ...(prevPrice ? { prevPrice } : {}),
         lowest30d: Math.min(g.lowest30d || s.price, s.price),
         priceVerifiedAt: nowIso,
+        _prevVerifiedAt: prevVerifiedAt,
         _verifiedToday: true,
       },
       status: 'ok',
@@ -1021,6 +1037,7 @@ async function refreshOne(g, usedUrls = new Set()) {
                 ...(prevPrice ? { prevPrice } : {}),
                 lowest30d: Math.min(g.lowest30d || price, price),
                 priceVerifiedAt: nowIso,
+                _prevVerifiedAt: prevVerifiedAt,
                 _verifiedToday: true,
               },
               status: 'ok',
@@ -1068,6 +1085,7 @@ async function refreshOne(g, usedUrls = new Set()) {
                 ...(prevPrice ? { prevPrice } : {}),
                 lowest30d: Math.min(g.lowest30d || price, price),
                 priceVerifiedAt: nowIso,
+                _prevVerifiedAt: prevVerifiedAt,
                 _verifiedToday: true,
               },
               status: 'ok',
@@ -1086,7 +1104,7 @@ async function refreshOne(g, usedUrls = new Set()) {
         const imgAlive = await imageIsAlive(g.imageUrl);
         if (imgAlive) {
           return {
-            gear: { ...g, priceVerifiedAt: g.priceVerifiedAt || nowIso, _verifiedToday: false },
+            gear: { ...g, priceVerifiedAt: g.priceVerifiedAt || nowIso, _prevVerifiedAt: prevVerifiedAt, _verifiedToday: false },
             status: 'ok',
             verifiedToday: false,
             log: [`WAF遮断(${scraped.reason})のため未検証維持(画像OK・更新日時据置)`],
@@ -1103,7 +1121,7 @@ async function refreshOne(g, usedUrls = new Set()) {
       if (!rep) {
         if (scraped.blocked) {
           return {
-            gear: { ...g, priceVerifiedAt: g.priceVerifiedAt || nowIso, _verifiedToday: false },
+            gear: { ...g, priceVerifiedAt: g.priceVerifiedAt || nowIso, _prevVerifiedAt: prevVerifiedAt, _verifiedToday: false },
             status: 'ok',
             verifiedToday: false,
             log: [...log, '一時障害の可能性があるため既存データを保護(未検証)'],
@@ -1176,6 +1194,7 @@ async function refreshOne(g, usedUrls = new Set()) {
     ...(prevPrice ? { prevPrice } : {}),
     lowest30d,
     priceVerifiedAt: nowIso,
+    _prevVerifiedAt: prevVerifiedAt,
     _verifiedToday: true,
   };
   if (priceChanged) {
@@ -1193,6 +1212,7 @@ const DISCOVERY_TARGETS = [
   { keyword: 'サロモン センスライド スピードクロス トレラン セール', category: 'トレランシューズ', sports: ['trail'], brand: 'SALOMON', distanceTier: 'short_mid' },
   { keyword: 'アルトラ ローンピーク トレランシューズ セール', category: 'トレランシューズ', sports: ['trail'], brand: 'ALTRA', distanceTier: 'short_mid' },
   { keyword: 'HOKA ジナール トレント トレランシューズ セール', category: 'トレランシューズ', sports: ['trail'], brand: 'HOKA', distanceTier: 'short_mid' },
+  { keyword: 'トレイルランニング シューズ セール 特価', category: 'トレランシューズ', sports: ['trail'], brand: '', distanceTier: 'short_mid' },
   // トレランシューズ：🏔️ 長距離・ウルトラ（厚底・高クッション・100K/100マイルモデル）
   { keyword: 'HOKA スピードゴート マファテ トレイル セール', category: 'トレランシューズ', sports: ['trail'], brand: 'HOKA', distanceTier: 'long_ultra' },
   { keyword: 'アシックス トラブーコ トレランシューズ セール', category: 'トレランシューズ', sports: ['trail'], brand: 'ASICS', distanceTier: 'long_ultra' },
@@ -1202,39 +1222,61 @@ const DISCOVERY_TARGETS = [
   // ランニングシューズ：⚡ 短・中距離 vs 🏔️ 長距離・ウルトラ
   { keyword: 'アシックス マジックスピード ライトレーサー セール', category: 'ランニングシューズ', sports: ['marathon'], brand: 'ASICS', distanceTier: 'short_mid' },
   { keyword: 'ナイキ ランニングシューズ ペガサス セール', category: 'ランニングシューズ', sports: ['marathon'], brand: 'NIKE', distanceTier: 'short_mid' },
+  { keyword: 'アディダス ランニングシューズ アディオス セール', category: 'ランニングシューズ', sports: ['marathon'], brand: 'adidas', distanceTier: 'short_mid' },
   { keyword: 'アシックス ゲルニンバス ゲルカヤノ ノヴァブラスト セール', category: 'ランニングシューズ', sports: ['marathon'], brand: 'ASICS', distanceTier: 'long_ultra' },
   { keyword: 'ホカ ランニングシューズ クリフトン ボンダイ 特価', category: 'ランニングシューズ', sports: ['marathon'], brand: 'HOKA', distanceTier: 'long_ultra' },
+  { keyword: 'ミズノ ランニングシューズ セール 特価', category: 'ランニングシューズ', sports: ['marathon'], brand: 'Mizuno', distanceTier: 'long_ultra' },
+  // トレランザック・ベスト
   { keyword: 'サロモン トレランザック ADV SKIN 特価', category: 'トレランザック', sports: ['trail'], brand: 'SALOMON' },
   { keyword: 'ネイサン ランニングベスト ピナクル セール', category: 'トレランザック', sports: ['trail'], brand: 'NATHAN' },
+  { keyword: 'トレラン ザック ランニングベスト セール 特価', category: 'トレランザック', sports: ['trail', 'adventure'], brand: '' },
+  // ヘッドライト
   { keyword: 'ペツル アクティックコア 充電式 ヘッドライト セール', category: 'ヘッドライト', sports: ['trail', 'adventure'], brand: 'PETZL' },
   { keyword: 'レッドレンザー 充電式 ヘッドライト 高照度 特価', category: 'ヘッドライト', sports: ['trail', 'adventure'], brand: 'LEDLENSER' },
   { keyword: 'マイルストーン ヘッドライト トレイル セール', category: 'ヘッドライト', sports: ['trail', 'adventure'], brand: 'milestone' },
+  { keyword: 'ジェントス ヘッドライト 充電式 セール', category: 'ヘッドライト', sports: ['trail', 'adventure'], brand: 'GENTOS' },
+  // サポートタイツ
   { keyword: 'C3fit タイツ セール', category: 'サポートタイツ', sports: ['trail', 'marathon', 'cycling'], brand: 'C3fit' },
   { keyword: 'CW-X ジェネレーター セール', category: 'サポートタイツ', sports: ['trail', 'marathon'], brand: 'CW-X' },
+  // ランニングウェア・シャツ・パンツ
   { keyword: 'ノースフェイス ランニングウェア セール', category: 'ランニングウェア', sports: ['trail', 'marathon'], brand: 'THE NORTH FACE' },
   { keyword: 'パタゴニア ランニング ウェア セール', category: 'ランニングウェア', sports: ['trail', 'marathon'], brand: 'Patagonia' },
   { keyword: 'アシックス ランニング シャツ パンツ セール', category: 'ランニングウェア', sports: ['trail', 'marathon'], brand: 'ASICS' },
-  { keyword: 'LEKI トレッキングポール 登山 折りたたみ', category: 'トレッキングポール', sports: ['trail', 'adventure'], brand: 'LEKI' },
-  { keyword: 'ブラックダイヤモンド ディスタンス Z トレッキングポール', category: 'トレッキングポール', sports: ['trail', 'adventure'], brand: 'Black Diamond' },
+  { keyword: 'ランニングシャツ メンズ Tシャツ セール 特価', category: 'ランニングシャツ', sports: ['marathon', 'trail'], brand: '' },
+  { keyword: 'アディダス ナイキ ランニング Tシャツ セール', category: 'ランニングシャツ', sports: ['marathon', 'trail'], brand: '' },
+  { keyword: 'ランニングパンツ ショートパンツ マルチポケット セール', category: 'ランニングパンツ', sports: ['marathon', 'trail'], brand: '' },
+  { keyword: 'ノースフェイス ランニング パンツ ショーツ セール', category: 'ランニングパンツ', sports: ['marathon', 'trail'], brand: 'THE NORTH FACE' },
+  // トレッキングポール
+  { keyword: 'LEKI トレッキングポール 登山 折りたたみ セール', category: 'トレッキングポール', sports: ['trail', 'adventure'], brand: 'LEKI' },
+  { keyword: 'ブラックダイヤモンド ディスタンス Z トレッキングポール セール', category: 'トレッキングポール', sports: ['trail', 'adventure'], brand: 'Black Diamond' },
+  { keyword: 'トレッキングポール カーボン 折りたたみ 特価 セール', category: 'トレッキングポール', sports: ['trail', 'adventure'], brand: '' },
+  // レインウェア・レインパンツ
   { keyword: 'ミレー レインウェア ティフォン 特価', category: 'レインウェア', sports: ['trail', 'adventure'], brand: 'MILLET' },
   { keyword: 'ノースフェイス レインジャケット ゴアテックス セール', category: 'レインウェア', sports: ['trail', 'adventure'], brand: 'THE NORTH FACE' },
+  { keyword: 'コロンビア マムート レインジャケット 防水 セール', category: 'レインウェア', sports: ['trail', 'adventure'], brand: '' },
+  { keyword: 'レインパンツ 登山 防水 ゴアテックス セール', category: 'レインパンツ', sports: ['trail', 'adventure'], brand: '' },
+  { keyword: 'ミレー ノースフェイス レインパンツ セール', category: 'レインパンツ', sports: ['trail', 'adventure'], brand: '' },
+  // サイクル用品
   { keyword: 'パールイズミ サイクルウェア セール', category: 'サイクル用品', sports: ['cycling'], brand: 'PEARL iZUMi' },
   { keyword: 'キャットアイ VOLT400 AMPP500 充電式 ライト セール', category: 'サイクル用品', sports: ['cycling'], brand: 'CATEYE' },
   { keyword: 'OGK カブト ヘルメット サイクル セール', category: 'サイクル用品', sports: ['cycling', 'adventure'], brand: 'OGK KABUTO' },
   { keyword: 'ブラックダイヤモンド ヘルメット 登山 セール', category: 'サイクル用品', sports: ['adventure', 'trail'], brand: 'Black Diamond' },
+  // 補給食・アンダーウェア・小物
   { keyword: 'マグオン ジェル セール', category: '補給食・エナジージェル', sports: ['trail', 'marathon', 'cycling'], brand: 'Mag-on' },
   { keyword: 'アミノバイタル ジェル 補給食 セール', category: '補給食・エナジージェル', sports: ['trail', 'marathon', 'cycling'], brand: '味の素' },
+  { keyword: 'メダリスト エナジージェル 補給食 セール', category: '補給食・エナジージェル', sports: ['trail', 'marathon', 'cycling'], brand: 'Medalist' },
   { keyword: 'ミレー ドライナミック メッシュ セール', category: 'アンダーウェア', sports: ['trail', 'marathon', 'cycling'], brand: 'MILLET' },
-  { keyword: 'シルバ コンパス 読図', category: '読図・コンパス・マップ', sports: ['adventure', 'trail'], brand: 'SILVA' },
-  { keyword: 'ファーストエイドキット 登山 トレラン', category: 'エマージェンシー・救急', sports: ['trail', 'adventure'], brand: 'Outdoor' },
-  { keyword: 'エマージェンシーシート サバイバル 登山', category: 'エマージェンシー・救急', sports: ['trail', 'adventure'], brand: 'Outdoor' },
-  { keyword: 'シートゥサミット ドライバッグ 防水スタッフバッグ', category: '防水スタッフバッグ', sports: ['trail', 'adventure'], brand: 'SEA TO SUMMIT' },
-  { keyword: 'レインパンツ 登山 トレラン 防水', category: 'レインパンツ', sports: ['trail', 'adventure'], brand: 'MILLET' },
-  { keyword: 'ランニングソックス 5本指 インジンジ タビオ', category: 'ランニングソックス', sports: ['marathon', 'trail'], brand: 'Tabio' },
-  { keyword: 'ランニング ウエストポーチ 揺れない', category: 'ウエストポーチ', sports: ['marathon', 'trail'], brand: 'SALOMON' },
-  { keyword: 'ゼッケンベルト ゼッケン留め ランニング', category: 'ゼッケンボタン・ベルト', sports: ['marathon', 'trail'], brand: 'Outdoor' },
-  { keyword: 'ランニングシャツ メンズ Tシャツ アシックス ナイキ', category: 'ランニングシャツ', sports: ['marathon', 'trail'], brand: 'ASICS' },
-  { keyword: 'ランニングパンツ ショートパンツ マルチポケット', category: 'ランニングパンツ', sports: ['marathon', 'trail'], brand: 'THE NORTH FACE' },
+  { keyword: 'ファイントラック ドライレイヤー インナー セール', category: 'アンダーウェア', sports: ['trail', 'marathon', 'adventure'], brand: 'finetrack' },
+  { keyword: 'シルバ コンパス 読図 セール', category: '読図・コンパス・マップ', sports: ['adventure', 'trail'], brand: 'SILVA' },
+  { keyword: 'ファーストエイドキット 登山 トレラン セール', category: 'エマージェンシー・救急', sports: ['trail', 'adventure'], brand: '' },
+  { keyword: 'エマージェンシーシート サバイバル ヴィヴィ セール', category: 'エマージェンシー・救急', sports: ['trail', 'adventure'], brand: '' },
+  { keyword: 'シートゥサミット ドライバッグ 防水スタッフバッグ セール', category: '防水スタッフバッグ', sports: ['trail', 'adventure'], brand: 'SEA TO SUMMIT' },
+  { keyword: 'ドライバッグ 防水 スタッフバッグ 登山 セール', category: '防水スタッフバッグ', sports: ['trail', 'adventure'], brand: '' },
+  { keyword: 'ランニングソックス 5本指 インジンジ タビオ セール', category: 'ランニングソックス', sports: ['marathon', 'trail'], brand: '' },
+  { keyword: 'ランニングソックス 5本指 靴下 特価 セール', category: 'ランニングソックス', sports: ['marathon', 'trail'], brand: '' },
+  { keyword: 'ランニング ウエストポーチ 揺れない セール', category: 'ウエストポーチ', sports: ['marathon', 'trail'], brand: '' },
+  { keyword: 'ランニング ポーチ ウエストバッグ セール 特価', category: 'ウエストポーチ', sports: ['marathon', 'trail'], brand: '' },
+  { keyword: 'ゼッケンベルト ゼッケン留め ランニング セール', category: 'ゼッケンボタン・ベルト', sports: ['marathon', 'trail'], brand: '' },
 ];
 
 const CATEGORY_RULES = {
@@ -1559,9 +1601,23 @@ export async function ensurePartnerMinimums(gears, usedUrls = new Set()) {
   return { addedRunplus, addedInnerFact };
 }
 
+/** JSTの日付から楽天特別日（1日・5の倍数日・18日いちばの日・スーパーSALE期間）を判定 */
+function isRakutenSpecialDayJst() {
+  const { date } = nowJstParts();
+  const [, mStr, dStr] = date.split('-');
+  const month = Number(mStr);
+  const day = Number(dStr);
+  const isFiveOrZero = day % 5 === 0;
+  const isWonderful = day === 1;
+  const isIchiba = day === 18;
+  const isSuperSale = [3, 6, 9, 12].includes(month) && day >= 4 && day <= 11;
+  return isFiveOrZero || isWonderful || isIchiba || isSuperSale;
+}
+
 /** 毎朝の新規特価品自動探索 ＆ ローテーション入れ替えエンジン */
 async function discoverAndRotateDeals(currentGears) {
-  console.log('\n🔍 [毎朝自動実行] 全ジャンルの新着・在庫あり特価品を探索＆入れ替えします...');
+  const isAggressive = process.argv.includes('--aggressive') || process.env.AGGRESSIVE_ROTATE === '1' || isRakutenSpecialDayJst();
+  console.log(`\n🔍 [毎朝自動実行] 全ジャンルの新着・在庫あり特価品を探索＆入れ替えします...${isAggressive ? '（特別日・積極ローテーションモード）' : ''}`);
   const gears = [...currentGears];
   const normUrl = (u) => (u || '').split('?')[0].replace(/\/+$/, '');
   const existingUrls = new Set(gears.map((g) => normUrl(g.dealUrl)));
@@ -1570,8 +1626,11 @@ async function discoverAndRotateDeals(currentGears) {
   let replacedCount = 0;
   let consecutiveBlocked = 0;
   let geminiCalls = 0;
-  const perCategoryOps = new Map(); // カテゴリあたり1日最大4品まで新規採用・ローテーション入替
-  const TARGET_DAILY_ROTATIONS = Math.max(18, Math.round(gears.length * 0.25)); // 毎日全体の2〜3割（約25%）を入替目標
+  const perCategoryOps = new Map();
+  const MAX_OPS_PER_CAT = isAggressive ? 6 : 4;
+  const TARGET_DAILY_ROTATIONS = isAggressive
+    ? Math.max(36, Math.round(gears.length * 0.45))
+    : Math.max(18, Math.round(gears.length * 0.25));
 
   // 0. メーカー公式Webshop（Ledlenser Black Friday 等）のセール自動探索
   addedCount += await discoverOfficialStoreSales(gears, existingUrls, existingKeys);
@@ -1599,7 +1658,7 @@ async function discoverAndRotateDeals(currentGears) {
     const target = rotatedTargets[tIdx];
     const opKey = target.distanceTier ? `${target.category}:${target.distanceTier}` : target.category;
     const catOps = perCategoryOps.get(opKey) || 0;
-    if (catOps >= 4) continue;
+    if (catOps >= MAX_OPS_PER_CAT) continue;
 
     const canUseGemini = Boolean(canCallGemini() && geminiCalls < 8);
     if (consecutiveBlocked >= 6 && !canUseGemini) {
@@ -1616,6 +1675,10 @@ async function discoverAndRotateDeals(currentGears) {
         const page = ((epochDays + tIdx) % 2) + 1;
         const directUrls = await searchRakutenDirect(target.keyword, mode, page);
         candUrls.push(...directUrls.map((u) => normUrl(u)));
+        if (isAggressive && !isCI) {
+          const nextPageUrls = await searchRakutenDirect(target.keyword, mode, page + 1);
+          candUrls.push(...nextPageUrls.map((u) => normUrl(u)));
+        }
       }
       if (RAKUTEN_APP_ID && RAKUTEN_ACCESS_KEY) {
         const minApiPrice = SMALL_EXEMPT_CATEGORIES.has(target.category) ? 1000 : MIN_GEAR_PRICE;
@@ -1645,7 +1708,7 @@ async function discoverAndRotateDeals(currentGears) {
       }
       consecutiveBlocked = 0;
 
-      for (const u of candUrls.slice(0, 10)) {
+      for (const u of candUrls.slice(0, isAggressive && !isCI ? 18 : 10)) {
         const cleanU = normUrl(u);
         if (existingUrls.has(cleanU)) continue;
 
@@ -1770,17 +1833,19 @@ async function discoverAndRotateDeals(currentGears) {
               inferGearDistanceTier(g.gearType, g.title, g.distanceTier) === target.distanceTier) &&
             !g.officialUrl &&
             !g.shopName &&
+            !isRunplusGear(g) &&
+            !isInnerFactRakutenGear(g) &&
             !g.id.startsWith('gear-innerfact-') &&
             !g.id.startsWith('gear-runplus-') &&
             !g.id.startsWith('gear-cycle-light-')
         );
         const maxPoolSize = target.distanceTier ? 4 : 6;
 
-        // 登録が古いアイテム・割引率が低いアイテムから優先的に毎日ローテーション入替（2〜3割入替を実現）
+        // 割引率が低い商品（0%通常価格品を最優先）・前回検証が古い商品から優先的に入れ替え
         const replaceable = categoryGears
           .filter((g) => !g.isBestDeal && !g.isNewDiscovery)
-          .sort((a, b) => (a.priceVerifiedAt || '').localeCompare(b.priceVerifiedAt || '') || a.discountRate - b.discountRate);
-        const swapTarget = replaceable[0] || categoryGears.filter((g) => !g.isNewDiscovery).sort((a, b) => a.discountRate - b.discountRate || a.price - b.price)[0];
+          .sort((a, b) => (a.discountRate || 0) - (b.discountRate || 0) || (a._prevVerifiedAt || '').localeCompare(b._prevVerifiedAt || ''));
+        const swapTarget = replaceable[0] || categoryGears.filter((g) => !g.isNewDiscovery).sort((a, b) => (a.discountRate || 0) - (b.discountRate || 0) || a.price - b.price)[0];
 
         if (categoryGears.length >= maxPoolSize && swapTarget) {
           const removeIdx = gears.findIndex((g) => g.id === swapTarget.id);
@@ -1792,9 +1857,9 @@ async function discoverAndRotateDeals(currentGears) {
             replacedCount++;
             const nextOps = (perCategoryOps.get(opKey) || 0) + 1;
             perCategoryOps.set(opKey, nextOps);
-            if (nextOps >= 4 || replacedCount >= TARGET_DAILY_ROTATIONS) break;
+            if (nextOps >= MAX_OPS_PER_CAT || replacedCount >= TARGET_DAILY_ROTATIONS) break;
           }
-        } else if (swapTarget && categoryGears.length >= (target.distanceTier ? 3 : 4) && (swapTarget.discountRate <= discountRate || replacedCount < TARGET_DAILY_ROTATIONS)) {
+        } else if (swapTarget && categoryGears.length >= (target.distanceTier ? 2 : 3) && discountRate >= DEAL_THRESHOLD && (swapTarget.discountRate < discountRate || replacedCount < TARGET_DAILY_ROTATIONS)) {
           const removeIdx = gears.findIndex((g) => g.id === swapTarget.id);
           if (removeIdx >= 0) {
             console.log(` 🔄 入替: [${opKey}] ${swapTarget.title.slice(0, 25)} (${swapTarget.discountRate}%OFF) → ${newGear.title.slice(0, 25)} (${discountRate}%OFF)`);
@@ -1804,7 +1869,7 @@ async function discoverAndRotateDeals(currentGears) {
             replacedCount++;
             const nextOps = (perCategoryOps.get(opKey) || 0) + 1;
             perCategoryOps.set(opKey, nextOps);
-            if (nextOps >= 4 || replacedCount >= TARGET_DAILY_ROTATIONS) break;
+            if (nextOps >= MAX_OPS_PER_CAT || replacedCount >= TARGET_DAILY_ROTATIONS) break;
           }
         } else if (categoryGears.length < maxPoolSize) {
           console.log(` ➕ 新規追加: [${opKey}] ${newGear.title.slice(0, 30)} (${discountRate}%OFF)`);
@@ -1814,7 +1879,7 @@ async function discoverAndRotateDeals(currentGears) {
           addedCount++;
           const nextOps = (perCategoryOps.get(opKey) || 0) + 1;
           perCategoryOps.set(opKey, nextOps);
-          if (nextOps >= 4 || replacedCount >= TARGET_DAILY_ROTATIONS) break;
+          if (nextOps >= MAX_OPS_PER_CAT || replacedCount >= TARGET_DAILY_ROTATIONS) break;
         }
       }
     } catch {
@@ -1946,6 +2011,7 @@ async function main() {
   alive.forEach((g) => {
     delete g.isNewDiscovery;
     delete g._verifiedToday;
+    delete g._prevVerifiedAt;
     if (DISTANCE_SPLIT_GEAR_TYPES.has(g.gearType)) {
       const tier = inferGearDistanceTier(g.gearType, g.title, g.distanceTier);
       if (tier && tier !== 'all') {
@@ -1961,8 +2027,8 @@ async function main() {
   try { meta = JSON.parse(fs.readFileSync(META_PATH, 'utf-8')); } catch { /* new */ }
   const prevSummary = (meta.run_summary && meta.run_summary.updated_date === date) ? meta.run_summary : {};
   const gearChanges = [
-    ...disc.discoveredTitles.slice(0, 6).map((d) => `追加/入替: ${d.title.slice(0, 32)} (${d.discountRate}%OFF)`),
-    ...priceDrops.slice(0, 4).map((p) => `値下げ: ${p.gear.title.slice(0, 28)} (¥${(p.oldPrice || 0).toLocaleString()}→¥${p.gear.price.toLocaleString()})`),
+    ...disc.discoveredTitles.slice(0, 10).map((d) => `追加/入替: ${d.title.slice(0, 32)} (${d.discountRate}%OFF)`),
+    ...priceDrops.slice(0, 5).map((p) => `値下げ: ${p.gear.title.slice(0, 28)} (¥${(p.oldPrice || 0).toLocaleString()}→¥${p.gear.price.toLocaleString()})`),
   ];
   Object.assign(meta, {
     last_updated_at: now,
