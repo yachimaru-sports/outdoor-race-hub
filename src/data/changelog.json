@@ -890,5 +890,58 @@
     "title": "公式リンク修正: The PEAKS ラウンド20 妙高2 2027（新潟・長野 228km/209km）",
     "detail": "誤/切れ/旧年度リンクを正規最新ページへ差し替え",
     "eventId": "the-peaks-r20-myoko2-2027"
+  },
+  {
+    "id": "ev-sync-2026-12-18",
+    "date": "2026-12-18",
+    "time": "07:29",
+    "type": "event_updated",
+    "title": "大会データ定期検証完了（掲載 307 件）",
+    "detail": "開催日修正 0 件 / 終了大会アーカイブ 2 件 / リンク修正 0 件 / ステータス更新 2 件"
+  },
+  {
+    "id": "portal-add-spoen-cycle-108045-2026-12-06",
+    "date": "2026-12-06",
+    "time": "11:00",
+    "type": "event_added",
+    "title": "新着大会追加: 湘南大磯小田原漁港と小田原城めぐり70kmポタリング",
+    "detail": "神奈川県 / 2027-01-06（スポエンCYCLE）",
+    "eventId": "spoen-cycle-108045"
+  },
+  {
+    "id": "portal-add-spoen-cycle-108048-2026-12-06",
+    "date": "2026-12-06",
+    "time": "11:00",
+    "type": "event_added",
+    "title": "新着大会追加: 湘南藤沢茅ヶ崎田園ポタリング50km 腰掛狛犬と藍苺の里",
+    "detail": "神奈川県 / 2027-01-09（スポエンCYCLE）",
+    "eventId": "spoen-cycle-108048"
+  },
+  {
+    "id": "portal-add-spoen-cycle-108052-2026-12-06",
+    "date": "2026-12-06",
+    "time": "11:00",
+    "type": "event_added",
+    "title": "新着大会追加: おだわら戦国自転車旅60km 小田原城と石垣山一夜城めぐり",
+    "detail": "神奈川県 / 2027-01-14（スポエンCYCLE）",
+    "eventId": "spoen-cycle-108052"
+  },
+  {
+    "id": "portal-add-spoen-cycle-108060-2026-12-06",
+    "date": "2026-12-06",
+    "time": "11:00",
+    "type": "event_added",
+    "title": "新着大会追加: 湘南藤沢茅ヶ崎田園ポタリング50km 腰掛狛犬と藍苺の里",
+    "detail": "神奈川県 / 2027-01-24（スポエンCYCLE）",
+    "eventId": "spoen-cycle-108060"
+  },
+  {
+    "id": "portal-add-spoen-cycle-108062-2026-12-06",
+    "date": "2026-12-06",
+    "time": "11:00",
+    "type": "event_added",
+    "title": "新着大会追加: 湘南大磯小田原漁港と小田原城めぐり70kmポタリング",
+    "detail": "神奈川県 / 2027-01-28（スポエンCYCLE）",
+    "eventId": "spoen-cycle-108062"
   }
 ]

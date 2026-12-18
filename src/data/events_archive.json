@@ -9862,5 +9862,128 @@
     "added_at": "2026-11-20",
     "date_verified_at": "2026-12-16",
     "archived_at": "2026-12-17"
+  },
+  {
+    "id": "spoen-cycle-107421",
+    "category": "cycling",
+    "subCategory": "ロングライド (50km以上)",
+    "elements": [
+      "ロングライド"
+    ],
+    "title": "おだわら戦国自転車旅60km 小田原城と石垣山一夜城めぐり",
+    "date": "2026-12-17",
+    "month": 12,
+    "region": "関東",
+    "prefecture": "神奈川県",
+    "distance_km": 60,
+    "elevation_m": 0,
+    "entry_status": "closed",
+    "entry_fee": "詳細はエントリーページを確認",
+    "links": {
+      "official": "https://www.sportsentry.ne.jp/event/t/107421",
+      "entry": "https://www.sportsentry.ne.jp/event/t/107421",
+      "review": null,
+      "sns": null,
+      "verified": true,
+      "verified_at": "2026-12-17"
+    },
+    "mandatory_gear": [
+      {
+        "name": "JCF公認ヘルメット＆グローブ",
+        "category": "ギア"
+      },
+      {
+        "name": "前後ライト（フロント・テール）・リフレクター",
+        "category": "ライト"
+      },
+      {
+        "name": "携帯工具・パンク修理キット・ボトル",
+        "category": "ギア"
+      },
+      {
+        "name": "防寒ウインドブレーカー・レインウェア",
+        "category": "ウェア"
+      }
+    ],
+    "venue": {
+      "name": "神奈川県 神奈川県茅ヶ崎市柳島1300",
+      "address": "神奈川県",
+      "mapQuery": "神奈川県 おだわら戦国自転車旅60km 小田原城と石垣山一夜城めぐり",
+      "lat": 35.33387,
+      "lng": 139.40369,
+      "coordPrecision": "city"
+    },
+    "source": {
+      "portalName": "スポエンCYCLE",
+      "portalUrl": "https://cycle.spoen.jp/"
+    },
+    "added_at": "2026-11-20",
+    "date_verified_at": "2026-12-17",
+    "archived_at": "2026-12-18"
+  },
+  {
+    "id": "arws-raid-gallaecia-2027",
+    "category": "adventure",
+    "subCategory": "ARWS世界選手権予選 (Qualifier)",
+    "elements": [
+      "ARWS",
+      "世界選手権予選",
+      "アドベンチャー",
+      "読図",
+      "MTB",
+      "パドル",
+      "トレック",
+      "4日以上"
+    ],
+    "title": "Raid Gallaecia 2027（スペイン・ガリシア ARWS Qualifier 500km・5日間）",
+    "date": "2027-05-17",
+    "month": 5,
+    "region": "海外",
+    "prefecture": "スペイン",
+    "distance_km": 500,
+    "elevation_m": 13500,
+    "entry_status": "open",
+    "entry_start_date": "2026-10-01",
+    "entry_deadline": "2027-04-30",
+    "entry_fee": "650,000円",
+    "links": {
+      "official": null,
+      "entry": null,
+      "review": null,
+      "sns": null,
+      "verified": false,
+      "verified_at": "2026-12-18"
+    },
+    "mandatory_gear": [
+      {
+        "name": "オーシャン/リバーカヤック＆PFD",
+        "category": "ギア"
+      },
+      {
+        "name": "MTB・ヘルメット・ライト（2灯以上）",
+        "category": "ライト"
+      },
+      {
+        "name": "2.5万図読図コンパス・防水マップケース",
+        "category": "ナビゲーション"
+      },
+      {
+        "name": "サバイバルブランケット・ホイッスル",
+        "category": "エイド"
+      }
+    ],
+    "venue": {
+      "name": "Galicia, Spain",
+      "mapQuery": "Galicia Spain",
+      "lat": 42.6,
+      "lng": -8.55,
+      "coordPrecision": "prefecture"
+    },
+    "source": {
+      "portalName": "ARWS公式"
+    },
+    "date_verified_at": "2026-12-17",
+    "archived_at": "2026-12-18",
+    "archive_reason": "有効リンク確認不可のため退避"
   }
 ]
