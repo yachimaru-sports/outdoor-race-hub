@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta name="google-site-verification" content="jFIkXam2c97_kt91-fKWh_mX39AuBtRgqbI23phBdF8" />
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/outdoor-race-hub/icons/favicon-32.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#020617" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+    <meta name="apple-mobile-web-app-title" content="レースハブ" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/outdoor-race-hub/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="/outdoor-race-hub/manifest.webmanifest" />
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+    <meta name="description" content="複数サイトのトレラン・マラソン・サイクリング・アドベンチャーレースを一括検索できる「アウトドアレースハブ（OUTDOOR RACE HUB）〜アウトドア大会一括検索〜」。全国レースマップ・必携装備＆特価ギアも毎朝6時自動更新。" />
+    <link rel="canonical" href="https://yachimaru-sports.github.io/outdoor-race-hub/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="アウトドアレースハブ（OUTDOOR RACE HUB）" />
+    <meta property="og:title" content="アウトドアレースハブ（OUTDOOR RACE HUB）〜アウトドア大会一括検索〜" />
+    <meta property="og:description" content="複数サイトのトレラン・マラソン・サイクル・アドベンチャーレースを一括横断検索。日本地図検索（全国レースマップ）と必携装備＆特価ギアを毎朝6時自動更新。" />
+    <meta property="og:url" content="https://yachimaru-sports.github.io/outdoor-race-hub/" />
+    <meta property="og:image" content="https://yachimaru-sports.github.io/outdoor-race-hub/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://yachimaru-sports.github.io/outdoor-race-hub/og-image.jpg" />
+    <title>アウトドアレースハブ（OUTDOOR RACE HUB）〜アウトドア大会一括検索〜</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Google Analytics (GA4) 管理者専用アクセス解析タグ -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-TGG8VV0EWQ"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      // SPAのページ切り替え（大会一覧/商品一覧/全国マップ）をApp.tsx側で重複なく計測するため send_page_view: false に設定
+      gtag('config', 'G-TGG8VV0EWQ', { send_page_view: false });
+    </script>
+    <script>
+      (function() {
+        try {
+          var theme = localStorage.getItem('race_hub_theme');
+          if (theme === 'dark') {
+            document.documentElement.classList.add('dark');
+          } else {
+            document.documentElement.classList.remove('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <style>
+      html[data-intro-boot="1"],
+      html[data-intro-boot="1"] body {
+        background-color: #f5f3ed !important;
+      }
+      #initial-intro-curtain {
+        display: none;
+      }
+      html[data-intro-boot="1"] #initial-intro-curtain {
+        display: flex;
+      }
+      @keyframes intro-boot-spin {
+        to { transform: rotate(360deg); }
+      }
+    </style>
+    <script>
+      (function() {
+        try {
+          var params = new URLSearchParams(window.location.search);
+          var forceIntro = params.get('intro') === '1';
+          var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          var todayJst = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
+          var seenDate = localStorage.getItem('race_hub_intro_seen_date');
+          if (forceIntro || (!reduced && seenDate !== todayJst)) {
+            document.documentElement.setAttribute('data-intro-boot', '1');
+            window.__introBootTimer = window.setTimeout(function() {
+              document.documentElement.removeAttribute('data-intro-boot');
+              var curtain = document.getElementById('initial-intro-curtain');
+              if (curtain && curtain.parentNode) {
+                curtain.parentNode.removeChild(curtain);
+              }
+            }, 6000);
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <script type="module" crossorigin src="/outdoor-race-hub/assets/index-D8o-bUVF.js"></script>
+    <link rel="modulepreload" crossorigin href="/outdoor-race-hub/assets/vendor-icons-CRNg7HrT.js">
+    <link rel="stylesheet" crossorigin href="/outdoor-race-hub/assets/index-DUjN-wAi.css">
+    <link rel="preload" as="image" href="/outdoor-race-hub/hero-bg/prefectures/36.webp?v=2026-12-25T22%3A31%3A54.725Z" fetchpriority="high">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"アウトドアレースハブ（OUTDOOR RACE HUB）〜アウトドア大会一括検索〜","alternateName":["アウトドアレースハブ","OUTDOOR RACE HUB","アウトドア大会一括検索"],"inLanguage":"ja","url":"https://yachimaru-sports.github.io/outdoor-race-hub/","description":"複数サイトのトレラン・マラソン・サイクル・アドベンチャーレースを一括検索できるアウトドア大会ポータル。日本地図検索（全国レースマップ）＆必携装備特価を毎朝6時自動更新。"}</script>
+</head>
+  <body class="bg-slate-50 text-slate-900 dark:bg-[#0b0f19] dark:text-slate-100 min-h-screen selection:bg-emerald-500/20 selection:text-emerald-700 dark:selection:bg-emerald-500/30 dark:selection:text-emerald-300">
+    <div id="root">
+      <div style="min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;font-family:sans-serif;color:#0f766e;">
+        <div style="width:28px;height:28px;border-radius:9999px;border:3px solid rgba(15,118,110,0.2);border-top-color:#0f766e;animation:intro-boot-spin 0.8s linear infinite;"></div>
+        <span style="font-size:12px;font-weight:800;letter-spacing:0.12em;">OUTDOOR RACE HUB 読み込み中...</span>
+      </div>
+    </div>
+    <div id="initial-intro-curtain" aria-hidden="true" style="position:fixed;inset:0;height:100dvh;z-index:9998;background:#f5f3ed;align-items:center;justify-content:center;flex-direction:column;gap:10px;color:#475569;font-family:sans-serif;pointer-events:none;">
+      <div style="width:24px;height:24px;border-radius:9999px;border:2px solid rgba(71,85,105,0.22);border-top-color:#334155;animation:intro-boot-spin 0.8s linear infinite;"></div>
+      <span style="font-size:10px;font-weight:700;letter-spacing:0.28em;color:#475569;">OUTDOOR RACE HUB</span>
+    </div>
+  </body>
+</html>

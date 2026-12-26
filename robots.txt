@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://yachimaru-sports.github.io/outdoor-race-hub/sitemap.xml
